@@ -36,11 +36,14 @@ Environment variables (copy `.env.example` to `.env`):
 | `npm run check:placeholders` | Runs after `astro build`. Fails while the built HTML contains "Placeholder", "$XXX", "$X,XXX" or an image slot with `src: null`. `ALLOW_PLACEHOLDERS=1` reports without failing (that is what `build:preview` sets). |
 | `npm run check:contrast` | Every text and background pair the page ships, measured with `calculateContrastRatio` from `Tokens.tsx`. Text needs 4.5:1, non text UI 3:1. |
 | `npm run check:sync` | The copied design system files still match `SYNC.md` and the source repo. |
+| `npm run typecheck` | `astro check` with Astro's strict TypeScript preset, over the pages, components, data and the copied design system. |
 | `npm run check` | All of the above except placeholders. |
 
-Type checking (`astro check`) is not set up: it needs `typescript` and
-`@astrojs/check`, which are not approved dependencies yet. `tsconfig.json`
-already extends Astro's strict preset.
+Type checking uses `typescript` 6.0.3 and `@astrojs/check` 0.9.12 (dev
+dependencies). TypeScript 7 is not supported by `@astrojs/check` yet. The
+React types (`@types/react`, `@types/react-dom`) arrive as 19.x peer
+dependencies of `@astrojs/react` while the runtime is React 18.3.1, so the
+checker would not flag a React 19 only API.
 
 ## Placeholders
 

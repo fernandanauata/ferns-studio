@@ -1,4 +1,3 @@
-import * as React from "react"
 import { images, type ImageId } from "../data/images.ts"
 
 // One image slot from src/data/images.ts. While src is null it draws a

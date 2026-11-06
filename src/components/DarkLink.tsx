@@ -1,4 +1,3 @@
-import * as React from "react"
 import { Link, type LinkProps } from "../design-system/Components/Atoms/Link.tsx"
 
 // Link from the design system, for dark surfaces (background.inverseBrand).
