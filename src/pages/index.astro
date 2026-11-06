@@ -1,0 +1,148 @@
+---
+import "@fontsource/inter/latin-300.css"
+import "@fontsource/inter/latin-400.css"
+import "@fontsource/inter/latin-500.css"
+import "@fontsource/inter/latin-600.css"
+import inter300 from "@fontsource/inter/files/inter-latin-300-normal.woff2?url"
+import inter400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url"
+import inter500 from "@fontsource/inter/files/inter-latin-500-normal.woff2?url"
+import inter600 from "@fontsource/inter/files/inter-latin-600-normal.woff2?url"
+
+import { theme } from "../design-system/DesignSystem/Tokens.tsx"
+import { rootCSS } from "../styles/tokenVars.ts"
+import { siteCSS } from "../styles/site.ts"
+import { site, services } from "../data/content.ts"
+import { images } from "../data/images.ts"
+import {
+  SiteHeader,
+  Hero,
+  Services,
+  ProductTeams,
+  HowItWorks,
+  Plans,
+  Testimonials,
+  Questions,
+  ContactIntro,
+  SiteFooter,
+} from "../components/sections/Sections.tsx"
+import ContactForm from "../components/ContactForm.tsx"
+
+// The token font stack names "Inter Display" first. It is the same Inter
+// files under a second family name, so the stack resolves to Inter.
+const displayFaces = [
+  [300, inter300],
+  [400, inter400],
+  [500, inter500],
+  [600, inter600],
+]
+  .map(
+    ([weight, url]) =>
+      `@font-face{font-family:"Inter Display";font-style:normal;font-display:swap;font-weight:${weight};src:url(${url}) format("woff2");}`,
+  )
+  .join("")
+
+const canonical = Astro.site ? new URL("/", Astro.site).href : undefined
+const og = images["og-image"]
+const ogImage = og.src && Astro.site ? new URL(og.src, Astro.site).href : undefined
+const favicon = images["favicon"]
+const freelancerUrl = import.meta.env.FREELANCER_PROFILE_URL?.trim() || undefined
+const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT?.trim() || undefined
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: site.name,
+  url: site.portfolioUrl,
+  email: site.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Vancouver",
+    addressRegion: "BC",
+    addressCountry: "CA",
+  },
+  areaServed: { "@type": "City", name: "Vancouver" },
+  knowsAbout: services.items.map((s) => s.title),
+  makesOffer: services.items.map((s) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name: s.title, description: s.body },
+  })),
+}
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content={theme.colors.background.default} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {favicon.src ? <link rel="icon" href={favicon.src} /> : <link rel="icon" href="data:," />}
+    {!favicon.src && <meta name="empty-image-slot" content="favicon" />}
+    {!og.src && <meta name="empty-image-slot" content="og-image" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content={String(og.width)} />}
+    {ogImage && <meta property="og:image:height" content={String(og.height)} />}
+    {ogImage && <meta property="og:image:alt" content={og.alt} />}
+    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={site.title} />
+    <meta name="twitter:description" content={site.description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    <link rel="preload" href={inter300} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={inter400} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={displayFaces + rootCSS + siteCSS}></style>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
+  </head>
+  <body>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <Hero />
+      <Services />
+      <ProductTeams />
+      <HowItWorks />
+      <Plans />
+      <Testimonials profileUrl={freelancerUrl} />
+      <Questions />
+      <section id="contact" class="section section--dark" aria-labelledby="contact-heading">
+        <div class="container contact">
+          <ContactIntro />
+          <div id="contact-form">
+            <ContactForm client:visible={{ rootMargin: "600px" }} endpoint={formEndpoint} />
+          </div>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+    <script is:inline>
+      // The contact form never submits natively. Before the island hydrates
+      // a native submit would reload the page with the visitor's details;
+      // after it hydrates, React handles the submit. Either way the browser
+      // must not navigate.
+      document.addEventListener(
+        "submit",
+        function (event) {
+          if (event.target instanceof Element && event.target.matches("[data-contact-form]")) event.preventDefault()
+        },
+        true,
+      )
+      // "Request this plan": remember the plan so the contact form can
+      // preselect it, whether or not the form island has loaded yet.
+      document.addEventListener("click", function (event) {
+        var target = event.target instanceof Element ? event.target.closest("[data-plan]") : null
+        if (!target) return
+        var plan = target.getAttribute("data-plan")
+        window.__selectedPlan = plan
+        window.dispatchEvent(new CustomEvent("plan-selected", { detail: plan }))
+      })
+    </script>
+  </body>
+</html>

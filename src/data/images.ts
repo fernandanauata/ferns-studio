@@ -1,0 +1,55 @@
+// Every image on the page. Each slot renders a dashed placeholder until its
+// src is set. To swap in the artwork, put the file in public/images/ and set
+// src to its path, such as "/images/hero-shop.webp". Nothing else changes:
+// width and height keep the space reserved, so the page does not shift.
+//
+// alt: what the image shows, for people who cannot see it. Decorative images
+// (the text next to them already says it) keep alt "".
+
+export interface ImageSlot {
+  id: string
+  src: string | null
+  alt: string
+  width: number
+  height: number
+}
+
+const slots = [
+  {
+    id: "hero-shop",
+    src: null,
+    alt: "Illustration of a small neighbourhood shop with a bright new sign over the door.",
+    width: 900,
+    height: 1200,
+  },
+  { id: "hero-parrotlet", src: null, alt: "", width: 300, height: 380 },
+  { id: "icon-websites", src: null, alt: "", width: 256, height: 256 },
+  { id: "icon-logos", src: null, alt: "", width: 256, height: 256 },
+  { id: "icon-print", src: null, alt: "", width: 256, height: 256 },
+  { id: "icon-uxui", src: null, alt: "", width: 256, height: 256 },
+  { id: "step-1", src: null, alt: "", width: 192, height: 192 },
+  { id: "step-2", src: null, alt: "", width: 192, height: 192 },
+  { id: "step-3", src: null, alt: "", width: 192, height: 192 },
+  { id: "step-4", src: null, alt: "", width: 192, height: 192 },
+  {
+    id: "product-teams",
+    src: null,
+    alt: "Illustration of app screens and interface parts laid out side by side.",
+    width: 640,
+    height: 480,
+  },
+  {
+    id: "og-image",
+    src: null,
+    alt: "Fernanda Nauata, web and logo designer in Vancouver, BC.",
+    width: 1200,
+    height: 630,
+  },
+  { id: "favicon", src: null, alt: "", width: 512, height: 512 },
+] as const satisfies readonly ImageSlot[]
+
+export type ImageId = (typeof slots)[number]["id"]
+
+export const images: Record<ImageId, ImageSlot> = Object.fromEntries(
+  slots.map((slot) => [slot.id, slot]),
+) as Record<ImageId, ImageSlot>

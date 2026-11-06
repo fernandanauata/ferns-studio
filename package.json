@@ -1,0 +1,29 @@
+{
+  "name": "neighborhood-landing",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && npm run check:placeholders",
+    "build:preview": "ALLOW_PLACEHOLDERS=1 npm run build",
+    "preview": "astro preview",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "check:contrast": "node --import ./scripts/ts-loader-register.mjs scripts/check-contrast.mjs",
+    "check:sync": "node scripts/check-sync.mjs",
+    "check": "npm run check:tokens && npm run check:contrast && npm run check:sync"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.4",
+    "@astrojs/sitemap": "3.7.4",
+    "@fontsource/inter": "5.3.0",
+    "astro": "7.4.7",
+    "lucide-react": "1.53.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

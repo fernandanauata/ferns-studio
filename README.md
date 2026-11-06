@@ -1,0 +1,147 @@
+# Neighbourhood landing page
+
+One page for Fernanda Nauata's freelance web and logo design, for small
+businesses in Vancouver. People arrive from a QR code on a poster, mostly on
+phones.
+
+Astro with static output, plain CSS on the design system's CSS variables,
+React only for the design system atoms. Every section renders to static HTML;
+the contact form is the only island that ships JavaScript (`client:visible`).
+
+## Run and build
+
+Needs Node 22.23.4 or later.
+
+```bash
+npm install
+npm run dev            # http://localhost:4321
+npm run build:preview  # build that allows placeholders, for review
+npm run preview        # serve dist/
+npm run build          # production build: fails while placeholders remain
+```
+
+Environment variables (copy `.env.example` to `.env`):
+
+| Variable | What it does |
+|---|---|
+| `SITE_URL` | Canonical address, such as `https://example.ca`. Turns on the canonical tag, absolute Open Graph URLs, the sitemap and the sitemap line in robots.txt. |
+| `PUBLIC_FORM_ENDPOINT` | Where the contact form posts JSON (`name`, `business`, `email`, `need`, `message`, `_subject`). Any service that accepts a JSON POST and answers 2xx on success works. Empty: the form shows "Your message is ready" with a copy button and never says it was sent. |
+| `FREELANCER_PROFILE_URL` | Adds a link to the Freelancer.com reviews under the testimonials. |
+
+## Checks
+
+| Command | What it checks |
+|---|---|
+| `npm run check:tokens` | No hex colour anywhere in `src/` outside `src/design-system/` and `src/data/`. |
+| `npm run check:placeholders` | Runs after `astro build`. Fails while the built HTML contains "Placeholder", "$XXX", "$X,XXX" or an image slot with `src: null`. `ALLOW_PLACEHOLDERS=1` reports without failing (that is what `build:preview` sets). |
+| `npm run check:contrast` | Every text and background pair the page ships, measured with `calculateContrastRatio` from `Tokens.tsx`. Text needs 4.5:1, non text UI 3:1. |
+| `npm run check:sync` | The copied design system files still match `SYNC.md` and the source repo. |
+| `npm run check` | All of the above except placeholders. |
+
+Type checking (`astro check`) is not set up: it needs `typescript` and
+`@astrojs/check`, which are not approved dependencies yet. `tsconfig.json`
+already extends Astro's strict preset.
+
+## Placeholders
+
+Images: every slot lives in `src/data/images.ts` as
+`{ id, src: null, alt, width, height }`. To use the real artwork, put the file
+in `public/images/` and set `src`, such as `src: "/images/hero-shop.webp"`.
+Nothing else changes: width and height reserve the space, so the page does not
+shift. Keep `alt` true to the final image; decorative images keep `alt: ""`.
+
+| Slot | Size | Where |
+|---|---|---|
+| `hero-shop` | 900 × 1200 | Hero, on the pale hill |
+| `hero-parrotlet` | 300 × 380 | Hero, over the top right corner of the shop |
+| `icon-websites`, `icon-logos`, `icon-print`, `icon-uxui` | 256 × 256 | Service cards |
+| `step-1` to `step-4` | 192 × 192 | How it works |
+| `product-teams` | 640 × 480 | Product teams section |
+| `og-image` | 1200 × 630 | Social preview. Needs `SITE_URL` for the absolute URL |
+| `favicon` | 512 × 512 | Browser tab icon (PNG or SVG) |
+
+Prices: the three plans in `src/data/content.ts` show "$XXX" and "$X,XXX" and a
+"Placeholder" badge. Set the prices, then remove the badge from the plan card
+in `src/components/sections/Sections.tsx` (or empty `placeholderBadge` and its
+use). The plan feature lists are a first draft: check that they match what you
+offer.
+
+## Where to edit copy
+
+| What | File |
+|---|---|
+| All page text: header, hero, services, product teams, steps, plans, questions, contact, form labels, helper text, errors, footer, page title and description | `src/data/content.ts` |
+| Testimonials (verbatim quotes only) | `src/data/testimonials.ts` |
+| Image slots and alt text | `src/data/images.ts` |
+| Layout and styles | `src/styles/site.ts` |
+
+Copy rules from the design system: sentence case, plain words, no dashes of any
+kind. Buttons start with a verb and stay one to three words. Links say where
+they go. Never reword a testimonial.
+
+## Design system
+
+`src/design-system/` holds files copied unchanged from
+`~/Developer/Portfolio-framer`. They are never edited here. The list, source
+paths, copy date and hashes are in `src/design-system/SYNC.md`.
+
+Reused: Button (with Spinner and SystemIcon), Link, Text, Eyebrow, Badge,
+Surface, FormLabel, HelperText, ErrorText, TextInput, FormField, and
+`Tokens.tsx` with the generated `TokenPrimitives.ts`.
+
+Tokens reach the page two ways: `allCSSVars` from `Tokens.tsx` is written to
+`:root` at build time (`src/styles/tokenVars.ts`), plus fonts, typography and
+semantic spacing, which `allCSSVars` does not include, under the same naming
+rule. No values are invented. Breakpoints come from `breakpoints.*` in the
+stylesheet module. The page never mounts PageTone, so the tone is sage
+everywhere.
+
+Fonts: Inter from `@fontsource/inter` (latin, weights 300, 400, 500, 600),
+plus an "Inter Display" `@font-face` on the same files so the token font stack
+resolves. `font-display: swap`; 300 and 400 are preloaded.
+
+### Syncing with the design system
+
+1. `npm run check:sync`. It prints `behind` for each file whose source changed.
+2. Read the change in the source repo, then copy the file again unchanged at
+   the same path under `src/design-system/`. Copy any new file it imports too.
+3. Update the date, hash and commit in `SYNC.md`.
+4. `npm run check`, `npm run build:preview`, and look at the page.
+
+The source repo is read only from here. Set `DS_SOURCE` if it lives somewhere
+other than `~/Developer/Portfolio-framer`.
+
+### Local components (candidates for the design system)
+
+| Component | Why it is local | What it would need in the system |
+|---|---|---|
+| `src/components/Select.tsx` (`Select`, `SelectField`) | FormField handles one line of text only. | Matches TextInput's border, radius, padding, fill, focus and invalid edge; chevron from lucide-react through SystemIcon. Would become a Select atom plus a FormField variant. |
+| `src/components/Textarea.tsx` (`Textarea`, `TextareaField`) | Same. Textarea is in `docs/deferred-atoms.json`; this page is the consumer its trigger asks for. | Same styling as TextInput, `resize: vertical`, `colorScheme: light`. |
+| `src/components/DarkLink.tsx` | Link has no on dark style; its primary[700] text and sage focus ring fail on inverseBrand. | An `isOnDark` prop on Link: text.onDark and outline.focusRingOnDark, like Button. |
+| `src/components/ImagePlaceholder.tsx` | Page specific. | Stays local. |
+
+The contact form sits on a light Surface inside the dark contact section,
+because FormLabel (text.secondary), HelperText (text.muted) and the sage focus
+ring are built for light surfaces.
+
+## SEO and structured data
+
+Title, description, canonical (from `SITE_URL`), Open Graph and Twitter tags,
+`lang="en-CA"`, `robots: index, follow`, theme colour `background.default`,
+one `ProfessionalService` JSON-LD block (no prices, no street address, no
+reviews or ratings). `robots.txt` is generated at build; `@astrojs/sitemap`
+writes `sitemap-index.xml` and `sitemap-0.xml` when `SITE_URL` is set.
+
+Nothing on the page or here promises search rankings.
+
+## Launch checklist
+
+- [ ] Real artwork in every image slot, real prices, badge removed; `npm run build` passes.
+- [ ] `SITE_URL` set to the final canonical address, and that address is the only one that serves the page (other domains redirect to it).
+- [ ] `PUBLIC_FORM_ENDPOINT` set and a test message received.
+- [ ] Google Business Profile created or updated, with the page as its website.
+- [ ] Google Search Console set up for the domain, sitemap submitted.
+- [ ] Privacy friendly analytics added, if wanted (ask before adding a script). Only then does a UTM tagged QR link, such as `?utm_source=poster&utm_medium=qr`, count scans.
+- [ ] Lighthouse on mobile against the live URL.
+
+Astro collects anonymous usage data by default; run `npx astro telemetry disable` to turn it off on this machine.
