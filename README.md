@@ -40,10 +40,10 @@ Environment variables (copy `.env.example` to `.env`):
 | `npm run check` | All of the above except placeholders. |
 
 Type checking uses `typescript` 6.0.3 and `@astrojs/check` 0.9.12 (dev
-dependencies). TypeScript 7 is not supported by `@astrojs/check` yet. The
-React types (`@types/react`, `@types/react-dom`) arrive as 19.x peer
-dependencies of `@astrojs/react` while the runtime is React 18.3.1, so the
-checker would not flag a React 19 only API.
+dependencies). TypeScript 7 is not supported by `@astrojs/check` yet.
+`@types/react` 18.3.31 and `@types/react-dom` 18.3.7 are pinned to match the
+React 18.3.1 runtime (the design system's version), so the checker flags any
+React 19 only API. Keep the types on the same major version as `react`.
 
 ## Placeholders
 
