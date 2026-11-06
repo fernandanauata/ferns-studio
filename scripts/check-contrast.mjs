@@ -4,6 +4,7 @@
 // that carry meaning) needs 3:1 (WCAG 2.2, 1.4.3 and 1.4.11).
 // Run: npm run check:contrast. Exits 1 if any pair is below its minimum.
 import { theme, calculateContrastRatio, getSemanticTokens } from "../src/design-system/DesignSystem/Tokens.tsx"
+import { heroGradientStops } from "../src/styles/heroGradient.ts"
 
 const c = theme.colors
 const p = c.brand.primary
@@ -48,6 +49,19 @@ for (const [name, bg] of Object.entries({ "background.default": c.background.def
 }
 add("Secondary button label, hover", "brand.primary[700]", p[700], "brand.primary[100]", p[100])
 add("Secondary button label, pressed", "brand.primary[700]", p[700], "brand.primary[200]", p[200])
+// Hero text over the drifting gradient (heroGradient.ts). Each solid stop is
+// measured at full strength, the worst case wherever the drift moves it.
+const stopName = (hex) => Object.entries({ ...p, "background.subtle": c.background.subtle, "background.default": c.background.default }).find(([, v]) => v.toLowerCase() === hex.toLowerCase())?.[0] ?? hex
+for (const stop of heroGradientStops) {
+  const bgName = `hero gradient ${/^\d+$/.test(stopName(stop)) ? `primary[${stopName(stop)}]` : stopName(stop)}`
+  add("Hero heading", "text.secondary", c.text.secondary, bgName, stop)
+  add("Hero lede and note", "text.primary", c.text.primary, bgName, stop)
+  add("Hero eyebrow", "brand.primary[700]", p[700], bgName, stop)
+  add("Hero secondary button label", "brand.primary[700]", p[700], bgName, stop)
+  add("Hero secondary button border", "border.strong", c.border.strong, bgName, stop, "ui")
+  add("Hero primary button edge", "action.primary", action.primary, bgName, stop, "ui")
+  add("Hero focus ring", "tone.focus (primary[700])", focusSage, bgName, stop, "ui")
+}
 // Primary button
 add("Primary button label", "text.onSemantic", c.text.onSemantic, "action.primary", action.primary)
 add("Primary button label, hover", "text.onSemantic", c.text.onSemantic, "action.primaryHover", action.primaryHover)
@@ -92,10 +106,10 @@ const rows = pairs.map((pair) => {
 })
 
 const pad = (str, n) => String(str).padEnd(n)
-console.log(pad("Where", 38) + pad("Foreground", 28) + pad("Background", 26) + pad("Kind", 6) + "Ratio   Result")
+console.log(pad("Where", 38) + pad("Foreground", 28) + pad("Background", 36) + pad("Kind", 6) + "Ratio   Result")
 for (const r of rows) {
   const ratio = r.ratio === null ? "N/A" : r.ratio.toFixed(2) + ":1"
-  console.log(pad(r.where, 38) + pad(r.fgName, 28) + pad(r.bgName, 26) + pad(r.kind, 6) + pad(ratio, 8) + (r.ok ? "pass" : "FAIL"))
+  console.log(pad(r.where, 38) + pad(r.fgName, 28) + pad(r.bgName, 36) + pad(r.kind, 6) + pad(ratio, 8) + (r.ok ? "pass" : "FAIL"))
 }
 const below = rows.filter((r) => r.under45)
 console.log(`\n${rows.length} pairs. ${failed} below their minimum. ${below.length} under 4.5:1 (non text pairs only need 3:1):`)

@@ -5,6 +5,7 @@
 
 import { breakpoints, below, px, transitionOf } from "../design-system/DesignSystem/Tokens.tsx"
 import { systemIconCSS } from "../design-system/Components/Atoms/SystemIcon.tsx"
+import { heroGradient } from "./heroGradient.ts"
 
 const atLeast = (bp: number) => `(min-width: ${px(bp)})`
 const tablet = atLeast(breakpoints.tablet)
@@ -118,7 +119,17 @@ const header = `
 `
 
 const hero = `
-.hero { overflow: clip; padding-block: var(--semantic-spacing-fluid-section-compact) var(--semantic-spacing-fluid-section-standard); }
+.hero { position: relative; isolation: isolate; overflow: clip; padding-block: var(--semantic-spacing-fluid-section-compact) var(--semantic-spacing-fluid-section-standard); }
+/* Oversized gradient layer behind the hero (heroGradient.ts). Larger than
+   the hero so the drift in the motion rules never shows an edge. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  z-index: var(--z-index-deep);
+  background: ${heroGradient};
+  pointer-events: none;
+}
 .hero__grid { display: grid; gap: var(--semantic-spacing-fluid-hero-gap); align-items: center; }
 .hero__copy { display: grid; gap: var(--space-6); justify-items: start; }
 .hero__copy .lede { max-width: var(--layout-max-width-text); }
@@ -260,4 +271,87 @@ const dark = `
 .site-footer .ds-link { display: inline-block; padding-block: var(--space-1); }
 `
 
-export const siteCSS = base + header + hero + imageSlot + cards + faq + dark + systemIconCSS
+// Motion. Everything lives inside prefers-reduced-motion: no-preference, so
+// with reduced motion none of it exists and the page is simply static. Only
+// transform and opacity animate. Durations and easings come from
+// theme.motion; the ambient loops are multiples of motion.duration.deliberate
+// because theme.motion has no long cycle duration. Scroll driven rules sit
+// inside @supports, so browsers without support show everything in place.
+const loop = (multiple: number) => `calc(var(--motion-duration-deliberate) * ${multiple})`
+const fadeUpTargets = [
+  ".section__intro",
+  ".product__copy",
+  ".product > .img-slot",
+  ".grid-2 > li",
+  ".grid-3 > li",
+  ".step",
+  ".faq details",
+  ".plans__note",
+  ".testimonials__more",
+  ".contact__copy",
+].join(",\n    ")
+const liftTargets = [".grid-2 > li > .ds-surface", ".grid-3 > li > .ds-surface"]
+
+const motion = `
+@keyframes hero-drift {
+  from { transform: translate3d(-3%, -2%, 0) scale(1); }
+  to { transform: translate3d(3%, 2%, 0) scale(1.06); }
+}
+@keyframes hero-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-1 * var(--space-2))); }
+}
+@keyframes hero-parallax {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--space-4)); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(var(--space-3)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Gradient drift: transform only on the oversized layer, a 26s cycle. */
+  .hero::before {
+    will-change: transform;
+    animation: hero-drift ${loop(52)} var(--motion-easing-ease-in-out) infinite alternate;
+  }
+  /* Float: a few pixels on the shop and the parrotlet, out of step. Both
+     start visible, so LCP is not delayed. */
+  .hero__figure > .img-slot:first-child {
+    animation: hero-float ${loop(12)} var(--motion-easing-ease-in-out) infinite alternate;
+  }
+  .hero__figure > .hero__bird {
+    animation: hero-float ${loop(9)} var(--motion-easing-ease-in-out) ${loop(-4)} infinite alternate;
+  }
+
+  /* Small lift on cards, on devices that can hover. Buttons keep their own states. */
+  @media (hover: hover) {
+    ${liftTargets.join(", ")} { transition: ${transitionOf(["transform"])}; }
+    ${liftTargets.map((s) => s + ":hover").join(", ")} { transform: scale(var(--effects-scale-active)); }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Parallax: the figure holding the shop and the parrotlet moves 16px
+       over the first screen of scrolling. Tablet and up only. */
+    @media ${tablet} {
+      .hero__figure {
+        animation: hero-parallax linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 100vh;
+      }
+    }
+
+    /* Fade up 12px as each block enters the viewport. */
+    ${fadeUpTargets} {
+      animation: fade-up var(--motion-easing-ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    /* Short stagger on service and plan cards that enter together. */
+    #services .grid-2 > li:nth-child(2n) { animation-range: entry 15% entry 100%; }
+    #plans .grid-3 > li:nth-child(3n + 2) { animation-range: entry 15% entry 100%; }
+    #plans .grid-3 > li:nth-child(3n) { animation-range: entry 30% entry 100%; }
+  }
+}
+`
+
+export const siteCSS = base + header + hero + imageSlot + cards + faq + dark + systemIconCSS + motion
