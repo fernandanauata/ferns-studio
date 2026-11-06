@@ -33,7 +33,14 @@ Environment variables (copy `.env.example` to `.env`):
 | Command | What it checks |
 |---|---|
 | `npm run check:tokens` | No hex colour anywhere in `src/` outside `src/design-system/` and `src/data/`. |
-| `npm run check:placeholders` | Runs after `astro build`. Fails while the built HTML contains "Placeholder", "$XXX", "$X,XXX" or an image slot with `src: null`. `ALLOW_PLACEHOLDERS=1` reports without failing (that is what `build:preview` sets). |
+| `npm run check:placeholders` | Runs inside `npm run build`. Fails while the built HTML contains "Placeholder", "$XXX", "$X,XXX" or an image slot with `src: null`. `ALLOW_PLACEHOLDERS=1` reports without failing (that is what `build:preview` sets). On its own it checks `dist/`; `node scripts/check-placeholders.mjs <folder>` checks another folder. |
+
+`npm run build` (`scripts/build.mjs`) builds into `.dist-tmp/`, runs
+`check:placeholders` on it, and only then replaces `dist/`. If the build or
+the check fails, it deletes `.dist-tmp/` and any older `dist/` and exits
+with an error, so a failed build never leaves a `dist/` that could be
+deployed. With `ALLOW_PLACEHOLDERS=1` the check only reports, so the build
+still moves to `dist/`.
 | `npm run check:contrast` | Every text and background pair the page ships, measured with `calculateContrastRatio` from `Tokens.tsx`. Text needs 4.5:1, non text UI 3:1. |
 | `npm run check:sync` | The copied design system files still match `SYNC.md` and the source repo. |
 | `npm run typecheck` | `astro check` with Astro's strict TypeScript preset, over the pages, components, data and the copied design system. |

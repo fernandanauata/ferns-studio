@@ -2,13 +2,15 @@
 // content: the "Placeholder" badge, "$XXX" or "$X,XXX" prices, or any image
 // slot whose src is null (data-empty-slot, or the empty-image-slot meta for
 // og-image and favicon). Set ALLOW_PLACEHOLDERS=1 to report without failing.
+// Checks dist/ by default; scripts/build.mjs passes its temporary folder.
+//   node scripts/check-placeholders.mjs [folder]
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs"
-import { join, relative } from "node:path"
+import { join, relative, resolve } from "node:path"
 
 const root = new URL("..", import.meta.url).pathname
-const dist = join(root, "dist")
+const dist = process.argv[2] ? resolve(process.argv[2]) : join(root, "dist")
 if (!existsSync(dist)) {
-  console.error("check:placeholders: dist/ not found. Run astro build first.")
+  console.error(`check:placeholders: ${relative(root, dist) || dist} not found. Run astro build first.`)
   process.exit(1)
 }
 

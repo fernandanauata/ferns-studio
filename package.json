@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && npm run check:placeholders",
+    "build": "node scripts/build.mjs",
     "build:preview": "ALLOW_PLACEHOLDERS=1 npm run build",
     "preview": "astro preview",
     "check:tokens": "node scripts/check-tokens.mjs",
