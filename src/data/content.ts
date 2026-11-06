@@ -28,7 +28,7 @@ export const header = {
 }
 
 export const hero = {
-  eyebrow: "Web and logo designer in Vancouver, BC",
+  eyebrow: "Vancouver designer",
   heading: "Need a website or a logo? I'm a designer right in your neighbourhood.",
   lede: "Websites and logos for small businesses. Clear, easy to use, and made to help customers find you.",
   primaryCta: "Get in touch",
@@ -234,14 +234,12 @@ export const form = {
   sentHeading: "Message sent",
   sentBody: (name: string, email: string) =>
     `Thanks, ${name}. I'll reply to ${email} with ideas and next steps.`,
-  failedBody:
-    "Your message did not send. Check your connection and try again, or email me at contact@fernandanauata.com.",
+  failedBody: `Your message did not send. Check your connection and try again, or email me at ${site.email}.`,
   readyHeading: "Your message is ready",
-  readyBody:
-    "This form is not connected to email yet, so nothing was sent. Copy your message and email it to contact@fernandanauata.com.",
+  readyBody: `This form is not connected to email yet, so nothing was sent. Copy your message and email it to ${site.email}.`,
   readyFieldLabel: "Your message",
   copy: "Copy message",
-  copied: "Message copied. Paste it into an email to contact@fernandanauata.com.",
+  copied: `Message copied. Paste it into an email to ${site.email}.`,
   copyFailed: "Copying did not work. Select the text in the box and copy it yourself.",
   openEmail: "Open it in your email app",
   edit: "Edit message",

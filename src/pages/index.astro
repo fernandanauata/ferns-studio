@@ -52,7 +52,9 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: site.name,
-  url: site.portfolioUrl,
+  // The page's own address from SITE_URL; left out when SITE_URL is not set.
+  ...(canonical ? { url: canonical } : {}),
+  sameAs: ["https://fernandanauata.com/"],
   email: site.email,
   address: {
     "@type": "PostalAddress",

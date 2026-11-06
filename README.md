@@ -52,6 +52,9 @@ dependencies). TypeScript 7 is not supported by `@astrojs/check` yet.
 React 18.3.1 runtime (the design system's version), so the checker flags any
 React 19 only API. Keep the types on the same major version as `react`.
 
+Approved dev dependencies (approved by Fernanda on 2026-11-06): `typescript`,
+`@astrojs/check`, `@types/react` and `@types/react-dom`.
+
 ## Placeholders
 
 Images: every slot lives in `src/data/images.ts` as
