@@ -354,6 +354,9 @@ const motion = `
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(var(--space-3)); }
 }
+@keyframes line-fill {
+  from { transform: scaleX(0); }
+}
 @media (prefers-reduced-motion: no-preference) {
   /* Gradient drift: transform only on the oversized layer, a 26s cycle. */
   .hero::before {
@@ -367,6 +370,14 @@ const motion = `
   }
   .hero__figure > .hero__bird {
     animation: hero-float ${loop(9)} var(--motion-easing-ease-in-out) ${loop(-4)} infinite alternate;
+  }
+
+  /* Small lift on hover for buttons only, including links styled as
+     buttons. It rides on the Button's own transform transition, and the
+     Button's pressed scale still wins while pressed. Cards and text links
+     never lift. */
+  @media (hover: hover) {
+    .ds-button:not(:disabled):not([aria-busy="true"]):hover:not(:active) { transform: scale(var(--effects-scale-active)); }
   }
 
   @supports (animation-timeline: view()) {
@@ -390,6 +401,21 @@ const motion = `
     #services .grid-2 > li:nth-child(2n) { animation-range: entry 15% entry 100%; }
     #plans .grid-3 > li:nth-child(3n + 2) { animation-range: entry 15% entry 100%; }
     #plans .grid-3 > li:nth-child(3n) { animation-range: entry 30% entry 100%; }
+
+    /* How it works: the connector line fills from left to right, one
+       segment after another, as the steps scroll up the screen. Without
+       support or with reduced motion, the full static line shows. */
+    .steps { view-timeline: --steps block; }
+    @media ${desktop} {
+      .step:not(:last-child)::after {
+        transform-origin: left center;
+        animation: line-fill var(--motion-easing-ease-in-out) both;
+        animation-timeline: --steps;
+      }
+      .step:nth-child(1)::after { animation-range: cover 15% cover 30%; }
+      .step:nth-child(2)::after { animation-range: cover 30% cover 45%; }
+      .step:nth-child(3)::after { animation-range: cover 45% cover 60%; }
+    }
   }
 }
 `
