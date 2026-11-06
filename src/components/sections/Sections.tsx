@@ -18,12 +18,14 @@ import {
   plans,
   productTeams,
   questions,
+  recentWork,
   services,
   site,
   steps,
   testimonialsCopy,
 } from "../../data/content.ts"
 import { testimonials } from "../../data/testimonials.ts"
+import { projects } from "../../data/projects.ts"
 
 // Page sections. Every one renders to static HTML at build time; none of
 // them ship JavaScript. Only the contact form is an island.
@@ -123,6 +125,54 @@ export function Services() {
   )
 }
 
+// Cards are plain content. Only a project with a url gets a link, and the
+// card itself never becomes clickable.
+export function RecentWork() {
+  return (
+    <section id="work" className="section" aria-labelledby="work-heading">
+      <div className="container">
+        <SectionIntro id="work-heading" heading={recentWork.heading}>
+          <p className="lede">{recentWork.intro}</p>
+        </SectionIntro>
+        <ul className="grid-3">
+          {projects.map((project) => (
+            <li key={project.image}>
+              <Surface tone={project.tone} as="article">
+                <div className="project">
+                  <ImagePlaceholder id={project.image} />
+                  <Text variant="h3" color="secondary">
+                    {project.title}
+                  </Text>
+                  <div className="project__badges">
+                    <Badge>{project.service}</Badge>
+                  </div>
+                  <dl className="project__facts">
+                    <div>
+                      <dt>{recentWork.problemLabel}</dt>
+                      <dd>{project.problem}</dd>
+                    </div>
+                    <div>
+                      <dt>{recentWork.deliveredLabel}</dt>
+                      <dd>{project.delivered}</dd>
+                    </div>
+                  </dl>
+                  {project.url ? (
+                    <p className="project__link">
+                      <Link href={project.url} aria-label={`${recentWork.link}: ${project.title}`}>
+                        {recentWork.link}
+                      </Link>
+                    </p>
+                  ) : null}
+                </div>
+              </Surface>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
 export function ProductTeams() {
   return (
     <section className="section section--tint" aria-labelledby="product-heading">
@@ -187,16 +237,20 @@ export function Plans() {
         </SectionIntro>
         <ul className="grid-3">
           {plans.items.map((plan) => (
-            <li key={plan.name}>
+            <li key={plan.name} className={plan.recommended ? "plan-card plan-card--recommended" : "plan-card"}>
               <Surface tone={plan.tone} as="article">
                 <div className="plan">
-                  <Badge>{plans.placeholderBadge}</Badge>
+                  <div className="plan__badges">
+                    <Badge>{plans.placeholderBadge}</Badge>
+                    {plan.recommended ? <Badge>{plans.recommendedBadge}</Badge> : null}
+                  </div>
                   <Text variant="h3" color="secondary">
                     {plan.name}
                   </Text>
                   <p className="plan__price">{plan.price}</p>
+                  <p className="plan__best-for">{plan.bestFor}</p>
                   <ul className="feature-list">
-                    {plan.features.map((feature) => (
+                    {plan.included.map((feature) => (
                       <li key={feature}>
                         <SystemIcon size="sm">
                           <Check />
@@ -205,6 +259,7 @@ export function Plans() {
                       </li>
                     ))}
                   </ul>
+                  <p className="plan__turnaround">{plan.turnaround}</p>
                   <Button
                     href="#contact"
                     variant="secondary"
@@ -225,7 +280,11 @@ export function Plans() {
   )
 }
 
-const QUOTE_TONES = ["cream", "sage", "sky", "stone", "blush"] as const
+const QUOTE_TONES = ["cream", "sage"] as const
+
+// The featured review comes first and shows as the larger card; the rest
+// keep their order in testimonials.ts.
+const orderedTestimonials = [...testimonials.filter((t) => t.featured), ...testimonials.filter((t) => !t.featured)]
 
 export function Testimonials(props: { profileUrl?: string }) {
   return (
@@ -234,10 +293,10 @@ export function Testimonials(props: { profileUrl?: string }) {
         <SectionIntro id="testimonials-heading" heading={testimonialsCopy.heading}>
           <p className="lede">{testimonialsCopy.sub}</p>
         </SectionIntro>
-        <ul className="grid-3">
-          {testimonials.map((t, index) => (
-            <li key={t.name}>
-              <Surface tone={QUOTE_TONES[index % QUOTE_TONES.length]}>
+        <ul className="testimonial-grid">
+          {orderedTestimonials.map((t, index) => (
+            <li key={t.name} className={t.featured ? "testimonial testimonial--featured" : "testimonial"}>
+              <Surface tone={t.featured ? "sage" : QUOTE_TONES[(index + 1) % QUOTE_TONES.length]}>
                 <figure className="quote">
                   <span className="stars" role="img" aria-label={testimonialsCopy.starsLabel}>
                     {[0, 1, 2, 3, 4].map((n) => (
@@ -307,6 +366,7 @@ export function ContactIntro() {
         {contact.heading}
       </Text>
       <p className="lede">{contact.lede}</p>
+      <p>{contact.replyTime}</p>
       <p>
         {contact.emailIntro} <DarkLink href={`mailto:${site.email}`}>{site.email}</DarkLink>
       </p>

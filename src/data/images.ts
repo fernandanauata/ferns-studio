@@ -32,6 +32,27 @@ const slots = [
   { id: "step-3", src: null, alt: "", width: 192, height: 192 },
   { id: "step-4", src: null, alt: "", width: 192, height: 192 },
   {
+    id: "project-1",
+    src: null,
+    alt: "TODO(Fernanda): describe what the project 1 image shows",
+    width: 640,
+    height: 480,
+  },
+  {
+    id: "project-2",
+    src: null,
+    alt: "TODO(Fernanda): describe what the project 2 image shows",
+    width: 640,
+    height: 480,
+  },
+  {
+    id: "project-3",
+    src: null,
+    alt: "TODO(Fernanda): describe what the project 3 image shows",
+    width: 640,
+    height: 480,
+  },
+  {
     id: "product-teams",
     src: null,
     alt: "Illustration of app screens and interface parts laid out side by side.",

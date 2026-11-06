@@ -111,7 +111,9 @@ const header = `
   white-space: nowrap;
 }
 .site-header__nav { display: none; }
-.site-header__nav ul { display: flex; gap: var(--space-6); list-style: none; }
+/* Six links fit beside the button at tablet width only with the tighter gap. */
+.site-header__nav ul { display: flex; gap: var(--space-3); list-style: none; }
+@media ${desktop} { .site-header__nav ul { gap: var(--space-6); } }
 .site-header__nav .ds-link { display: inline-block; padding-block: var(--space-2); }
 @media ${tablet} {
   .site-header__nav { display: block; }
@@ -131,7 +133,11 @@ const hero = `
   pointer-events: none;
 }
 .hero__grid { display: grid; gap: var(--semantic-spacing-fluid-hero-gap); align-items: center; }
-.hero__copy { display: grid; gap: var(--space-6); justify-items: start; }
+/* The text column is the size container, so typography.h1's 6cqw reads the
+   column width instead of the viewport and the heading stays three or four
+   lines. Balanced wrapping keeps a single word off the last line. */
+.hero__copy { display: grid; gap: var(--space-6); justify-items: start; container-type: inline-size; }
+#hero-heading { text-wrap: balance; }
 .hero__copy .lede { max-width: var(--layout-max-width-text); }
 .hero__copy .button-row, .product__copy .button-row { justify-self: stretch; }
 .hero__art { position: relative; isolation: isolate; padding-top: var(--space-10); }
@@ -145,7 +151,7 @@ const hero = `
 .hero__figure { position: relative; width: 70%; margin-inline: auto; }
 .img-slot.hero__bird { position: absolute; top: calc(-1 * var(--space-8)); right: -12%; width: 36%; }
 @media ${tablet} {
-  .hero__grid { grid-template-columns: 7fr 5fr; }
+  .hero__grid { grid-template-columns: 2fr 1fr; }
   .hero__figure { width: 80%; }
 }
 `
@@ -195,15 +201,38 @@ const cards = `
 .step { display: grid; gap: var(--space-3); align-content: start; }
 .step__number { font-size: var(--typography-eyebrow-size); font-weight: var(--typography-eyebrow-weight); letter-spacing: var(--letter-spacing-eyebrow-wide); text-transform: uppercase; color: var(--color-brand-primary-700); }
 @media ${tablet} { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media ${desktop} { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media ${desktop} {
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* A thin static line from each step's picture to the next one, at the
+     picture's middle. Desktop only: in one or two columns it would cross text. */
+  .step { position: relative; }
+  .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--space-24) / 2);
+    left: calc(var(--space-24) + var(--space-3));
+    right: calc(var(--space-3) - var(--space-8));
+    border-top: var(--border-width-hairline) solid var(--color-border-strong);
+    pointer-events: none;
+  }
+}
 
-.plan { display: grid; gap: var(--semantic-spacing-stack-default); height: 100%; grid-template-rows: auto auto auto 1fr auto; }
-.plan > .ds-badge { justify-self: start; }
+.plan { display: grid; gap: var(--semantic-spacing-stack-default); height: 100%; grid-template-rows: auto auto auto auto 1fr auto auto; }
+.plan__badges { display: flex; flex-wrap: wrap; gap: var(--semantic-spacing-inline-sm); }
+/* Surface sets its own border inline, so the stronger edge is an outline
+   drawn exactly over it. */
+.plan-card--recommended > .ds-surface { outline: var(--border-width-hairline) solid var(--color-border-strong); outline-offset: calc(-1 * var(--border-width-hairline)); }
 .plan__price { font-family: var(--fonts-display); font-size: var(--typography-h3-size); font-weight: var(--typography-h3-weight); line-height: var(--typography-h3-line); color: var(--color-text-secondary); }
 .feature-list { display: grid; gap: var(--space-2); list-style: none; align-content: start; }
 .feature-list li { display: flex; gap: var(--space-2); align-items: flex-start; }
 .feature-list .ds-icon { margin-top: var(--space-1); color: var(--color-brand-primary-700); }
 .plans__note { margin-top: var(--space-8); }
+
+.project { display: grid; gap: var(--semantic-spacing-stack-default); height: 100%; grid-template-rows: auto auto auto 1fr auto; align-content: start; }
+.project__badges { display: flex; flex-wrap: wrap; gap: var(--semantic-spacing-inline-sm); }
+.project__facts { display: grid; gap: var(--space-3); margin: 0; align-content: start; }
+.project__facts dt { font-weight: var(--typography-emphasis-weight); color: var(--color-text-secondary); }
+.project__facts dd { margin: 0; }
 
 .stars { display: inline-flex; gap: var(--space-1); color: var(--color-brand-primary-700); }
 .quote { margin: 0; display: grid; gap: var(--space-4); height: 100%; grid-template-rows: auto 1fr auto; }
@@ -211,6 +240,23 @@ const cards = `
 .quote figcaption { display: grid; gap: var(--space-2); }
 .quote__name { font-weight: var(--typography-emphasis-weight); color: var(--color-text-secondary); }
 .testimonials__more { margin-top: var(--space-8); }
+
+/* One featured review and seven others. Tablet: the featured card runs
+   down three rows beside three others, then two rows of two (10 cells).
+   Desktop: it spans two columns of the first row (9 cells, 3 by 3). Either
+   way the last row is full. One column on phones. */
+.testimonial-grid { display: grid; gap: var(--space-6); list-style: none; }
+.testimonial-grid > li { display: grid; }
+.testimonial-grid > li > .ds-surface { height: 100%; }
+.testimonial--featured .quote blockquote { align-self: center; font-family: var(--fonts-display); font-size: var(--typography-h3-size); font-weight: var(--typography-h3-weight); line-height: var(--typography-h3-line); }
+@media ${tablet} {
+  .testimonial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .testimonial--featured { grid-row: span 3; }
+}
+@media ${desktop} {
+  .testimonial-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .testimonial--featured { grid-row: auto; grid-column: span 2; }
+}
 `
 
 const faq = `
@@ -284,13 +330,13 @@ const fadeUpTargets = [
   ".product > .img-slot",
   ".grid-2 > li",
   ".grid-3 > li",
+  ".testimonial-grid > li",
   ".step",
   ".faq details",
   ".plans__note",
   ".testimonials__more",
   ".contact__copy",
 ].join(",\n    ")
-const liftTargets = [".grid-2 > li > .ds-surface", ".grid-3 > li > .ds-surface"]
 
 const motion = `
 @keyframes hero-drift {
@@ -321,12 +367,6 @@ const motion = `
   }
   .hero__figure > .hero__bird {
     animation: hero-float ${loop(9)} var(--motion-easing-ease-in-out) ${loop(-4)} infinite alternate;
-  }
-
-  /* Small lift on cards, on devices that can hover. Buttons keep their own states. */
-  @media (hover: hover) {
-    ${liftTargets.join(", ")} { transition: ${transitionOf(["transform"])}; }
-    ${liftTargets.map((s) => s + ":hover").join(", ")} { transform: scale(var(--effects-scale-active)); }
   }
 
   @supports (animation-timeline: view()) {

@@ -189,6 +189,7 @@ export default function ContactForm(props: ContactFormProps) {
             </Text>
           </h3>
           <p>{form.sentBody(values.name.trim(), values.email.trim())}</p>
+          <p>{contact.replyTime}</p>
         </div>
       </Surface>
     )
@@ -206,6 +207,7 @@ export default function ContactForm(props: ContactFormProps) {
             </Text>
           </h3>
           <p>{form.readyBody}</p>
+          <p>{contact.replyTime}</p>
           <TextareaField
             ref={readyAreaRef}
             label={form.readyFieldLabel}

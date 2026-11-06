@@ -16,6 +16,7 @@ export const site = {
 
 export const nav = [
   { label: "Services", href: "#services" },
+  { label: "Work", href: "#work" },
   { label: "How it works", href: "#how-it-works" },
   { label: "Plans", href: "#plans" },
   { label: "Testimonials", href: "#testimonials" },
@@ -38,7 +39,7 @@ export const hero = {
 
 export const services: {
   heading: string
-  items: { title: string; body: string; image: ImageId; tone: "cream" | "sage" | "blush" | "sky" }[]
+  items: { title: string; body: string; image: ImageId; tone: "sage" | "cream" }[]
 } = {
   heading: "Design that helps your business get found and trusted.",
   items: [
@@ -58,15 +59,23 @@ export const services: {
       title: "Print and marketing",
       body: "Flyers, brochures, stationery and other printed pieces that match your brand.",
       image: "icon-print",
-      tone: "sky",
+      tone: "cream",
     },
     {
       title: "UX and UI design",
       body: "I design how a site or app works and looks, so your customers can find what they need and finish what they came to do.",
       image: "icon-uxui",
-      tone: "blush",
+      tone: "sage",
     },
   ],
+}
+
+export const recentWork = {
+  heading: "Recent work",
+  intro: "TODO(Fernanda): one line about these projects",
+  problemLabel: "Problem",
+  deliveredLabel: "What I delivered",
+  link: "View project",
 }
 
 export const productTeams = {
@@ -134,38 +143,58 @@ export const plans: {
   heading: string
   sub: string
   placeholderBadge: string
+  recommendedBadge: string
   cta: string
   note: string
-  items: { name: string; price: string; features: string[]; need: NeedOption; tone: "stone" | "sage" | "cream" }[]
+  items: {
+    name: string
+    price: string
+    bestFor: string
+    included: string[]
+    turnaround: string
+    recommended: boolean
+    need: NeedOption
+    tone: "sage" | "cream"
+  }[]
 } = {
   heading: "Pick a starting point. We'll adjust it to fit your business.",
   sub: "Prices are starting prices. The final quote depends on what you need.",
   placeholderBadge: "Placeholder",
+  recommendedBadge: "Most common",
   cta: "Request this plan",
   note: "Not sure which one fits? Tell me about your business and I'll suggest one.",
   items: [
     {
       name: "Logo and brand",
       price: "from $XXX CAD",
-      features: ["A custom logo in a few versions", "Colours and fonts for your business", "Files ready for print and the web"],
+      bestFor: "TODO(Fernanda): ...",
+      included: ["A custom logo in a few versions", "Colours and fonts for your business", "Files ready for print and the web"],
+      turnaround: "TODO(Fernanda): ...",
+      recommended: false,
       need: "A logo and brand look",
-      tone: "stone",
+      tone: "cream",
     },
     {
       name: "Website",
       price: "from $X,XXX CAD",
-      features: [
+      bestFor: "TODO(Fernanda): ...",
+      included: [
         "A clear website that works well on phones",
         "Your hours, location and contact details, easy to find",
         "A short walkthrough so you can update it",
       ],
+      turnaround: "TODO(Fernanda): ...",
+      recommended: false,
       need: "A new website",
       tone: "sage",
     },
     {
       name: "Website and brand",
       price: "from $X,XXX CAD",
-      features: ["Everything in Logo and brand", "Everything in Website", "One consistent look online and in print"],
+      bestFor: "TODO(Fernanda): ...",
+      included: ["Everything in Logo and brand", "Everything in Website", "One consistent look online and in print"],
+      turnaround: "TODO(Fernanda): ...",
+      recommended: false,
       need: "Both a website and a brand",
       tone: "cream",
     },
@@ -198,12 +227,18 @@ export const questions = {
       q: "Where are you based?",
       a: "I'm in Vancouver, BC, and I focus on small businesses in the area.",
     },
+    { q: "Do you ask for a deposit?", a: "TODO(Fernanda): answer" },
+    { q: "How many rounds of changes are included?", a: "TODO(Fernanda): answer" },
+    { q: "How long does a project take?", a: "TODO(Fernanda): answer" },
+    { q: "Who owns the files when we finish?", a: "TODO(Fernanda): answer" },
   ],
 }
 
 export const contact = {
   heading: "Tell me about your business.",
   lede: "A few lines is enough. I'll reply with ideas and next steps.",
+  // When I reply. Shown under the lede and in the form's ready and sent states.
+  replyTime: "TODO(Fernanda): reply time",
   emailIntro: "Prefer email? Write to me at",
   formHeading: "Send me a message",
 }

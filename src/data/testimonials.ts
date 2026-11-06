@@ -7,6 +7,8 @@ export interface Testimonial {
   projectType: string
   skills: string[]
   quote: string
+  /** One review shows as the larger card. */
+  featured?: boolean
 }
 
 export const testimonials: Testimonial[] = [
@@ -38,6 +40,7 @@ export const testimonials: Testimonial[] = [
   {
     name: "David",
     projectType: "Brochure design",
+    featured: true,
     skills: ["Graphic Design"],
     quote:
       "never had such a great experience with a freelancer before, i admire the patience and the creativity will definitely hire again soon",

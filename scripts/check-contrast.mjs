@@ -14,7 +14,8 @@ const action = getSemanticTokens().action
 // TokenPrimitives sets to brand.primary[700]. Measured with that hex.
 const focusSage = p[700]
 
-const surfaces = { "surfaces.light.sage": s.sage, "surfaces.light.cream": s.cream, "surfaces.light.blush": s.blush, "surfaces.light.sky": s.sky, "surfaces.light.stone": s.stone }
+// Cards on the page use the sage and cream tones only.
+const surfaces = { "surfaces.light.sage": s.sage, "surfaces.light.cream": s.cream }
 const lightBackgrounds = {
   "background.default": c.background.default,
   "background.subtle": c.background.subtle,
@@ -91,6 +92,9 @@ add("Focus ring on dark", "text.onDark", c.text.onDark, "background.inverseBrand
 for (const [name, bg] of Object.entries({ "background.default": c.background.default, "background.subtle": c.background.subtle, "brand.primary[100]": p[100], ...surfaces })) {
   add("Secondary button border", "border.strong", c.border.strong, name, bg, "ui")
 }
+for (const [name, bg] of Object.entries(surfaces)) add("Project card link (when url is set)", "brand.primary[700]", p[700], name, bg)
+for (const [name, bg] of Object.entries(surfaces)) add("Recommended plan border", "border.strong", c.border.strong, name, bg, "ui")
+add("Step connector line (decorative)", "border.strong", c.border.strong, "background.default", c.background.default, "ui")
 for (const [name, bg] of Object.entries(surfaces)) add("Star and check icons", "brand.primary[700]", p[700], name, bg, "ui")
 add("Select chevron", "text.secondary", c.text.secondary, "background.subtle", c.background.subtle, "ui")
 add("FAQ chevron", "text.secondary", c.text.secondary, "background.default", c.background.default, "ui")

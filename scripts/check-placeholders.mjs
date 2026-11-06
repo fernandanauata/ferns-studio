@@ -1,7 +1,8 @@
 // Fails the production build while the built HTML still has placeholder
 // content: the "Placeholder" badge, "$XXX" or "$X,XXX" prices, or any image
 // slot whose src is null (data-empty-slot, or the empty-image-slot meta for
-// og-image and favicon). Set ALLOW_PLACEHOLDERS=1 to report without failing.
+// og-image and favicon), and any "TODO(Fernanda)" copy still to write.
+// Set ALLOW_PLACEHOLDERS=1 to report without failing.
 // Checks dist/ by default; scripts/build.mjs passes its temporary folder.
 //   node scripts/check-placeholders.mjs [folder]
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs"
@@ -25,6 +26,7 @@ const checks = [
   ["Placeholder badge", /Placeholder/g],
   ["$XXX price", /\$XXX/g],
   ["$X,XXX price", /\$X,XXX/g],
+  ["TODO(Fernanda) copy", /TODO\(Fernanda\)[^<"]*/g],
   ["empty image slot", /data-empty-slot="([^"]+)"/g],
   ["empty image slot", /name="empty-image-slot" content="([^"]+)"/g],
 ]
@@ -33,7 +35,7 @@ const found = []
 for (const file of walk(dist).filter((f) => f.endsWith(".html"))) {
   const html = readFileSync(file, "utf8")
   for (const [label, pattern] of checks) {
-    for (const match of html.matchAll(pattern)) found.push(`${relative(root, file)}  ${label}${match[1] ? `: ${match[1]}` : ""}`)
+    for (const match of html.matchAll(pattern)) found.push(`${relative(root, file)}  ${label}${match[1] ? `: ${match[1]}` : match[0].startsWith("TODO") ? `: ${match[0]}` : ""}`)
   }
 }
 
