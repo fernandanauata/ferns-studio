@@ -1,4 +1,6 @@
 ---
+import { existsSync } from "node:fs"
+import { join } from "node:path"
 import "@fontsource/inter/latin-300.css"
 import "@fontsource/inter/latin-400.css"
 import "@fontsource/inter/latin-500.css"
@@ -46,6 +48,10 @@ const canonical = Astro.site ? new URL("/", Astro.site).href : undefined
 const og = images["og-image"]
 const ogImage = og.src && Astro.site ? new URL(og.src, Astro.site).href : undefined
 const favicon = images["favicon"]
+// The 32px PNG favicon for browsers that do not use the SVG one. Linked only
+// once public/favicon-32.png exists, so the page never asks for a missing
+// file. Checked at build time; the build runs from the project root.
+const favicon32 = existsSync(join(process.cwd(), "public/favicon-32.png")) ? "/favicon-32.png" : undefined
 const freelancerUrl = import.meta.env.FREELANCER_PROFILE_URL?.trim() || undefined
 const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT?.trim() || undefined
 
@@ -81,6 +87,7 @@ const jsonLd = {
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content={theme.colors.background.default} />
     {canonical && <link rel="canonical" href={canonical} />}
+    {favicon32 && <link rel="icon" type="image/png" sizes="32x32" href={favicon32} />}
     {favicon.src ? <link rel="icon" href={favicon.src} /> : <link rel="icon" href="data:," />}
     {!favicon.src && <meta name="empty-image-slot" content="favicon" />}
     {!og.src && <meta name="empty-image-slot" content="og-image" />}

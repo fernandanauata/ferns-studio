@@ -30,6 +30,10 @@ remove(tmp)
 const built = run(astro, ["build", "--outDir", tmp])
 if (built !== 0) fail("astro build failed. dist/ was not written.", built)
 
+// public/ is copied as is. Its notes for people (README.md, and .gitkeep,
+// which keeps empty folders in git) are not part of the site.
+for (const file of ["images/README.md", "images/.gitkeep"]) remove(join(tmp, file))
+
 const checked = run(process.execPath, [join(root, "scripts/check-placeholders.mjs"), tmp])
 if (checked !== 0) fail("placeholders remain. dist/ was not written.", checked)
 

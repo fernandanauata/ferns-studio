@@ -63,15 +63,8 @@ in `public/images/` and set `src`, such as `src: "/images/hero-shop.webp"`.
 Nothing else changes: width and height reserve the space, so the page does not
 shift. Keep `alt` true to the final image; decorative images keep `alt: ""`.
 
-| Slot | Size | Where |
-|---|---|---|
-| `hero-shop` | 900 × 1200 | Hero, on the pale hill |
-| `hero-parrotlet` | 300 × 380 | Hero, over the top right corner of the shop |
-| `icon-websites`, `icon-logos`, `icon-print`, `icon-uxui` | 256 × 256 | Service cards |
-| `step-1` to `step-4` | 192 × 192 | How it works |
-| `product-teams` | 640 × 480 | Product teams section |
-| `og-image` | 1200 × 630 | Social preview. Needs `SITE_URL` for the absolute URL |
-| `favicon` | 512 × 512 | Browser tab icon (PNG or SVG) |
+Which files to make, at what size and format, and where each one goes:
+[IMAGES.md](IMAGES.md). `og-image` needs `SITE_URL` for its absolute URL.
 
 Prices: the three plans in `src/data/content.ts` show "$XXX" and "$X,XXX" and a
 "Placeholder" badge. Set the prices, then remove the badge from the plan card
