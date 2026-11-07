@@ -86,6 +86,17 @@ against it.
 **How it was checked.** Every relative link and anchor in
 `docs/handoff.md` resolves to a file or heading; `npm run check` passes.
 
+### Phase 0 meters not measured
+
+**Decision.** Phase 0's three meter columns say "Not measured".
+
+**Why.** The meters were not read during phase 0, and a blank cell would
+look like a gap still to fill. Measuring starts with phase 1.
+
+**What changed.** `docs/handoff.md`, phase table, row 0.
+
+**How it was checked.** Docs only; the row was read back after the edit.
+
 ## 2026-11-07, third round
 
 ### Motion library, and how it loads

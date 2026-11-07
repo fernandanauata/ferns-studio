@@ -93,7 +93,7 @@ Fill in the three meter columns at the end of each session.
 
 | # | Phase | Estimate | Actual context growth | 5 hour meter change | Weekly meter change | Check | Done criteria |
 |---|---|---|---|---|---|---|---|
-| 0 | Write this file and the CLAUDE.md "Reference files" section | ~15k | | | | Every link in this file resolves; `npm run check` | This file and the CLAUDE.md section exist, Fernanda approved them |
+| 0 | Write this file and the CLAUDE.md "Reference files" section | ~15k | Not measured | Not measured | Not measured | Every link in this file resolves; `npm run check` | This file and the CLAUDE.md section exist, Fernanda approved them |
 | 1 | Structure audit: keep, cut, merge or reorder each section against the page goal. No copy. | ~30k | | | | Each section has a verdict tied to the page goal | Fernanda decided every section; the order is recorded here |
 | 2 | First end to end test: finish the services cards row | ~40k | | | | Check at 375 and 1440px; `npm run check`; `node scripts/check-placeholders.mjs` shows no services slot | Final copy, real icons, working links if the row gets any; Figma phase 8 can diff against it |
 | 3 | Copy for the other sections, 2 or 3 per session | ~35k a session | | | | `npm run check`; no dashes in copy; 375 and 1440px | Fernanda approved the copy for those sections |
