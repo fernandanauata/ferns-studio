@@ -45,6 +45,100 @@ decision, not per file or token.
 
 ## 2026-11-07, second round
 
+### Checks for the second round
+
+**Decision.** The three changes above were checked together on the built
+page before they were committed as done.
+
+**Why.** Each change touches a part a visitor uses on the way to the form:
+the header, the colours and the form itself.
+
+**What changed.** Nothing beyond the three entries above.
+
+**How it was checked.**
+- Widths 320, 375, 768, 1024, 1279 and 1440px, with and without reduced
+  motion: no horizontal scroll, no target under 44 by 44px, no page errors.
+- Keyboard: the header (skip link, then Menu and the button from 768 to
+  1279px, the six links and the button at 1440px), the radio cards (one tab
+  stop, arrow keys move, focus ring) and the sticky bar on phones (second tab
+  stop, in view with a focus ring, Enter goes to the form and the next Tab
+  is Name; inert while the form is on screen) all work as in the entries
+  above.
+- Reduced motion: no running animations and no element with a transition.
+- `npm run check`: types, tokens, contrast (95 page pairs pass, no
+  overrides) and sync all pass.
+- Throttled mobile Lighthouse 13.6.0 (simulated slow 4G and 4x CPU), three
+  runs against `npm run build:preview` served by `astro preview`:
+
+| | Performance | LCP | TBT | CLS |
+|---|---|---|---|---|
+| Previous round (808633e) | 100, 100, 100 | 0.8s, 0.8s, 0.8s | 0, 0, 30 ms | 0, 0, 0 |
+| This round | 100, 100, 100 | 0.8s, 0.8s, 0.8s | 0, 20, 0 ms | 0, 0, 0 |
+
+  Accessibility, best practices and SEO are 100 on every run.
+
+### Header from 768 to 1279px: one row with a Menu button
+
+**Decision.** From 768 to 1279px the six section links sit behind a "Menu"
+button, so the name, the menu and "Tell me about your business" fit on one
+row. From 1280px nothing changes. Below 768px nothing changes either: the
+header shows the name only and the sticky bar carries the button.
+
+**Why.** The links dropped to a second row, which made the header 112px
+tall on tablets and small laptops and pushed the hero down. Three options
+were measured:
+- Tighter nav spacing. Does not fit: the row needs 1018px with the current
+  gaps and 898px with no gaps at all, against 704px at 768 and 896px at 1024.
+- A Menu button for the links below 1280px. Fits with room to spare (the row
+  needs about 570px), every link stays one tap or one Enter away, and the
+  main button keeps its place. Chosen.
+- Moving the button under the nav. Still two rows, and the main button drops
+  out of the first glance.
+
+The menu is a native `details` element, so it opens with a tap, Enter or
+Space even before any script runs, and screen readers hear a button that
+says whether it is open.
+
+**What changed.**
+- `src/components/sections/Sections.tsx`: the link list is one `NavList`,
+  used in the row nav (1280px and up) and in the menu panel (768 to 1279px).
+  Only one of the two is displayed at any width, so the links are never
+  heard or tabbed twice.
+- `src/styles/site.ts`: Menu button 44px high and at least 44px wide, with
+  the focus ring, a `brand.primary[100]` fill on hover and while open, and a
+  chevron that turns when open (only when motion is welcome). Panel under
+  the button: `background.default`, `border.default` edge, `radius.container`,
+  `elevation.card`. Each link in it is 44px high. The two row header rules and
+  the larger `scroll-padding-top` for tablets are gone, because the header is
+  one row at every width now.
+- `src/pages/index.astro`: a short script closes the menu when a link in it
+  is used, on Escape (focus goes back to Menu), and on a tap or focus outside.
+- `src/data/content.ts`: `header.menu` is "Menu".
+
+**How it was checked.** Headless Chrome, with and without reduced motion:
+
+| Screen | Header before | Header after | Row |
+|---|---|---|---|
+| 768px | 112px, two rows | 68px, one row | name, Menu, button |
+| 1024px | 112px, two rows | 68px, one row | name, Menu, button |
+| 1279px | 112px, two rows | 68px, one row | name, Menu, button |
+| 1440px | 68px | 68px, unchanged | name, six links, button |
+
+- At 768, 1024 and 1279px: Tab order is skip link, Menu (91 by 44px), header
+  button. Enter opens the menu, Tab goes through the six links (each 122 by
+  44px, with a focus ring), and Tab past the last one moves to the header
+  button and closes the menu. Escape closes it and puts focus on Menu. Enter
+  on "Plans" closes it and the Plans section starts at 92px, below the 68px
+  header. A click outside closes it.
+- No horizontal scroll and no target under 44 by 44px at 320, 375, 768, 1024,
+  1279 or 1440px. No page errors.
+- Reduced motion: no animations running, no element with a transition, the
+  chevron turns instantly.
+- Screenshots in `screenshots/` (not committed): `before-header-768.png`,
+  `-1024`, `-1279`, `-1440` and `after-header-768.png`, `-1024`, `-1279`,
+  `-1440`, plus `after-header-768-menu-open.png` and the same for 1024 and
+  1279.
+
 ### Token overrides back to the design system values
 
 **Decision.** The page uses the design system's colours as they are. A local
@@ -171,7 +265,8 @@ targets cause mis taps, which feel like a broken page.
 - Header on phones (under 768px): the name only. The nav and the header
   button start at 768px. From 768 to 1279px the nav sits on a second row,
   because the name, six links and the longer button only fit on one row from
-  1280px (`layout.maxWidth.wide`). `src/styles/site.ts`.
+  1280px (`layout.maxWidth.wide`). `src/styles/site.ts`. (Second round: the
+  second row is replaced by a Menu button, see "Header from 768 to 1279px".)
 - Sticky bottom bar on phones with "Tell me about your business", linking to
   the form. It hides while the form is on screen. It also hides while the
   hero's own button is on screen, so the first screen shows the proof line

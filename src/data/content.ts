@@ -30,6 +30,9 @@ const mainCta = "Tell me about your business"
 export const header = {
   cta: mainCta,
   skipLink: "Skip to main content",
+  // Button that opens the section links from 768 to 1279px, where they do
+  // not fit on one row with the name and the call to action.
+  menu: "Menu",
 }
 
 export const hero = {

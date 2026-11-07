@@ -155,6 +155,30 @@ const jsonLd = {
         },
         true,
       )
+      // Header menu (768 to 1279px). It is a native details element, so it
+      // opens and closes without this script. This adds: a tapped link closes
+      // it, Escape closes it and returns focus to the Menu button, and a tap
+      // or focus outside closes it.
+      var headerMenu = document.querySelector("[data-header-menu]")
+      if (headerMenu) {
+        var closeMenu = function (returnFocus) {
+          if (!headerMenu.open) return
+          headerMenu.open = false
+          if (returnFocus) headerMenu.querySelector("summary").focus()
+        }
+        headerMenu.addEventListener("click", function (event) {
+          if (event.target instanceof Element && event.target.closest("a")) closeMenu(false)
+        })
+        headerMenu.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") closeMenu(true)
+        })
+        headerMenu.addEventListener("focusout", function (event) {
+          if (event.relatedTarget instanceof Node && !headerMenu.contains(event.relatedTarget)) closeMenu(false)
+        })
+        document.addEventListener("pointerdown", function (event) {
+          if (event.target instanceof Node && !headerMenu.contains(event.target)) closeMenu(false)
+        })
+      }
       // "Request this plan": remember the plan so the contact form can
       // preselect it, whether or not the form island has loaded yet.
       document.addEventListener("click", function (event) {

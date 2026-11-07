@@ -13,8 +13,8 @@ const desktop = atLeast(breakpoints.desktop)
 const phoneOnly = below(breakpoints.phone)
 const belowTablet = below(breakpoints.tablet)
 // The header fits the name, six nav links and the long call to action on one
-// row only from layout.maxWidth.wide (1280px). Below that the nav takes a
-// second row.
+// row only from layout.maxWidth.wide (1280px). From 768 to 1279px the links
+// sit behind a Menu button instead, so the header stays one row.
 const wide = atLeast(parseInt(theme.layout.maxWidth.wide, 10))
 
 const base = `
@@ -29,12 +29,6 @@ html {
    never scrolled in under it. */
 @media ${belowTablet} {
   html { scroll-padding-bottom: calc(var(--size-touch-target) + var(--space-8)); }
-}
-@media ${tablet} {
-  html { scroll-padding-top: calc(2 * var(--size-touch-target) + var(--space-12)); }
-}
-@media ${wide} {
-  html { scroll-padding-top: calc(var(--size-touch-target) + var(--space-12)); }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -155,14 +149,54 @@ const header = `
   min-height: var(--size-touch-target);
   min-width: var(--size-touch-target);
 }
+/* 768 to 1279px: Menu button that opens the same links in a panel under it. */
+.site-header__menu { display: none; position: relative; margin-inline-start: auto; }
+.site-header__menu summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch-target);
+  min-width: var(--size-touch-target);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--color-text-secondary);
+  list-style: none;
+  cursor: pointer;
+}
+.site-header__menu summary::-webkit-details-marker { display: none; }
+.site-header__menu summary:hover, .site-header__menu[open] summary { background-color: var(--color-brand-primary-100); }
+.site-header__menu summary:focus { outline: none; }
+.site-header__menu summary:focus-visible { outline: var(--outline-focus-ring); outline-offset: var(--outline-focus-offset); }
+.site-header__menu[open] summary .ds-icon { transform: rotate(180deg); }
+.site-header__menu-panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  padding: var(--space-2);
+  background-color: var(--color-background-default);
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-container);
+  box-shadow: var(--elevation-card);
+}
+.site-header__menu-panel ul { display: grid; list-style: none; }
+.site-header__menu-panel .ds-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-touch-target);
+  padding-inline: var(--space-3);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header__menu summary .ds-icon { transition: ${transitionOf(["transform"])}; }
+}
 @media ${tablet} {
   .site-header__cta { display: block; }
-  .site-header__inner { flex-wrap: wrap; row-gap: 0; }
-  .site-header__nav { display: block; order: 3; flex-basis: 100%; }
+  .site-header__menu { display: block; }
 }
 @media ${wide} {
-  .site-header__inner { flex-wrap: nowrap; }
-  .site-header__nav { order: 0; flex-basis: auto; }
+  .site-header__nav { display: block; }
+  .site-header__menu { display: none; }
 }
 `
 

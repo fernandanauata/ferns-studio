@@ -35,6 +35,20 @@ import { projects } from "../../data/projects.ts"
 // Every call to action goes straight to the form, not the section intro.
 const FORM_HREF = "#contact-form"
 
+function NavList() {
+  return (
+    <ul>
+      {nav.map((item) => (
+        <li key={item.href}>
+          <Link variant="nav" href={item.href}>
+            {item.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function SiteHeader() {
   return (
     <>
@@ -44,17 +58,24 @@ export function SiteHeader() {
       <header className="site-header">
         <div className="container site-header__inner">
           <span className="site-header__name">{site.name}</span>
+          {/* 1280px and up: the links in the row. */}
           <nav className="site-header__nav" aria-label="Page sections">
-            <ul>
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <Link variant="nav" href={item.href}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <NavList />
           </nav>
+          {/* 768 to 1279px: the same links behind a Menu button, so the name,
+              the menu and the call to action fit on one row. Only one of the
+              two navs is displayed at any width. */}
+          <details className="site-header__menu" data-header-menu>
+            <summary>
+              <span>{header.menu}</span>
+              <SystemIcon size="sm">
+                <ChevronDown />
+              </SystemIcon>
+            </summary>
+            <nav className="site-header__menu-panel" aria-label="Page sections">
+              <NavList />
+            </nav>
+          </details>
           <span className="site-header__cta">
             <Button href={FORM_HREF} fullWidth="never">
               {header.cta}
