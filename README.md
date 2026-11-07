@@ -7,6 +7,10 @@ phones.
 Astro with static output, plain CSS on the design system's CSS variables,
 React only for the design system atoms. Every section renders to static HTML;
 the contact form is the only island that ships JavaScript (`client:visible`).
+Page motion uses Motion (motion.dev) through its plain JavaScript API
+(`src/scripts/pageMotion.ts`, `src/scripts/motionKit.ts`). It loads once the
+browser is idle and only when reduced motion is off; the page reads and works
+the same without it.
 
 ## Run and build
 

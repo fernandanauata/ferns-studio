@@ -38,10 +38,282 @@ decision, not per file or token.
   Sage, cream, blush, sky and stone are the `surfaces.light` tones.
 - **Form service.** Not chosen yet. Until `PUBLIC_FORM_ENDPOINT` is set, the
   form shows "Your message is ready" with a copy button and never says a
-  message was sent.
+  message was sent. The new check mark on "Message sent" only shows once an
+  endpoint is set, so you will not see it on the current build.
 - **"Most chosen" badge.** Off. To turn it on for one plan, set
   `plans.mostChosen` in `src/data/content.ts` to that plan's name, such as
   `mostChosen: "Website"`. The build stops if the name matches no plan.
+- **Motion on real phones.** Checked in headless Chrome only. Before launch,
+  try the page on an iPhone (Safari) and an Android phone: tap a button, a
+  plan card and a radio card, open and close a question, and scroll past the
+  services, steps and testimonials. Then turn on Reduce Motion (iPhone:
+  Settings, Accessibility, Motion) and check that nothing moves.
+- **Spring settings for Portfolio-framer.** The two springs live in
+  `src/scripts/springs.ts` (no bounce for text, 0.15 bounce for shapes, both
+  on `motion.duration.normal`). They are candidates for motion tokens in the
+  design system if you want them there; nothing in `src/design-system` was
+  changed.
+
+## 2026-11-07, third round
+
+### Motion library, and how it loads
+
+**Decision.** Page motion uses Motion (motion.dev) 14.10.1 and no other
+animation library, through its plain JavaScript API: `animate` from
+`motion/mini` (the Web Animations API build), plus `hover`, `press`,
+`inView`, `stagger` and `spring`. Not the React `motion` component.
+
+**Why.** Every section is static HTML; only the contact form is a React
+island. Motion's plain API covers hover, press, inView and stagger without
+React, and measured 8.8 KB gzipped for exactly these pieces. The React
+component with layout and exit animations measured 37 to 52 KB gzipped and
+would only run inside the form. Two things the docs and the source showed
+that shaped the code: plain `animate` does not check reduced motion on its
+own, and `press` gives `tabindex="0"` to any element that is not a link,
+button or input, so press is only ever attached to those.
+
+**What changed.**
+- `package.json`: `motion` 14.10.1, pinned.
+- `src/scripts/motionKit.ts`: shared helpers for the page and the form.
+  Every value is read from the token CSS variables (durations, easings,
+  `effects.scale`, spacing), so nothing is hardcoded and the page script does
+  not bundle `Tokens.tsx`. `motionOK()` is checked before every effect.
+- `src/scripts/pageMotion.ts`: the page effects.
+- `src/pages/index.astro`: a small loader. When reduced motion is off, it
+  imports `pageMotion.ts` once the browser is idle (at most 2s later), so
+  Motion never competes with the first paint. The form island imports the
+  same helpers, and the build shares one Motion chunk between them.
+- `data-motion` on `<html>` marks that Motion has loaded. Every CSS motion
+  rule Motion takes over is scoped to `:root:not([data-motion])`, so it stays
+  as the fallback before Motion loads, if it never loads, and with reduced
+  motion (the attribute is never set then).
+- README: the intro says which JavaScript the page ships.
+
+**JavaScript added** (gzipped, from `dist/_astro`):
+
+| | Previous round | This round |
+|---|---|---|
+| At load (module, deferred) | none, inline scripts only | loader 1.2 KB |
+| After idle, only without reduced motion | none | Motion and page effects 10.1 KB (`motionKit` 7.6 KB, `pageMotion` 2.5 KB) |
+| Form island, lazy (600px before the form) | 58.2 KB | 59.5 KB (form 12.2 to 13.5 KB; React unchanged), Motion shared |
+| Added on a page view | | 11.2 KB, under the 15 KB budget |
+
+Lighthouse's total page weight went from 118.4 KB to 130.4 KB (transfer
+size, with headers).
+
+**How it was checked.** See "Checks for the third round".
+
+### Hover and press
+
+**Decision.** Buttons, work cards, plan cards and radio cards answer a
+hover and a press with Motion. On touch screens there is press feedback
+only.
+
+**Why.** A visible answer to a tap makes the page feel quick. Hover only
+effects mean nothing on a phone, and Motion's `hover` already ignores the
+fake hover a tap sends; it is also only bound on devices that hover.
+
+**What changed.** `pageMotion.ts`, `motionKit.ts`, `RadioCards.tsx`,
+`ContactForm.tsx`, `src/styles/site.ts`.
+- Buttons: scale to `effects.scale.active` (1.03) on hover and
+  `effects.scale.pressed` (0.97) on press, through the separate `scale`
+  property. While Motion is in charge, the Button's own pressed transform
+  stands down (a site rule, the design system copy is untouched) so the two
+  never stack. Hover and press share one state, so letting go while still
+  hovered goes back to the hover look.
+- Work cards: rise `space.1` (4px) on hover, press in on tap.
+- Plan cards: rise on hover. A plan card is not a link, so only its button
+  presses it in, and the whole card presses (the button inside does not
+  press on its own, so the two never stack).
+- Radio cards: press in on tap, Enter or Space. The press is detected on the
+  input, never the label. The existing border colour hover stays as it was.
+- Fix found while testing: the transparent radio input had the native round
+  hit area, so taps near a card's corners landed on the label. It is now a
+  plain box (`appearance: none`), and the whole card hits the input.
+
+### Questions and radio cards: layout
+
+**Decision.** Opening a question slides its answer in and moves the
+questions below to their new place. On the radio cards, the selection ring
+slides from the old choice to the new one.
+
+**Why.** The jump on open made it hard to see what changed. A ring that
+travels shows the choice moved. Height cannot animate under the transform
+and opacity rule, so the answer takes its full height at once and
+everything below it slides from where it was.
+
+**What changed.**
+- Questions (`accordion()` in `pageMotion.ts`): on open, the answer fades
+  and rises `space.2` into place and the items below glide down with
+  `translate`. On close, the answer fades out first, then the item closes
+  and the items below glide up. A tap while it is closing opens it back up.
+  Each item stays a native `details`, so Enter, Space and find in page work
+  as before.
+- Radio cards (`RadioCards.tsx`): with Motion, the checked card's 2px
+  `border.strong` edge is drawn by one ring that slides (translate, shape
+  spring) and presses in with its card. Without Motion or with reduced
+  motion, the card draws its own edge as before and the ring is hidden. The
+  ring follows arrow keys and moves with its card when the columns change.
+
+### Messages and the sticky bar: in and out
+
+**Decision.** Form messages and the sticky bar animate both in and out.
+
+**Why.** A message that vanishes in one frame is easy to miss, and one that
+appears with a short rise reads as the answer to what you just did.
+
+**What changed.**
+- `ContactForm.tsx`: the "Message sent" and "Your message is ready" panels,
+  the send failed alert and the field errors fade and rise in. They fade and
+  sink out: the failed alert when a field is edited, a field error once its
+  field is fixed, the ready panel when going back to edit (the form then
+  animates back in). Focus still moves to the panel heading.
+- Sticky bar (`stickyBar()` in `pageMotion.ts`): springs in and fades out
+  on each change, then hands back to the CSS state. Its hidden state now uses
+  the `translate` property.
+- The header Menu stays a native `details` element and is unchanged.
+
+### SVG: step lines, chevrons and the sent check mark
+
+**Decision.** The step lines draw across when the steps come on screen,
+the question chevrons turn on a spring, and "Message sent" gets a check
+mark that scales in.
+
+**Why.** The line shows the steps lead from one to the next. The check is
+the clearest sign the message went.
+
+**What changed.**
+- The line between steps is now an inline SVG in `Sections.tsx` (stroke
+  `border.strong`, `borderWidth.hairline`), in the same place as the old CSS
+  line (158px wide at 1440px). With Motion it draws from its left end with
+  `scale`, 350ms, starting 100ms after the steps and 50ms apart. Drawing the
+  stroke itself would animate `stroke-dashoffset`, which breaks the transform
+  and opacity rule, so it scales instead. Lines on screen when Motion loads
+  are left alone. Desktop only, as before.
+- Chevrons: turn with the `rotate` property on the text spring, at the tap
+  (not after the answer has faded). Find in page also turns them.
+- Check mark: lucide `Check` in `semantic.success.strong`, before the "Message
+  sent" heading, `aria-hidden`. Scales and fades in 100ms after its panel.
+  New colour pair in `check:contrast`: 4.63:1 on `semantic.success.soft`
+  (needs 3:1).
+
+### Scroll reveals
+
+**Decision.** Service cards, steps and testimonials fade and rise into
+place the first time they come on screen, with a small stagger.
+
+**Why.** It gives the long scroll on a phone a little life without slowing
+anything down.
+
+**What changed.** `reveals()` in `pageMotion.ts`: opacity and a `space.3`
+(12px) rise on the text spring. Cards that arrive together are staggered
+50ms apart, capped at 150ms in all. Only cards still below the screen when
+Motion loads are hidden first, so nothing on screen ever disappears, and
+without JavaScript nothing is hidden at all. The headline and the buttons
+never move. No scroll linked effects and no parallax. This replaces the
+CSS reveal of the steps and service icons: the `data-reveal` script in the
+head, its IntersectionObserver and its CSS are gone.
+
+### Springs
+
+**Decision.** Two springs, both settling in under 400ms, and no bounce on
+anything with text.
+
+**Why.** A spring answers a tap more naturally than a fixed curve, but a
+long or bouncy one makes text wobble and feels slow.
+
+**What changed.** `src/scripts/springs.ts`, both on
+`motion.duration.normal` (200ms visual duration):
+
+| Spring | Used for | Bounce | Settled (within 0.5%) | Finished | Overshoot |
+|---|---|---|---|---|---|
+| text | buttons, cards, panels, messages, reveals, chevrons | 0 | 283ms | 390ms | 0% |
+| shape | radio ring, check mark | 0.15 | 258ms | 377ms | 0.63% |
+
+Exits and fades use a 200ms ease out or in, and the step lines 350ms ease
+in and out. New `npm run check:springs` runs both through Motion's spring
+generator and fails over 400ms or on any text overshoot. It is part of
+`npm run check` and listed in the README.
+
+### Reduced motion: the FAQ chevron
+
+**Decision.** With reduced motion, the chevron turns instantly, as before.
+
+**Why.** The keyboard pass with reduced motion caught one 160ms chevron
+transition. Scoping its CSS fallback to `:root:not([data-motion])` made it
+outrank the rule that switched it off.
+
+**What changed.** `src/styles/site.ts`: the chevron transition now sits
+inside `prefers-reduced-motion: no-preference`, and the separate reduce rule
+is gone. Its own commit.
+
+### Checks for the third round
+
+Headless Chrome against `npm run build:preview` served by `astro preview`.
+
+- Widths 320 × 568, 375 × 667, 768 × 1024, 1024 × 768 and 1440 × 900, each
+  with Motion, with reduced motion and with JavaScript off, after a full
+  scroll: no horizontal scroll, no target under 44 by 44px, no element left
+  at opacity 0, no infinite animation, no page errors.
+- H1 and main button, unchanged from the last round: 116 to 332px and 456 to
+  507px at 375 × 667, 116 to 332px and 481 to 532px at 320 × 568. Both at
+  opacity 1 with no animation, in every mode.
+- Reduced motion: Motion never loads, `data-motion` is never set, and no CSS
+  animation, transition or Web Animation started during load, a full scroll
+  or the keyboard pass.
+- JavaScript off: every section and card shown, step lines drawn.
+- Each effect was checked running and settled: buttons, work and plan cards
+  on hover and press, on desktop and touch (no hover on touch); radio press
+  and ring (click and arrow keys); question open, close and reopen while
+  closing; field errors in and out; failed alert in and out; ready panel out
+  and form back in; sent panel and check mark (with a test endpoint); sticky
+  bar in and out; step lines; reveals. Inline styles are cleared once each
+  settles.
+- Keyboard, Tab from the top: 31 stops at 375px and 37 at 1440px, the same
+  as before. Every stop has a 2px focus ring. The radio cards are one stop
+  and arrow keys move the selection and the ring. Enter opens and Space
+  closes a question. No element got `tabindex="0"` from Motion.
+- `npm run check`: types, tokens, contrast (96 page pairs pass), sync and
+  springs pass.
+- Throttled mobile Lighthouse 13.6.0 (simulated slow 4G, 4× CPU), three runs:
+
+| | Performance | LCP | TBT | CLS |
+|---|---|---|---|---|
+| Previous round (bdf677d) | 100, 100, 100 | 0.8s, 0.8s, 0.8s | 0, 20, 0 ms | 0, 0, 0 |
+| This round | 100, 100, 100 | 0.8s, 0.8s, 0.8s | 60, 0, 70 ms | 0, 0, 0 |
+
+  Accessibility, best practices and SEO are 100 on every run. The TBT comes
+  from one unattributed style and layout task of about 115ms at 0.75s, the
+  same length in the previous round's runs. Motion's own scripts take 6 to
+  9ms of scripting, so the change is where that task lands in each run, not
+  new work.
+
+- Taps, timed with the longest Event Timing duration of each interaction:
+  375 × 812, touch, 4× CPU slowdown, three runs each. The previous commit
+  (e934315) was built and timed with the same script, because the last
+  round's numbers came from a different method. Under 200ms is good INP.
+
+| Tap | Previous commit (ms) | This round (ms) |
+|---|---|---|
+| Hero main button | 40 / 40 / 40 | 40 / 32 / 48 |
+| Radio card | 48 / 48 / 48 | 56 / 48 / 48 |
+| Send message, empty form | 64 / 80 / 64 | 64 / 64 / 64 |
+
+  A second set for this round gave 32 / 40 / 40, 48 / 64 / 48 and
+  56 / 64 / 64: the same as before, within noise.
+
+**Not checked.** Safari, Firefox and real phones (only Chrome, headless).
+No screenshots this round: the effects were measured, not looked at by eye.
+
+**Seen but not changed.**
+- At 375 × 667 a work card is 535px tall and the space between the header
+  and the sticky bar is 530px, so a focused card is cut by 5px at one edge.
+  This was already the case before this round.
+- The step lines keep an inline `scale: 1` after drawing. It changes
+  nothing on screen.
+- The hero picture's one time rise on load stays a CSS animation, as it was.
+- With a question opening, the questions below it slide, but the section's
+  bottom edge and the contact section move at once.
 
 ## 2026-11-07, second round
 
@@ -560,6 +832,11 @@ logos and websites most. A row of skill tags per review was noise, and
 one line per card. Built HTML has "5 out of 5 stars" as text in each card.
 
 ### Motion
+
+**Partly superseded** by the third round of 2026-11-07: Motion (motion.dev)
+now runs the interactive states, and the CSS rules below stay as the
+fallback before it loads. The step and service icon reveals are replaced by
+Motion reveals of the whole cards.
 
 **Decision.** Motion answers what the visitor does first. A little
 decoration follows, and none of it ever gets in the way of reading or
