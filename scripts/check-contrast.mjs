@@ -95,6 +95,7 @@ add("Input placeholder", "text.muted", c.text.muted, "background.subtle", c.back
 add("Error text", "semantic.error.strong", c.semantic.error.strong, "background.default", c.background.default)
 add("Send failed message", "semantic.error.strong", c.semantic.error.strong, "semantic.error.soft", c.semantic.error.soft)
 add("Message sent box", "text.secondary", c.text.secondary, "semantic.success.soft", c.semantic.success.soft)
+add("Message sent check mark", "semantic.success.strong", c.semantic.success.strong, "semantic.success.soft", c.semantic.success.soft, "ui")
 add("FAQ question and answer", "text.secondary", c.text.secondary, "background.default", c.background.default)
 
 // Non text UI, 3:1

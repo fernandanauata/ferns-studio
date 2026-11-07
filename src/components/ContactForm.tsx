@@ -2,16 +2,18 @@
 // browser, so the token fixes have to apply here too, before Tokens.tsx.
 import "../data/tokenOverrides.ts"
 import * as React from "react"
+import { Check } from "lucide-react"
 import { FormField } from "../design-system/Components/Molecules/FormField.tsx"
 import { Button } from "../design-system/Components/Atoms/Button.tsx"
 import { Link } from "../design-system/Components/Atoms/Link.tsx"
 import { Surface } from "../design-system/Components/Atoms/Surface.tsx"
+import { SystemIcon } from "../design-system/Components/Atoms/SystemIcon.tsx"
 import { Text } from "../design-system/Components/Atoms/Text.tsx"
 import { theme } from "../design-system/DesignSystem/Tokens.tsx"
 import { RadioCards } from "./RadioCards.tsx"
 import { TextareaField } from "./Textarea.tsx"
 import { contact, form, needOptions, site, type NeedOption } from "../data/content.ts"
-import { bindButton, calmSpring, enter, exit, lift, markMotionReady, motionOK } from "../scripts/motionKit.ts"
+import { bindButton, calmSpring, enter, exit, lift, markMotionReady, motionOK, seconds, softSpring } from "../scripts/motionKit.ts"
 
 // The contact form: the only island on the page (client:visible).
 //
@@ -148,6 +150,7 @@ export default function ContactForm(props: ContactFormProps) {
   const readyAreaRef = React.useRef<HTMLTextAreaElement>(null)
   const resultRef = React.useRef<HTMLDivElement>(null)
   const formRef = React.useRef<HTMLFormElement>(null)
+  const checkRef = React.useRef<HTMLSpanElement>(null)
   const leavingRef = React.useRef(false)
   const valuesRef = React.useRef(values)
   valuesRef.current = values
@@ -182,6 +185,9 @@ export default function ContactForm(props: ContactFormProps) {
       leavingRef.current = false
       enter(el, IN_FROM(), IN_TO, calmSpring())
     } else if (el && el === resultRef.current) enter(el, IN_FROM(), IN_TO, calmSpring())
+    // Message sent: the check mark scales in just after its panel.
+    if (status === "sent" && checkRef.current)
+      enter(checkRef.current, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1 }, { ...softSpring(), delay: seconds("--motion-duration-fast") })
   }, [status])
 
   // Field errors animate in when they appear.
@@ -302,11 +308,18 @@ export default function ContactForm(props: ContactFormProps) {
     return (
       <Surface>
         <div ref={resultRef} className="form-result" style={panelStyle(theme.colors.semantic.success.soft, theme.colors.text.secondary)}>
-          <h3 ref={resultHeadingRef} tabIndex={-1} style={{ margin: 0, outline: "none" }}>
-            <Text variant="h3" as="span">
-              {form.sentHeading}
-            </Text>
-          </h3>
+          <div style={{ display: "flex", alignItems: "center", gap: theme.spacing[3] }}>
+            <span ref={checkRef} aria-hidden="true" style={{ display: "inline-flex", color: theme.colors.semantic.success.strong }}>
+              <SystemIcon size="md">
+                <Check />
+              </SystemIcon>
+            </span>
+            <h3 ref={resultHeadingRef} tabIndex={-1} style={{ margin: 0, outline: "none" }}>
+              <Text variant="h3" as="span">
+                {form.sentHeading}
+              </Text>
+            </h3>
+          </div>
           <p>{form.sentBody(values.name.trim(), values.email.trim())}</p>
           <p>{contact.replyTime}</p>
         </div>

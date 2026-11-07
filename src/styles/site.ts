@@ -290,20 +290,25 @@ const cards = `
 .step { display: grid; gap: var(--space-3); align-content: start; }
 .step__number { font-size: var(--typography-eyebrow-size); font-weight: var(--typography-eyebrow-weight); letter-spacing: var(--letter-spacing-eyebrow-wide); text-transform: uppercase; color: var(--color-brand-primary-700); }
 @media ${tablet} { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.step__line { display: none; }
 @media ${desktop} {
   .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  /* A thin static line from each step's picture to the next one, at the
-     picture's middle. Desktop only: in one or two columns it would cross text. */
+  /* A thin line (an inline SVG) from each step's picture to the next one,
+     at the picture's middle. Desktop only: in one or two columns it would
+     cross text. Without Motion it is simply there. */
   .step { position: relative; }
-  .step:not(:last-child)::after {
-    content: "";
+  .step__line {
+    display: block;
     position: absolute;
     top: calc(var(--space-24) / 2);
     left: calc(var(--space-24) + var(--space-3));
-    right: calc(var(--space-3) - var(--space-8));
-    border-top: var(--border-width-hairline) solid var(--color-border-strong);
+    width: calc(100% - var(--space-24) - var(--space-3) + var(--space-8) - var(--space-3));
+    height: var(--border-width-hairline);
+    overflow: visible;
+    transform-origin: left center;
     pointer-events: none;
   }
+  .step__line line { stroke: var(--color-border-strong); stroke-width: var(--border-width-hairline); vector-effect: non-scaling-stroke; }
 }
 
 .plan { display: grid; gap: var(--semantic-spacing-stack-default); height: 100%; grid-template-rows: auto auto auto auto 1fr auto auto; }
@@ -395,8 +400,10 @@ const faq = `
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary:focus { outline: none; }
 .faq summary:focus-visible { outline: var(--outline-focus-ring); outline-offset: var(--outline-focus-offset); }
-.faq summary .ds-icon { transition: ${transitionOf(["transform"])}; }
-.faq details[open] summary .ds-icon { transform: rotate(180deg); }
+/* The chevron turns when open. With Motion (pageMotion.ts) it turns on the
+   text spring with the rotate property instead. */
+:root:not([data-motion]) .faq summary .ds-icon { transition: ${transitionOf(["transform"])}; }
+:root:not([data-motion]) .faq details[open] summary .ds-icon { transform: rotate(180deg); }
 .faq__answer { padding: 0 var(--space-6) var(--space-6); color: var(--color-text-primary); }
 @media (prefers-reduced-motion: reduce) {
   .faq summary .ds-icon { transition: none; }
@@ -530,14 +537,6 @@ const motion = `
   [data-reveal] .steps .step:nth-child(2) { transition-delay: var(--motion-duration-fast); }
   [data-reveal] .steps .step:nth-child(3) { transition-delay: calc(2 * var(--motion-duration-fast)); }
   [data-reveal] .steps .step:nth-child(4) { transition-delay: calc(3 * var(--motion-duration-fast)); }
-  @media ${desktop} {
-    [data-reveal] .steps .step:not(:last-child)::after {
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform var(--motion-duration-slow) var(--motion-easing-ease-in-out) var(--motion-duration-normal);
-    }
-    [data-reveal] .steps[data-shown] .step::after { transform: none; }
-  }
 
   /* Service icons: a short rise and fade the first time each card comes
      on screen. */

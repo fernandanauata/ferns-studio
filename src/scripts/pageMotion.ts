@@ -14,12 +14,18 @@ import {
   clearStyles,
   exit,
   fadeOut,
+  easing,
   lift,
   markMotionReady,
   motionOK,
   pressedScale,
+  seconds,
   slideFrom,
 } from "./motionKit.ts"
+import { inView, stagger } from "motion"
+
+/** Whether an element is below the bottom of the screen right now. */
+const belowScreen = (el: Element) => el.getBoundingClientRect().top > window.innerHeight
 
 function interactive() {
   // Buttons outside the form island. Plan buttons are left out: pressing one
@@ -74,6 +80,20 @@ function accordion() {
     // finishes. closing: the answer is fading out but the item is still open.
     let turn = 0
     let closing = false
+    // The chevron turns at the tap, not when the answer has finished fading.
+    const chevron = summary.querySelector<HTMLElement>(".ds-icon")
+    let chevronOpen = details.open
+    if (chevron && chevronOpen) chevron.style.rotate = "180deg"
+    const turnChevron = (open: boolean) => {
+      if (!chevron || open === chevronOpen) return
+      chevronOpen = open
+      if (motionOK()) animate(chevron, { rotate: open ? "180deg" : "0deg" }, calmSpring())
+      else chevron.style.rotate = open ? "180deg" : "0deg"
+    }
+    // Opened another way, such as find in page.
+    details.addEventListener("toggle", () => {
+      if (!closing) turnChevron(details.open)
+    })
 
     const show = () => {
       const mine = ++turn
@@ -91,16 +111,19 @@ function accordion() {
         answer.style.opacity = "0"
         answer.style.translate = lift("--space-2")
         slideFrom(below, before)
+        turnChevron(true)
         show()
         return
       }
       if (closing) {
         // Tapped again while closing: open it back up.
         closing = false
+        turnChevron(true)
         show()
         return
       }
       closing = true
+      turnChevron(false)
       const mine = ++turn
       exit(answer, { opacity: 0, translate: lift("--space-2") }).then(() => {
         if (mine !== turn) return
@@ -144,10 +167,39 @@ function stickyBar() {
   bar.addEventListener("focusout", () => requestAnimationFrame(update))
 }
 
+// How it works, desktop: the line between each step and the next draws
+// across (scale from its left end) the first time the steps come on screen,
+// a little after the steps themselves. Only lines still below the screen
+// when this runs are hidden first, so nothing on screen ever disappears.
+function connectors() {
+  const steps = document.querySelector(".steps")
+  const lines = [...document.querySelectorAll<SVGElement>(".step__line")].filter(
+    (line) => getComputedStyle(line).display !== "none",
+  )
+  if (!steps || !lines.length || !belowScreen(steps)) return
+  lines.forEach((line) => (line.style.scale = "0 1"))
+  inView(
+    steps,
+    () => {
+      if (!motionOK()) {
+        lines.forEach((line) => (line.style.scale = ""))
+        return
+      }
+      animate(lines, { scale: ["0 1", "1 1"] }, {
+        duration: seconds("--motion-duration-slow"),
+        ease: easing("--motion-easing-ease-in-out"),
+        delay: stagger(seconds("--motion-duration-fast") / 2, { startDelay: seconds("--motion-duration-fast") }),
+      })
+    },
+    { margin: "0px 0px -10% 0px" },
+  )
+}
+
 export function start() {
   if (!motionOK()) return
   markMotionReady()
   interactive()
   accordion()
   stickyBar()
+  connectors()
 }

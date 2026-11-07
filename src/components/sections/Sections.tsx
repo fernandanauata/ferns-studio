@@ -273,6 +273,13 @@ export function HowItWorks() {
                 {step.title}
               </Text>
               <Text variant="sub">{step.body}</Text>
+              {/* The thin line to the next step (desktop only, CSS). Drawn
+                  in by Motion when the steps come on screen. */}
+              {index < steps.items.length - 1 ? (
+                <svg className="step__line" aria-hidden="true" focusable="false" viewBox="0 0 1 1" preserveAspectRatio="none">
+                  <line x1="0" y1="0.5" x2="1" y2="0.5" />
+                </svg>
+              ) : null}
             </li>
           ))}
         </ol>
