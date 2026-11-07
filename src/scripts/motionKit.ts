@@ -67,8 +67,8 @@ export const lift = (spaceToken: string, sign = -1) => `0 calc(${sign} * var(${s
 type State = { hovered: boolean; pressed: boolean }
 type Look = Record<string, string | number>
 export interface Feedback {
-  /** The element that moves. Defaults to the trigger. */
-  target?: HTMLElement
+  /** What moves. Defaults to the trigger. A function is read on each change. */
+  target?: HTMLElement | (() => Element[])
   /** Where the press is detected, when not the trigger (a card pressed by its button). */
   pressOn?: Element
   rest: Look
@@ -81,12 +81,13 @@ const bound = new WeakSet<Element>()
 export function bindFeedback(trigger: Element, feedback: Feedback) {
   if (bound.has(trigger)) return
   bound.add(trigger)
-  const target = feedback.target ?? (trigger as HTMLElement)
+  const targets = () =>
+    typeof feedback.target === "function" ? feedback.target() : [feedback.target ?? (trigger as HTMLElement)]
   const state: State = { hovered: false, pressed: false }
   const update = () => {
     if (!motionOK()) return
     const look = state.pressed && feedback.press ? feedback.press : state.hovered && feedback.hover ? feedback.hover : feedback.rest
-    animate(target, look, calmSpring())
+    animate(targets(), look, calmSpring())
   }
   if (feedback.hover && canHover()) {
     hover(trigger, () => {
@@ -138,6 +139,20 @@ function mapKeyframes(from: Look, to: Look) {
   const out: Record<string, (string | number)[]> = {}
   for (const key of Object.keys(to)) out[key] = [from[key], to[key]]
   return out
+}
+
+/**
+ * Slide elements from where they were (tops measured before a layout change)
+ * to where they are now, with translate only. Inline styles are removed
+ * once they settle.
+ */
+export function slideFrom(elements: HTMLElement[], beforeTops: number[]) {
+  if (!motionOK()) return
+  elements.forEach((el, i) => {
+    const dy = beforeTops[i] - el.getBoundingClientRect().top
+    if (Math.abs(dy) < 1) return
+    animate(el, { translate: [`0 ${dy}px`, "0 0"] }, calmSpring()).then(() => clearStyles(el, "translate"))
+  })
 }
 
 /** Remove the inline styles an animation left behind, so CSS is in charge again. */

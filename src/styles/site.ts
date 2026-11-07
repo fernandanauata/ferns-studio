@@ -492,17 +492,18 @@ const motion = `
      so the two never stack (Motion animates the separate scale property). */
   [data-motion] .ds-button:not(:disabled):not([aria-busy="true"]):active { transform: none; }
 
-  /* Accordion: the chevron turns (site faq rules), the answer fades and
-     rises in on open and fades out on close where ::details-content is
-     supported; elsewhere it fades in on open only. */
-  .faq details[open] .faq__answer { animation: panel-in var(--motion-duration-normal) var(--motion-easing-ease-out); }
+  /* Accordion: Motion animates the answer and the items below it
+     (accordion() in pageMotion.ts). Until it loads, the CSS fallback: the
+     answer fades and rises in on open and fades out on close where
+     ::details-content is supported; elsewhere it fades in on open only. */
+  :root:not([data-motion]) .faq details[open] .faq__answer { animation: panel-in var(--motion-duration-normal) var(--motion-easing-ease-out); }
   @supports selector(::details-content) {
-    .faq details[open] .faq__answer { animation: none; }
-    .faq details::details-content {
+    :root:not([data-motion]) .faq details[open] .faq__answer { animation: none; }
+    :root:not([data-motion]) .faq details::details-content {
       opacity: 0;
       transition: opacity var(--motion-duration-normal) var(--motion-easing-ease-out), content-visibility var(--motion-duration-normal) allow-discrete;
     }
-    .faq details[open]::details-content { opacity: 1; }
+    :root:not([data-motion]) .faq details[open]::details-content { opacity: 1; }
   }
 
   /* Form: the sent, ready and failed panels fade and rise in. */

@@ -6,7 +6,19 @@
 // The contact form island binds its own buttons and radio cards with the
 // same helpers (motionKit.ts).
 
-import { bindButton, bindFeedback, lift, markMotionReady, motionOK, pressedScale } from "./motionKit.ts"
+import {
+  animate,
+  bindButton,
+  bindFeedback,
+  calmSpring,
+  clearStyles,
+  exit,
+  lift,
+  markMotionReady,
+  motionOK,
+  pressedScale,
+  slideFrom,
+} from "./motionKit.ts"
 
 function interactive() {
   // Buttons outside the form island. Plan buttons are left out: pressing one
@@ -39,8 +51,71 @@ function interactive() {
   })
 }
 
+// Questions: the answer fades and slides in on open and out on close, and
+// the questions under it glide to their new place. Height never animates
+// (transform and opacity only): the answer takes its full height at once and
+// the items below slide from where they were. Each item stays a native
+// details element, so it opens with a tap, Enter or Space before this runs,
+// and find in page still opens it.
+function accordion() {
+  const faq = document.querySelector(".faq")
+  if (!faq) return
+  const items = [...faq.querySelectorAll("details")]
+  const cta = faq.parentElement?.querySelector<HTMLElement>(".section__cta")
+
+  items.forEach((details, index) => {
+    const summary = details.querySelector("summary")
+    const answer = details.querySelector<HTMLElement>(".faq__answer")
+    if (!summary || !answer) return
+    const below = [...items.slice(index + 1), ...(cta ? [cta] : [])] as HTMLElement[]
+    const tops = () => below.map((el) => el.getBoundingClientRect().top)
+    // Each tap bumps the turn, so a close that a later tap overrides never
+    // finishes. closing: the answer is fading out but the item is still open.
+    let turn = 0
+    let closing = false
+
+    const show = () => {
+      const mine = ++turn
+      animate(answer, { opacity: 1, translate: "0 0" }, calmSpring()).then(() => {
+        if (mine === turn) clearStyles(answer, "opacity", "translate")
+      })
+    }
+
+    summary.addEventListener("click", (event) => {
+      if (!motionOK()) return
+      event.preventDefault()
+      if (!details.open) {
+        const before = tops()
+        details.open = true
+        answer.style.opacity = "0"
+        answer.style.translate = lift("--space-2")
+        slideFrom(below, before)
+        show()
+        return
+      }
+      if (closing) {
+        // Tapped again while closing: open it back up.
+        closing = false
+        show()
+        return
+      }
+      closing = true
+      const mine = ++turn
+      exit(answer, { opacity: 0, translate: lift("--space-2") }).then(() => {
+        if (mine !== turn) return
+        closing = false
+        const before = tops()
+        details.open = false
+        clearStyles(answer, "opacity", "translate")
+        slideFrom(below, before)
+      })
+    })
+  })
+}
+
 export function start() {
   if (!motionOK()) return
   markMotionReady()
   interactive()
+  accordion()
 }

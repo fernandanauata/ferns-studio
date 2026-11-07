@@ -3,7 +3,7 @@ import { Check } from "lucide-react"
 import { below, breakpoints, theme, transitionOf } from "../design-system/DesignSystem/Tokens.tsx"
 import { HelperText } from "../design-system/Components/Atoms/HelperText.tsx"
 import { SystemIcon } from "../design-system/Components/Atoms/SystemIcon.tsx"
-import { bindFeedback, markMotionReady, pressedScale } from "../scripts/motionKit.ts"
+import { animate, bindFeedback, fadeIn, markMotionReady, motionOK, pressedScale, softSpring } from "../scripts/motionKit.ts"
 
 // Local radio cards, not part of the design system yet (candidate to add).
 //
@@ -21,6 +21,11 @@ import { bindFeedback, markMotionReady, pressedScale } from "../scripts/motionKi
 // in on tap, Enter or Space: Motion's press on the input (never on the label,
 // which press would make a second tab stop), with a CSS :active fallback
 // until Motion has loaded.
+//
+// Selection ring: with Motion, the checked card's 2px edge is a separate
+// ring that slides from the old choice to the new one (translate only, the
+// shape spring). Without Motion, or with reduced motion, the checked card
+// draws its own edge as before and the ring is not shown.
 //
 // Layout: two columns when the group is at least breakpoints.phone wide, one
 // column below that, so every label stays on one line ("App or product
@@ -42,7 +47,7 @@ ${s}__legend {
     color: ${theme.colors.text.secondary};
 }
 ${s}__frame { container-type: inline-size; }
-${s}__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: ${theme.spacing[2]}; }
+${s}__options { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: ${theme.spacing[2]}; }
 @container ${below(breakpoints.phone)} {
     ${s}__options { grid-template-columns: minmax(0, 1fr); }
 }
@@ -89,7 +94,20 @@ ${s}__option:has(${s}__input:focus-visible) {
 }
 ${s}__check { display: inline-flex; color: ${theme.colors.brand.primary[700]}; opacity: 0; transform: scale(0); }
 ${s}__option:has(${s}__input:checked) ${s}__check { opacity: 1; transform: none; }
+${s}__ring {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    border-radius: ${theme.radius.control};
+    box-shadow: inset 0 0 0 ${theme.borderWidth.strong} ${theme.colors.border.strong};
+    opacity: 0;
+    pointer-events: none;
+}
 @media (prefers-reduced-motion: no-preference) {
+    [data-motion] ${s}__ring { display: block; }
+    [data-motion] ${s}__option:has(${s}__input:checked) { border-color: ${theme.colors.border.control}; box-shadow: none; }
     ${s}__option { transition: ${transitionOf(["transform"])}; }
     ${s}__check { transition: ${transitionOf(["opacity", "transform"])}; }
     :root:not([data-motion]) ${s}__option:active { transform: scale(${theme.effects.scale.pressed}); }
@@ -109,6 +127,50 @@ export interface RadioCardsProps<T extends string> {
 export function RadioCards<T extends string>(props: RadioCardsProps<T>) {
   const helperId = props.helper ? `${props.idPrefix}-helper` : undefined
   const optionsRef = React.useRef<HTMLDivElement>(null)
+  const ringRef = React.useRef<HTMLSpanElement>(null)
+  const ringOn = React.useRef<HTMLElement | null>(null)
+
+  const cardFor = (value: string) => {
+    const index = props.options.indexOf(value as T)
+    return index < 0 ? null : (optionsRef.current?.querySelectorAll<HTMLElement>(`.${CLASS}__option`)[index] ?? null)
+  }
+
+  // Put the ring on the checked card. It slides when it moves from one card
+  // to another, fades in on the first choice, and jumps when the layout
+  // changes (instant: true).
+  const placeRing = React.useCallback((card: HTMLElement | null, instant: boolean) => {
+    const ring = ringRef.current
+    if (!ring) return
+    const from = ringOn.current
+    ringOn.current = card
+    if (!card) {
+      ring.style.opacity = "0"
+      return
+    }
+    ring.style.width = `${card.offsetWidth}px`
+    ring.style.height = `${card.offsetHeight}px`
+    const to = `${card.offsetLeft}px ${card.offsetTop}px`
+    if (instant || !motionOK() || !from) {
+      ring.style.translate = to
+      if (!from && !instant && motionOK()) animate(ring, { opacity: [0, 1] }, fadeIn())
+      else ring.style.opacity = "1"
+      return
+    }
+    animate(ring, { translate: to, opacity: 1 }, softSpring())
+  }, [])
+
+  React.useLayoutEffect(() => {
+    placeRing(cardFor(props.value), false)
+  }, [props.value])
+
+  // Columns change with the group's width: move the ring with its card.
+  React.useEffect(() => {
+    const box = optionsRef.current
+    if (!box || typeof ResizeObserver === "undefined") return
+    const observer = new ResizeObserver(() => placeRing(ringOn.current, true))
+    observer.observe(box)
+    return () => observer.disconnect()
+  }, [placeRing])
 
   // Press feedback with Motion. The card is the target, the input is where
   // the press is detected.
@@ -116,7 +178,13 @@ export function RadioCards<T extends string>(props: RadioCardsProps<T>) {
     markMotionReady()
     optionsRef.current?.querySelectorAll<HTMLInputElement>(`.${CLASS}__input`).forEach((input) => {
       const card = input.closest<HTMLElement>(`.${CLASS}__option`)
-      if (card) bindFeedback(input, { target: card, rest: { scale: 1 }, press: { scale: pressedScale() } })
+      // The ring presses in with the card it sits on.
+      if (card)
+        bindFeedback(input, {
+          target: () => (ringOn.current === card && ringRef.current ? [card, ringRef.current] : [card]),
+          rest: { scale: 1 },
+          press: { scale: pressedScale() },
+        })
     })
   }, [])
 
@@ -126,6 +194,7 @@ export function RadioCards<T extends string>(props: RadioCardsProps<T>) {
       <legend className={`${CLASS}__legend`}>{props.legend}</legend>
       <div className={`${CLASS}__frame`}>
         <div className={`${CLASS}__options`} ref={optionsRef}>
+          <span className={`${CLASS}__ring`} ref={ringRef} aria-hidden="true" />
           {props.options.map((option, index) => {
             const id = `${props.idPrefix}-${index + 1}`
             return (
