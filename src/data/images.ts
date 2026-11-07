@@ -26,7 +26,6 @@ const slots = [
   { id: "icon-websites", src: null, alt: "", width: 256, height: 256 },
   { id: "icon-logos", src: null, alt: "", width: 256, height: 256 },
   { id: "icon-print", src: null, alt: "", width: 256, height: 256 },
-  { id: "icon-uxui", src: null, alt: "", width: 256, height: 256 },
   { id: "step-1", src: null, alt: "", width: 192, height: 192 },
   { id: "step-2", src: null, alt: "", width: 192, height: 192 },
   { id: "step-3", src: null, alt: "", width: 192, height: 192 },

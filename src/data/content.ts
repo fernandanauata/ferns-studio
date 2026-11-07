@@ -78,12 +78,6 @@ export const services: {
       image: "icon-print",
       tone: "cream",
     },
-    {
-      title: "App and software design",
-      body: "I design how a site or app works and looks, so your customers can find what they need and finish what they came to do.",
-      image: "icon-uxui",
-      tone: "sage",
-    },
   ],
 }
 
