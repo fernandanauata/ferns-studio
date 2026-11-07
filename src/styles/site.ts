@@ -402,12 +402,11 @@ const faq = `
 .faq summary:focus-visible { outline: var(--outline-focus-ring); outline-offset: var(--outline-focus-offset); }
 /* The chevron turns when open. With Motion (pageMotion.ts) it turns on the
    text spring with the rotate property instead. */
-:root:not([data-motion]) .faq summary .ds-icon { transition: ${transitionOf(["transform"])}; }
 :root:not([data-motion]) .faq details[open] summary .ds-icon { transform: rotate(180deg); }
-.faq__answer { padding: 0 var(--space-6) var(--space-6); color: var(--color-text-primary); }
-@media (prefers-reduced-motion: reduce) {
-  .faq summary .ds-icon { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion]) .faq summary .ds-icon { transition: ${transitionOf(["transform"])}; }
 }
+.faq__answer { padding: 0 var(--space-6) var(--space-6); color: var(--color-text-primary); }
 `
 
 const form = `
