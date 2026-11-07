@@ -153,16 +153,21 @@ export function Services() {
     <section id="services" className="section section--subtle" aria-labelledby="services-heading">
       <div className="container">
         <SectionIntro id="services-heading" heading={services.heading} />
-        <ul className="grid-2">
+        {/* Phones: stacked. 768 to 1023px: one card per row, icon beside the
+            text. 1024px and up: three across. No links: the one call to
+            action stays the form, and the plans below have their own buttons. */}
+        <ul className="service-grid">
           {services.items.map((item) => (
             <li key={item.title}>
               <Surface tone={item.tone}>
-                <div className="card-stack">
+                <div className="service">
                   <ImagePlaceholder id={item.image} className="icon-slot service__icon" />
-                  <Text variant="h3" color="secondary">
-                    {item.title}
-                  </Text>
-                  <Text variant="sub">{item.body}</Text>
+                  <div className="service__text">
+                    <Text variant="h3" color="secondary">
+                      {item.title}
+                    </Text>
+                    <Text variant="sub">{item.body}</Text>
+                  </div>
                 </div>
               </Surface>
             </li>

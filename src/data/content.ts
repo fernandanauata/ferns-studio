@@ -62,19 +62,19 @@ export const services: {
   items: [
     {
       title: "Websites",
-      body: "Clear, easy to use websites that show what you do and make it simple for customers to get in touch.",
+      body: "A clear website that works well on phones, shows what you do, and makes it easy for customers to reach you.",
       image: "icon-websites",
       tone: "sage",
     },
     {
       title: "Logos and branding",
-      body: "A logo and a consistent look, so your business is easy to recognize and feels professional everywhere.",
+      body: "A logo, colours and fonts that make your business easy to recognize, on your sign, your cards and online.",
       image: "icon-logos",
       tone: "cream",
     },
     {
       title: "Print and marketing",
-      body: "Flyers, brochures, stationery and other printed pieces that match your brand.",
+      body: "Flyers, brochures, business cards and other printed pieces that match your logo, ready for the printer.",
       image: "icon-print",
       tone: "cream",
     },

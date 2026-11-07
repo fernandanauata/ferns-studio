@@ -203,7 +203,7 @@ function connectors() {
 // is never touched. No scroll linked motion and no parallax.
 function reveals() {
   const items = [
-    ...document.querySelectorAll<HTMLElement>("#services .grid-2 > li, .steps > .step, .testimonial-grid > li"),
+    ...document.querySelectorAll<HTMLElement>("#services .service-grid > li, .steps > .step, .testimonial-grid > li"),
   ].filter(belowScreen)
   if (!items.length) return
   const gap = seconds("--motion-duration-fast") / 2

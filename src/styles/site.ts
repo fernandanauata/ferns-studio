@@ -109,7 +109,6 @@ p { margin: 0; }
   .ds-button[data-full-width="mobile"], .ds-button[data-full-width="always"] { white-space: normal; text-align: center; padding-inline: var(--space-4); }
 }
 
-.card-stack { display: grid; gap: var(--semantic-spacing-stack-default); align-content: start; }
 .badge-list { display: flex; flex-wrap: wrap; gap: var(--semantic-spacing-inline-sm); list-style: none; }
 `
 
@@ -266,17 +265,28 @@ const imageSlot = `
 `
 
 const cards = `
-.grid-2 { display: grid; gap: var(--space-6); list-style: none; }
 .grid-3 { display: grid; gap: var(--space-6); list-style: none; }
 @media ${tablet} {
-  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media ${desktop} {
   .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.grid-2 > li, .grid-3 > li { display: grid; }
-.grid-2 > li > .ds-surface, .grid-3 > li > .ds-surface { height: 100%; }
+.grid-3 > li, .service-grid > li { display: grid; }
+.grid-3 > li > .ds-surface, .service-grid > li > .ds-surface { height: 100%; }
+
+/* Services: three cards. Phones stack them. From 768 to 1023px a third
+   column would leave about 15 characters a line, so each card takes a full
+   row with the icon beside the text. Three across from 1024px. */
+.service-grid { display: grid; gap: var(--space-6); list-style: none; }
+.service { display: grid; gap: var(--semantic-spacing-stack-default); align-content: start; }
+.service__text { display: grid; gap: var(--semantic-spacing-stack-default); align-content: start; }
+@media ${tablet} and ${below(breakpoints.desktop)} {
+  .service { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
+}
+@media ${desktop} {
+  .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 .product { display: grid; gap: var(--semantic-spacing-fluid-content-block); align-items: center; }
 .product__copy { display: grid; gap: var(--space-6); justify-items: start; }
