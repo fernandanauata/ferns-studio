@@ -5,7 +5,8 @@ These files are copied unchanged from the portfolio design system repo
 needs to behave differently, wrap it in a local component in
 `src/components/` and note it in the README.
 
-Copied on 2026-11-06 from `master` at commit `0fcd56c`.
+Copied on 2026-11-06 from `master` at commit `0fcd56c`. `Tokens.tsx` recopied
+on 2026-11-07 from commit `e873d82` (one eyebrow letter spacing).
 
 | Local file | Source path | Copied | SHA-256 |
 |---|---|---|---|
@@ -23,7 +24,7 @@ Copied on 2026-11-06 from `master` at commit `0fcd56c`.
 | `src/design-system/Components/Atoms/TextInput.tsx` | `Components/Atoms/TextInput.tsx` | 2026-11-06 | `754125cd366047147a81f1357858452ea465d5937d3bc538afc9dc04d623631a` |
 | `src/design-system/Components/Molecules/FormField.tsx` | `Components/Molecules/FormField.tsx` | 2026-11-06 | `08227aaf2c10ee14a87a3f9939bd1d496d31b783d6758d90fa34dac553ee56aa` |
 | `src/design-system/DesignSystem/TokenPrimitives.ts` | `DesignSystem/TokenPrimitives.ts` | 2026-11-06 | `3895ee2b71d5f8f936b11fff958b2f2cf3d74a3531d8a3945e3793b541d0d303` |
-| `src/design-system/DesignSystem/Tokens.tsx` | `DesignSystem/Tokens.tsx` | 2026-11-06 | `2da59f1a5d5f85f58a35d9bd56070f0d3bcf66e392150ef91218c741010c518d` |
+| `src/design-system/DesignSystem/Tokens.tsx` | `DesignSystem/Tokens.tsx` | 2026-11-07 | `ee7656681c60b201c11a66f285b219d592b1681854d8da8cdc4adad817777579` |
 
 ## How to sync
 

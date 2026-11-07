@@ -159,6 +159,10 @@ export function toneCSS(name: ToneName): string {
         .join(" ")
 }
 
+// The one eyebrow letter spacing; letterSpacing.eyebrow and its deprecated
+// alias eyebrowWide both read it.
+const EYEBROW_SPACING = "0.08em"
+
 const BORDER_WIDTH = {
     hairline: "1px",
     strong: "2px",
@@ -229,16 +233,15 @@ export const theme = {
         // Avatar initials inside size.avatar (48px).
         initials: { size: "16px", weight: 600, line: 1.4, font: "display" },
     },
-    // Two eyebrow spacings exist on purpose for now. eyebrow (0.06em) is
-    // read by DetailCard, InfoCard and ConnectedStepFlow. eyebrowWide
-    // (0.08em) is the eyebrow with a short rule in the headers and
-    // CaptionedGallery, and the Eyebrow atom. Consolidate into one when
-    // those components migrate to the atom, as a design decision made with
-    // both eyebrows side by side. Not before.
+    // One eyebrow spacing (decision 2026-11-07): 0.08em for every eyebrow,
+    // with or without a rule. eyebrowWide is a deprecated alias of eyebrow,
+    // kept only because the Eyebrow atom reads it; remove it when
+    // components read the letter spacing tokens. overline matches the live
+    // uppercase labels at overline size (0.06em).
     letterSpacing: {
-        eyebrow: "0.06em",
-        eyebrowWide: "0.08em",
-        overline: "0.05em",
+        eyebrow: EYEBROW_SPACING,
+        eyebrowWide: EYEBROW_SPACING,
+        overline: "0.06em",
     },
     spacing: p.spacing,
     radius: p.radius,
