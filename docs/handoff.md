@@ -94,8 +94,8 @@ Each one is in CHANGELOG.md with its reasons and checks.
 - Never edit `src/design-system` directly; changes go to Portfolio-framer
   and sync back.
 - Add a token override only when group 1 of `npm run check:contrast` fails.
-- Run `npm run check` before every commit. Claude commits on a branch;
-  Fernanda fast forwards it into `main`.
+- Run `npm run check` before every commit. Commit directly to `main`,
+  one commit per change, no branches.
 - Respect reduced motion.
 
 ## 5. Phases

@@ -68,6 +68,18 @@ decision, not per file or token.
 
 ## 2026-11-07, seventh round (phase 3)
 
+### Commit rule: directly to main
+
+**Decision.** Fernanda asked for commits to go directly to `main`, one
+commit per change, with no branches.
+
+**Why.** The branch then fast forward step added nothing on a solo repo.
+
+**What changed.** `docs/handoff.md`, section 4: the commit rule. Claude's
+saved memory note says the same.
+
+**How it was checked.** `npm run check` passes.
+
 ### Recent work hidden
 
 **Decision.** Fernanda chose to hide Recent work for now and keep its code
