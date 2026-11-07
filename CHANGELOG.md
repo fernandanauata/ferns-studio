@@ -39,6 +39,57 @@ decision, not per file or token.
   `plans.mostChosen` in `src/data/content.ts` to that plan's name, such as
   `mostChosen: "Website"`. The build stops if the name matches no plan.
 
+## 2026-11-07, second round
+
+### Sixth radio card: App or product design
+
+**Decision.** "What do you need" has a sixth card, "App or product design",
+between "Print" and "Not sure", and the cards go to one column when the
+group is narrow.
+
+**Why.** Startups are the secondary audience and had no option that fit
+them. With six cards in two columns, the longer label wrapped to three lines
+on phones and "Not sure" broke onto two lines at 320px, so rows had uneven
+heights.
+
+**What changed.**
+- `needOptions` in `src/data/content.ts` has the new value. It has no plan:
+  the plans still map to Logo, Website, and Logo and website.
+- `src/components/RadioCards.tsx`: the options sit in a frame that is a size
+  container. Two columns when the group is at least `breakpoints.phone`
+  (480px) wide, one column below that. This follows the group's own width,
+  because the form column is narrower at 768px than at 600px. The rule that
+  stretched an odd last card across both columns is gone, since six is even.
+  The comment now says "2 of 6".
+
+**How it was checked.** Headless Chrome, after the form had loaded:
+
+| Screen | Group width | Columns | Card heights |
+|---|---|---|---|
+| 320px | 238px | 1 | all 48px |
+| 375px | 293px | 1 | all 48px |
+| 480px | 398px | 1 | all 48px |
+| 600px | 518px | 2 | all 48px |
+| 768px | 343px | 1 | all 48px |
+| 1024px | 449px | 1 | all 48px |
+| 1279px | 550px | 2 | all 48px |
+| 1440px | 546px | 2 | all 48px |
+
+No horizontal scroll and no clipped label at any width. At 375px:
+- Tab from Email lands on the checked card, the next Tab leaves the group
+  (one stop). Arrow Right from Print moves focus and selection to "App or
+  product design", again to "Not sure", Arrow Left back. 2px focus ring on
+  the focused card.
+- Empty submit with the new option checked: focus on Name, Name and Email
+  marked invalid, the option stays checked. Bad email: focus on Email.
+- No endpoint: the ready text says "What do you need: App or product
+  design".
+- With a test endpoint: the posted JSON has `need: "App or product design"`
+  and "Message sent" gets focus. With the endpoint returning 500: the
+  failure alert shows under the button and the option stays checked.
+- Each "Request this plan" button still checks Logo, Website, or Logo and
+  website. No page errors.
+
 ## 2026-11-07
 
 ### Changelog rule in CLAUDE.md

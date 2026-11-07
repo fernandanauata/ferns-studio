@@ -1,5 +1,5 @@
 import { Check } from "lucide-react"
-import { theme, transitionOf } from "../design-system/DesignSystem/Tokens.tsx"
+import { below, breakpoints, theme, transitionOf } from "../design-system/DesignSystem/Tokens.tsx"
 import { HelperText } from "../design-system/Components/Atoms/HelperText.tsx"
 import { SystemIcon } from "../design-system/Components/Atoms/SystemIcon.tsx"
 
@@ -7,7 +7,7 @@ import { SystemIcon } from "../design-system/Components/Atoms/SystemIcon.tsx"
 //
 // Native radio inputs in a fieldset with a legend, so the browser gives the
 // group one tab stop, arrow keys move and select, and screen readers announce
-// "radio, 2 of 5" with the legend as the group name. Each input covers its
+// "radio, 2 of 6" with the legend as the group name. Each input covers its
 // whole card (transparent, not hidden), so a tap anywhere on the card selects
 // it and the card is the 44px target.
 //
@@ -16,6 +16,11 @@ import { SystemIcon } from "../design-system/Components/Atoms/SystemIcon.tsx"
 // border, a brand.primary[100] fill and a check. Focus: the sage focus ring
 // (outline.focusRing) around the card that holds the focused input.
 // Motion: the check scales in (transform and opacity only).
+//
+// Layout: two columns when the group is at least breakpoints.phone wide, one
+// column below that, so every label stays on one line ("App or product
+// design" is the longest). It follows the group's own width, not the
+// screen's, because the form column is narrower at 768px than at 600px.
 
 const CLASS = "ln-radio-cards"
 const s = `.${CLASS}`
@@ -31,7 +36,11 @@ ${s}__legend {
     line-height: ${theme.typography.bodyS.line};
     color: ${theme.colors.text.secondary};
 }
+${s}__frame { container-type: inline-size; }
 ${s}__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: ${theme.spacing[2]}; }
+@container ${below(breakpoints.phone)} {
+    ${s}__options { grid-template-columns: minmax(0, 1fr); }
+}
 ${s}__option {
     position: relative;
     display: flex;
@@ -49,7 +58,6 @@ ${s}__option {
     line-height: ${theme.typography.sub.line};
     cursor: pointer;
 }
-${s}__option:last-child:nth-child(odd) { grid-column: 1 / -1; }
 ${s}__input {
     position: absolute;
     inset: 0;
@@ -94,29 +102,31 @@ export function RadioCards<T extends string>(props: RadioCardsProps<T>) {
     <fieldset className={CLASS} aria-describedby={helperId}>
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <legend className={`${CLASS}__legend`}>{props.legend}</legend>
-      <div className={`${CLASS}__options`}>
-        {props.options.map((option, index) => {
-          const id = `${props.idPrefix}-${index + 1}`
-          return (
-            <label key={option} className={`${CLASS}__option`} htmlFor={id}>
-              <input
-                className={`${CLASS}__input`}
-                type="radio"
-                id={id}
-                name={props.name}
-                value={option}
-                checked={props.value === option}
-                onChange={() => props.onChange(option)}
-              />
-              <span>{option}</span>
-              <span className={`${CLASS}__check`} aria-hidden="true">
-                <SystemIcon size="sm">
-                  <Check />
-                </SystemIcon>
-              </span>
-            </label>
-          )
-        })}
+      <div className={`${CLASS}__frame`}>
+        <div className={`${CLASS}__options`}>
+          {props.options.map((option, index) => {
+            const id = `${props.idPrefix}-${index + 1}`
+            return (
+              <label key={option} className={`${CLASS}__option`} htmlFor={id}>
+                <input
+                  className={`${CLASS}__input`}
+                  type="radio"
+                  id={id}
+                  name={props.name}
+                  value={option}
+                  checked={props.value === option}
+                  onChange={() => props.onChange(option)}
+                />
+                <span>{option}</span>
+                <span className={`${CLASS}__check`} aria-hidden="true">
+                  <SystemIcon size="sm">
+                    <Check />
+                  </SystemIcon>
+                </span>
+              </label>
+            )
+          })}
+        </div>
       </div>
       {props.helper ? <HelperText id={helperId}>{props.helper}</HelperText> : null}
     </fieldset>

@@ -141,7 +141,7 @@ export const steps: {
 
 // Radio cards for "What do you need" in the contact form. A plan's need must
 // match one of these values exactly, so "Request this plan" can preselect it.
-export const needOptions = ["Logo", "Website", "Logo and website", "Print", "Not sure"] as const
+export const needOptions = ["Logo", "Website", "Logo and website", "Print", "App or product design", "Not sure"] as const
 
 export type NeedOption = (typeof needOptions)[number]
 
