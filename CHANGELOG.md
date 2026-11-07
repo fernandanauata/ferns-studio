@@ -53,6 +53,38 @@ decision, not per file or token.
   on `motion.duration.normal`). They are candidates for motion tokens in the
   design system if you want them there; nothing in `src/design-system` was
   changed.
+- **Deferred until launch.** Form service, hosting and staging, the launch
+  checklist, real device testing and the optional springs move are parked
+  in `docs/handoff.md`, section 6. The three items above on form, phones
+  and springs belong to that list.
+- **Figma phase 8 frame.** Not made yet. Add its link to `docs/handoff.md`,
+  section 1, once it exists.
+
+## 2026-11-07, fourth round
+
+### Phased workflow and a handoff file
+
+**Decision.** The rest of the work runs in phases of one session each,
+tracked in a new `docs/handoff.md`. Remaining work is section structure,
+copy, final images and project links. Form, hosting, launch checklist,
+device testing and the springs move wait until launch.
+
+**Why.** Each session can start from one file instead of rereading the
+whole changelog, and token use per phase gets measured against an estimate.
+The services cards row comes first (phase 2) because Figma phase 8 diffs
+against it.
+
+**What changed.**
+- `docs/handoff.md` (new): identifiers, what exists, decisions with
+  pointers to this file, rules (including copy with no dashes and the
+  services row rule), the page goal, a phase table with estimate, actual
+  context growth, 5 hour and weekly meter columns, check and done criteria,
+  the deferred list and open issues.
+- `CLAUDE.md`: new "Reference files" section pointing to `docs/handoff.md`.
+- This file: two open items (deferred list, phase 8 frame gap).
+
+**How it was checked.** Every relative link and anchor in
+`docs/handoff.md` resolves to a file or heading; `npm run check` passes.
 
 ## 2026-11-07, third round
 
