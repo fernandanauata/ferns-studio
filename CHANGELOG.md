@@ -57,8 +57,73 @@ decision, not per file or token.
   checklist, real device testing and the optional springs move are parked
   in `docs/handoff.md`, section 6. The three items above on form, phones
   and springs belong to that list.
+- **Phase 1 meters.** Fill in the 5 hour and weekly meter changes for
+  phase 1 in `docs/handoff.md`, section 5. Claude cannot read them.
+- **Services row at 1440px.** With three cards in a two column grid, the
+  third card sits alone on a second row on tablet and desktop. Phase 2
+  settles the row layout.
 - **Figma phase 8 frame.** Not made yet. Add its link to `docs/handoff.md`,
   section 1, once it exists.
+
+## 2026-11-07, fifth round (phase 1)
+
+### Section structure
+
+**Decision.** Every section was audited against the page goal and
+Fernanda decided each one. All sections stay. The "App and software design"
+services card is cut. Product teams moves from after Recent work to just
+before Contact. Recent work stays right after Services. New order: Header,
+Hero, Services, Recent work, How it works, Plans, Testimonials, Questions,
+Product teams, Contact, Footer. The full verdict table is in
+`docs/handoff.md`, section 2.
+
+**Why.** The goal is a message about a website or logo, with product work
+as a secondary path. The app card said the same thing as Product teams and
+pulled the wrong audience into the main path. Product teams sat in the
+middle of the main sell, before visitors had seen how it works or the
+prices. Fernanda chose to put it before Contact rather than after it, so
+product visitors find it before the form.
+
+**What changed.**
+- `src/data/content.ts`: the fourth services card is removed. The JSON-LD
+  `knowsAbout` and `makesOffer` follow it, since they read the same list.
+- `src/data/images.ts`, `IMAGES.md`, `public/images/README.md`: the
+  `icon-uxui` slot is removed.
+- `src/pages/index.astro`: `ProductTeams` moved to after `Questions`.
+
+**How it was checked.** `npm run check` passes. In the dev server at 375
+and 1440px: the section order is as above, Services has three cards, and
+nothing scrolls sideways. At 1440px the third services card sits alone on
+a second row (see open items; phase 2).
+
+### Backgrounds after the move
+
+**Decision.** How it works turns pale sage (`section--tint`) and Questions
+turns light grey (`section--subtle`). From Services down: grey, white,
+sage, grey, white, grey, sage, dark. No two neighbours match.
+
+**Why.** After the move, Recent work and How it works were both white, and
+Questions and Product teams were both pale sage, so each pair ran together.
+Fernanda picked the swap over leaving them.
+
+**What changed.**
+- `src/components/sections/Sections.tsx`: the two section classes.
+- `scripts/check-contrast.mjs`: new pairs for the step number
+  (`brand.primary[700]` on `brand.primary[100]`, 5.25:1) and the step line
+  on pale sage (5.25:1). Step headings and body text on pale sage were
+  already covered by the tint section pairs. The FAQ cards keep their white
+  fill, so their pairs did not change.
+- `IMAGES.md`, `public/images/README.md`: step icons now sit on the pale
+  sage section.
+
+**How it was checked.** `npm run check:contrast` group 1 passes with 0
+below minimum; no token overrides needed. Section backgrounds were read
+from the rendered page.
+
+### Dev server launch config
+
+**What changed.** `.claude/launch.json` (new) runs `npm run dev` so the
+desktop app's browser pane can preview the page.
 
 ## 2026-11-07, fourth round
 

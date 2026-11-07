@@ -24,19 +24,25 @@ file points to them instead of repeating them.
 
 ## 2. What already exists
 
-Sections, in page order, all in `src/components/sections/Sections.tsx`:
+Sections, in page order, all in `src/components/sections/Sections.tsx`.
+This order was decided in phase 1; each verdict is tied to the page goal
+in section 5.
 
-1. `SiteHeader` (with `StickyCta` on phones)
-2. `Hero`
-3. `Services` (`#services`, four cards: Websites and three more)
-4. `RecentWork` (`#work`, three project cards)
-5. `ProductTeams` (the secondary path to product and app work)
-6. `HowItWorks` (`#how-it-works`, steps)
-7. `Plans` (`#plans`)
-8. `Testimonials` (`#testimonials`)
-9. `Questions` (`#questions`, FAQ)
-10. `ContactIntro` and the contact form (`ContactForm.tsx`, `RadioCards.tsx`)
-11. `SiteFooter`
+| # | Section | Background | Verdict (phase 1) | Why, against the page goal |
+|---|---|---|---|---|
+| 1 | `SiteHeader` (with `StickyCta` on phones) | white | Keep | The one call to action at every scroll depth |
+| 2 | `Hero` | gradient | Keep | Says who it is for and where; first call to action |
+| 3 | `Services` (`#services`) | light grey | Keep, app card cut | "What I offer": Websites, Logos and branding, Print and marketing. The app card repeated Product teams |
+| 4 | `RecentWork` (`#work`, three project cards) | white | Keep, in place | Shows the work right after the offer. Depends on real projects (phase 5) |
+| 5 | `HowItWorks` (`#how-it-works`, steps) | pale sage | Keep | "How it works" |
+| 6 | `Plans` (`#plans`) | light grey | Keep | "What it costs" |
+| 7 | `Testimonials` (`#testimonials`) | white | Keep | "Past clients trust me", right after the prices |
+| 8 | `Questions` (`#questions`, FAQ) | light grey | Keep | Handles objections before the form |
+| 9 | `ProductTeams` (secondary path) | pale sage | Keep, moved from after Recent work to before Contact | The secondary path; no longer splits the main sell |
+| 10 | `ContactIntro` and the contact form (`ContactForm.tsx`, `RadioCards.tsx`) | dark | Keep | Where the goal is met |
+| 11 | `SiteFooter` | dark | Keep | Portfolio link backs up the secondary path |
+
+No two neighbouring sections share a background.
 
 - Copy and data: `src/data/content.ts`, `projects.ts`, `testimonials.ts`,
   `images.ts`, `tokenOverrides.ts` (empty on purpose).
@@ -64,6 +70,10 @@ Each one is in CHANGELOG.md with its reasons and checks.
   nothing moves with reduced motion (third round, "Springs" and "Reduced
   motion").
 - The build guard that blocks placeholders stays.
+- Section order and verdicts: section 2 above (2026-11-07 fifth round,
+  "Section structure").
+- Services has three cards: Websites, Logos and branding, Print and
+  marketing. App work lives only in Product teams (fifth round).
 
 ## 4. Rules
 
@@ -94,8 +104,8 @@ Fill in the three meter columns at the end of each session.
 | # | Phase | Estimate | Actual context growth | 5 hour meter change | Weekly meter change | Check | Done criteria |
 |---|---|---|---|---|---|---|---|
 | 0 | Write this file and the CLAUDE.md "Reference files" section | ~15k | Not measured | Not measured | Not measured | Every link in this file resolves; `npm run check` | This file and the CLAUDE.md section exist, Fernanda approved them |
-| 1 | Structure audit: keep, cut, merge or reorder each section against the page goal. No copy. | ~30k | | | | Each section has a verdict tied to the page goal | Fernanda decided every section; the order is recorded here |
-| 2 | First end to end test: finish the services cards row | ~40k | | | | Check at 375 and 1440px; `npm run check`; `node scripts/check-placeholders.mjs` shows no services slot | Final copy, real icons, working links if the row gets any; Figma phase 8 can diff against it |
+| 1 | Structure audit: keep, cut, merge or reorder each section against the page goal. No copy. | ~30k | Not measured | Fernanda to fill | Fernanda to fill | Each section has a verdict tied to the page goal | Fernanda decided every section; the order is recorded here |
+| 2 | First end to end test: finish the services cards row | ~40k | | | | Check at 375 and 1440px; `npm run check`; `node scripts/check-placeholders.mjs` shows no services slot | Final copy, real icons, working links if the row gets any; a layout for three cards (today they sit two plus one at 1440px); Figma phase 8 can diff against it |
 | 3 | Copy for the other sections, 2 or 3 per session | ~35k a session | | | | `npm run check`; no dashes in copy; 375 and 1440px | Fernanda approved the copy for those sections |
 | 4 | Real images, as Fernanda delivers them | ~20k a batch | | | | `npm run build` passes for those slots; no layout shift at 375 and 1440px | Every delivered slot has its final file |
 | 5 | Real project links and a guard against `href="#"`, once case studies exist | ~25k | | | | The guard fails on `#` and passes with real links | Every project card links to its case study |
