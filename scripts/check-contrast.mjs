@@ -54,7 +54,7 @@ for (const [name, bg] of Object.entries(surfaces)) {
   add("Card headings, quotes, prices", "text.secondary", c.text.secondary, name, bg)
 }
 // Eyebrow, step numbers, links, nav, secondary buttons
-add("Eyebrow and step number", "brand.primary[700]", p[700], "background.default", c.background.default)
+add("Eyebrow", "brand.primary[700]", p[700], "background.default", c.background.default)
 add("Inline link, page", "brand.primary[700]", p[700], "background.default", c.background.default)
 add("Inline link hover, page", "brand.primary[900]", p[900], "background.default", c.background.default)
 add("Header nav link", "text.secondary", c.text.secondary, "background.default", c.background.default)
@@ -122,7 +122,8 @@ add("Radio card border against the form", "border.control", c.border.control, "b
 add("Radio card checked edge", "border.strong", c.border.strong, "brand.primary[100]", p[100], "ui")
 add("Radio card check icon", "brand.primary[700]", p[700], "brand.primary[100]", p[100], "ui")
 add("Radio card helper text", "text.muted", c.text.muted, "background.default", c.background.default)
-add("Step connector line (decorative)", "border.strong", c.border.strong, "background.default", c.background.default, "ui")
+add("Step number, tint section", "brand.primary[700]", p[700], "brand.primary[100]", p[100])
+add("Step line (decorative), tint", "border.strong", c.border.strong, "brand.primary[100]", p[100], "ui")
 for (const [name, bg] of Object.entries(surfaces)) add("Star and check icons", "brand.primary[700]", p[700], name, bg, "ui")
 add("FAQ chevron", "text.secondary", c.text.secondary, "background.default", c.background.default, "ui")
 

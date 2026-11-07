@@ -259,7 +259,7 @@ export function ProductTeams() {
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="section" aria-labelledby="steps-heading">
+    <section id="how-it-works" className="section section--tint" aria-labelledby="steps-heading">
       <div className="container">
         <SectionIntro id="steps-heading" heading={steps.heading}>
           <p className="lede">{steps.intro}</p>
@@ -395,7 +395,7 @@ export function Testimonials() {
 
 export function Questions() {
   return (
-    <section id="questions" className="section section--tint" aria-labelledby="questions-heading">
+    <section id="questions" className="section section--subtle" aria-labelledby="questions-heading">
       <div className="container">
         <SectionIntro id="questions-heading" heading={questions.heading} />
         <div className="faq">
