@@ -45,6 +45,18 @@ decision, not per file or token.
 
 ## 2026-11-07, second round
 
+### Screenshots stay out of git
+
+**Decision.** The `screenshots/` folder is ignored by git.
+
+**Why.** The before and after screenshots are for review on this machine.
+They change every round and would only add weight to the repository.
+
+**What changed.** `.gitignore` has a new line, `screenshots/`.
+
+**How it was checked.** `git status` no longer lists `screenshots/`, and the
+files are still in the folder.
+
 ### Checks for the second round
 
 **Decision.** The three changes above were checked together on the built
