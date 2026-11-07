@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check, ChevronDown, Star } from "lucide-react"
+import { ArrowRight, Check, ChevronDown, Star } from "lucide-react"
 import { Badge } from "../../design-system/Components/Atoms/Badge.tsx"
 import { Button } from "../../design-system/Components/Atoms/Button.tsx"
 import { Eyebrow } from "../../design-system/Components/Atoms/Eyebrow.tsx"
@@ -11,6 +11,7 @@ import { ImagePlaceholder } from "../ImagePlaceholder.tsx"
 import { DarkLink } from "../DarkLink.tsx"
 import {
   contact,
+  ctaLines,
   footer,
   header,
   hero,
@@ -22,6 +23,7 @@ import {
   services,
   site,
   steps,
+  stickyCta,
   testimonialsCopy,
 } from "../../data/content.ts"
 import { testimonials } from "../../data/testimonials.ts"
@@ -29,6 +31,9 @@ import { projects } from "../../data/projects.ts"
 
 // Page sections. Every one renders to static HTML at build time; none of
 // them ship JavaScript. Only the contact form is an island.
+
+// Every call to action goes straight to the form, not the section intro.
+const FORM_HREF = "#contact-form"
 
 export function SiteHeader() {
   return (
@@ -50,9 +55,11 @@ export function SiteHeader() {
               ))}
             </ul>
           </nav>
-          <Button href="#contact" fullWidth="never">
-            {header.cta}
-          </Button>
+          <span className="site-header__cta">
+            <Button href={FORM_HREF} fullWidth="never">
+              {header.cta}
+            </Button>
+          </span>
         </div>
       </header>
     </>
@@ -70,7 +77,7 @@ export function Hero() {
           </Text>
           <p className="lede">{hero.lede}</p>
           <div className="button-row">
-            <Button href="#contact">{hero.primaryCta}</Button>
+            <Button href={FORM_HREF}>{hero.primaryCta}</Button>
             <Button href="#plans" variant="secondary">
               {hero.secondaryCta}
             </Button>
@@ -86,6 +93,26 @@ export function Hero() {
         </div>
       </div>
     </section>
+  )
+}
+
+// Phones only (CSS). An inline script in index.astro hides it while the
+// contact form or the hero's button is on screen.
+export function StickyCta() {
+  return (
+    <div className="sticky-cta" data-sticky-cta="">
+      <Button href={FORM_HREF} fullWidth="always">
+        {stickyCta.label}
+      </Button>
+    </div>
+  )
+}
+
+function CtaLine(props: { lead: string; link: string }) {
+  return (
+    <p className="cta-line">
+      {props.lead} <Link href={FORM_HREF}>{props.link}</Link>
+    </p>
   )
 }
 
@@ -110,7 +137,7 @@ export function Services() {
             <li key={item.title}>
               <Surface tone={item.tone}>
                 <div className="card-stack">
-                  <ImagePlaceholder id={item.image} className="icon-slot" />
+                  <ImagePlaceholder id={item.image} className="icon-slot service__icon" />
                   <Text variant="h3" color="secondary">
                     {item.title}
                   </Text>
@@ -125,8 +152,8 @@ export function Services() {
   )
 }
 
-// Cards are plain content. Only a project with a url gets a link, and the
-// card itself never becomes clickable.
+// Each card is one link to the project, named by its title and the visible
+// "See the project" label. Nothing inside the card is interactive.
 export function RecentWork() {
   return (
     <section id="work" className="section" aria-labelledby="work-heading">
@@ -135,38 +162,43 @@ export function RecentWork() {
           <p className="lede">{recentWork.intro}</p>
         </SectionIntro>
         <ul className="grid-3">
-          {projects.map((project) => (
-            <li key={project.image}>
-              <Surface tone={project.tone} as="article">
-                <div className="project">
-                  <ImagePlaceholder id={project.image} />
-                  <Text variant="h3" color="secondary">
-                    {project.title}
-                  </Text>
-                  <div className="project__badges">
-                    <Badge>{project.service}</Badge>
-                  </div>
-                  <dl className="project__facts">
-                    <div>
-                      <dt>{recentWork.problemLabel}</dt>
-                      <dd>{project.problem}</dd>
-                    </div>
-                    <div>
-                      <dt>{recentWork.deliveredLabel}</dt>
-                      <dd>{project.delivered}</dd>
-                    </div>
-                  </dl>
-                  {project.url ? (
-                    <p className="project__link">
-                      <Link href={project.url} aria-label={`${recentWork.link}: ${project.title}`}>
+          {projects.map((project, index) => {
+            const titleId = `project-${index + 1}-title`
+            const linkId = `project-${index + 1}-link`
+            return (
+              <li key={project.image}>
+                <a className="project-card" href={project.url} aria-labelledby={`${titleId} ${linkId}`}>
+                  <Surface tone={project.tone}>
+                    <div className="project">
+                      <ImagePlaceholder id={project.image} />
+                      <Text variant="h3" color="secondary" id={titleId}>
+                        {project.title}
+                      </Text>
+                      <div className="project__badges">
+                        <Badge size="md">{project.service}</Badge>
+                      </div>
+                      <dl className="project__facts">
+                        <div>
+                          <dt>{recentWork.problemLabel}</dt>
+                          <dd>{project.problem}</dd>
+                        </div>
+                        <div>
+                          <dt>{recentWork.deliveredLabel}</dt>
+                          <dd>{project.delivered}</dd>
+                        </div>
+                      </dl>
+                      <span className="project__link" id={linkId}>
                         {recentWork.link}
-                      </Link>
-                    </p>
-                  ) : null}
-                </div>
-              </Surface>
-            </li>
-          ))}
+                        <SystemIcon size="sm">
+                          <ArrowRight />
+                        </SystemIcon>
+                      </span>
+                    </div>
+                  </Surface>
+                </a>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>
@@ -185,10 +217,10 @@ export function ProductTeams() {
           <p className="visually-hidden" id="product-skills">
             {productTeams.skillsLabel}
           </p>
-          <ul className="badge-list" aria-labelledby="product-skills">
+          <ul className="tag-list" aria-labelledby="product-skills">
             {productTeams.skills.map((skill) => (
-              <li key={skill}>
-                <Badge size="md">{skill}</Badge>
+              <li key={skill} className="tag">
+                {skill}
               </li>
             ))}
           </ul>
@@ -228,6 +260,9 @@ export function HowItWorks() {
   )
 }
 
+if (plans.mostChosen !== null && !plans.items.some((plan) => plan.name === plans.mostChosen))
+  throw new Error(`plans.mostChosen is "${plans.mostChosen}", which is not a plan name.`)
+
 export function Plans() {
   return (
     <section id="plans" className="section section--subtle" aria-labelledby="plans-heading">
@@ -236,13 +271,15 @@ export function Plans() {
           <p className="lede">{plans.sub}</p>
         </SectionIntro>
         <ul className="grid-3">
-          {plans.items.map((plan) => (
-            <li key={plan.name} className={plan.recommended ? "plan-card plan-card--recommended" : "plan-card"}>
+          {plans.items.map((plan) => {
+            const mostChosen = plan.name === plans.mostChosen
+            return (
+            <li key={plan.name} className={mostChosen ? "plan-card plan-card--recommended" : "plan-card"}>
               <Surface tone={plan.tone} as="article">
                 <div className="plan">
                   <div className="plan__badges">
-                    <Badge>{plans.placeholderBadge}</Badge>
-                    {plan.recommended ? <Badge>{plans.recommendedBadge}</Badge> : null}
+                    <Badge size="md">{plans.placeholderBadge}</Badge>
+                    {mostChosen ? <Badge size="md">{plans.mostChosenBadge}</Badge> : null}
                   </div>
                   <Text variant="h3" color="secondary">
                     {plan.name}
@@ -261,8 +298,7 @@ export function Plans() {
                   </ul>
                   <p className="plan__turnaround">{plan.turnaround}</p>
                   <Button
-                    href="#contact"
-                    variant="secondary"
+                    href={FORM_HREF}
                     fullWidth="always"
                     data-plan={plan.need}
                     aria-label={`${plans.cta}: ${plan.name}`}
@@ -272,9 +308,12 @@ export function Plans() {
                 </div>
               </Surface>
             </li>
-          ))}
+            )
+          })}
         </ul>
-        <p className="plans__note">{plans.note}</p>
+        <div className="plans__note">
+          <CtaLine lead={plans.note.lead} link={plans.note.link} />
+        </div>
       </div>
     </section>
   )
@@ -286,49 +325,41 @@ const QUOTE_TONES = ["cream", "sage"] as const
 // keep their order in testimonials.ts.
 const orderedTestimonials = [...testimonials.filter((t) => t.featured), ...testimonials.filter((t) => !t.featured)]
 
-export function Testimonials(props: { profileUrl?: string }) {
+export function Testimonials() {
   return (
     <section id="testimonials" className="section" aria-labelledby="testimonials-heading">
       <div className="container">
-        <SectionIntro id="testimonials-heading" heading={testimonialsCopy.heading}>
-          <p className="lede">{testimonialsCopy.sub}</p>
-        </SectionIntro>
+        <SectionIntro id="testimonials-heading" heading={testimonialsCopy.heading} />
         <ul className="testimonial-grid">
           {orderedTestimonials.map((t, index) => (
             <li key={t.name} className={t.featured ? "testimonial testimonial--featured" : "testimonial"}>
               <Surface tone={t.featured ? "sage" : QUOTE_TONES[(index + 1) % QUOTE_TONES.length]}>
                 <figure className="quote">
-                  <span className="stars" role="img" aria-label={testimonialsCopy.starsLabel}>
-                    {[0, 1, 2, 3, 4].map((n) => (
-                      <SystemIcon size="sm" key={n}>
-                        <Star fill="currentColor" />
-                      </SystemIcon>
-                    ))}
+                  <span className="stars">
+                    <span className="stars__icons" aria-hidden="true">
+                      {[0, 1, 2, 3, 4].map((n) => (
+                        <SystemIcon size="sm" key={n}>
+                          <Star fill="currentColor" />
+                        </SystemIcon>
+                      ))}
+                    </span>
+                    <span className="visually-hidden">{testimonialsCopy.starsLabel}</span>
                   </span>
                   <blockquote>
                     <p>{t.quote}</p>
                   </blockquote>
                   <figcaption>
                     <span className="quote__name">{t.name}</span>
-                    <span className="small">{t.projectType}</span>
-                    <ul className="badge-list" aria-label={`Services for ${t.name}`}>
-                      {t.skills.map((skill) => (
-                        <li key={skill}>
-                          <Badge>{skill}</Badge>
-                        </li>
-                      ))}
-                    </ul>
+                    <span className="quote__project">{t.projectType}</span>
                   </figcaption>
                 </figure>
               </Surface>
             </li>
           ))}
         </ul>
-        {props.profileUrl ? (
-          <p className="testimonials__more">
-            <Link href={props.profileUrl}>{testimonialsCopy.profileLink}</Link>
-          </p>
-        ) : null}
+        <div className="section__cta">
+          <CtaLine {...ctaLines.afterTestimonials} />
+        </div>
       </div>
     </section>
   )
@@ -353,6 +384,9 @@ export function Questions() {
               </div>
             </details>
           ))}
+        </div>
+        <div className="section__cta">
+          <CtaLine {...ctaLines.afterQuestions} />
         </div>
       </div>
     </section>

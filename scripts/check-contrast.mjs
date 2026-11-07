@@ -1,8 +1,20 @@
-// Contrast of every text and background pair the page ships, measured with
-// calculateContrastRatio from the copied Tokens.tsx. Text needs 4.5:1 (3:1
-// for large text: 24px and up); non text UI (borders, focus rings, icons
-// that carry meaning) needs 3:1 (WCAG 2.2, 1.4.3 and 1.4.11).
+// Contrast, measured with calculateContrastRatio from the copied Tokens.tsx.
+// Text needs 4.5:1 (3:1 for large text: 24px and up); non text UI (borders,
+// focus rings, icons that carry meaning) needs 3:1 (WCAG 2.2, 1.4.3 and
+// 1.4.11).
+//
+// Two parts:
+//   1. The token matrix: every text token on every background token of the
+//      same family (light text on light backgrounds and surfaces, light text
+//      on dark fills), and the borders used on inputs and ghost buttons on
+//      every light background. Each pair shows the value before and after
+//      src/data/tokenOverrides.ts.
+//   2. Every pair the page actually ships, where it is used.
+//
 // Run: npm run check:contrast. Exits 1 if any pair is below its minimum.
+// node ... check-contrast.mjs --markdown prints the before and after table of
+// the pairs the overrides changed, for the changelog.
+import { tokenOverrides } from "../src/data/tokenOverrides.ts"
 import { theme, calculateContrastRatio, getSemanticTokens } from "../src/design-system/DesignSystem/Tokens.tsx"
 import { heroGradientStops } from "../src/styles/heroGradient.ts"
 
@@ -92,15 +104,80 @@ add("Focus ring on dark", "text.onDark", c.text.onDark, "background.inverseBrand
 for (const [name, bg] of Object.entries({ "background.default": c.background.default, "background.subtle": c.background.subtle, "brand.primary[100]": p[100], ...surfaces })) {
   add("Secondary button border", "border.strong", c.border.strong, name, bg, "ui")
 }
-for (const [name, bg] of Object.entries(surfaces)) add("Project card link (when url is set)", "brand.primary[700]", p[700], name, bg)
-for (const [name, bg] of Object.entries(surfaces)) add("Recommended plan border", "border.strong", c.border.strong, name, bg, "ui")
+for (const [name, bg] of Object.entries(surfaces)) add("Work card \"See the project\" label", "brand.primary[700]", p[700], name, bg)
+for (const [name, bg] of Object.entries(surfaces)) add("Work card label, hover", "brand.primary[900]", p[900], name, bg)
+add("Work card focus ring", "tone.focus (primary[700])", focusSage, "background.default", c.background.default, "ui")
+for (const [name, bg] of Object.entries(surfaces)) add("Most chosen plan border (flag on)", "border.strong", c.border.strong, name, bg, "ui")
+for (const [name, bg] of Object.entries({ "background.default": c.background.default, "background.subtle": c.background.subtle, "brand.primary[100]": p[100] }))
+  add("Call to action line link", "brand.primary[700]", p[700], name, bg)
+add("Sticky bar button edge", "action.primary", action.primary, "background.default", c.background.default, "ui")
+add("Product skill tags", "text.secondary", c.text.secondary, "brand.primary[100]", p[100])
+add("Radio card label", "text.secondary", c.text.secondary, "background.subtle", c.background.subtle)
+add("Radio card label, checked", "text.secondary", c.text.secondary, "brand.primary[100]", p[100])
+add("Radio card border", "border.control", c.border.control, "background.subtle", c.background.subtle, "ui")
+add("Radio card border against the form", "border.control", c.border.control, "background.default", c.background.default, "ui")
+add("Radio card checked edge", "border.strong", c.border.strong, "brand.primary[100]", p[100], "ui")
+add("Radio card check icon", "brand.primary[700]", p[700], "brand.primary[100]", p[100], "ui")
+add("Radio card helper text", "text.muted", c.text.muted, "background.default", c.background.default)
 add("Step connector line (decorative)", "border.strong", c.border.strong, "background.default", c.background.default, "ui")
 for (const [name, bg] of Object.entries(surfaces)) add("Star and check icons", "brand.primary[700]", p[700], name, bg, "ui")
-add("Select chevron", "text.secondary", c.text.secondary, "background.subtle", c.background.subtle, "ui")
 add("FAQ chevron", "text.secondary", c.text.secondary, "background.default", c.background.default, "ui")
 
 const min = { text: 4.5, large: 3, ui: 3 }
-let failed = 0
+
+// ---- 1. Token matrix ------------------------------------------------------
+const before = Object.fromEntries(tokenOverrides.map((o) => [o.path, o.from]))
+const tokenEntry = (path, value) => ({ path, value, was: before[path] ?? value })
+const lightBgs = [
+  ...["default", "subtle"].map((k) => tokenEntry(`background.${k}`, c.background[k])),
+  ...Object.keys(s).map((k) => tokenEntry(`surfaces.light.${k}`, s[k])),
+  tokenEntry("brand.primary[100]", p[100]),
+  tokenEntry("brand.primary[200]", p[200]),
+  ...Object.keys(c.semantic).map((k) => tokenEntry(`semantic.${k}.soft`, c.semantic[k].soft)),
+]
+const darkBgs = [
+  tokenEntry("background.inverse", c.background.inverse),
+  tokenEntry("background.inverseBrand", c.background.inverseBrand),
+  tokenEntry("action.primary", action.primary),
+  tokenEntry("action.primaryHover", action.primaryHover),
+  tokenEntry("action.primaryPressed", action.primaryPressed),
+]
+const lightText = [
+  ...["primary", "secondary", "muted", "onTint"].map((k) => tokenEntry(`text.${k}`, c.text[k])),
+  tokenEntry("brand.primary[700]", p[700]),
+  ...Object.keys(c.semantic).map((k) => tokenEntry(`semantic.${k}.strong`, c.semantic[k].strong)),
+]
+const darkText = ["onDark", "onSemantic"].map((k) => tokenEntry(`text.${k}`, c.text[k]))
+const controlBorders = [tokenEntry("border.control", c.border.control), tokenEntry("border.strong", c.border.strong)]
+
+const matrix = []
+for (const fg of lightText) for (const bg of lightBgs) matrix.push({ fg, bg, kind: "text" })
+for (const fg of darkText) for (const bg of darkBgs) matrix.push({ fg, bg, kind: "text" })
+for (const fg of controlBorders) for (const bg of lightBgs) matrix.push({ fg, bg, kind: "ui" })
+const matrixRows = matrix.map((m) => {
+  const now = calculateContrastRatio(m.fg.value, m.bg.value)
+  const was = calculateContrastRatio(m.fg.was, m.bg.was)
+  return { ...m, now, was, ok: now !== null && now >= min[m.kind], wasOk: was !== null && was >= min[m.kind] }
+})
+const matrixFailed = matrixRows.filter((r) => !r.ok)
+const changed = matrixRows.filter((r) => r.fg.was !== r.fg.value || r.bg.was !== r.bg.value)
+
+if (process.argv.includes("--markdown")) {
+  console.log("| Token | Before | After | On | Before | After | Minimum |")
+  console.log("|---|---|---|---|---|---|---|")
+  for (const r of changed)
+    console.log(`| \`${r.fg.path}\` | ${r.fg.was} | ${r.fg.value} | \`${r.bg.path}\` | ${r.was.toFixed(2)}:1${r.wasOk ? "" : " fail"} | ${r.now.toFixed(2)}:1${r.ok ? "" : " fail"} | ${min[r.kind]}:1 |`)
+  process.exit(0)
+}
+
+console.log(`Token matrix: ${matrixRows.length} pairs (${lightText.length} light text tokens on ${lightBgs.length} light backgrounds, ${darkText.length} on ${darkBgs.length} dark fills, ${controlBorders.length} control borders on ${lightBgs.length} light backgrounds).`)
+console.log(`  Before the overrides: ${matrixRows.filter((r) => !r.wasOk).length} below minimum. Now: ${matrixFailed.length}.`)
+for (const r of matrixRows.filter((r) => !r.wasOk || !r.ok))
+  console.log(`  ${r.fg.path} on ${r.bg.path}: ${r.was.toFixed(2)}:1 before, ${r.now.toFixed(2)}:1 now (${r.ok ? "pass" : "FAIL"})`)
+console.log("  Not measured: text.disabled (disabled controls are exempt), border.default (decorative card edges, not a control border).\n")
+
+// ---- 2. Pairs the page ships ---------------------------------------------
+let failed = matrixFailed.length
 const rows = pairs.map((pair) => {
   const ratio = calculateContrastRatio(pair.fg, pair.bg)
   const ok = ratio !== null && ratio >= min[pair.kind]

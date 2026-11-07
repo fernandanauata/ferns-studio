@@ -1,3 +1,6 @@
+// Must stay the first import: this island is bundled on its own for the
+// browser, so the token fixes have to apply here too, before Tokens.tsx.
+import "../data/tokenOverrides.ts"
 import * as React from "react"
 import { FormField } from "../design-system/Components/Molecules/FormField.tsx"
 import { Button } from "../design-system/Components/Atoms/Button.tsx"
@@ -5,7 +8,7 @@ import { Link } from "../design-system/Components/Atoms/Link.tsx"
 import { Surface } from "../design-system/Components/Atoms/Surface.tsx"
 import { Text } from "../design-system/Components/Atoms/Text.tsx"
 import { theme } from "../design-system/DesignSystem/Tokens.tsx"
-import { SelectField } from "./Select.tsx"
+import { RadioCards } from "./RadioCards.tsx"
 import { TextareaField } from "./Textarea.tsx"
 import { contact, form, needOptions, site, type NeedOption } from "../data/content.ts"
 
@@ -34,12 +37,13 @@ type FieldKey = "name" | "email"
 type Errors = Partial<Record<FieldKey, string>>
 type Status = "idle" | "sending" | "sent" | "failed" | "ready"
 
-const FIELD_IDS: Record<keyof Values, string> = {
+const FIELD_IDS: Record<keyof Values | "failed", string> = {
   name: "contact-name",
   business: "contact-business",
   email: "contact-email",
   need: "contact-need",
   message: "contact-message",
+  failed: "contact-failed",
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -109,12 +113,16 @@ export default function ContactForm(props: ContactFormProps) {
   }, [])
 
   React.useEffect(() => {
-    if (status === "sent" || status === "ready" || status === "failed") resultHeadingRef.current?.focus()
+    if (status === "sent" || status === "ready") resultHeadingRef.current?.focus()
   }, [status])
 
-  const update = (key: keyof Values) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const next = { ...values, [key]: event.target.value } as Values
+  const update = (key: keyof Values) => (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    set(key, event.target.value)
+
+  const set = (key: keyof Values, value: string) => {
+    const next = { ...values, [key]: value } as Values
     setValues(next)
+    if (status === "failed") setStatus("idle")
     // After the first submit, errors clear as soon as the value is fixed.
     if (submitted) setErrors(validate(next))
   }
@@ -182,7 +190,7 @@ export default function ContactForm(props: ContactFormProps) {
   if (status === "sent") {
     return (
       <Surface>
-        <div style={panelStyle(theme.colors.semantic.success.soft, theme.colors.text.secondary)}>
+        <div className="form-result" style={panelStyle(theme.colors.semantic.success.soft, theme.colors.text.secondary)}>
           <h3 ref={resultHeadingRef} tabIndex={-1} style={{ margin: 0, outline: "none" }}>
             <Text variant="h3" as="span">
               {form.sentHeading}
@@ -200,7 +208,7 @@ export default function ContactForm(props: ContactFormProps) {
     const mailto = `mailto:${site.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(text)}`
     return (
       <Surface>
-        <div style={{ display: "grid", gap: theme.spacing[4] }}>
+        <div className="form-result" style={{ display: "grid", gap: theme.spacing[4] }}>
           <h3 ref={resultHeadingRef} tabIndex={-1} style={{ margin: 0, outline: "none", color: theme.colors.text.secondary }}>
             <Text variant="h3" as="span">
               {form.readyHeading}
@@ -246,11 +254,6 @@ export default function ContactForm(props: ContactFormProps) {
         <Text variant="h3" color="secondary" id="contact-form-heading">
           {contact.formHeading}
         </Text>
-        {status === "failed" ? (
-          <div role="alert" style={panelStyle(theme.colors.semantic.error.soft, theme.colors.semantic.error.strong)}>
-            <p>{form.failedBody}</p>
-          </div>
-        ) : null}
         <FormField
           id={FIELD_IDS.name}
           name="name"
@@ -287,21 +290,15 @@ export default function ContactForm(props: ContactFormProps) {
           error={errors.email}
           announceError={submitted && Boolean(errors.email) && !errors.name}
         />
-        <SelectField
-          id={FIELD_IDS.need}
+        <RadioCards
           name="need"
-          label={form.need.label}
+          idPrefix={FIELD_IDS.need}
+          legend={form.need.label}
           helper={form.need.helper}
+          options={needOptions}
           value={values.need}
-          onChange={update("need")}
-        >
-          <option value="">{form.need.emptyOption}</option>
-          {needOptions.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </SelectField>
+          onChange={(value) => set("need", value)}
+        />
         <TextareaField
           id={FIELD_IDS.message}
           name="message"
@@ -315,10 +312,27 @@ export default function ContactForm(props: ContactFormProps) {
           <label htmlFor="contact-website">{form.honeypot}</label>
           <input ref={honeypotRef} id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
         </div>
-        <div className="button-row">
-          <Button type="submit" loading={status === "sending"}>
+        {/* The send failure sits right next to the button that failed and is
+            tied to it, so focus on the button reads it again. */}
+        <div className="form-submit">
+          <Button
+            type="submit"
+            fullWidth="always"
+            loading={status === "sending"}
+            aria-describedby={status === "failed" ? FIELD_IDS.failed : undefined}
+          >
             {form.submit}
           </Button>
+          {status === "failed" ? (
+            <div
+              id={FIELD_IDS.failed}
+              role="alert"
+              className="form-result"
+              style={panelStyle(theme.colors.semantic.error.soft, theme.colors.semantic.error.strong)}
+            >
+              <p>{form.failedBody}</p>
+            </div>
+          ) : null}
         </div>
         {live}
       </form>

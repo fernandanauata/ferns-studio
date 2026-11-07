@@ -2,7 +2,6 @@
 
 interface ImportMetaEnv {
   readonly PUBLIC_FORM_ENDPOINT?: string
-  readonly FREELANCER_PROFILE_URL?: string
   readonly SITE_URL?: string
 }
 

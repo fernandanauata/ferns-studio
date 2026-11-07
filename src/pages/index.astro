@@ -1,4 +1,6 @@
 ---
+// Must stay the first import: token fixes apply before Tokens.tsx loads.
+import "../data/tokenOverrides.ts"
 import { existsSync } from "node:fs"
 import { join } from "node:path"
 import "@fontsource/inter/latin-300.css"
@@ -17,6 +19,7 @@ import { site, services } from "../data/content.ts"
 import { images } from "../data/images.ts"
 import {
   SiteHeader,
+  StickyCta,
   Hero,
   Services,
   RecentWork,
@@ -52,7 +55,6 @@ const favicon = images["favicon"]
 // once public/favicon-32.png exists, so the page never asks for a missing
 // file. Checked at build time; the build runs from the project root.
 const favicon32 = existsSync(join(process.cwd(), "public/favicon-32.png")) ? "/favicon-32.png" : undefined
-const freelancerUrl = import.meta.env.FREELANCER_PROFILE_URL?.trim() || undefined
 const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT?.trim() || undefined
 
 const jsonLd = {
@@ -111,9 +113,17 @@ const jsonLd = {
     <link rel="preload" href={inter400} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={displayFaces + rootCSS + siteCSS}></style>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
+    <script is:inline>
+      // Scroll reveals (steps, service icons) only when motion is welcome
+      // and the browser can tell when they come on screen. Set before the
+      // first paint; without it every block is simply shown.
+      if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window)
+        document.documentElement.setAttribute("data-reveal", "")
+    </script>
   </head>
   <body>
     <SiteHeader />
+    <StickyCta />
     <main id="main" tabindex="-1">
       <Hero />
       <Services />
@@ -121,7 +131,7 @@ const jsonLd = {
       <ProductTeams />
       <HowItWorks />
       <Plans />
-      <Testimonials profileUrl={freelancerUrl} />
+      <Testimonials />
       <Questions />
       <section id="contact" class="section section--dark" aria-labelledby="contact-heading">
         <div class="container contact">
@@ -154,6 +164,47 @@ const jsonLd = {
         window.__selectedPlan = plan
         window.dispatchEvent(new CustomEvent("plan-selected", { detail: plan }))
       })
+      if ("IntersectionObserver" in window) {
+        // Phones: hide the sticky "Tell me about your business" bar while the
+        // form is on screen, and while the hero's own button is on screen (so
+        // the first screen shows the proof line instead of a second copy of
+        // the button). While the form is on screen it is also inert: out of
+        // the tab order and away from screen readers. Hidden only because of
+        // the hero button, it stays in the tab order (right after the skip
+        // link) and slides in when it gets focus (CSS :focus-within).
+        var bar = document.querySelector("[data-sticky-cta]")
+        var formBox = document.getElementById("contact-form")
+        var heroCta = document.querySelector(".hero .ds-button")
+        if (bar && formBox && heroCta) {
+          var onScreen = new Map()
+          var watch = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              onScreen.set(entry.target, entry.isIntersecting)
+            })
+            var atForm = Boolean(onScreen.get(formBox))
+            bar.toggleAttribute("data-hidden", atForm || Boolean(onScreen.get(heroCta)))
+            bar.toggleAttribute("inert", atForm)
+          })
+          watch.observe(formBox)
+          watch.observe(heroCta)
+        }
+        // Scroll reveals: shown once, the first time each block comes on screen.
+        if (document.documentElement.hasAttribute("data-reveal")) {
+          var reveal = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return
+                entry.target.setAttribute("data-shown", "")
+                reveal.unobserve(entry.target)
+              })
+            },
+            { rootMargin: "0px 0px -10% 0px" },
+          )
+          document.querySelectorAll(".steps, #services .grid-2 > li").forEach(function (el) {
+            reveal.observe(el)
+          })
+        }
+      }
     </script>
   </body>
 </html>

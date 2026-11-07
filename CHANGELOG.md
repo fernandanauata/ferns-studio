@@ -1,0 +1,453 @@
+# Changelog
+
+Design decisions on this page, newest first. Each entry says what was
+decided, why, what changed and where, and how it was checked. One entry per
+decision, not per file or token.
+
+## Open items for Fernanda
+
+- **Recent work links.** Each card links to `href="#"` for now. Set the real
+  address in `src/data/projects.ts`, field `url`:
+  - project 1 (image slot `project-1`): `url: "#"`
+  - project 2 (image slot `project-2`): `url: "#"`
+  - project 3 (image slot `project-3`): `url: "#"`
+
+  The build guard does not catch `#` links, so check these before launch.
+- **Token changes to copy into Portfolio-framer.** Six colour values are
+  fixed locally in `src/data/tokenOverrides.ts`, because `src/design-system/`
+  is a read only copy. Copy them into `tokens/primitives.tokens.json` in
+  Portfolio-framer and run its `tokens:build`. Then sync the copy here
+  (README, "Syncing with the design system") and delete
+  `src/data/tokenOverrides.ts` and its two imports (`src/pages/index.astro`,
+  `src/components/ContactForm.tsx`).
+
+  | Token | Now in Portfolio-framer | Change to |
+  |---|---|---|
+  | `color.text.muted` | #6E6E6E | #656565 |
+  | `color.text.onTint` | #57745B | #516C55 |
+  | `color.semantic.error.strong` | #A94F4F | #A14B4B |
+  | `color.semantic.info.strong` | #4C6F8F | #486987 |
+  | `color.semantic.success.strong` | #427859 | #3E7053 |
+  | `color.semantic.warning.strong` | #896829 | #7F6126 |
+
+  The Surface atom's comment "Don't put text.muted on sage, cream, blush, sky
+  or stone" can go once these land.
+- **Form service.** Not chosen yet. Until `PUBLIC_FORM_ENDPOINT` is set, the
+  form shows "Your message is ready" with a copy button and never says a
+  message was sent.
+- **"Most chosen" badge.** Off. To turn it on for one plan, set
+  `plans.mostChosen` in `src/data/content.ts` to that plan's name, such as
+  `mostChosen: "Website"`. The build stops if the name matches no plan.
+
+## 2026-11-07
+
+### Changelog rule in CLAUDE.md
+
+**Decision.** Every interaction that changes something in this project ends
+with a new dated entry in this file.
+
+**Why.** The reasoning behind each design change stays next to the code, so
+later changes can build on it instead of undoing it.
+
+**What changed.** New `CLAUDE.md` in the project root with that one rule.
+
+**How it was checked.** Read back after writing: one rule, no other content.
+
+### Mobile first layout
+
+**Decision.** A visitor who scans the poster sees the headline, the main
+button and a line of proof on the first screen, and every control is big
+enough to tap.
+
+**Why.** Most visitors arrive on a phone from the QR code. If the first
+screen does not say what this is and what to do next, they leave. Small
+targets cause mis taps, which feel like a broken page.
+
+**What changed.**
+- Header on phones (under 768px): the name only. The nav and the header
+  button start at 768px. From 768 to 1279px the nav sits on a second row,
+  because the name, six links and the longer button only fit on one row from
+  1280px (`layout.maxWidth.wide`). `src/styles/site.ts`.
+- Sticky bottom bar on phones with "Tell me about your business", linking to
+  the form. It hides while the form is on screen. It also hides while the
+  hero's own button is on screen, so the first screen shows the proof line
+  instead of a second copy of the button (this goes one step past the brief;
+  say if you want it shown from the start). A keyboard user can still reach
+  it right after the skip link: it slides in when it gets focus. While the
+  form is on screen it is also `inert`, so it is out of the tab order.
+  `StickyCta` in `src/components/sections/Sections.tsx`, the script in
+  `src/pages/index.astro`, styles in `src/styles/site.ts`.
+- Tap targets: nav links, the email links, the footer links and the text
+  call to action links are at least 44 by 44px (`size.touchTarget`). Full
+  width buttons on phones may wrap to two lines instead of running off the
+  screen.
+- Phones keep space above the sticky bar (`scroll-padding-bottom`), so a
+  focused field is never scrolled in under it.
+
+**How it was checked.** Headless Chrome, layout measured with reduced
+motion:
+
+| Screen | Headline | Main button | Proof line | Hero picture |
+|---|---|---|---|---|
+| 375 × 667 | 116 to 332px | 456 to 507px | 598 to 637px, on screen | starts at 669px, just below |
+| 375 × 812 | same | same | on screen | 669 to 1030px, partly on screen |
+| 320 × 568 | 116 to 332px | 481 to 532px | 623px, below the first screen | below |
+
+At 320 × 568 the headline and button fit, but the proof line does not. No
+horizontal scroll at 320, 375, 768, 1024, 1280 or 1440px. No interactive
+element under 44 by 44px at any of those widths (radio inputs measured by
+their card).
+
+### Call to action wording and placement
+
+**Decision.** Every call to action says "Tell me about your business", the
+same words as the poster, and goes straight to the form.
+
+**Why.** The poster asks visitors to tell her about their business. Using
+the same words on the page confirms they are in the right place. "Get in
+touch" is vaguer. Linking to the form itself, not the section heading above
+it, saves a scroll on phones.
+
+**What changed.**
+- Header button and hero main button now say "Tell me about your business"
+  and link to `#contact-form`. "See plans" stays as the hero's second button.
+- "Not sure which one fits?" under the plans is followed by a real link,
+  "Tell me about your business and I'll suggest one."
+- New lines after the testimonials ("Ready to start? Tell me about your
+  business") and after the questions ("Still unsure? Tell me about your
+  business").
+- Recent work: each card is one link, with a visible "See the project"
+  label, an arrow and a focus ring. Its accessible name is the project title
+  plus "See the project".
+- Copy in `src/data/content.ts` (`header`, `hero`, `stickyCta`, `ctaLines`,
+  `plans.note`, `recentWork.link`). Markup in
+  `src/components/sections/Sections.tsx`. Project links in
+  `src/data/projects.ts`.
+
+**How it was checked.** Built page text: no "Get in touch" left. Keyboard
+pass (below). Accessibility tree: a work card reads as a link named
+"TODO(Fernanda): ... See the project" until the titles are written.
+
+### Plan buttons and form prefill
+
+**Decision.** "Request this plan" is a filled primary button. It takes the
+visitor to the form with the matching need already chosen.
+
+**Why.** Choosing a plan is a strong signal of intent. A filled button
+shows it is the main action on the card. Prefilling saves a step and
+confirms the choice.
+
+**What changed.**
+- The three plan buttons use the primary Button and link to `#contact-form`.
+  `src/components/sections/Sections.tsx`.
+- Plan to need: Logo and brand → "Logo", Website → "Website", Website and
+  brand → "Logo and website". `src/data/content.ts`.
+- New config `plans.mostChosen` (default `null`) with the badge label "Most
+  chosen" replaces the per plan `recommended` flags.
+
+**How it was checked.** At 375px, tapping "Request this plan" on Website
+scrolled to the form (form top at 92px, under the header) and the "Website"
+radio card was checked, before and after the form's JavaScript loaded.
+
+### Form and radio cards
+
+**Decision.** "What do you need" is a set of five radio cards, and every
+form state has its own plain message in the place it applies to.
+
+**Why.** A dropdown hides the choices behind a tap and is fiddly on phones.
+Five cards show every option at once and each one is a large target. Error
+and send messages next to the field or button they belong to are easier to
+connect than one message at the top.
+
+**What changed.**
+- New `src/components/RadioCards.tsx`. Native radios in a `fieldset` with a
+  `legend`, so the browser gives one tab stop and arrow key selection, and
+  screen readers name the group. Each input covers its card. Visible focus
+  ring (`outline.focusRing`). Checked: 2px `border.strong` edge, a
+  `brand.primary[100]` fill and a check. Options: Logo, Website, Logo and
+  website, Print, Not sure (`needOptions` in `src/data/content.ts`). The
+  helper line is tied to the group with `aria-describedby`.
+- `src/components/Select.tsx` is removed (nothing used it after this). README
+  table of local components updated.
+- "Send message": full width, at least 48px tall
+  (`size.touchTarget` plus `space-1`).
+- States in `src/components/ContactForm.tsx`:
+  - Focus: the design system's focus ring on every field and card.
+  - Field errors: under the field, tied with `aria-describedby`, field marked
+    `aria-invalid`, focus moves to the first wrong field (unchanged).
+  - Sending: spinner on the button, `aria-busy`, "Sending message"
+    announced.
+  - Success: "Message sent" panel, focus on its heading.
+  - Send failure: the message now sits right under the button, has
+    `role="alert"` and is tied to the button with `aria-describedby`. It
+    clears as soon as a field is edited.
+
+**How it was checked.** Headless Chrome at 375px:
+- Arrow Right from "Website" moved focus and selection to "Logo and
+  website"; Arrow Left twice moved them to "Logo".
+- Empty submit: focus on Name, `aria-invalid="true"`. Name is described by
+  its error. Email is described by its helper and its error.
+- Failure, with a build that posts to an address that does not exist: alert
+  under the button, button `aria-describedby="contact-failed"`, text in
+  `semantic.error.strong`.
+- Sending (fetch held for 1.5s): `aria-busy="true"`, "Sending message" in the
+  live region. Then success: focus on "Message sent", panel faded in.
+- Button measured 293px wide (the full form) and 51px tall.
+
+### Hierarchy and type sizes
+
+**Decision.** The hero headline is clearly the largest and heaviest text on
+the page. Reading text is 16px, and helper and footer text never go under
+14px.
+
+**Why.** A clear first heading tells a visitor where to start. Small text is
+hard to read on a phone held at arm's length.
+
+**What changed.**
+- Hero H1: `typography.h2` size times 1.5, weight `typography.emphasis`
+  (500) against the headings' 300. It measures 36px on phones (section
+  headings 24px) and 48px from 1024px (section headings 32px). The hero
+  column is no longer a size container, so the H1 and the section headings
+  scale against the same width. `src/styles/site.ts`.
+- Badges on plans and project cards: `md` (14px) instead of `sm` (12px).
+- Testimonial project type line: 14px (`typography.bodyS`).
+- Services: "UX and UI design" is now "App and software design". The JSON-LD
+  service list picks it up.
+- "Building a product or an app?": the skill chips are flat text tags (no
+  fill, no pill, a small dot before each). The button says "See product
+  work".
+
+**How it was checked.** Computed styles: H1 36px/500 at 320 and 375px,
+46px at 768px, 48px at 1024 and up. Body 16px, helper and footer text 14px.
+Two smaller roles stay as the design system sets them: the eyebrow and
+"Step 1" labels (13px, `typography.eyebrow`) and the labels inside empty
+image slots (12px, only until the art arrives).
+
+### Contrast token fixes
+
+**Decision.** Every text token reaches 4.5:1 on every light background and
+surface token, and fixes are made to the token value, not per element.
+
+**Why.** Text that is hard to read loses visitors and fails WCAG 1.4.3. The
+page did not use any failing pair, but a fix at token level keeps the next
+section from using one by accident.
+
+**What changed.**
+- `src/data/tokenOverrides.ts`: six colour values, applied to the
+  primitives before `Tokens.tsx` loads, so `theme`, the `:root` variables
+  and every atom's CSS get the new value. Imported first by
+  `src/pages/index.astro` and by `src/components/ContactForm.tsx` (the island
+  is bundled on its own). `src/styles/tokenVars.ts` fails the build if the
+  import order is ever wrong. The values must also go into Portfolio-framer
+  (open items).
+- `scripts/check-contrast.mjs` now also measures the full token matrix:
+  - 9 light text tokens on 13 light backgrounds (`background.default`,
+    `background.subtle`, the five `surfaces.light` tones, `brand.primary[100]`
+    and `[200]`, the four `semantic.*.soft`).
+  - `text.onDark` and `text.onSemantic` on `background.inverse`,
+    `background.inverseBrand` and the three `action.primary` fills.
+  - The input border (`border.control`) and the ghost button border
+    (`border.strong`) on all 13 light backgrounds, at 3:1.
+
+  The page pairs it measured before are still there, plus new ones for the
+  radio cards, work cards, tags and links.
+- Not measured: `text.disabled` (disabled controls are exempt) and
+  `border.default` (decorative card edges, not a control border).
+
+**Before and after.** 153 token pairs: 39 below the minimum before, 0 after.
+The 39 that failed (all text, minimum 4.5:1):
+
+| Token | Before | After |
+|---|---|---|
+| `text.muted` | #6E6E6E | #656565 |
+| `text.onTint` | #57745B | #516C55 |
+| `semantic.error.strong` | #A94F4F | #A14B4B |
+| `semantic.info.strong` | #4C6F8F | #486987 |
+| `semantic.success.strong` | #427859 | #3E7053 |
+| `semantic.warning.strong` | #896829 | #7F6126 |
+
+| Text token | On | Before | After |
+|---|---|---|---|
+| `text.muted` | `surfaces.light.sage` | 4.11:1 | 4.70:1 |
+| `text.muted` | `surfaces.light.cream` | 4.38:1 | 5.01:1 |
+| `text.muted` | `surfaces.light.blush` | 4.04:1 | 4.62:1 |
+| `text.muted` | `surfaces.light.sky` | 4.08:1 | 4.67:1 |
+| `text.muted` | `surfaces.light.stone` | 3.99:1 | 4.56:1 |
+| `text.muted` | `brand.primary[200]` | 4.01:1 | 4.59:1 |
+| `text.muted` | `semantic.error.soft` | 4.37:1 | 4.99:1 |
+| `text.muted` | `semantic.info.soft` | 4.47:1 | 5.11:1 |
+| `text.onTint` | `surfaces.light.sage` | 4.17:1 | 4.67:1 |
+| `text.onTint` | `surfaces.light.cream` | 4.45:1 | 4.98:1 |
+| `text.onTint` | `surfaces.light.blush` | 4.10:1 | 4.59:1 |
+| `text.onTint` | `surfaces.light.sky` | 4.15:1 | 4.64:1 |
+| `text.onTint` | `surfaces.light.stone` | 4.05:1 | 4.53:1 |
+| `text.onTint` | `brand.primary[200]` | 4.08:1 | 4.56:1 |
+| `text.onTint` | `semantic.error.soft` | 4.44:1 | 4.96:1 |
+| `semantic.error.strong` | `surfaces.light.sage` | 4.32:1 | 4.67:1 |
+| `semantic.error.strong` | `surfaces.light.blush` | 4.25:1 | 4.59:1 |
+| `semantic.error.strong` | `surfaces.light.sky` | 4.29:1 | 4.64:1 |
+| `semantic.error.strong` | `surfaces.light.stone` | 4.19:1 | 4.53:1 |
+| `semantic.error.strong` | `brand.primary[200]` | 4.22:1 | 4.56:1 |
+| `semantic.info.strong` | `surfaces.light.sage` | 4.25:1 | 4.64:1 |
+| `semantic.info.strong` | `surfaces.light.blush` | 4.18:1 | 4.56:1 |
+| `semantic.info.strong` | `surfaces.light.sky` | 4.23:1 | 4.61:1 |
+| `semantic.info.strong` | `surfaces.light.stone` | 4.13:1 | 4.50:1 |
+| `semantic.info.strong` | `brand.primary[200]` | 4.16:1 | 4.53:1 |
+| `semantic.success.strong` | `surfaces.light.sage` | 4.16:1 | 4.64:1 |
+| `semantic.success.strong` | `surfaces.light.cream` | 4.44:1 | 4.95:1 |
+| `semantic.success.strong` | `surfaces.light.blush` | 4.09:1 | 4.56:1 |
+| `semantic.success.strong` | `surfaces.light.sky` | 4.14:1 | 4.61:1 |
+| `semantic.success.strong` | `surfaces.light.stone` | 4.04:1 | 4.50:1 |
+| `semantic.success.strong` | `brand.primary[200]` | 4.07:1 | 4.53:1 |
+| `semantic.success.strong` | `semantic.error.soft` | 4.43:1 | 4.93:1 |
+| `semantic.warning.strong` | `surfaces.light.sage` | 4.15:1 | 4.65:1 |
+| `semantic.warning.strong` | `surfaces.light.cream` | 4.43:1 | 4.96:1 |
+| `semantic.warning.strong` | `surfaces.light.blush` | 4.08:1 | 4.57:1 |
+| `semantic.warning.strong` | `surfaces.light.sky` | 4.12:1 | 4.62:1 |
+| `semantic.warning.strong` | `surfaces.light.stone` | 4.03:1 | 4.51:1 |
+| `semantic.warning.strong` | `brand.primary[200]` | 4.06:1 | 4.54:1 |
+| `semantic.warning.strong` | `semantic.error.soft` | 4.41:1 | 4.94:1 |
+
+Borders on inputs and ghost buttons already passed and are unchanged:
+`border.control` 3.77:1 at its lowest (on `surfaces.light.stone`), 4.39:1
+on the input fill; `border.strong` 4.62:1 at its lowest. The full table of
+all 153 pairs prints with
+`node --import ./scripts/ts-loader-register.mjs scripts/check-contrast.mjs --markdown`.
+
+**How it was checked.** `npm run check:contrast`: token matrix 0 below
+minimum, 95 page pairs 0 below minimum. Built page: `--color-text-muted` is
+#656565 and no #6E6E6E is left in the HTML. After the form loads in the
+browser, its helper text renders `rgb(101, 101, 101)` (#656565) and its error
+text `rgb(161, 75, 75)` (#A14B4B). `npm run check:sync` still passes: the
+copied design system files are unchanged.
+
+### Testimonials
+
+**Decision.** The reviews closest to what a local business buys come first,
+each with one plain line saying what the project was.
+
+**Why.** A bakery owner looking for a logo or a website trusts reviews of
+logos and websites most. A row of skill tags per review was noise, and
+"Former client" with "Logo design" says enough.
+
+**What changed.**
+- Heading: "What past clients say." The sub line is removed (see the
+  Freelancer.com entry).
+- Order: Former client (logo, now the featured card), Jeffrey (logo and
+  flyer), Brennan (website mockup), Ola (website graphics), then David,
+  Tamilchelvan, Stephen, Marcus. `src/data/testimonials.ts`.
+- The `skills` tags are removed from the data and the cards. Each card shows
+  the name and one `projectType` line.
+- Stars: the five icons are `aria-hidden` and visually hidden text reads "5
+  out of 5 stars" (it was `role="img"` with an `aria-label`).
+- Quotes are unchanged, word for word.
+
+**How it was checked.** Screenshot at 1440px: featured logo review first,
+one line per card. Built HTML has "5 out of 5 stars" as text in each card.
+
+### Motion
+
+**Decision.** Motion answers what the visitor does first. A little
+decoration follows, and none of it ever gets in the way of reading or
+tapping.
+
+**Why.** Feedback on taps and opens makes the page feel responsive. Long
+or constant motion distracts, costs battery and can make some people feel
+unwell. A headline or button that fades in late reads as a slow page.
+
+**What changed** (`src/styles/site.ts`, `src/components/RadioCards.tsx`,
+the reveal script in `src/pages/index.astro`):
+- Removed: the 26s gradient drift, the endless float on the hero art, the
+  hero parallax, the scroll linked fade up on every section and the scroll
+  linked line fill. The gradient is now static.
+- Interactive states:
+  - Buttons lift slightly on hover and press in on tap (the design system's
+    own pressed scale).
+  - Work cards rise 4px on hover and press in on tap.
+  - FAQ: the chevron turns, and the answer fades in on open and fades out on
+    close (fade in only where `::details-content` is not supported).
+  - Radio cards: the check pops in and the card presses in.
+  - Form: the sent, ready and failed panels fade and rise in.
+  - Sticky bar: slides away and back.
+- Decoration:
+  - The hero picture fades and rises once on load. It starts at
+    `effects.opacity.subtle`, not 0, so it still counts for LCP.
+  - The four steps rise into place 100ms apart the first time they come on
+    screen, and the connector line draws across with them.
+  - Service icons rise once when their card comes on screen.
+- Every effect uses `transform` and `opacity` only, with
+  `motion.duration` tokens: 160, 200 or 350ms. Nothing loops, nothing
+  flashes, and nothing is tied to the scroll position. The headline and
+  buttons never animate.
+- Reduced motion: none of it runs and every state change is instant.
+
+**How it was checked.** Headless Chrome at 1440px, recording every animation
+and transition that started during load, a full scroll and an FAQ open and
+close:
+- No preference: only transform and opacity transitions on the steps, the
+  icon slots and the FAQ chevron, plus the one 350ms `rise-in` on the hero
+  art. 0 infinite animations. H1 and main button at opacity 1 with no
+  transform right after load.
+- Reduced motion: nothing started, no animation declared, no transition
+  declared on any element.
+
+Not changed: the design system's own Button, Link and field styles still
+fade colour, border and shadow over 160ms on hover and focus. Those rules
+are in the read only copy. They are short and only follow an action.
+
+### Freelancer.com references removed
+
+**Decision.** The page does not mention Freelancer.com and shows no rating
+or review count.
+
+**Why.** Your direction. The reviews speak for themselves, and a platform
+name sends visitors off the page.
+
+**What changed.**
+- Removed the testimonials sub line ("Reviews from my freelance work on
+  Freelancer.com. Rated 5.0 across 16 reviews.") and the profile link.
+- Removed the `FREELANCER_PROFILE_URL` variable from `src/pages/index.astro`,
+  `src/env.d.ts`, `.env.example` and the README.
+- The header comment in `src/data/testimonials.ts` no longer names the
+  platform.
+- One quote still contains the word: "WOW, The perfect Freelancer, fast,
+  ...". It is the client's own wording and quotes are never reworded, so it
+  stays. Tell me if you would rather feature a different review or drop that
+  one.
+
+**How it was checked.** Built HTML: no "Freelancer.com", "Rated" or "16
+reviews". `grep -ri freelancer` over `src/` finds only that quote and the
+word "freelancer" in David's quote.
+
+### Performance: Lighthouse and tap timing
+
+Throttled mobile Lighthouse 13.6.0 (simulated slow 4G and 4× CPU), three
+runs each, against `npm run build:preview` served by `astro preview`:
+
+| | Performance | LCP | TBT | CLS |
+|---|---|---|---|---|
+| Before (main at d2bee59) | 100, 100, 100 | 0.8s, 0.8s, 0.8s | 0, 0, 0 ms | 0, 0, 0 |
+| After | 100, 100, 100 | 0.8s, 0.8s, 0.8s | 0, 0, 30 ms | 0, 0, 0 |
+
+After: accessibility, best practices and SEO are 100 on every run too.
+
+Lighthouse cannot report INP on a page load, so taps were timed directly:
+headless Chrome at 375 × 812, 4× CPU slowdown, the longest Event Timing
+duration of each interaction, three runs. Under 200ms is good INP.
+
+| Tap | Before (ms) | After (ms) |
+|---|---|---|
+| Hero main button | 32 / 32 / 32 | 32 / 24 / 16 |
+| FAQ question (open) | 24 / 24 / 32 | under 16 / 24 / 16 |
+| Request this plan | 24 / 24 / 40 | 24 / 16 / 24 |
+| "What do you need" | not timed (native dropdown) | 24 / 16 / 24 (radio card) |
+| Send message, empty form | 48 / 40 / 48 | 48 / 64 / 40 |
+
+Keyboard pass, Tab from the top of the page through the footer:
+- 375px: 31 stops, the sticky bar second (after the skip link).
+- 1440px: 37 stops.
+- Every stop shows a 2px focus ring. With instant scrolling, none was
+  hidden under the header or the sticky bar.
+- The radio cards are one stop and arrow keys move within them.
+- Enter and Space open and close each FAQ item.
+- Enter on the sticky bar jumps to the form, and the next Tab is Name.

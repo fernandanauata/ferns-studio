@@ -23,8 +23,12 @@ export const nav = [
   { label: "Questions", href: "#questions" },
 ]
 
+// The one call to action. Header button (tablet and up), hero button and the
+// sticky bar on phones all say this and go to the contact form.
+const mainCta = "Tell me about your business"
+
 export const header = {
-  cta: "Get in touch",
+  cta: mainCta,
   skipLink: "Skip to main content",
 }
 
@@ -32,9 +36,19 @@ export const hero = {
   eyebrow: "Vancouver designer",
   heading: "Need a website or a logo? I'm a designer right in your neighbourhood.",
   lede: "Websites and logos for small businesses. Clear, easy to use, and made to help customers find you.",
-  primaryCta: "Get in touch",
+  primaryCta: mainCta,
   secondaryCta: "See plans",
   note: "16+ years of design experience. Based in Vancouver, BC.",
+}
+
+// Phones only: a bar fixed to the bottom of the screen, hidden while the
+// contact form is on screen.
+export const stickyCta = { label: mainCta }
+
+// Short lines with a link to the form, after the testimonials and the FAQ.
+export const ctaLines = {
+  afterTestimonials: { lead: "Ready to start?", link: mainCta },
+  afterQuestions: { lead: "Still unsure?", link: mainCta },
 }
 
 export const services: {
@@ -62,7 +76,7 @@ export const services: {
       tone: "cream",
     },
     {
-      title: "UX and UI design",
+      title: "App and software design",
       body: "I design how a site or app works and looks, so your customers can find what they need and finish what they came to do.",
       image: "icon-uxui",
       tone: "sage",
@@ -75,13 +89,14 @@ export const recentWork = {
   intro: "TODO(Fernanda): one line about these projects",
   problemLabel: "Problem",
   deliveredLabel: "What I delivered",
-  link: "View project",
+  // Every card is a link with this visible label.
+  link: "See the project",
 }
 
 export const productTeams = {
   heading: "Building a product or an app?",
   body: "I'm also a product designer with 8+ years in UX/UI across games and software, including work at EA and ProtoPie. If you need design for a product, my full portfolio shows how I work.",
-  cta: "View portfolio",
+  cta: "See product work",
   skillsLabel: "What I do for product teams",
   skills: [
     "UX and UI design",
@@ -124,16 +139,9 @@ export const steps: {
   ],
 }
 
-// Options for "What do you need" in the contact form. A plan's need must
+// Radio cards for "What do you need" in the contact form. A plan's need must
 // match one of these values exactly, so "Request this plan" can preselect it.
-export const needOptions = [
-  "A new website",
-  "A logo and brand look",
-  "Both a website and a brand",
-  "Print materials",
-  "App or product design",
-  "Not sure yet",
-] as const
+export const needOptions = ["Logo", "Website", "Logo and website", "Print", "Not sure"] as const
 
 export type NeedOption = (typeof needOptions)[number]
 
@@ -143,16 +151,17 @@ export const plans: {
   heading: string
   sub: string
   placeholderBadge: string
-  recommendedBadge: string
+  mostChosenBadge: string
+  /** Name of the one plan that shows the "Most chosen" badge, or null for none. Off by default. */
+  mostChosen: string | null
   cta: string
-  note: string
+  note: { lead: string; link: string }
   items: {
     name: string
     price: string
     bestFor: string
     included: string[]
     turnaround: string
-    recommended: boolean
     need: NeedOption
     tone: "sage" | "cream"
   }[]
@@ -160,9 +169,10 @@ export const plans: {
   heading: "Pick a starting point. We'll adjust it to fit your business.",
   sub: "Prices are starting prices. The final quote depends on what you need.",
   placeholderBadge: "Placeholder",
-  recommendedBadge: "Most common",
+  mostChosenBadge: "Most chosen",
+  mostChosen: null,
   cta: "Request this plan",
-  note: "Not sure which one fits? Tell me about your business and I'll suggest one.",
+  note: { lead: "Not sure which one fits?", link: "Tell me about your business and I'll suggest one." },
   items: [
     {
       name: "Logo and brand",
@@ -170,8 +180,7 @@ export const plans: {
       bestFor: "TODO(Fernanda): ...",
       included: ["A custom logo in a few versions", "Colours and fonts for your business", "Files ready for print and the web"],
       turnaround: "TODO(Fernanda): ...",
-      recommended: false,
-      need: "A logo and brand look",
+      need: "Logo",
       tone: "cream",
     },
     {
@@ -184,8 +193,7 @@ export const plans: {
         "A short walkthrough so you can update it",
       ],
       turnaround: "TODO(Fernanda): ...",
-      recommended: false,
-      need: "A new website",
+      need: "Website",
       tone: "sage",
     },
     {
@@ -194,18 +202,16 @@ export const plans: {
       bestFor: "TODO(Fernanda): ...",
       included: ["Everything in Logo and brand", "Everything in Website", "One consistent look online and in print"],
       turnaround: "TODO(Fernanda): ...",
-      recommended: false,
-      need: "Both a website and a brand",
+      need: "Logo and website",
       tone: "cream",
     },
   ],
 }
 
 export const testimonialsCopy = {
-  heading: "What clients say.",
-  sub: "Reviews from my freelance work on Freelancer.com. Rated 5.0 across 16 reviews.",
+  heading: "What past clients say.",
+  // Visually hidden text next to the five stars.
   starsLabel: "5 out of 5 stars",
-  profileLink: "See all my reviews on Freelancer.com",
 }
 
 export const questions = {
@@ -256,7 +262,6 @@ export const form = {
   need: {
     label: "What do you need",
     helper: "Pick the closest one. We can change it later.",
-    emptyOption: "Choose one",
   },
   message: {
     label: "Message",

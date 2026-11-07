@@ -1,7 +1,7 @@
 // Projects for the "Recent work" section. Every text field stays
 // "TODO(Fernanda): ..." until it is written; npm run build fails while any
-// TODO(Fernanda) remains. Set url to show a "View project" link; without a
-// url the card is not a link and has no hover effect.
+// TODO(Fernanda) remains. Every card is a link with a visible "See the
+// project" label. url is "#" until the real address is set.
 
 import type { ImageId } from "./images.ts"
 
@@ -13,8 +13,8 @@ export interface Project {
   delivered: string
   image: ImageId
   tone: "sage" | "cream"
-  /** Optional link to the live project or a case study. */
-  url?: string
+  /** Where the card links: the live project or a case study. "#" for now. */
+  url: string
 }
 
 export const projects: Project[] = [
@@ -25,6 +25,7 @@ export const projects: Project[] = [
     delivered: "TODO(Fernanda): ...",
     image: "project-1",
     tone: "cream",
+    url: "#",
   },
   {
     title: "TODO(Fernanda): ...",
@@ -33,6 +34,7 @@ export const projects: Project[] = [
     delivered: "TODO(Fernanda): ...",
     image: "project-2",
     tone: "sage",
+    url: "#",
   },
   {
     title: "TODO(Fernanda): ...",
@@ -41,5 +43,6 @@ export const projects: Project[] = [
     delivered: "TODO(Fernanda): ...",
     image: "project-3",
     tone: "cream",
+    url: "#",
   },
 ]

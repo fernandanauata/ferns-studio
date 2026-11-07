@@ -26,7 +26,8 @@ Environment variables (copy `.env.example` to `.env`):
 |---|---|
 | `SITE_URL` | Canonical address, such as `https://example.ca`. Turns on the canonical tag, absolute Open Graph URLs, the sitemap and the sitemap line in robots.txt. |
 | `PUBLIC_FORM_ENDPOINT` | Where the contact form posts JSON (`name`, `business`, `email`, `need`, `message`, `_subject`). Any service that accepts a JSON POST and answers 2xx on success works. Empty: the form shows "Your message is ready" with a copy button and never says it was sent. |
-| `FREELANCER_PROFILE_URL` | Adds a link to the Freelancer.com reviews under the testimonials. |
+
+Design decisions, open items and how each change was checked: [CHANGELOG.md](CHANGELOG.md).
 
 ## Checks
 
@@ -41,7 +42,7 @@ the check fails, it deletes `.dist-tmp/` and any older `dist/` and exits
 with an error, so a failed build never leaves a `dist/` that could be
 deployed. With `ALLOW_PLACEHOLDERS=1` the check only reports, so the build
 still moves to `dist/`.
-| `npm run check:contrast` | Every text and background pair the page ships, measured with `calculateContrastRatio` from `Tokens.tsx`. Text needs 4.5:1, non text UI 3:1. |
+| `npm run check:contrast` | The full token matrix (every text token on every background token of its family, and the input and ghost button borders on every light background), before and after `src/data/tokenOverrides.ts`, plus every pair the page ships. Measured with `calculateContrastRatio` from `Tokens.tsx`. Text needs 4.5:1, non text UI 3:1. |
 | `npm run check:sync` | The copied design system files still match `SYNC.md` and the source repo. |
 | `npm run typecheck` | `astro check` with Astro's strict TypeScript preset, over the pages, components, data and the copied design system. |
 | `npm run check` | All of the above except placeholders. |
@@ -121,8 +122,8 @@ other than `~/Developer/Portfolio-framer`.
 
 | Component | Why it is local | What it would need in the system |
 |---|---|---|
-| `src/components/Select.tsx` (`Select`, `SelectField`) | FormField handles one line of text only. | Matches TextInput's border, radius, padding, fill, focus and invalid edge; chevron from lucide-react through SystemIcon. Would become a Select atom plus a FormField variant. |
-| `src/components/Textarea.tsx` (`Textarea`, `TextareaField`) | Same. Textarea is in `docs/deferred-atoms.json`; this page is the consumer its trigger asks for. | Same styling as TextInput, `resize: vertical`, `colorScheme: light`. |
+| `src/components/RadioCards.tsx` (`RadioCards`) | The design system has no radio or choice control. | Native radios in a fieldset with a legend (arrow keys, one tab stop), each input covering its card. TextInput's border, radius and fill; checked edge border.strong; focus ring outline.focusRing. Would become a RadioGroup molecule. |
+| `src/components/Textarea.tsx` (`Textarea`, `TextareaField`) | FormField handles one line of text only. Textarea is in `docs/deferred-atoms.json`; this page is the consumer its trigger asks for. | Same styling as TextInput, `resize: vertical`, `colorScheme: light`. |
 | `src/components/DarkLink.tsx` | Link has no on dark style; its primary[700] text and sage focus ring fail on inverseBrand. | An `isOnDark` prop on Link: text.onDark and outline.focusRingOnDark, like Button. |
 | `src/components/ImagePlaceholder.tsx` | Page specific. | Stays local. |
 

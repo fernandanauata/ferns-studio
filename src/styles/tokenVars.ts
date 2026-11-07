@@ -7,6 +7,11 @@
 // fallback built into tone.* on every page.
 
 import { allCSSVars, theme, semanticSpacing } from "../design-system/DesignSystem/Tokens.tsx"
+import { assertTokenOverrides } from "../data/tokenOverrides.ts"
+
+// The :root variables are computed when Tokens.tsx loads. If that happened
+// before src/data/tokenOverrides.ts ran, they hold the old values: fail.
+assertTokenOverrides((path) => allCSSVars[`--color-${path.replaceAll(".", "-")}`])
 
 function kebab(key: string): string {
   return key.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()

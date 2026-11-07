@@ -3,7 +3,7 @@
 // variables inside a media query, so they come from Tokens.tsx here.
 // Mobile first: base rules are for phones, min-width queries add columns.
 
-import { breakpoints, below, px, transitionOf } from "../design-system/DesignSystem/Tokens.tsx"
+import { breakpoints, below, px, theme, transitionOf } from "../design-system/DesignSystem/Tokens.tsx"
 import { systemIconCSS } from "../design-system/Components/Atoms/SystemIcon.tsx"
 import { heroGradient } from "./heroGradient.ts"
 
@@ -11,6 +11,11 @@ const atLeast = (bp: number) => `(min-width: ${px(bp)})`
 const tablet = atLeast(breakpoints.tablet)
 const desktop = atLeast(breakpoints.desktop)
 const phoneOnly = below(breakpoints.phone)
+const belowTablet = below(breakpoints.tablet)
+// The header fits the name, six nav links and the long call to action on one
+// row only from layout.maxWidth.wide (1280px). Below that the nav takes a
+// second row.
+const wide = atLeast(parseInt(theme.layout.maxWidth.wide, 10))
 
 const base = `
 *, *::before, *::after { box-sizing: border-box; }
@@ -19,6 +24,17 @@ html {
   text-size-adjust: 100%;
   /* Room for the sticky header, so anchors and focused fields are never hidden under it. */
   scroll-padding-top: calc(var(--size-touch-target) + var(--space-12));
+}
+/* Phones: room above the sticky bar too, so a focused field or link is
+   never scrolled in under it. */
+@media ${belowTablet} {
+  html { scroll-padding-bottom: calc(var(--size-touch-target) + var(--space-8)); }
+}
+@media ${tablet} {
+  html { scroll-padding-top: calc(2 * var(--size-touch-target) + var(--space-12)); }
+}
+@media ${wide} {
+  html { scroll-padding-top: calc(var(--size-touch-target) + var(--space-12)); }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -83,6 +99,22 @@ p { margin: 0; }
   .button-row { flex-direction: column; align-items: stretch; gap: var(--semantic-spacing-stack-default); }
 }
 
+/* Links that stand alone (call to action lines, email, footer) get a 44px
+   tall target; inline-flex keeps them in the line of text. */
+.cta-line .ds-link, .contact__copy .ds-link, .site-footer .ds-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-target);
+}
+.cta-line { font-size: var(--typography-subheading-size); line-height: var(--typography-subheading-line); }
+.section__cta { margin-top: var(--space-8); }
+
+/* Phones: full width buttons may wrap to two lines instead of overflowing
+   (the call to action is long), with less side padding. */
+@media ${phoneOnly} {
+  .ds-button[data-full-width="mobile"], .ds-button[data-full-width="always"] { white-space: normal; text-align: center; padding-inline: var(--space-4); }
+}
+
 .card-stack { display: grid; gap: var(--semantic-spacing-stack-default); align-content: start; }
 .badge-list { display: flex; flex-wrap: wrap; gap: var(--semantic-spacing-inline-sm); list-style: none; }
 `
@@ -110,34 +142,54 @@ const header = `
   color: var(--color-text-secondary);
   white-space: nowrap;
 }
-.site-header__nav { display: none; }
-/* Six links fit beside the button at tablet width only with the tighter gap. */
-.site-header__nav ul { display: flex; gap: var(--space-3); list-style: none; }
-@media ${desktop} { .site-header__nav ul { gap: var(--space-6); } }
-.site-header__nav .ds-link { display: inline-block; padding-block: var(--space-2); }
+/* Phones: the name only. The sticky bar at the bottom carries the call to
+   action, so the header stays one short row. */
+.site-header__nav, .site-header__cta { display: none; }
+.site-header__nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); list-style: none; }
+@media ${desktop} { .site-header__nav ul { gap: 0 var(--space-6); } }
+/* 44 by 44 at least, for touch. */
+.site-header__nav .ds-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-touch-target);
+  min-width: var(--size-touch-target);
+}
 @media ${tablet} {
-  .site-header__nav { display: block; }
+  .site-header__cta { display: block; }
+  .site-header__inner { flex-wrap: wrap; row-gap: 0; }
+  .site-header__nav { display: block; order: 3; flex-basis: 100%; }
+}
+@media ${wide} {
+  .site-header__inner { flex-wrap: nowrap; }
+  .site-header__nav { order: 0; flex-basis: auto; }
 }
 `
 
 const hero = `
 .hero { position: relative; isolation: isolate; overflow: clip; padding-block: var(--semantic-spacing-fluid-section-compact) var(--semantic-spacing-fluid-section-standard); }
-/* Oversized gradient layer behind the hero (heroGradient.ts). Larger than
-   the hero so the drift in the motion rules never shows an edge. */
+/* Gradient layer behind the hero (heroGradient.ts). Static. */
 .hero::before {
   content: "";
   position: absolute;
-  inset: -10%;
+  inset: 0;
   z-index: var(--z-index-deep);
   background: ${heroGradient};
   pointer-events: none;
 }
 .hero__grid { display: grid; gap: var(--semantic-spacing-fluid-hero-gap); align-items: center; }
-/* The text column is the size container, so typography.h1's 6cqw reads the
-   column width instead of the viewport and the heading stays three or four
-   lines. Balanced wrapping keeps a single word off the last line. */
-.hero__copy { display: grid; gap: var(--space-6); justify-items: start; container-type: inline-size; }
-#hero-heading { text-wrap: balance; }
+.hero__copy { display: grid; gap: var(--space-6); justify-items: start; }
+/* The page's one H1: 1.5 times the section heading size (typography.h2,
+   which resolves against the viewport like the section headings do, since
+   no ancestor is a size container), one weight step heavier (emphasis,
+   500, against the headings' 300). Text sets its size inline, hence
+   !important. Balanced wrapping keeps a single word off the last line. */
+#hero-heading {
+  font-size: calc(var(--typography-h2-size) * 1.5) !important;
+  font-weight: var(--typography-emphasis-weight) !important;
+  line-height: var(--typography-h1-line) !important;
+  text-wrap: balance;
+}
 .hero__copy .lede { max-width: var(--layout-max-width-text); }
 .hero__copy .button-row, .product__copy .button-row { justify-self: stretch; }
 .hero__art { position: relative; isolation: isolate; padding-top: var(--space-10); }
@@ -194,7 +246,10 @@ const cards = `
 
 .product { display: grid; gap: var(--semantic-spacing-fluid-content-block); align-items: center; }
 .product__copy { display: grid; gap: var(--space-6); justify-items: start; }
-.product__copy .badge-list { justify-content: flex-start; }
+/* Skills as flat text tags: no fill, no pill, a small dot before each. */
+.tag-list { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); list-style: none; }
+.tag { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text-secondary); }
+.tag::before { content: ""; width: var(--space-1); height: var(--space-1); border-radius: var(--radius-full); background-color: var(--color-border-strong); }
 @media ${tablet} { .product { grid-template-columns: 1fr 1fr; } }
 
 .steps { display: grid; gap: var(--space-8); list-style: none; }
@@ -228,6 +283,28 @@ const cards = `
 .feature-list .ds-icon { margin-top: var(--space-1); color: var(--color-brand-primary-700); }
 .plans__note { margin-top: var(--space-8); }
 
+/* Work cards: the whole card is one link. */
+.project-card {
+  display: grid;
+  height: 100%;
+  border-radius: var(--radius-container);
+  color: inherit;
+  text-decoration: none;
+}
+.project-card > .ds-surface { height: 100%; }
+.project-card:focus { outline: none; }
+.project-card:focus-visible { outline: var(--outline-focus-ring); outline-offset: var(--outline-focus-offset); }
+.project__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch-target);
+  color: var(--color-brand-primary-700);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-width-hairline);
+  text-underline-offset: var(--text-decoration-offset);
+}
+.project-card:hover .project__link { color: var(--color-brand-primary-900); text-decoration-thickness: var(--border-width-strong); }
 .project { display: grid; gap: var(--semantic-spacing-stack-default); height: 100%; grid-template-rows: auto auto auto 1fr auto; align-content: start; }
 .project__badges { display: flex; flex-wrap: wrap; gap: var(--semantic-spacing-inline-sm); }
 .project__facts { display: grid; gap: var(--space-3); margin: 0; align-content: start; }
@@ -239,7 +316,7 @@ const cards = `
 .quote blockquote { margin: 0; color: var(--color-text-secondary); font-size: var(--typography-subheading-size); line-height: var(--typography-subheading-line); }
 .quote figcaption { display: grid; gap: var(--space-2); }
 .quote__name { font-weight: var(--typography-emphasis-weight); color: var(--color-text-secondary); }
-.testimonials__more { margin-top: var(--space-8); }
+.quote__project { font-size: var(--typography-body-s-size); line-height: var(--typography-body-s-line); }
 
 /* One featured review and seven others. Tablet: the featured card runs
    down three rows beside three others, then two rows of two (10 cells).
@@ -292,6 +369,32 @@ const faq = `
 }
 `
 
+const form = `
+.form-submit { display: grid; gap: var(--space-4); }
+/* Full width, at least 48px tall (touch target plus space-1). */
+.form-submit .ds-button { min-height: calc(var(--size-touch-target) + var(--space-1)); }
+`
+
+const sticky = `
+/* Phones only. Fixed to the bottom; index.astro hides it (data-hidden,
+   inert) while the contact form or the hero's button is on screen. */
+.sticky-cta { display: none; }
+@media ${belowTablet} {
+  .sticky-cta {
+    display: block;
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: var(--z-index-sticky);
+    padding: var(--space-3) var(--layout-gutter-mobile);
+    background-color: var(--color-background-default);
+    border-top: var(--border-width-hairline) solid var(--color-border-default);
+  }
+  .sticky-cta[data-hidden]:not(:focus-within) { transform: translateY(100%); opacity: 0; pointer-events: none; }
+  /* Room under the footer, so the bar never covers its last line. */
+  .site-footer { padding-bottom: calc(var(--space-10) + var(--space-16)); }
+}
+`
+
 const dark = `
 .contact { display: grid; gap: var(--semantic-spacing-fluid-content-block); align-items: start; }
 .contact__copy { display: grid; gap: var(--space-6); }
@@ -317,107 +420,92 @@ const dark = `
 .site-footer .ds-link { display: inline-block; padding-block: var(--space-1); }
 `
 
-// Motion. Everything lives inside prefers-reduced-motion: no-preference, so
-// with reduced motion none of it exists and the page is simply static. Only
-// transform and opacity animate. Durations and easings come from
-// theme.motion; the ambient loops are multiples of motion.duration.deliberate
-// because theme.motion has no long cycle duration. Scroll driven rules sit
-// inside @supports, so browsers without support show everything in place.
-const loop = (multiple: number) => `calc(var(--motion-duration-deliberate) * ${multiple})`
-const fadeUpTargets = [
-  ".section__intro",
-  ".product__copy",
-  ".product > .img-slot",
-  ".grid-2 > li",
-  ".grid-3 > li",
-  ".testimonial-grid > li",
-  ".step",
-  ".faq details",
-  ".plans__note",
-  ".testimonials__more",
-  ".contact__copy",
-].join(",\n    ")
-
+// Motion. Only transform and opacity animate, every effect is under 400ms
+// (theme.motion durations: smooth 160ms, normal 200ms, slow 350ms), nothing
+// loops, nothing flashes, nothing is tied to the scroll position, and the
+// headline and call to action are never hidden or delayed. Everything sits
+// inside prefers-reduced-motion: no-preference: with reduced motion the
+// page is static and every state change is instant.
+//
+// 1. Interactive states: buttons and work cards on hover and press, the
+//    accordion opening and closing, radio card checks (RadioCards.tsx), the
+//    form's sent, ready and failed panels, the sticky bar.
+// 2. Decoration: the hero picture fades and rises once on load; the steps
+//    and the service icons rise into place once, the first time they come
+//    on screen (data-reveal and data-shown, set by index.astro).
 const motion = `
-@keyframes hero-drift {
-  from { transform: translate3d(-3%, -2%, 0) scale(1); }
-  to { transform: translate3d(3%, 2%, 0) scale(1.06); }
+@keyframes rise-in {
+  from { opacity: var(--effects-opacity-subtle); transform: translateY(var(--space-3)); }
 }
-@keyframes hero-float {
-  from { transform: translateY(0); }
-  to { transform: translateY(calc(-1 * var(--space-2))); }
-}
-@keyframes hero-parallax {
-  from { transform: translateY(0); }
-  to { transform: translateY(var(--space-4)); }
-}
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(var(--space-3)); }
-}
-@keyframes line-fill {
-  from { transform: scaleX(0); }
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(var(--space-2)); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Gradient drift: transform only on the oversized layer, a 26s cycle. */
-  .hero::before {
-    will-change: transform;
-    animation: hero-drift ${loop(52)} var(--motion-easing-ease-in-out) infinite alternate;
-  }
-  /* Float: a few pixels on the shop and the parrotlet, out of step. Both
-     start visible, so LCP is not delayed. */
-  .hero__figure > .img-slot:first-child {
-    animation: hero-float ${loop(12)} var(--motion-easing-ease-in-out) infinite alternate;
-  }
-  .hero__figure > .hero__bird {
-    animation: hero-float ${loop(9)} var(--motion-easing-ease-in-out) ${loop(-4)} infinite alternate;
-  }
-
-  /* Small lift on hover for buttons only, including links styled as
-     buttons. It rides on the Button's own transform transition, and the
-     Button's pressed scale still wins while pressed. Cards and text links
-     never lift. */
+  /* Buttons: a small lift on hover; the Button's own pressed scale still
+     wins while pressed. */
   @media (hover: hover) {
     .ds-button:not(:disabled):not([aria-busy="true"]):hover:not(:active) { transform: scale(var(--effects-scale-active)); }
   }
-
-  @supports (animation-timeline: view()) {
-    /* Parallax: the figure holding the shop and the parrotlet moves 16px
-       over the first screen of scrolling. Tablet and up only. */
-    @media ${tablet} {
-      .hero__figure {
-        animation: hero-parallax linear both;
-        animation-timeline: scroll(root block);
-        animation-range: 0 100vh;
-      }
-    }
-
-    /* Fade up 12px as each block enters the viewport. */
-    ${fadeUpTargets} {
-      animation: fade-up var(--motion-easing-ease-out) both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
-    /* Short stagger on service and plan cards that enter together. */
-    #services .grid-2 > li:nth-child(2n) { animation-range: entry 15% entry 100%; }
-    #plans .grid-3 > li:nth-child(3n + 2) { animation-range: entry 15% entry 100%; }
-    #plans .grid-3 > li:nth-child(3n) { animation-range: entry 30% entry 100%; }
-
-    /* How it works: the connector line fills from left to right, one
-       segment after another, as the steps scroll up the screen. Without
-       support or with reduced motion, the full static line shows. */
-    .steps { view-timeline: --steps block; }
-    @media ${desktop} {
-      .step:not(:last-child)::after {
-        transform-origin: left center;
-        animation: line-fill var(--motion-easing-ease-in-out) both;
-        animation-timeline: --steps;
-      }
-      .step:nth-child(1)::after { animation-range: cover 15% cover 30%; }
-      .step:nth-child(2)::after { animation-range: cover 30% cover 45%; }
-      .step:nth-child(3)::after { animation-range: cover 45% cover 60%; }
-    }
+  /* Work cards (links): lift on hover, press in on tap. */
+  .project-card { transition: ${transitionOf(["transform"])}; }
+  @media (hover: hover) {
+    .project-card:hover:not(:active) { transform: translateY(calc(-1 * var(--space-1))); }
   }
+  .project-card:active { transform: scale(var(--effects-scale-pressed)); }
+
+  /* Accordion: the chevron turns (site faq rules), the answer fades and
+     rises in on open and fades out on close where ::details-content is
+     supported; elsewhere it fades in on open only. */
+  .faq details[open] .faq__answer { animation: panel-in var(--motion-duration-normal) var(--motion-easing-ease-out); }
+  @supports selector(::details-content) {
+    .faq details[open] .faq__answer { animation: none; }
+    .faq details::details-content {
+      opacity: 0;
+      transition: opacity var(--motion-duration-normal) var(--motion-easing-ease-out), content-visibility var(--motion-duration-normal) allow-discrete;
+    }
+    .faq details[open]::details-content { opacity: 1; }
+  }
+
+  /* Form: the sent, ready and failed panels fade and rise in. */
+  .form-result { animation: panel-in var(--motion-duration-slow) var(--motion-easing-ease-out); }
+
+  /* Sticky bar slides away while the form is on screen. */
+  .sticky-cta { transition: ${transitionOf(["transform", "opacity"])}; }
+
+  /* Hero picture: one quick fade and rise on load. It starts at
+     effects.opacity.subtle, never 0, so it still counts as painted for
+     LCP. The headline and buttons do not move. */
+  .hero__art { animation: rise-in var(--motion-duration-slow) var(--motion-easing-ease-out) both; }
+
+  /* Steps: rise into place one after another, 100ms apart, the first time
+     the list comes on screen. The connector line draws across with them. */
+  [data-reveal] .steps .step {
+    opacity: 0;
+    transform: translateY(var(--space-3));
+    transition: opacity var(--motion-duration-slow) var(--motion-easing-ease-out), transform var(--motion-duration-slow) var(--motion-easing-ease-out);
+  }
+  [data-reveal] .steps[data-shown] .step { opacity: 1; transform: none; }
+  [data-reveal] .steps .step:nth-child(2) { transition-delay: var(--motion-duration-fast); }
+  [data-reveal] .steps .step:nth-child(3) { transition-delay: calc(2 * var(--motion-duration-fast)); }
+  [data-reveal] .steps .step:nth-child(4) { transition-delay: calc(3 * var(--motion-duration-fast)); }
+  @media ${desktop} {
+    [data-reveal] .steps .step:not(:last-child)::after {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform var(--motion-duration-slow) var(--motion-easing-ease-in-out) var(--motion-duration-normal);
+    }
+    [data-reveal] .steps[data-shown] .step::after { transform: none; }
+  }
+
+  /* Service icons: a short rise and fade the first time each card comes
+     on screen. */
+  [data-reveal] #services .service__icon {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+    transition: opacity var(--motion-duration-slow) var(--motion-easing-ease-out), transform var(--motion-duration-slow) var(--motion-easing-ease-out);
+  }
+  [data-reveal] #services [data-shown] .service__icon { opacity: 1; transform: none; }
 }
 `
 
-export const siteCSS = base + header + hero + imageSlot + cards + faq + dark + systemIconCSS + motion
+export const siteCSS = base + header + hero + imageSlot + cards + faq + form + sticky + dark + systemIconCSS + motion
