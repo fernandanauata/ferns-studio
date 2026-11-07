@@ -423,7 +423,7 @@ const sticky = `
     background-color: var(--color-background-default);
     border-top: var(--border-width-hairline) solid var(--color-border-default);
   }
-  .sticky-cta[data-hidden]:not(:focus-within) { transform: translateY(100%); opacity: 0; pointer-events: none; }
+  .sticky-cta[data-hidden]:not(:focus-within) { translate: 0 100%; opacity: 0; pointer-events: none; }
   /* Room under the footer, so the bar never covers its last line. */
   .site-footer { padding-bottom: calc(var(--space-10) + var(--space-16)); }
 }
@@ -506,11 +506,13 @@ const motion = `
     :root:not([data-motion]) .faq details[open]::details-content { opacity: 1; }
   }
 
-  /* Form: the sent, ready and failed panels fade and rise in. */
-  .form-result { animation: panel-in var(--motion-duration-slow) var(--motion-easing-ease-out); }
+  /* Form: the sent, ready and failed panels fade and rise in. With Motion
+     (ContactForm.tsx) they also animate out, and so do field errors. */
+  :root:not([data-motion]) .form-result { animation: panel-in var(--motion-duration-slow) var(--motion-easing-ease-out); }
 
-  /* Sticky bar slides away while the form is on screen. */
-  .sticky-cta { transition: ${transitionOf(["transform", "opacity"])}; }
+  /* Sticky bar slides away while the form is on screen. With Motion
+     (stickyBar() in pageMotion.ts) it slides in on a spring instead. */
+  :root:not([data-motion]) .sticky-cta { transition: ${transitionOf(["translate", "opacity"])}; }
 
   /* Hero picture: one quick fade and rise on load. It starts at
      effects.opacity.subtle, never 0, so it still counts as painted for

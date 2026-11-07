@@ -13,6 +13,7 @@ import {
   calmSpring,
   clearStyles,
   exit,
+  fadeOut,
   lift,
   markMotionReady,
   motionOK,
@@ -113,9 +114,40 @@ function accordion() {
   })
 }
 
+// Phones: the sticky "Tell me about your business" bar. index.astro sets
+// data-hidden while the form or the hero's button is on screen, and the CSS
+// hides it then (unless it holds focus). This only animates each change:
+// in on the text spring, out with a short fade, then hands back to the CSS.
+function stickyBar() {
+  const bar = document.querySelector<HTMLElement>("[data-sticky-cta]")
+  if (!bar) return
+  const shown = () => !bar.hasAttribute("data-hidden") || bar.matches(":focus-within")
+  let was = shown()
+  let turn = 0
+  const update = () => {
+    const now = shown()
+    if (now === was) return
+    was = now
+    if (!motionOK() || getComputedStyle(bar).position !== "fixed") return
+    const mine = ++turn
+    const hidden = { translate: "0 100%", opacity: 0 }
+    const visible = { translate: "0 0", opacity: 1 }
+    const run = now
+      ? animate(bar, { translate: [hidden.translate, visible.translate], opacity: [0, 1] }, calmSpring())
+      : animate(bar, { translate: [visible.translate, hidden.translate], opacity: [1, 0] }, fadeOut())
+    run.then(() => {
+      if (mine === turn) clearStyles(bar, "translate", "opacity")
+    })
+  }
+  new MutationObserver(update).observe(bar, { attributes: true, attributeFilter: ["data-hidden"] })
+  bar.addEventListener("focusin", update)
+  bar.addEventListener("focusout", () => requestAnimationFrame(update))
+}
+
 export function start() {
   if (!motionOK()) return
   markMotionReady()
   interactive()
   accordion()
+  stickyBar()
 }

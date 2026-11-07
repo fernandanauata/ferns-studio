@@ -11,7 +11,7 @@ import { theme } from "../design-system/DesignSystem/Tokens.tsx"
 import { RadioCards } from "./RadioCards.tsx"
 import { TextareaField } from "./Textarea.tsx"
 import { contact, form, needOptions, site, type NeedOption } from "../data/content.ts"
-import { bindButton, markMotionReady } from "../scripts/motionKit.ts"
+import { bindButton, calmSpring, enter, exit, lift, markMotionReady, motionOK } from "../scripts/motionKit.ts"
 
 // The contact form: the only island on the page (client:visible).
 //
@@ -76,6 +76,51 @@ function compose(values: Values): string {
   return lines.join("\n")
 }
 
+// Motion for messages (motionKit.ts): they fade and rise in, and fade and
+// sink out, with transform and opacity only. Instant with reduced motion.
+const IN_FROM = () => ({ opacity: 0, translate: lift("--space-2", 1) })
+const IN_TO = { opacity: 1, translate: "0 0" }
+const OUT_TO = () => ({ opacity: 0, translate: lift("--space-2", 1) })
+
+/** The field's error element, found through its aria-describedby. */
+function errorElement(key: FieldKey): HTMLElement | null {
+  const ids = document.getElementById(FIELD_IDS[key])?.getAttribute("aria-describedby")?.split(" ") ?? []
+  const id = ids.find((value) => value.endsWith("-error"))
+  return id ? document.getElementById(id) : null
+}
+
+/**
+ * Keeps an element mounted while it animates out. Returns whether to render
+ * it and a ref for it. It animates in when it mounts.
+ */
+function usePresence<E extends HTMLElement>(show: boolean) {
+  const ref = React.useRef<E>(null)
+  const [mounted, setMounted] = React.useState(show)
+  React.useEffect(() => {
+    if (show) {
+      setMounted(true)
+      return
+    }
+    if (!mounted) return
+    const el = ref.current
+    if (!el || !motionOK()) {
+      setMounted(false)
+      return
+    }
+    let cancelled = false
+    exit(el, OUT_TO()).then(() => {
+      if (!cancelled) setMounted(false)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [show])
+  React.useLayoutEffect(() => {
+    if (show && mounted && ref.current) enter(ref.current, IN_FROM(), IN_TO, calmSpring())
+  }, [show, mounted])
+  return { mounted: show || mounted, ref }
+}
+
 const panelStyle = (fill: string, color: string): React.CSSProperties => ({
   display: "grid",
   gap: theme.spacing[4],
@@ -101,6 +146,13 @@ export default function ContactForm(props: ContactFormProps) {
   const honeypotRef = React.useRef<HTMLInputElement>(null)
   const resultHeadingRef = React.useRef<HTMLHeadingElement>(null)
   const readyAreaRef = React.useRef<HTMLTextAreaElement>(null)
+  const resultRef = React.useRef<HTMLDivElement>(null)
+  const formRef = React.useRef<HTMLFormElement>(null)
+  const leavingRef = React.useRef(false)
+  const valuesRef = React.useRef(values)
+  valuesRef.current = values
+  const shownErrors = React.useRef<Errors>({})
+  const failed = usePresence<HTMLDivElement>(status === "failed")
 
   // Preselect a plan chosen before or after hydration.
   React.useEffect(() => {
@@ -116,6 +168,32 @@ export default function ContactForm(props: ContactFormProps) {
   React.useEffect(() => {
     if (status === "sent" || status === "ready") resultHeadingRef.current?.focus()
   }, [status])
+
+  // The sent and ready panels animate in. The form animates back in when
+  // the visitor goes back to edit.
+  const firstRender = React.useRef(true)
+  React.useLayoutEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
+    const el = status === "sent" || status === "ready" ? resultRef.current : status === "idle" ? formRef.current : null
+    if (el && leavingRef.current) {
+      leavingRef.current = false
+      enter(el, IN_FROM(), IN_TO, calmSpring())
+    } else if (el && el === resultRef.current) enter(el, IN_FROM(), IN_TO, calmSpring())
+  }, [status])
+
+  // Field errors animate in when they appear.
+  React.useLayoutEffect(() => {
+    ;(["name", "email"] as const).forEach((key) => {
+      if (errors[key] && !shownErrors.current[key]) {
+        const el = errorElement(key)
+        if (el) enter(el, { opacity: 0, translate: lift("--space-1") }, IN_TO, calmSpring())
+      }
+    })
+    shownErrors.current = errors
+  }, [errors])
 
   // Hover and press on the form's buttons with Motion (motionKit.ts). Each
   // state renders new buttons, so bind again whenever it changes; binding
@@ -133,7 +211,31 @@ export default function ContactForm(props: ContactFormProps) {
     setValues(next)
     if (status === "failed") setStatus("idle")
     // After the first submit, errors clear as soon as the value is fixed.
-    if (submitted) setErrors(validate(next))
+    // A fixed field's error animates out first, then goes.
+    if (!submitted) return
+    const nextErrors = validate(next)
+    const fixed = (["name", "email"] as const).filter((key) => errors[key] && !nextErrors[key])
+    const fading = fixed.map(errorElement).filter((el): el is HTMLElement => el !== null)
+    if (!fading.length || !motionOK()) {
+      setErrors(nextErrors)
+      return
+    }
+    // Keep the fixed fields' errors until they have faded, update the rest.
+    setErrors({ ...nextErrors, ...Object.fromEntries(fixed.map((key) => [key, errors[key]])) })
+    Promise.all(fading.map((el) => exit(el, { opacity: 0, translate: lift("--space-1") }))).then(() =>
+      setErrors(validate(valuesRef.current)),
+    )
+  }
+
+  // Back to the form from the ready panel: the panel animates out first.
+  const backToForm = () => {
+    const el = resultRef.current
+    leavingRef.current = true
+    if (!el || !motionOK()) {
+      setStatus("idle")
+      return
+    }
+    exit(el, OUT_TO()).then(() => setStatus("idle"))
   }
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -199,7 +301,7 @@ export default function ContactForm(props: ContactFormProps) {
   if (status === "sent") {
     return (
       <Surface>
-        <div className="form-result" style={panelStyle(theme.colors.semantic.success.soft, theme.colors.text.secondary)}>
+        <div ref={resultRef} className="form-result" style={panelStyle(theme.colors.semantic.success.soft, theme.colors.text.secondary)}>
           <h3 ref={resultHeadingRef} tabIndex={-1} style={{ margin: 0, outline: "none" }}>
             <Text variant="h3" as="span">
               {form.sentHeading}
@@ -217,7 +319,7 @@ export default function ContactForm(props: ContactFormProps) {
     const mailto = `mailto:${site.email}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(text)}`
     return (
       <Surface>
-        <div className="form-result" style={{ display: "grid", gap: theme.spacing[4] }}>
+        <div ref={resultRef} className="form-result" style={{ display: "grid", gap: theme.spacing[4] }}>
           <h3 ref={resultHeadingRef} tabIndex={-1} style={{ margin: 0, outline: "none", color: theme.colors.text.secondary }}>
             <Text variant="h3" as="span">
               {form.readyHeading}
@@ -235,7 +337,7 @@ export default function ContactForm(props: ContactFormProps) {
           />
           <div className="button-row">
             <Button onClick={onCopy}>{form.copy}</Button>
-            <Button variant="secondary" onClick={() => setStatus("idle")}>
+            <Button variant="secondary" onClick={backToForm}>
               {form.edit}
             </Button>
           </div>
@@ -253,6 +355,7 @@ export default function ContactForm(props: ContactFormProps) {
   return (
     <Surface>
       <form
+        ref={formRef}
         noValidate
         method="post"
         data-contact-form=""
@@ -332,8 +435,9 @@ export default function ContactForm(props: ContactFormProps) {
           >
             {form.submit}
           </Button>
-          {status === "failed" ? (
+          {failed.mounted ? (
             <div
+              ref={failed.ref}
               id={FIELD_IDS.failed}
               role="alert"
               className="form-result"
