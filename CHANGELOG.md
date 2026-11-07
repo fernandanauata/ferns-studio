@@ -57,13 +57,75 @@ decision, not per file or token.
   checklist, real device testing and the optional springs move are parked
   in `docs/handoff.md`, section 6. The three items above on form, phones
   and springs belong to that list.
-- **Phase 1 meters.** Fill in the 5 hour and weekly meter changes for
-  phase 1 in `docs/handoff.md`, section 5. Claude cannot read them.
-- **Services row at 1440px.** With three cards in a two column grid, the
-  third card sits alone on a second row on tablet and desktop. Phase 2
-  settles the row layout.
+- **Services icons (phase 2 waits on these).** Three illustrations to
+  match the hero art: `icon-websites`, `icon-logos`, `icon-print`. 192 ×
+  192 WebP with alpha, shown at 96px; sizes and file names are in
+  `IMAGES.md`. Phase 2 is done once they are in and
+  `node scripts/check-placeholders.mjs` lists no services slot.
+- **Phase 1 and 2 meters.** Fill in the 5 hour and weekly meter changes for
+  phases 1 and 2 in `docs/handoff.md`, section 5. Claude cannot read them.
 - **Figma phase 8 frame.** Not made yet. Add its link to `docs/handoff.md`,
   section 1, once it exists.
+
+## 2026-11-07, sixth round (phase 2)
+
+### Services row
+
+**Decision.** Fernanda chose:
+- Layout: phones stack the three cards. From 768 to 1023px each card takes
+  a full row with the icon beside the text. From 1024px, three across.
+- Icons: her own illustrations, in the existing image slots. Not design
+  system icons.
+- Copy: the tightened version (below). The heading stays.
+- Links: none.
+
+**Why.** Three cards in the old two column grid left the third alone on a
+second row. Three columns at 768px would leave about 15 characters a line,
+so tablet gets full rows instead. No links keeps one call to action; the
+plans just below have their own buttons, and Print has no plan. The
+illustrations match the hero art.
+
+**What changed.**
+- `src/data/content.ts`, the three card bodies:
+  - Websites: "A clear website that works well on phones, shows what you
+    do, and makes it easy for customers to reach you."
+  - Logos and branding: "A logo, colours and fonts that make your business
+    easy to recognize, on your sign, your cards and online."
+  - Print and marketing: "Flyers, brochures, business cards and other
+    printed pieces that match your logo, ready for the printer."
+  The JSON-LD offers read the same text.
+- `src/components/sections/Sections.tsx`: the list is `service-grid`, and
+  each card wraps its title and body in `service__text` so the tablet
+  layout can put the icon beside them.
+- `src/styles/site.ts`: new `.service-grid`, `.service`, `.service__text`
+  rules; `.grid-2` and `.card-stack` removed (Services was their only
+  user).
+- `src/scripts/pageMotion.ts`: the scroll reveal selector follows the new
+  class.
+
+**How it was checked.** `npm run check` passes; no dashes in the new copy.
+Measured in the dev server: at 375px three stacked 343px cards; at 768px
+three full rows (689px) with the 96px icon left of the text; at 1024px
+three 278px cards in one row; at 1440px three 344px cards of equal height.
+Nothing scrolls sideways at any width. The three icon slots are still
+empty, so phase 2 stays open (see open items).
+
+### Design system: Tokens.tsx recopied
+
+**Decision.** `src/design-system/DesignSystem/Tokens.tsx` is recopied,
+unchanged, from Portfolio-framer `master` at `e873d82`.
+
+**Why.** `npm run check:sync` failed with `behind`: the source changed
+today (one eyebrow letter spacing, 0.08em; overline 0.06em). This page
+only reads `letterSpacing.eyebrowWide` (the Eyebrow atom and the step
+numbers), which stays 0.08em, so nothing on the page changes. Overline is
+not used here.
+
+**What changed.** `src/design-system/DesignSystem/Tokens.tsx` and
+`src/design-system/SYNC.md` (date, SHA-256 and the commit line).
+
+**How it was checked.** Read the source diff and `docs/live-changes.md`
+first; `npm run check`, including `check:sync`, passes.
 
 ## 2026-11-07, fifth round (phase 1)
 

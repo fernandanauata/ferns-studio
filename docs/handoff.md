@@ -16,6 +16,9 @@ file points to them instead of repeating them.
 - Figma file: Fernanda Design System,
   https://www.figma.com/design/egXhM5Pwk1B54JuWS4FXG6 (from
   `Portfolio-framer/docs/figma-sync.md`).
+- Phase 2 status: layout, copy and links are final; **open until the three
+  services icons (`icon-websites`, `icon-logos`, `icon-print`) arrive.**
+  Drop them in, then rerun the phase 2 check.
 - Figma phase 8 frame (services cards row): **GAP, the frame does not
   exist yet.** Add its node link here once it does.
 - Image slots: the table in [IMAGES.md](../IMAGES.md), such as `hero-shop`,
@@ -74,6 +77,10 @@ Each one is in CHANGELOG.md with its reasons and checks.
   "Section structure").
 - Services has three cards: Websites, Logos and branding, Print and
   marketing. App work lives only in Product teams (fifth round).
+- Services row (phase 2): stacked on phones, one card per row with the
+  icon beside the text from 768 to 1023px, three across from 1024px. No
+  links. Icons are Fernanda's own illustrations, not design system icons
+  (sixth round, "Services row").
 
 ## 4. Rules
 
@@ -105,7 +112,7 @@ Fill in the three meter columns at the end of each session.
 |---|---|---|---|---|---|---|---|
 | 0 | Write this file and the CLAUDE.md "Reference files" section | ~15k | Not measured | Not measured | Not measured | Every link in this file resolves; `npm run check` | This file and the CLAUDE.md section exist, Fernanda approved them |
 | 1 | Structure audit: keep, cut, merge or reorder each section against the page goal. No copy. | ~30k | Not measured | Fernanda to fill | Fernanda to fill | Each section has a verdict tied to the page goal | Fernanda decided every section; the order is recorded here |
-| 2 | First end to end test: finish the services cards row | ~40k | | | | Check at 375 and 1440px; `npm run check`; `node scripts/check-placeholders.mjs` shows no services slot | Final copy, real icons, working links if the row gets any; a layout for three cards (today they sit two plus one at 1440px); Figma phase 8 can diff against it |
+| 2 | First end to end test: finish the services cards row | ~40k | Not measured | Fernanda to fill | Fernanda to fill | Check at 375 and 1440px; `npm run check`; `node scripts/check-placeholders.mjs` shows no services slot | Final copy, real icons, working links if the row gets any; a layout for three cards (today they sit two plus one at 1440px); Figma phase 8 can diff against it |
 | 3 | Copy for the other sections, 2 or 3 per session | ~35k a session | | | | `npm run check`; no dashes in copy; 375 and 1440px | Fernanda approved the copy for those sections |
 | 4 | Real images, as Fernanda delivers them | ~20k a batch | | | | `npm run build` passes for those slots; no layout shift at 375 and 1440px | Every delivered slot has its final file |
 | 5 | Real project links and a guard against `href="#"`, once case studies exist | ~25k | | | | The guard fails on `#` and passes with real links | Every project card links to its case study |
