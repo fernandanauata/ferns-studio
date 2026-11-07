@@ -11,6 +11,7 @@ import { theme } from "../design-system/DesignSystem/Tokens.tsx"
 import { RadioCards } from "./RadioCards.tsx"
 import { TextareaField } from "./Textarea.tsx"
 import { contact, form, needOptions, site, type NeedOption } from "../data/content.ts"
+import { bindButton, markMotionReady } from "../scripts/motionKit.ts"
 
 // The contact form: the only island on the page (client:visible).
 //
@@ -114,6 +115,14 @@ export default function ContactForm(props: ContactFormProps) {
 
   React.useEffect(() => {
     if (status === "sent" || status === "ready") resultHeadingRef.current?.focus()
+  }, [status])
+
+  // Hover and press on the form's buttons with Motion (motionKit.ts). Each
+  // state renders new buttons, so bind again whenever it changes; binding
+  // the same button twice does nothing.
+  React.useEffect(() => {
+    markMotionReady()
+    document.querySelectorAll("#contact-form .ds-button").forEach(bindButton)
   }, [status])
 
   const update = (key: keyof Values) => (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>

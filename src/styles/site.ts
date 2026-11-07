@@ -475,17 +475,22 @@ const motion = `
   from { opacity: 0; transform: translateY(var(--space-2)); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Buttons: a small lift on hover; the Button's own pressed scale still
-     wins while pressed. */
+  /* Buttons, work cards and plan cards: hover and press come from Motion
+     (pageMotion.ts, motionKit.ts) once it has loaded and set data-motion on
+     <html>. Until then, and if it never loads, these CSS rules give the
+     same feedback: buttons lift a little on hover and the Button's own
+     pressed scale applies; work cards rise on hover and press in on tap. */
   @media (hover: hover) {
-    .ds-button:not(:disabled):not([aria-busy="true"]):hover:not(:active) { transform: scale(var(--effects-scale-active)); }
+    :root:not([data-motion]) .ds-button:not(:disabled):not([aria-busy="true"]):hover:not(:active) { transform: scale(var(--effects-scale-active)); }
   }
-  /* Work cards (links): lift on hover, press in on tap. */
-  .project-card { transition: ${transitionOf(["transform"])}; }
+  :root:not([data-motion]) .project-card { transition: ${transitionOf(["transform"])}; }
   @media (hover: hover) {
-    .project-card:hover:not(:active) { transform: translateY(calc(-1 * var(--space-1))); }
+    :root:not([data-motion]) .project-card:hover:not(:active) { transform: translateY(calc(-1 * var(--space-1))); }
   }
-  .project-card:active { transform: scale(var(--effects-scale-pressed)); }
+  :root:not([data-motion]) .project-card:active { transform: scale(var(--effects-scale-pressed)); }
+  /* With Motion in charge, the Button's own pressed transform stands down
+     so the two never stack (Motion animates the separate scale property). */
+  [data-motion] .ds-button:not(:disabled):not([aria-busy="true"]):active { transform: none; }
 
   /* Accordion: the chevron turns (site faq rules), the answer fades and
      rises in on open and fades out on close where ::details-content is

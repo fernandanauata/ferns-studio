@@ -1,7 +1,9 @@
+import * as React from "react"
 import { Check } from "lucide-react"
 import { below, breakpoints, theme, transitionOf } from "../design-system/DesignSystem/Tokens.tsx"
 import { HelperText } from "../design-system/Components/Atoms/HelperText.tsx"
 import { SystemIcon } from "../design-system/Components/Atoms/SystemIcon.tsx"
+import { bindFeedback, markMotionReady, pressedScale } from "../scripts/motionKit.ts"
 
 // Local radio cards, not part of the design system yet (candidate to add).
 //
@@ -15,7 +17,10 @@ import { SystemIcon } from "../design-system/Components/Atoms/SystemIcon.tsx"
 // (background.subtle). Checked: 2px border.strong edge drawn inside the
 // border, a brand.primary[100] fill and a check. Focus: the sage focus ring
 // (outline.focusRing) around the card that holds the focused input.
-// Motion: the check scales in (transform and opacity only).
+// Motion: the check scales in (transform and opacity only). The card presses
+// in on tap, Enter or Space: Motion's press on the input (never on the label,
+// which press would make a second tab stop), with a CSS :active fallback
+// until Motion has loaded.
 //
 // Layout: two columns when the group is at least breakpoints.phone wide, one
 // column below that, so every label stays on one line ("App or product
@@ -65,6 +70,11 @@ ${s}__input {
     height: 100%;
     margin: 0;
     opacity: 0;
+    /* A plain box, so the whole card hits the input: the native radio's hit
+       area is round and missed the card's corners. */
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
     cursor: pointer;
 }
 ${s}__option:hover { border-color: ${theme.colors.brand.primary[800]}; }
@@ -82,7 +92,7 @@ ${s}__option:has(${s}__input:checked) ${s}__check { opacity: 1; transform: none;
 @media (prefers-reduced-motion: no-preference) {
     ${s}__option { transition: ${transitionOf(["transform"])}; }
     ${s}__check { transition: ${transitionOf(["opacity", "transform"])}; }
-    ${s}__option:active { transform: scale(${theme.effects.scale.pressed}); }
+    :root:not([data-motion]) ${s}__option:active { transform: scale(${theme.effects.scale.pressed}); }
 }
 `
 
@@ -98,12 +108,24 @@ export interface RadioCardsProps<T extends string> {
 
 export function RadioCards<T extends string>(props: RadioCardsProps<T>) {
   const helperId = props.helper ? `${props.idPrefix}-helper` : undefined
+  const optionsRef = React.useRef<HTMLDivElement>(null)
+
+  // Press feedback with Motion. The card is the target, the input is where
+  // the press is detected.
+  React.useEffect(() => {
+    markMotionReady()
+    optionsRef.current?.querySelectorAll<HTMLInputElement>(`.${CLASS}__input`).forEach((input) => {
+      const card = input.closest<HTMLElement>(`.${CLASS}__option`)
+      if (card) bindFeedback(input, { target: card, rest: { scale: 1 }, press: { scale: pressedScale() } })
+    })
+  }, [])
+
   return (
     <fieldset className={CLASS} aria-describedby={helperId}>
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <legend className={`${CLASS}__legend`}>{props.legend}</legend>
       <div className={`${CLASS}__frame`}>
-        <div className={`${CLASS}__options`}>
+        <div className={`${CLASS}__options`} ref={optionsRef}>
           {props.options.map((option, index) => {
             const id = `${props.idPrefix}-${index + 1}`
             return (

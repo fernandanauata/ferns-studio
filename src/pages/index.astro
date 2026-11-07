@@ -230,5 +230,20 @@ const jsonLd = {
         }
       }
     </script>
+    <script>
+      // Motion (motion.dev) for the page: pageMotion.ts. Loaded only when
+      // reduced motion is off, and only once the browser is idle, so it
+      // never competes with the headline, the button or the first paint.
+      // If it fails to load, the page stays as it is: fully visible and
+      // usable, with the CSS hover and press states.
+      if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        const load = () =>
+          import("../scripts/pageMotion.ts")
+            .then((module) => module.start())
+            .catch(() => {})
+        if ("requestIdleCallback" in window) window.requestIdleCallback(load, { timeout: 2000 })
+        else setTimeout(load, 200)
+      }
+    </script>
   </body>
 </html>
