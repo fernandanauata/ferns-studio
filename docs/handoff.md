@@ -36,7 +36,7 @@ in section 5.
 | 1 | `SiteHeader` (with `StickyCta` on phones) | white | Keep | The one call to action at every scroll depth |
 | 2 | `Hero` | gradient | Keep | Says who it is for and where; first call to action |
 | 3 | `Services` (`#services`) | light grey | Keep, app card cut | "What I offer": Websites, Logos and branding, Print and marketing. The app card repeated Product teams |
-| 4 | `RecentWork` (`#work`, three project cards) | white | Keep, in place | Shows the work right after the offer. Depends on real projects (phase 5) |
+| 4 | `RecentWork` (`#work`, three project cards) | white | **Hidden for now** (phase 3); code, `projects.ts` and image slots kept | No projects to show yet. Comes back with real projects (phase 5); see the note in `src/pages/index.astro` |
 | 5 | `HowItWorks` (`#how-it-works`, steps) | pale sage | Keep | "How it works" |
 | 6 | `Plans` (`#plans`) | light grey | Keep | "What it costs" |
 | 7 | `Testimonials` (`#testimonials`) | white | Keep | "Past clients trust me", right after the prices |
@@ -45,7 +45,8 @@ in section 5.
 | 10 | `ContactIntro` and the contact form (`ContactForm.tsx`, `RadioCards.tsx`) | dark | Keep | Where the goal is met |
 | 11 | `SiteFooter` | dark | Keep | Portfolio link backs up the secondary path |
 
-No two neighbouring sections share a background.
+No two neighbouring sections share a background, with Recent work hidden
+too (Services grey, then How it works pale sage).
 
 - Copy and data: `src/data/content.ts`, `projects.ts`, `testimonials.ts`,
   `images.ts`, `tokenOverrides.ts` (empty on purpose).
@@ -115,7 +116,7 @@ Fill in the three meter columns at the end of each session.
 | 2 | First end to end test: finish the services cards row | ~40k | Not measured | Fernanda to fill | Fernanda to fill | Check at 375 and 1440px; `npm run check`; `node scripts/check-placeholders.mjs` shows no services slot | Final copy, real icons, working links if the row gets any; a layout for three cards (today they sit two plus one at 1440px); Figma phase 8 can diff against it |
 | 3 | Copy for the other sections, 2 or 3 per session | ~35k a session | | | | `npm run check`; no dashes in copy; 375 and 1440px | Fernanda approved the copy for those sections |
 | 4 | Real images, as Fernanda delivers them | ~20k a batch | | | | `npm run build` passes for those slots; no layout shift at 375 and 1440px | Every delivered slot has its final file |
-| 5 | Real project links and a guard against `href="#"`, once case studies exist | ~25k | | | | The guard fails on `#` and passes with real links | Every project card links to its case study |
+| 5 | Bring Recent work back, real project links and a guard against `href="#"`, once case studies exist | ~25k | | | | The guard fails on `#` and passes with real links | Every project card links to its case study |
 
 ## 6. Deferred until launch
 

@@ -6,13 +6,12 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **Recent work links.** Each card links to `href="#"` for now. Set the real
-  address in `src/data/projects.ts`, field `url`:
-  - project 1 (image slot `project-1`): `url: "#"`
-  - project 2 (image slot `project-2`): `url: "#"`
-  - project 3 (image slot `project-3`): `url: "#"`
-
-  The build guard does not catch `#` links, so check these before launch.
+- **Recent work is hidden.** The section and its "Work" nav link are off
+  the page until you have projects to show. `src/data/projects.ts` and the
+  `project-1` to `project-3` slots stay. To bring it back, follow the note
+  in `src/pages/index.astro`. When it returns, each card still links to
+  `href="#"`: set the real address in `src/data/projects.ts`, field `url`,
+  for projects 1 to 3. The build guard does not catch `#` links.
 - **Token changes to copy into Portfolio-framer.** None. Every colour pair
   the page uses passes AA with the design system's own values, so
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
@@ -66,6 +65,40 @@ decision, not per file or token.
   phases 1 and 2 in `docs/handoff.md`, section 5. Claude cannot read them.
 - **Figma phase 8 frame.** Not made yet. Add its link to `docs/handoff.md`,
   section 1, once it exists.
+
+## 2026-11-07, seventh round (phase 3)
+
+### Recent work hidden
+
+**Decision.** Fernanda chose to hide Recent work for now and keep its code
+(option A). The "Work" nav link goes too, and so do the work card colour
+pairs in the contrast check.
+
+**Why.** There are no projects to show yet, and an empty section with
+placeholder cards hurts trust more than no section. Keeping the code makes
+it a one line return. The contrast check should only report pairs that are
+on the page.
+
+**What changed.**
+- `src/pages/index.astro`: `RecentWork` is no longer imported or rendered;
+  a comment says how to bring it back.
+- `src/data/content.ts`: the `{ label: "Work", href: "#work" }` nav link is
+  removed. The `recentWork` copy stays.
+- `scripts/check-contrast.mjs`: the three work card pairs ("See the
+  project" label, its hover colour, the card focus ring) are removed.
+- `IMAGES.md`, `public/images/README.md`: the project rows say "Recent
+  work (hidden for now)".
+- `docs/handoff.md`: section 2 table and phase 5 note the section is
+  hidden.
+- Kept as they were: `RecentWork` in `Sections.tsx`, the `.project-card`
+  styles, its motion hook, `src/data/projects.ts`, the image slots and the
+  build guard.
+
+**How it was checked.** `npm run check` passes (contrast group 1 has no
+failures). In the dev server at 320, 1024 and 1440px: no `#work` section,
+the nav lists Services, How it works, Plans, Testimonials, Questions, and
+nothing scrolls sideways. Backgrounds from Services down: grey, pale sage,
+grey, white, grey, pale sage, dark; no two neighbours match.
 
 ## 2026-11-07, sixth round (phase 2)
 
