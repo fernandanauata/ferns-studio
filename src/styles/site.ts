@@ -471,9 +471,12 @@ const dark = `
 // 1. Interactive states: buttons and work cards on hover and press, the
 //    accordion opening and closing, radio card checks (RadioCards.tsx), the
 //    form's sent, ready and failed panels, the sticky bar.
-// 2. Decoration: the hero picture fades and rises once on load; the steps
-//    and the service icons rise into place once, the first time they come
-//    on screen (data-reveal and data-shown, set by index.astro).
+// 2. Decoration: the hero picture fades and rises once on load.
+//
+// With Motion loaded (data-motion on <html>, src/scripts/pageMotion.ts),
+// Motion takes over the interactive states and adds the scroll reveals of
+// the service cards, steps and testimonials and the step lines. The rules
+// here stay as the fallback before it loads and if it never does.
 const motion = `
 @keyframes rise-in {
   from { opacity: var(--effects-opacity-subtle); transform: translateY(var(--space-3)); }
@@ -526,26 +529,6 @@ const motion = `
      LCP. The headline and buttons do not move. */
   .hero__art { animation: rise-in var(--motion-duration-slow) var(--motion-easing-ease-out) both; }
 
-  /* Steps: rise into place one after another, 100ms apart, the first time
-     the list comes on screen. The connector line draws across with them. */
-  [data-reveal] .steps .step {
-    opacity: 0;
-    transform: translateY(var(--space-3));
-    transition: opacity var(--motion-duration-slow) var(--motion-easing-ease-out), transform var(--motion-duration-slow) var(--motion-easing-ease-out);
-  }
-  [data-reveal] .steps[data-shown] .step { opacity: 1; transform: none; }
-  [data-reveal] .steps .step:nth-child(2) { transition-delay: var(--motion-duration-fast); }
-  [data-reveal] .steps .step:nth-child(3) { transition-delay: calc(2 * var(--motion-duration-fast)); }
-  [data-reveal] .steps .step:nth-child(4) { transition-delay: calc(3 * var(--motion-duration-fast)); }
-
-  /* Service icons: a short rise and fade the first time each card comes
-     on screen. */
-  [data-reveal] #services .service__icon {
-    opacity: 0;
-    transform: translateY(var(--space-2));
-    transition: opacity var(--motion-duration-slow) var(--motion-easing-ease-out), transform var(--motion-duration-slow) var(--motion-easing-ease-out);
-  }
-  [data-reveal] #services [data-shown] .service__icon { opacity: 1; transform: none; }
 }
 `
 

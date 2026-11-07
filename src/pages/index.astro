@@ -113,13 +113,6 @@ const jsonLd = {
     <link rel="preload" href={inter400} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={displayFaces + rootCSS + siteCSS}></style>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
-    <script is:inline>
-      // Scroll reveals (steps, service icons) only when motion is welcome
-      // and the browser can tell when they come on screen. Set before the
-      // first paint; without it every block is simply shown.
-      if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window)
-        document.documentElement.setAttribute("data-reveal", "")
-    </script>
   </head>
   <body>
     <SiteHeader />
@@ -211,22 +204,6 @@ const jsonLd = {
           })
           watch.observe(formBox)
           watch.observe(heroCta)
-        }
-        // Scroll reveals: shown once, the first time each block comes on screen.
-        if (document.documentElement.hasAttribute("data-reveal")) {
-          var reveal = new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (entry) {
-                if (!entry.isIntersecting) return
-                entry.target.setAttribute("data-shown", "")
-                reveal.unobserve(entry.target)
-              })
-            },
-            { rootMargin: "0px 0px -10% 0px" },
-          )
-          document.querySelectorAll(".steps, #services .grid-2 > li").forEach(function (el) {
-            reveal.observe(el)
-          })
         }
       }
     </script>

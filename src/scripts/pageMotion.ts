@@ -195,6 +195,43 @@ function connectors() {
   )
 }
 
+// Service cards, steps and testimonials: each fades and rises 12px into
+// place the first time it comes on screen. Cards that arrive together are
+// staggered 50ms apart (at most 150ms in all), so a row reads as one
+// movement and nothing waits long. Only cards still below the screen when
+// this runs are hidden first: anything already on screen, or scrolled past,
+// is never touched. No scroll linked motion and no parallax.
+function reveals() {
+  const items = [
+    ...document.querySelectorAll<HTMLElement>("#services .grid-2 > li, .steps > .step, .testimonial-grid > li"),
+  ].filter(belowScreen)
+  if (!items.length) return
+  const gap = seconds("--motion-duration-fast") / 2
+  const offset = lift("--space-3", 1)
+  let batch: HTMLElement[] = []
+  const flush = () => {
+    const group = batch.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+    batch = []
+    const done = () => group.forEach((el) => clearStyles(el, "opacity", "translate"))
+    if (!motionOK()) return done()
+    const step = group.length > 1 ? (Math.min(group.length - 1, 3) * gap) / (group.length - 1) : 0
+    animate(group, { opacity: [0, 1], translate: [offset, "0 0"] }, { ...calmSpring(), delay: stagger(step) }).then(done)
+  }
+  items.forEach((el) => {
+    el.style.opacity = "0"
+    el.style.translate = offset
+    const stop = inView(
+      el,
+      () => {
+        stop()
+        if (!batch.length) requestAnimationFrame(flush)
+        batch.push(el)
+      },
+      { margin: "0px 0px -10% 0px" },
+    )
+  })
+}
+
 export function start() {
   if (!motionOK()) return
   markMotionReady()
@@ -202,4 +239,5 @@ export function start() {
   accordion()
   stickyBar()
   connectors()
+  reveals()
 }
