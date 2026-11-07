@@ -3,17 +3,19 @@
 // focus rings, icons that carry meaning) needs 3:1 (WCAG 2.2, 1.4.3 and
 // 1.4.11).
 //
-// Two parts:
-//   1. The token matrix: every text token on every background token of the
-//      same family (light text on light backgrounds and surfaces, light text
-//      on dark fills), and the borders used on inputs and ghost buttons on
-//      every light background. Each pair shows the value before and after
-//      src/data/tokenOverrides.ts.
-//   2. Every pair the page actually ships, where it is used.
+// Two groups:
+//   1. Pairs the page uses, with where each one is used. These must all pass;
+//      the script exits 1 if one does not. If a token needs a fix, add it to
+//      src/data/tokenOverrides.ts with the smallest change that passes.
+//   2. Pairs the page does not use: the rest of the token matrix (every text
+//      token on every background token of its family, and the input and
+//      ghost button borders on every light background). Information only, so
+//      nobody reaches for a failing pair in a later section. Failures here do
+//      not fail the check.
 //
-// Run: npm run check:contrast. Exits 1 if any pair is below its minimum.
-// node ... check-contrast.mjs --markdown prints the before and after table of
-// the pairs the overrides changed, for the changelog.
+// Run: npm run check:contrast.
+// node ... check-contrast.mjs --markdown prints the failing pairs of group 2
+// as a markdown table, for the changelog.
 import { tokenOverrides } from "../src/data/tokenOverrides.ts"
 import { theme, calculateContrastRatio, getSemanticTokens } from "../src/design-system/DesignSystem/Tokens.tsx"
 import { heroGradientStops } from "../src/styles/heroGradient.ts"
@@ -125,9 +127,18 @@ add("FAQ chevron", "text.secondary", c.text.secondary, "background.default", c.b
 
 const min = { text: 4.5, large: 3, ui: 3 }
 
-// ---- 1. Token matrix ------------------------------------------------------
-const before = Object.fromEntries(tokenOverrides.map((o) => [o.path, o.from]))
-const tokenEntry = (path, value) => ({ path, value, was: before[path] ?? value })
+const pad = (str, n) => String(str).padEnd(n)
+const fmt = (ratio) => (ratio === null ? "N/A" : ratio.toFixed(2) + ":1")
+
+// ---- 1. Pairs the page uses ----------------------------------------------
+const rows = pairs.map((pair) => {
+  const ratio = calculateContrastRatio(pair.fg, pair.bg)
+  return { ...pair, ratio, ok: ratio !== null && ratio >= min[pair.kind] }
+})
+const pageFailed = rows.filter((r) => !r.ok)
+
+// ---- 2. Pairs the page does not use --------------------------------------
+const tokenEntry = (path, value) => ({ path, value })
 const lightBgs = [
   ...["default", "subtle"].map((k) => tokenEntry(`background.${k}`, c.background[k])),
   ...Object.keys(s).map((k) => tokenEntry(`surfaces.light.${k}`, s[k])),
@@ -150,49 +161,42 @@ const lightText = [
 const darkText = ["onDark", "onSemantic"].map((k) => tokenEntry(`text.${k}`, c.text[k]))
 const controlBorders = [tokenEntry("border.control", c.border.control), tokenEntry("border.strong", c.border.strong)]
 
+// A matrix pair counts as used when the page has the same two tokens. Page
+// pair names carry a note in brackets for some foregrounds, such as
+// "tone.focus (primary[700])"; those are not text tokens of the matrix.
+const used = new Set(rows.map((r) => `${r.fgName}|${r.bgName}`))
 const matrix = []
 for (const fg of lightText) for (const bg of lightBgs) matrix.push({ fg, bg, kind: "text" })
 for (const fg of darkText) for (const bg of darkBgs) matrix.push({ fg, bg, kind: "text" })
 for (const fg of controlBorders) for (const bg of lightBgs) matrix.push({ fg, bg, kind: "ui" })
-const matrixRows = matrix.map((m) => {
-  const now = calculateContrastRatio(m.fg.value, m.bg.value)
-  const was = calculateContrastRatio(m.fg.was, m.bg.was)
-  return { ...m, now, was, ok: now !== null && now >= min[m.kind], wasOk: was !== null && was >= min[m.kind] }
-})
-const matrixFailed = matrixRows.filter((r) => !r.ok)
-const changed = matrixRows.filter((r) => r.fg.was !== r.fg.value || r.bg.was !== r.bg.value)
+const unused = matrix
+  .filter((m) => !used.has(`${m.fg.path}|${m.bg.path}`))
+  .map((m) => {
+    const ratio = calculateContrastRatio(m.fg.value, m.bg.value)
+    return { ...m, ratio, ok: ratio !== null && ratio >= min[m.kind] }
+  })
+const unusedFailed = unused.filter((r) => !r.ok)
 
 if (process.argv.includes("--markdown")) {
-  console.log("| Token | Before | After | On | Before | After | Minimum |")
-  console.log("|---|---|---|---|---|---|---|")
-  for (const r of changed)
-    console.log(`| \`${r.fg.path}\` | ${r.fg.was} | ${r.fg.value} | \`${r.bg.path}\` | ${r.was.toFixed(2)}:1${r.wasOk ? "" : " fail"} | ${r.now.toFixed(2)}:1${r.ok ? "" : " fail"} | ${min[r.kind]}:1 |`)
+  console.log("| Text token | Value | On (not used on this page) | Value | Ratio |")
+  console.log("|---|---|---|---|---|")
+  for (const r of unusedFailed)
+    console.log(`| \`${r.fg.path}\` | ${r.fg.value} | \`${r.bg.path}\` | ${r.bg.value} | ${fmt(r.ratio)} |`)
   process.exit(0)
 }
 
-console.log(`Token matrix: ${matrixRows.length} pairs (${lightText.length} light text tokens on ${lightBgs.length} light backgrounds, ${darkText.length} on ${darkBgs.length} dark fills, ${controlBorders.length} control borders on ${lightBgs.length} light backgrounds).`)
-console.log(`  Before the overrides: ${matrixRows.filter((r) => !r.wasOk).length} below minimum. Now: ${matrixFailed.length}.`)
-for (const r of matrixRows.filter((r) => !r.wasOk || !r.ok))
-  console.log(`  ${r.fg.path} on ${r.bg.path}: ${r.was.toFixed(2)}:1 before, ${r.now.toFixed(2)}:1 now (${r.ok ? "pass" : "FAIL"})`)
-console.log("  Not measured: text.disabled (disabled controls are exempt), border.default (decorative card edges, not a control border).\n")
-
-// ---- 2. Pairs the page ships ---------------------------------------------
-let failed = matrixFailed.length
-const rows = pairs.map((pair) => {
-  const ratio = calculateContrastRatio(pair.fg, pair.bg)
-  const ok = ratio !== null && ratio >= min[pair.kind]
-  const under45 = ratio !== null && ratio < 4.5
-  if (!ok) failed++
-  return { ...pair, ratio, ok, under45 }
-})
-
-const pad = (str, n) => String(str).padEnd(n)
+console.log(`1. Pairs the page uses: ${rows.length}. These must all pass.\n`)
 console.log(pad("Where", 38) + pad("Foreground", 28) + pad("Background", 36) + pad("Kind", 6) + "Ratio   Result")
-for (const r of rows) {
-  const ratio = r.ratio === null ? "N/A" : r.ratio.toFixed(2) + ":1"
-  console.log(pad(r.where, 38) + pad(r.fgName, 28) + pad(r.bgName, 36) + pad(r.kind, 6) + pad(ratio, 8) + (r.ok ? "pass" : "FAIL"))
-}
-const below = rows.filter((r) => r.under45)
-console.log(`\n${rows.length} pairs. ${failed} below their minimum. ${below.length} under 4.5:1 (non text pairs only need 3:1):`)
-for (const r of below) console.log(`  ${r.where}: ${r.fgName} on ${r.bgName}, ${r.ratio.toFixed(2)}:1 (${r.kind}, minimum ${min[r.kind]}:1)`)
-process.exit(failed ? 1 : 0)
+for (const r of rows) console.log(pad(r.where, 38) + pad(r.fgName, 28) + pad(r.bgName, 36) + pad(r.kind, 6) + pad(fmt(r.ratio), 8) + (r.ok ? "pass" : "FAIL"))
+const tight = rows.filter((r) => r.ratio !== null && r.ratio < min[r.kind] * 1.05)
+console.log(`\n${pageFailed.length} below their minimum. Within 5% of the minimum (watch these if a token changes):`)
+for (const r of tight) console.log(`  ${r.where}: ${r.fgName} on ${r.bgName}, ${fmt(r.ratio)} (minimum ${min[r.kind]}:1)`)
+const overriddenNow = tokenOverrides.map((o) => o.path)
+console.log(`Local token overrides in use: ${overriddenNow.length ? overriddenNow.join(", ") : "none"}.`)
+
+console.log(`\n2. Pairs the page does not use: ${unused.length} of the ${matrix.length} pair token matrix (${lightText.length} light text tokens on ${lightBgs.length} light backgrounds, ${darkText.length} on ${darkBgs.length} dark fills, ${controlBorders.length} control borders on ${lightBgs.length} light backgrounds). Information only.`)
+console.log(`   ${unusedFailed.length} below minimum. Avoid these pairs in new sections:`)
+for (const r of unusedFailed) console.log(`  ${r.fg.path} on ${r.bg.path}: ${fmt(r.ratio)} (minimum ${min[r.kind]}:1)`)
+console.log("   Not measured: text.disabled (disabled controls are exempt), border.default (decorative card edges, not a control border).")
+
+process.exit(pageFailed.length ? 1 : 0)

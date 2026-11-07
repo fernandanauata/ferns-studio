@@ -13,25 +13,29 @@ decision, not per file or token.
   - project 3 (image slot `project-3`): `url: "#"`
 
   The build guard does not catch `#` links, so check these before launch.
-- **Token changes to copy into Portfolio-framer.** Six colour values are
-  fixed locally in `src/data/tokenOverrides.ts`, because `src/design-system/`
-  is a read only copy. Copy them into `tokens/primitives.tokens.json` in
-  Portfolio-framer and run its `tokens:build`. Then sync the copy here
-  (README, "Syncing with the design system") and delete
-  `src/data/tokenOverrides.ts` and its two imports (`src/pages/index.astro`,
-  `src/components/ContactForm.tsx`).
+- **Token changes to copy into Portfolio-framer.** None. Every colour pair
+  the page uses passes AA with the design system's own values, so
+  `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
+  The file stays as the place for a future fix: only add one when the first
+  group of `npm run check:contrast` fails.
+- **Colour pairs to avoid in new sections.** These pairs are not on the page
+  today and are below 4.5:1 for normal text. Use them only for large text
+  (24px and up), or pick another pair. `npm run check:contrast` lists them
+  with ratios in its second group.
+  - `text.muted` (#6E6E6E) on sage, cream, blush, sky, stone,
+    `brand.primary[200]`, `semantic.error.soft`, `semantic.info.soft`
+  - `text.onTint` (#57745B) on sage, cream, blush, sky, stone,
+    `brand.primary[200]`, `semantic.error.soft`
+  - `semantic.error.strong` (#A94F4F) on sage, blush, sky, stone,
+    `brand.primary[200]`
+  - `semantic.info.strong` (#4C6F8F) on sage, blush, sky, stone,
+    `brand.primary[200]`
+  - `semantic.success.strong` (#427859) on sage, cream, blush, sky, stone,
+    `brand.primary[200]`, `semantic.error.soft`
+  - `semantic.warning.strong` (#896829) on sage, cream, blush, sky, stone,
+    `brand.primary[200]`, `semantic.error.soft`
 
-  | Token | Now in Portfolio-framer | Change to |
-  |---|---|---|
-  | `color.text.muted` | #6E6E6E | #656565 |
-  | `color.text.onTint` | #57745B | #516C55 |
-  | `color.semantic.error.strong` | #A94F4F | #A14B4B |
-  | `color.semantic.info.strong` | #4C6F8F | #486987 |
-  | `color.semantic.success.strong` | #427859 | #3E7053 |
-  | `color.semantic.warning.strong` | #896829 | #7F6126 |
-
-  The Surface atom's comment "Don't put text.muted on sage, cream, blush, sky
-  or stone" can go once these land.
+  Sage, cream, blush, sky and stone are the `surfaces.light` tones.
 - **Form service.** Not chosen yet. Until `PUBLIC_FORM_ENDPOINT` is set, the
   form shows "Your message is ready" with a copy button and never says a
   message was sent.
@@ -40,6 +44,55 @@ decision, not per file or token.
   `mostChosen: "Website"`. The build stops if the name matches no plan.
 
 ## 2026-11-07, second round
+
+### Token overrides back to the design system values
+
+**Decision.** The page uses the design system's colours as they are. A local
+token override is only allowed when a pair the page actually uses fails AA,
+and then by the smallest change that passes.
+
+**Why.** The previous round darkened six tokens so they passed on every
+light surface, including pairs the page never shows. That moved the sage
+palette further than the page needs. Checked pair by pair, nothing on the
+page fails with the original values.
+
+**What changed.**
+- `src/data/tokenOverrides.ts`: the list is empty. The override mechanism and
+  its import order check stay, with a comment on when to use it.
+- `scripts/check-contrast.mjs` reports two groups. 1: the 95 pairs the page
+  uses, with where each is used. All must pass, and it lists the ones within
+  5% of their minimum. 2: the other 120 pairs of the token matrix, for
+  information only. `--markdown` now prints the failing pairs of group 2.
+- README: the `check:contrast` line describes the two groups.
+
+| Token | Original value | Previous override | Now | Page pair that needed it |
+|---|---|---|---|---|
+| `text.muted` | #6E6E6E | #656565 | reverted | none. Lowest on the page: input placeholder on `background.subtle`, 4.65:1. Helper and "(required)" on `background.default`, 4.92:1 |
+| `text.onTint` | #57745B | #516C55 | reverted | none. Only on `brand.primary[100]` (tint sections, image slot labels), 4.60:1 |
+| `semantic.error.strong` | #A94F4F | #A14B4B | reverted | none. Send failed message on `semantic.error.soft`, 4.59:1. Field errors on `background.default`, 5.17:1. Invalid field edge on `background.subtle`, 4.88:1 (needs 3:1) |
+| `semantic.info.strong` | #4C6F8F | #486987 | reverted | none. Not used on the page |
+| `semantic.success.strong` | #427859 | #3E7053 | reverted | none. Not used on the page |
+| `semantic.warning.strong` | #896829 | #7F6126 | reverted | none. Not used on the page |
+
+The 39 failing pairs that are not on the page are listed under "Colour
+pairs to avoid in new sections" in the open items.
+
+**How it was checked.**
+- The script's page list was checked against the rendered page: headless
+  Chrome at 375 and 1440px collected the colour and nearest painted
+  background of every visible text element, placeholder, field border,
+  button border and icon, with every FAQ open, after an empty submit, after a
+  failed send and in the "ready" state. Every pair that involves one of the
+  six tokens is in the script's page list. `info`, `success` and
+  `warning.strong` were not painted anywhere.
+- `npm run check:contrast`: group 1, 95 pairs, 0 below minimum, no overrides
+  in use. Group 2, 120 pairs, 39 below minimum (information only). Exit 0.
+- Built page: `--color-text-muted` is #6E6E6E, no #656565, #516C55 or
+  #A14B4B left. After an empty submit, the helper text renders
+  `rgb(110, 110, 110)` and the error text `rgb(169, 79, 79)`.
+- Screenshots to compare, in `screenshots/` (not committed):
+  `colors-previous-overrides-375.png` and `-1440.png` (main at 808633e, with
+  the six overrides), `colors-original-values-375.png` and `-1440.png` (now).
 
 ### Sixth radio card: App or product design
 
@@ -275,6 +328,9 @@ Two smaller roles stay as the design system sets them: the eyebrow and
 image slots (12px, only until the art arrives).
 
 ### Contrast token fixes
+
+**Superseded** by "Token overrides back to the design system values" in the
+second round of 2026-11-07. The six overrides below were reverted.
 
 **Decision.** Every text token reaches 4.5:1 on every light background and
 surface token, and fixes are made to the token value, not per element.

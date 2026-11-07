@@ -42,7 +42,7 @@ the check fails, it deletes `.dist-tmp/` and any older `dist/` and exits
 with an error, so a failed build never leaves a `dist/` that could be
 deployed. With `ALLOW_PLACEHOLDERS=1` the check only reports, so the build
 still moves to `dist/`.
-| `npm run check:contrast` | The full token matrix (every text token on every background token of its family, and the input and ghost button borders on every light background), before and after `src/data/tokenOverrides.ts`, plus every pair the page ships. Measured with `calculateContrastRatio` from `Tokens.tsx`. Text needs 4.5:1, non text UI 3:1. |
+| `npm run check:contrast` | Two groups. 1: every text and background pair the page uses, with where it is used. These must pass (fails the check). 2: the rest of the token matrix (every text token on every background token of its family, and the input and ghost button borders on every light background), for information only, so later sections avoid the failing ones. Measured with `calculateContrastRatio` from `Tokens.tsx`. Text needs 4.5:1, large text and non text UI 3:1. |
 | `npm run check:sync` | The copied design system files still match `SYNC.md` and the source repo. |
 | `npm run typecheck` | `astro check` with Astro's strict TypeScript preset, over the pages, components, data and the copied design system. |
 | `npm run check` | All of the above except placeholders. |

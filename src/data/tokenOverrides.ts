@@ -26,44 +26,17 @@ export interface TokenOverride {
   why: string
 }
 
-export const tokenOverrides: TokenOverride[] = [
-  {
-    path: "text.muted",
-    from: "#6E6E6E",
-    to: "#656565",
-    why: "3.99:1 on surfaces.light.stone and 4.11:1 on sage; now 4.5:1 or more on every light background and surface.",
-  },
-  {
-    path: "text.onTint",
-    from: "#57745B",
-    to: "#516C55",
-    why: "4.05:1 on stone and 4.17:1 on sage; now 4.5:1 or more on every light background and surface.",
-  },
-  {
-    path: "semantic.error.strong",
-    from: "#A94F4F",
-    to: "#A14B4B",
-    why: "4.19:1 on stone and 4.32:1 on sage; now 4.5:1 or more on every light background and surface.",
-  },
-  {
-    path: "semantic.info.strong",
-    from: "#4C6F8F",
-    to: "#486987",
-    why: "4.13:1 on stone and 4.25:1 on sage; now 4.5:1 or more on every light background and surface.",
-  },
-  {
-    path: "semantic.success.strong",
-    from: "#427859",
-    to: "#3E7053",
-    why: "4.04:1 on stone and 4.16:1 on sage; now 4.5:1 or more on every light background and surface.",
-  },
-  {
-    path: "semantic.warning.strong",
-    from: "#896829",
-    to: "#7F6126",
-    why: "4.03:1 on stone and 4.15:1 on sage; now 4.5:1 or more on every light background and surface.",
-  },
-]
+// Empty on purpose. Only add an override when a text and background pair the
+// page actually uses fails its minimum (npm run check:contrast, first group),
+// and change the value by the smallest step that passes. Pairs the page does
+// not use are reported for information only and are not a reason to change
+// the palette here.
+//
+// On 2026-11-07 six colours were darkened so they passed on every light
+// surface. The page never used a failing pair, so all six went back to the
+// design system's values (CHANGELOG.md, "Token overrides back to the design
+// system values").
+export const tokenOverrides: TokenOverride[] = []
 
 type ColorTree = { [key: string]: string | ColorTree }
 
