@@ -12,7 +12,8 @@
     "check:placeholders": "node scripts/check-placeholders.mjs",
     "check:contrast": "node --import ./scripts/ts-loader-register.mjs scripts/check-contrast.mjs",
     "check:sync": "node scripts/check-sync.mjs",
-    "check": "npm run typecheck && npm run check:tokens && npm run check:contrast && npm run check:sync",
+    "check:springs": "node --import ./scripts/ts-loader-register.mjs scripts/check-springs.mjs",
+    "check": "npm run typecheck && npm run check:tokens && npm run check:contrast && npm run check:sync && npm run check:springs",
     "typecheck": "astro check"
   },
   "dependencies": {
