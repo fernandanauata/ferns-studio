@@ -61,12 +61,65 @@ decision, not per file or token.
   192 WebP with alpha, shown at 96px; sizes and file names are in
   `IMAGES.md`. Phase 2 is done once they are in and
   `node scripts/check-placeholders.mjs` lists no services slot.
-- **Phase 1 and 2 meters.** Fill in the 5 hour and weekly meter changes for
-  phases 1 and 2 in `docs/handoff.md`, section 5. Claude cannot read them.
-- **Figma phase 8 frame.** Not made yet. Add its link to `docs/handoff.md`,
-  section 1, once it exists.
+- **Phase 1, 2 and 3 meters.** Fill in the 5 hour and weekly meter changes
+  for phases 1 and 2, and phase 3 session 1, in `docs/handoff.md`, section
+  5. Claude cannot read them.
+- **Hero fold at 320x568.** "See plans" ends 32px below the fold on the
+  smallest phones. Pick F1 (shorter H1), F2 (tighter spacing) or F3
+  (smaller H1); details in `docs/handoff.md`, section 7.
+- **"Quote" or "price".** Questions says "a clear quote", How it works now
+  says "a clear price". Decide in the Questions copy pass.
+- **Figma phase 8 frame.** Not made yet. Its building blocks (Surface and
+  Text) now exist in Figma, so it is the next Figma session. Add its link to
+  `docs/handoff.md`, section 1, once it exists.
+
+## 2026-11-08, Figma batch 1 (services row atoms)
+
+### Services row read for Figma
+
+**Decision.** Fernanda chose to match the card tones to the page. Read
+from the page: sage, cream, cream. The row uses two design system atoms:
+Surface (each card, flat) and Text (h2 heading, h3 card titles, sub card
+bodies). Surface and Text, plus Eyebrow, are now components in the Figma
+file "Fernanda Design System", page "Atoms". Figma batches 2 to 11 are
+parked until this page launches.
+
+**Why.** Figma phase 8 rebuilds this row from design system components and
+diffs it against the page, so the Figma side needs exactly the atoms the
+row uses, in the order the page shows.
+
+**What changed.** Nothing in this repo's code. Figma: Text (20 styles),
+Eyebrow and Surface (2 elevations by 9 fills), every value bound to a
+design system variable. Portfolio-framer: `docs/figma-sync.md` (batch 1
+result, the row facts, parked batches) and a new local
+`scripts/figma-parity.mjs`. This file and `docs/handoff.md`, section 1.
+
+**How it was checked.** The rendered page on the dev server (current
+`main`, port 4322) and the import lines of `Sections.tsx`, read only. In
+Figma: the variable digests matched before the build; the parity script
+found zero differences between the Figma properties and the component
+metadata; a flat Surface measures 24px padding and 12px radius, as on the
+page. A stale dev server from an older checkout still answers on port 4321
+with the old four card grid; use the current one when diffing.
 
 ## 2026-11-07, seventh round (phase 3)
+
+### Phase 3, session 1 handoff
+
+**Decision.** The handoff records phase 3 session 1 and where the next
+session starts. The hero proof line stays as it was: Fernanda chose it
+over three short client quotes.
+
+**Why.** The next session should start from one file, and the 320x568
+fold problem found today needs a decision before more hero copy lands.
+
+**What changed.** `docs/handoff.md`: phase 3 status and next starting
+point (section 1), four new decisions (section 3), the phase 3 row's meter
+cells (section 5), three open issues (section 7). This file: open items
+for the meters, the fold and "quote" or "price".
+
+**How it was checked.** `npm run check` passes. The hero positions are
+from the dev server at 375x667, 390x844 and 320x568.
 
 ### How it works copy
 

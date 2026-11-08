@@ -19,8 +19,17 @@ file points to them instead of repeating them.
 - Phase 2 status: layout, copy and links are final; **open until the three
   services icons (`icon-websites`, `icon-logos`, `icon-print`) arrive.**
   Drop them in, then rerun the phase 2 check.
+- Phase 3 status: session 1 (2026-11-07 to 11-08) done. Copy approved for
+  Testimonials and How it works; hero proof line kept as is. Left, in page
+  order: Hero (rest of it, and the 320x568 fold fix), Plans, Questions,
+  Product teams, Contact. **Next session starts here:** the 320x568 fold
+  fix (options F1 to F3 below), then Hero, Plans and Questions.
 - Figma phase 8 frame (services cards row): **GAP, the frame does not
-  exist yet.** Add its node link here once it does.
+  exist yet.** Add its node link here once it does. Its atoms exist since
+  2026-11-08 (Figma batch 1, page "Atoms": Surface, Text, Eyebrow). The
+  row reads, in page order: Text h2 heading, then three flat Surface
+  cards, sage, cream, cream, each with an image slot, Text h3 title and
+  Text sub body. Figma batches 2 to 11 are parked until launch.
 - Image slots: the table in [IMAGES.md](../IMAGES.md), such as `hero-shop`,
   `icon-websites`, `project-1` to `project-3`, `product-teams`.
 - Form endpoint: env var `PUBLIC_FORM_ENDPOINT` (unset, see Deferred).
@@ -78,6 +87,14 @@ Each one is in CHANGELOG.md with its reasons and checks.
   "Section structure").
 - Services has three cards: Websites, Logos and branding, Print and
   marketing. App work lives only in Product teams (fifth round).
+- Testimonials (phase 3): no stars and no star text; heading "What my
+  clients say."; quotes stay word for word, "The perfect Freelancer"
+  stays featured for now (seventh round, "Testimonials copy and cards").
+- Hero proof line stays "16+ years of design experience. Based in
+  Vancouver, BC." Fernanda chose it over three short client quotes
+  (phase 3, session 1).
+- How it works copy (phase 3): seventh round, "How it works copy".
+- Recent work is hidden, code kept (seventh round, "Recent work hidden").
 - Services row (phase 2): stacked on phones, one card per row with the
   icon beside the text from 768 to 1023px, three across from 1024px. No
   links. Icons are Fernanda's own illustrations, not design system icons
@@ -114,7 +131,7 @@ Fill in the three meter columns at the end of each session.
 | 0 | Write this file and the CLAUDE.md "Reference files" section | ~15k | Not measured | Not measured | Not measured | Every link in this file resolves; `npm run check` | This file and the CLAUDE.md section exist, Fernanda approved them |
 | 1 | Structure audit: keep, cut, merge or reorder each section against the page goal. No copy. | ~30k | Not measured | Fernanda to fill | Fernanda to fill | Each section has a verdict tied to the page goal | Fernanda decided every section; the order is recorded here |
 | 2 | First end to end test: finish the services cards row | ~40k | Not measured | Fernanda to fill | Fernanda to fill | Check at 375 and 1440px; `npm run check`; `node scripts/check-placeholders.mjs` shows no services slot | Final copy, real icons, working links if the row gets any; a layout for three cards (today they sit two plus one at 1440px); Figma phase 8 can diff against it |
-| 3 | Copy for the other sections, 2 or 3 per session | ~35k a session | | | | `npm run check`; no dashes in copy; 375 and 1440px | Fernanda approved the copy for those sections |
+| 3 | Copy for the other sections, 2 or 3 per session | ~35k a session | Session 1: not measured | Fernanda to fill | Fernanda to fill | `npm run check`; no dashes in copy; 375 and 1440px | Fernanda approved the copy for those sections |
 | 4 | Real images, as Fernanda delivers them | ~20k a batch | | | | `npm run build` passes for those slots; no layout shift at 375 and 1440px | Every delivered slot has its final file |
 | 5 | Bring Recent work back, real project links and a guard against `href="#"`, once case studies exist | ~25k | | | | The guard fails on `#` and passes with real links | Every project card links to its case study |
 
@@ -133,3 +150,16 @@ Not planned now. Pick these up at launch.
 The live list is "Open items for Fernanda" at the top of
 [CHANGELOG.md](../CHANGELOG.md). Not caught by any check today: project
 links set to `#` (phase 5 adds the guard).
+
+- **Hero fold at 320x568 fails today.** H1 116 to 332px and the main
+  button 481 to 532px fit, but "See plans" ends at 600px, 32px below the
+  fold. Not caused by phase 3. Options: F1 shorter H1 copy (5 lines at
+  320px; 4 would save about 43px), F2 tighter hero spacing below 360px
+  with smaller spacing tokens, F3 a smaller H1 type token below 360px.
+  Claude recommends F1. Fernanda has not picked yet.
+- Hero proof line positions (no change): 375x667 at 598 to 638px, above
+  the fold with 29px spare; 390x844 at 555 to 594px; 320x568 at 624 to
+  663px, below the fold. The phone sticky bar is hidden while the hero
+  button is on screen, so the fold is the full screen height.
+- Questions still says "I send a clear quote"; How it works now says
+  "a clear price". Settle it in the Questions copy pass.
