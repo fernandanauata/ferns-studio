@@ -62,7 +62,7 @@ decision, not per file or token.
   `IMAGES.md`. Phase 2 is done once they are in and
   `node scripts/check-placeholders.mjs` lists no services slot.
 - **Phase 1, 2 and 3 meters.** Fill in the 5 hour and weekly meter changes
-  for phases 1 and 2, and phase 3 sessions 1 and 2, in `docs/handoff.md`,
+  for phases 1 and 2, and phase 3 sessions 1 to 3, in `docs/handoff.md`,
   section 5. Claude cannot read them.
 - **Facts for Plans and Questions.** Plan prices, "Best for" and
   turnaround for each plan; answers on deposit, rounds of changes, how
@@ -103,6 +103,26 @@ page. A stale dev server from an older checkout still answers on port 4321
 with the old four card grid; use the current one when diffing.
 
 ## 2026-11-08, ninth round (phase 3, session 3)
+
+### Phase 3, session 3 handoff and plan for tomorrow
+
+**Decision.** The handoff gets a "Next session" plan for 2026-11-09 at
+the top: seven items in order, each with an estimate from the phase table,
+what it is blocked on and what Fernanda can prepare tonight. Phase 3
+status says all section copy is final and only facts are left.
+
+**Why.** Fernanda asked for a plan she can act on tonight. The fact list
+for session 3 came in blank, so every fact stays a placeholder.
+
+**What changed.** `docs/handoff.md`: new "Next session" section, phase 3
+status (section 1), meter cells (section 5), and the meta description
+note removed from section 7 (done this round). This file: meters item
+covers sessions 1 to 3; meta description item removed.
+
+**How it was checked.** `npm run check` passes. `npm run build:preview`
+lists 29 placeholders: 3 "Placeholder" badges, 3 prices, 6 plan lines
+("Best for" and turnaround), 4 Questions answers, the reply time and 12
+empty image slots. Every relative link in `docs/handoff.md` resolves.
 
 ### Meta description follows the hero lede
 
