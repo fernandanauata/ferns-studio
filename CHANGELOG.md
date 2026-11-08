@@ -67,8 +67,6 @@ decision, not per file or token.
 - **Hero fold at 320x568.** "See plans" ends 32px below the fold on the
   smallest phones. Pick F1 (shorter H1), F2 (tighter spacing) or F3
   (smaller H1); details in `docs/handoff.md`, section 7.
-- **"Quote" or "price".** Questions says "a clear quote", How it works now
-  says "a clear price". Decide in the Questions copy pass.
 - **Figma phase 8 frame.** Not made yet. Its building blocks (Surface and
   Text) now exist in Figma, so it is the next Figma session. Add its link to
   `docs/handoff.md`, section 1, once it exists.
@@ -101,6 +99,32 @@ found zero differences between the Figma properties and the component
 metadata; a flat Surface measures 24px padding and 12px radius, as on the
 page. A stale dev server from an older checkout still answers on port 4321
 with the old four card grid; use the current one when diffing.
+
+## 2026-11-08, eighth round (phase 3, session 2)
+
+### One word for the final price: "quote"
+
+**Decision.** Fernanda chose "quote" (W2) in all three places:
+- How it works, step 2: "I ask a few questions, suggest what you need,
+  and send a clear quote."
+- Plans line: "These are starting prices. Your quote depends on what you
+  need." (was "Prices are starting prices. The final quote depends on
+  what you need.")
+- Questions, "How much does it cost?": "The plans above show starting
+  prices. After we talk, I send a clear quote for what you need."
+
+**Why.** The page used "price" in one place and "quote" in two for the
+same thing. One word reads as one promise; shop owners already ask for a
+"quote".
+
+**What changed.** `src/data/content.ts`: `steps` item 2, `plans.sub`, and
+the cost answer in `questions`.
+
+**How it was checked.** `npm run check` passes; no dashes in the new copy.
+In the dev server at 320, 375 and 1440px all three lines show, "clear
+price" and "final quote" are gone, nothing scrolls sideways, and no link,
+button or question toggle in How it works, Plans or Questions is under 44
+by 44px. The Plans line is 2 lines at 375px.
 
 ## 2026-11-07, seventh round (phase 3)
 

@@ -119,7 +119,7 @@ export const steps: {
     },
     {
       title: "We talk it through",
-      body: "I ask a few questions, suggest what you need, and send a clear price.",
+      body: "I ask a few questions, suggest what you need, and send a clear quote.",
       image: "step-2",
     },
     {
@@ -163,7 +163,7 @@ export const plans: {
   }[]
 } = {
   heading: "Pick a starting point. We'll adjust it to fit your business.",
-  sub: "Prices are starting prices. The final quote depends on what you need.",
+  sub: "These are starting prices. Your quote depends on what you need.",
   placeholderBadge: "Placeholder",
   mostChosenBadge: "Most chosen",
   mostChosen: null,
@@ -221,7 +221,7 @@ export const questions = {
     },
     {
       q: "How much does it cost?",
-      a: "The plans above show starting prices. After we talk, I send a clear quote based on what you need.",
+      a: "The plans above show starting prices. After we talk, I send a clear quote for what you need.",
     },
     {
       q: "Where are you based?",
