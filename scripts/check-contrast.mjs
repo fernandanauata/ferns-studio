@@ -121,7 +121,7 @@ add("Radio card check icon", "brand.primary[700]", p[700], "brand.primary[100]",
 add("Radio card helper text", "text.muted", c.text.muted, "background.default", c.background.default)
 add("Step number, tint section", "brand.primary[700]", p[700], "brand.primary[100]", p[100])
 add("Step line (decorative), tint", "border.strong", c.border.strong, "brand.primary[100]", p[100], "ui")
-for (const [name, bg] of Object.entries(surfaces)) add("Star and check icons", "brand.primary[700]", p[700], name, bg, "ui")
+for (const [name, bg] of Object.entries(surfaces)) add("Check icons", "brand.primary[700]", p[700], name, bg, "ui")
 add("FAQ chevron", "text.secondary", c.text.secondary, "background.default", c.background.default, "ui")
 
 const min = { text: 4.5, large: 3, ui: 3 }

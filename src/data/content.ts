@@ -205,9 +205,7 @@ export const plans: {
 }
 
 export const testimonialsCopy = {
-  heading: "What past clients say.",
-  // Visually hidden text next to the five stars.
-  starsLabel: "5 out of 5 stars",
+  heading: "What my clients say.",
 }
 
 export const questions = {

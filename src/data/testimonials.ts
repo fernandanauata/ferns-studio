@@ -34,7 +34,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Ola",
-    projectType: "Website graphics (WordPress)",
+    projectType: "Website graphics",
     quote: "She did a great job! I will hire and recommend her any time.",
   },
   {

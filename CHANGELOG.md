@@ -68,6 +68,39 @@ decision, not per file or token.
 
 ## 2026-11-07, seventh round (phase 3)
 
+### Testimonials copy and cards
+
+**Decision.** Fernanda chose:
+- Cards: no stars (option A), and no hidden "5 out of 5 stars" text.
+- Heading: "What my clients say." (was "What past clients say.")
+- Closing line: kept, "Ready to start?" with the link "Tell me about
+  your business".
+- Ola's label: "Website graphics" (was "Website graphics (WordPress)").
+- Quotes: unchanged, word for word. "The perfect Freelancer" stays the
+  featured quote for now.
+
+**Why.** Stars read as a rating, which the page does not show. The quotes
+carry the proof on their own. "My clients" is warmer and shorter. A small
+business owner may not know what WordPress is.
+
+**What changed.**
+- `src/components/sections/Sections.tsx`: the stars and their hidden text
+  are removed from each card; the unused `Star` import goes too.
+- `src/data/content.ts`: `testimonialsCopy.heading`; `starsLabel` removed.
+- `src/data/testimonials.ts`: Ola's `projectType`.
+- `src/styles/site.ts`: the `.stars` rule is removed, and `.quote` now has
+  two rows (`1fr auto`) instead of three, so the name still sits at the
+  bottom of each card.
+- `scripts/check-contrast.mjs`: the pair "Star and check icons" is renamed
+  "Check icons"; the plan check marks are the only icons left on it.
+
+**How it was checked.** `npm run check` passes. In the dev server at 320,
+375 and 1440px: no stars or star text in the section, the new heading and
+label show, nothing scrolls sideways, and no link or button in the section
+is under 44 by 44px. Cards are 288px wide at 320, 343px at 375, and at
+1440px the featured card spans two columns (712px) with 344px cards
+beside and below it.
+
 ### Commit rule: directly to main
 
 **Decision.** Fernanda asked for commits to go directly to `main`, one

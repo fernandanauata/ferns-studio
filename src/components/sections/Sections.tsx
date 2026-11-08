@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowRight, Check, ChevronDown, Star } from "lucide-react"
+import { ArrowRight, Check, ChevronDown } from "lucide-react"
 import { Badge } from "../../design-system/Components/Atoms/Badge.tsx"
 import { Button } from "../../design-system/Components/Atoms/Button.tsx"
 import { Eyebrow } from "../../design-system/Components/Atoms/Eyebrow.tsx"
@@ -368,16 +368,6 @@ export function Testimonials() {
             <li key={t.name} className={t.featured ? "testimonial testimonial--featured" : "testimonial"}>
               <Surface tone={t.featured ? "sage" : QUOTE_TONES[(index + 1) % QUOTE_TONES.length]}>
                 <figure className="quote">
-                  <span className="stars">
-                    <span className="stars__icons" aria-hidden="true">
-                      {[0, 1, 2, 3, 4].map((n) => (
-                        <SystemIcon size="sm" key={n}>
-                          <Star fill="currentColor" />
-                        </SystemIcon>
-                      ))}
-                    </span>
-                    <span className="visually-hidden">{testimonialsCopy.starsLabel}</span>
-                  </span>
                   <blockquote>
                     <p>{t.quote}</p>
                   </blockquote>

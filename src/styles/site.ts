@@ -360,8 +360,7 @@ const cards = `
 .project__facts dt { font-weight: var(--typography-emphasis-weight); color: var(--color-text-secondary); }
 .project__facts dd { margin: 0; }
 
-.stars { display: inline-flex; gap: var(--space-1); color: var(--color-brand-primary-700); }
-.quote { margin: 0; display: grid; gap: var(--space-4); height: 100%; grid-template-rows: auto 1fr auto; }
+.quote { margin: 0; display: grid; gap: var(--space-4); height: 100%; grid-template-rows: 1fr auto; }
 .quote blockquote { margin: 0; color: var(--color-text-secondary); font-size: var(--typography-subheading-size); line-height: var(--typography-subheading-line); }
 .quote figcaption { display: grid; gap: var(--space-2); }
 .quote__name { font-weight: var(--typography-emphasis-weight); color: var(--color-text-secondary); }
