@@ -162,13 +162,13 @@ export const plans: {
     tone: "sage" | "cream"
   }[]
 } = {
-  heading: "Pick a starting point. We'll adjust it to fit your business.",
+  heading: "Pick a starting point. I'll adjust it to fit your business.",
   sub: "These are starting prices. Your quote depends on what you need.",
   placeholderBadge: "Placeholder",
   mostChosenBadge: "Most chosen",
   mostChosen: null,
   cta: "Request this plan",
-  note: { lead: "Not sure which one fits?", link: "Tell me about your business and I'll suggest one." },
+  note: { lead: "Not sure which one fits?", link: "Tell me about your business. I'll suggest one." },
   items: [
     {
       name: "Logo and brand",
@@ -184,9 +184,9 @@ export const plans: {
       price: "from $X,XXX CAD",
       bestFor: "TODO(Fernanda): ...",
       included: [
-        "A clear website that works well on phones",
-        "Your hours, location and contact details, easy to find",
-        "A short walkthrough so you can update it",
+        "A clear website that works on phones",
+        "Your hours, address and phone number, easy to find",
+        "I show you how to update it yourself",
       ],
       turnaround: "TODO(Fernanda): ...",
       need: "Website",
@@ -196,7 +196,7 @@ export const plans: {
       name: "Website and brand",
       price: "from $X,XXX CAD",
       bestFor: "TODO(Fernanda): ...",
-      included: ["Everything in Logo and brand", "Everything in Website", "One consistent look online and in print"],
+      included: ["Everything in Logo and brand", "Everything in Website", "One look on your sign, cards and website"],
       turnaround: "TODO(Fernanda): ...",
       need: "Logo and website",
       tone: "cream",

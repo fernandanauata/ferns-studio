@@ -102,6 +102,35 @@ with the old four card grid; use the current one when diffing.
 
 ## 2026-11-08, eighth round (phase 3, session 2)
 
+### Plans copy
+
+**Decision.** Fernanda took the recommended option for each part:
+- Heading: "Pick a starting point. I'll adjust it to fit your business."
+  (was "We'll")
+- Website plan: "A clear website that works on phones", "Your hours,
+  address and phone number, easy to find", "I show you how to update it
+  yourself"
+- Website and brand plan: "One look on your sign, cards and website" (was
+  "One consistent look online and in print")
+- Line under the cards: link "Tell me about your business. I'll suggest
+  one." (was one sentence with "and")
+- Kept: Logo and brand items, "Request this plan", "Not sure which one
+  fits?", plan names.
+
+**Why.** "I" because Fernanda works alone. Concrete words a shop owner
+uses (address, phone number, sign, cards) instead of "location", "contact
+details" and "consistent look". Two short sentences read faster than one
+long link.
+
+**What changed.** `src/data/content.ts`, `plans`. Prices, "Best for" and
+turnaround are still `TODO(Fernanda)` and wait on her facts.
+
+**How it was checked.** `npm run check` passes; no dashes. In the dev
+server at 320, 375 and 1440px the new copy shows and nothing scrolls
+sideways. Targets: plan buttons 238 by 51px at 320, 293 by 51 at 375, 294
+by 51 at 1440; the line link 288 by 50, 343 by 50 and 383 by 44. At
+1440px the three cards stay equal (344 by 487px) with their buttons level.
+
 ### Hero lede
 
 **Decision.** Fernanda chose L-B: "Websites and logos for small
