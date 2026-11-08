@@ -68,6 +68,32 @@ decision, not per file or token.
 
 ## 2026-11-07, seventh round (phase 3)
 
+### How it works copy
+
+**Decision.** Fernanda took the recommended option for each part:
+- Heading: "Four steps, no design skills needed."
+- Intro: "Tell me what you do. I'll handle the rest and explain each step."
+- Step 1 body: "Use the form below or email me. A few lines about your
+  business and your customers is enough."
+- Step 2 body: "I ask a few questions, suggest what you need, and send a
+  clear price."
+- Step 3 body: "You see it take shape and tell me what to change."
+- Step 4: title "You're ready to go", body "I launch your website or send
+  your files, and show you how to use them."
+- Step titles 1 to 3 unchanged.
+
+**Why.** Same meaning, fewer words, and words a shop owner already uses:
+"price" over "quote", "you're ready to go" over "handover", "skills" over
+"knowledge".
+
+**What changed.** `src/data/content.ts`, `steps`.
+
+**How it was checked.** `npm run check` passes; no dashes in the new copy.
+In the dev server at 320, 375 and 1440px the new text shows, nothing
+scrolls sideways, and the section has no link or button under 44 by 44px.
+At 1440px the four steps stay one row of equal 246 by 285px cards; step 1
+is the only title on two lines, as before.
+
 ### Testimonials copy and cards
 
 **Decision.** Fernanda chose:

@@ -109,27 +109,27 @@ export const steps: {
   intro: string
   items: { title: string; body: string; image: ImageId }[]
 } = {
-  heading: "Four steps, no design knowledge needed.",
-  intro: "Tell me about your business in plain words. I'll take care of the rest and explain each step as we go.",
+  heading: "Four steps, no design skills needed.",
+  intro: "Tell me what you do. I'll handle the rest and explain each step.",
   items: [
     {
       title: "Tell me about your business",
-      body: "Use the form below or email me. A few lines about what you do and who your customers are is plenty.",
+      body: "Use the form below or email me. A few lines about your business and your customers is enough.",
       image: "step-1",
     },
     {
       title: "We talk it through",
-      body: "I ask a few questions, suggest what you need, and send you a clear quote.",
+      body: "I ask a few questions, suggest what you need, and send a clear price.",
       image: "step-2",
     },
     {
       title: "I design and build",
-      body: "You see the work come together and give feedback along the way.",
+      body: "You see it take shape and tell me what to change.",
       image: "step-3",
     },
     {
-      title: "Launch and handover",
-      body: "I launch your website or deliver your files, and show you how to use them.",
+      title: "You're ready to go",
+      body: "I launch your website or send your files, and show you how to use them.",
       image: "step-4",
     },
   ],
