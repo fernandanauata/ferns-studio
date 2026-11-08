@@ -37,7 +37,7 @@ export const header = {
 export const hero = {
   eyebrow: "Vancouver designer",
   heading: "Need a website or a logo? I'm a designer right in your neighbourhood.",
-  lede: "Websites and logos for small businesses. Clear, easy to use, and made to help customers find you.",
+  lede: "Websites and logos for small businesses, made to help customers find you.",
   primaryCta: mainCta,
   secondaryCta: "See plans",
   note: "16+ years of design experience. Based in Vancouver, BC.",

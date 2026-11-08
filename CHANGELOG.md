@@ -102,6 +102,34 @@ with the old four card grid; use the current one when diffing.
 
 ## 2026-11-08, eighth round (phase 3, session 2)
 
+### Hero lede
+
+**Decision.** Fernanda chose L-B: "Websites and logos for small
+businesses, made to help customers find you." (was "Websites and logos for
+small businesses. Clear, easy to use, and made to help customers find
+you."). The H1, eyebrow, both buttons and the proof line stay as they
+are. The H1 mirrors her poster and is not to change.
+
+**Why.** Same promise in fewer words.
+
+**What changed.** `src/data/content.ts`, `hero.lede`. The meta
+description in `site.description` still says "Clear, easy to use design";
+it was not part of this pick.
+
+**How it was checked.** `npm run check` passes; no dashes. Positions from
+the top of the page, in the dev server:
+- 375x667: lede still 3 lines (the last word wraps); H1 116 to 332px, main
+  button 456 to 507, See plans 523 to 574, proof line 598 to 638. Same as
+  before, all above the fold.
+- 320x568: lede 3 lines (was 4); main button 456 to 507 (was 481 to 532),
+  See plans 523 to 574 (was 548 to 600), now above the fold too; proof
+  line 598 to 638, below it.
+- 390x844: main button 388 to 439, proof line 530 to 569 (25px higher).
+- 1440x900: lede on one line, both buttons 428 to 479, proof line 503 to
+  523.
+Nothing scrolls sideways; both buttons are 51px tall and full width on
+phones.
+
 ### One word for the final price: "quote"
 
 **Decision.** Fernanda chose "quote" (W2) in all three places:
