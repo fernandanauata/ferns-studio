@@ -62,11 +62,15 @@ decision, not per file or token.
   `IMAGES.md`. Phase 2 is done once they are in and
   `node scripts/check-placeholders.mjs` lists no services slot.
 - **Phase 1, 2 and 3 meters.** Fill in the 5 hour and weekly meter changes
-  for phases 1 and 2, and phase 3 session 1, in `docs/handoff.md`, section
-  5. Claude cannot read them.
-- **Hero fold at 320x568.** "See plans" ends 32px below the fold on the
-  smallest phones. Pick F1 (shorter H1), F2 (tighter spacing) or F3
-  (smaller H1); details in `docs/handoff.md`, section 7.
+  for phases 1 and 2, and phase 3 sessions 1 and 2, in `docs/handoff.md`,
+  section 5. Claude cannot read them.
+- **Facts for Plans and Questions.** Plan prices, "Best for" and
+  turnaround for each plan; answers on deposit, rounds of changes, how
+  long a project takes and who owns the files; the contact reply time.
+  The build blocks until they are in. Send short notes and Claude turns
+  them into options.
+- **Meta description.** `site.description` still says "Clear, easy to use
+  design". Say if it should follow the new hero lede.
 - **Figma phase 8 frame.** Not made yet. Its building blocks (Surface and
   Text) now exist in Figma, so it is the next Figma session. Add its link to
   `docs/handoff.md`, section 1, once it exists.
@@ -101,6 +105,26 @@ page. A stale dev server from an older checkout still answers on port 4321
 with the old four card grid; use the current one when diffing.
 
 ## 2026-11-08, eighth round (phase 3, session 2)
+
+### Phase 3, session 2 handoff
+
+**Decision.** The handoff records session 2. Fernanda settled the 320x568
+fold: the rule only needs the H1 and the main button above the fold, and
+the H1 never changes because it mirrors her poster. Options F1 to F3 are
+dropped.
+
+**Why.** The next session starts from one file, with the fold question
+closed.
+
+**What changed.** `docs/handoff.md`: phase 3 status and next starting
+point (section 1), the H1, fold rule, "quote" and session 2 copy
+decisions (section 3), meter cells (section 5), open issues refreshed with
+the new hero positions and the meta description (section 7). This file:
+open items for the facts, the meta description and the meters; the fold
+item is closed.
+
+**How it was checked.** `npm run check` passes. Every relative link in
+`docs/handoff.md` still points to an existing file.
 
 ### Questions copy
 
