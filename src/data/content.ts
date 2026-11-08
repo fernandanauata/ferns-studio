@@ -239,7 +239,7 @@ export const contact = {
   lede: "A few lines is enough. I'll reply with ideas and next steps.",
   // When I reply. Shown under the lede and in the form's ready and sent states.
   replyTime: "TODO(Fernanda): reply time",
-  emailIntro: "Prefer email? Write to me at",
+  emailIntro: "Or email me at",
   formHeading: "Send me a message",
 }
 
@@ -260,7 +260,7 @@ export const form = {
   message: {
     label: "Message",
     placeholder: "I run a small bakery and need a simple website with our menu and hours.",
-    helper: "What your business does and who your customers are is plenty.",
+    helper: "Say what you do and who your customers are.",
   },
   honeypot: "Leave this field empty",
   submit: "Send message",

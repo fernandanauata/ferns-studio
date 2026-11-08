@@ -106,6 +106,28 @@ with the old four card grid; use the current one when diffing.
 
 ## 2026-11-08, ninth round (phase 3, session 3)
 
+### Contact copy
+
+**Decision.** Claude picked and applied:
+- Email line: "Or email me at" (was "Prefer email? Write to me at").
+- Message helper: "Say what you do and who your customers are." (was
+  "What your business does and who your customers are is plenty.")
+- Kept: heading "Tell me about your business.", lede "A few lines is
+  enough. I'll reply with ideas and next steps.", every other form label,
+  error and state. The reply time stays `TODO(Fernanda)`: no fact given.
+
+**Why.** Shorter, and the helper no longer repeats the lede's "a few
+lines is enough" right above it.
+
+**What changed.** `src/data/content.ts`, `contact.emailIntro` and
+`form.message.helper`.
+
+**How it was checked.** `npm run check` passes; no dashes. Dev server at
+320, 375 and 1440px: new text shows, nothing scrolls sideways. Targets at
+320px: email link 229 by 44, fields 238 by 48, radio cards 236 by 46,
+send button 238 by 51. The only element under 44px is the spam trap field
+(visually hidden, `aria-hidden`, not focusable), which no visitor sees.
+
 ### Product teams body
 
 **Decision.** Claude picked and applied, per Fernanda's ask for this
