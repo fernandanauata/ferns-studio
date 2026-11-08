@@ -73,6 +73,21 @@ decision, not per file or token.
   Text) now exist in Figma, so it is the next Figma session. Add its link to
   `docs/handoff.md`, section 1, once it exists.
 
+## 2026-11-08, plan for 2026-11-09 confirmed
+
+### Order of tomorrow's plan
+
+**Decision.** Fernanda kept the seven rows in the order given: meters,
+phase 3 session 4 facts, services icons, phase 4 batch 2 images, Figma
+phase 8, phase 5 Recent work, deferred launch work. Nothing dropped.
+
+**Why.** Her answer to the end of session question.
+
+**What changed.** `docs/handoff.md`, "Next session" section: the line
+waiting for her answer now records the choice. No page changes.
+
+**How it was checked.** `npm run check` passes.
+
 ## 2026-11-08, Figma batch 1 (services row atoms)
 
 ### Services row read for Figma

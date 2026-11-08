@@ -22,8 +22,8 @@ delivers the item named.
 | 6 | Phase 5: bring Recent work back, real project links, guard against `href="#"` | ~25k | **Yes: case studies and their URLs** | Nothing tonight unless case studies are live |
 | 7 | Deferred until launch (section 6): form service, hosting and staging, launch checklist, real device testing, optional springs move | Not in the phase table | **Yes: form service** (pick one, for `PUBLIC_FORM_ENDPOINT`) and **URL** (domain and host); device testing needs Fernanda's phones | Only if launch is near: pick a form service and a domain |
 
-Fernanda's choice of order, what to start with and what to drop: recorded
-below once she answers.
+Fernanda's choice (2026-11-08): keep the order as is. Start with row 1,
+then work down the list. Nothing dropped.
 
 ## 1. Identifiers
 
