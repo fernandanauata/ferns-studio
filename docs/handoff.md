@@ -16,6 +16,8 @@ file points to them instead of repeating them.
 - Figma file: Fernanda Design System,
   https://www.figma.com/design/egXhM5Pwk1B54JuWS4FXG6 (from
   `Portfolio-framer/docs/figma-sync.md`).
+- The Figma file is still in Drafts. Move it into a team project before
+  sharing or publishing it.
 - Phase 2 status: layout, copy and links are final; **open until the three
   services icons (`icon-websites`, `icon-logos`, `icon-print`) arrive.**
   Drop them in, then rerun the phase 2 check.
@@ -31,7 +33,7 @@ file points to them instead of repeating them.
   2026-11-08 (Figma batch 1, page "Atoms": Surface, Text, Eyebrow). The
   row reads, in page order: Text h2 heading, then three flat Surface
   cards, sage, cream, cream, each with an image slot, Text h3 title and
-  Text sub body. Figma batches 2 to 11 are parked until launch.
+  Text sub body. Figma phase 8 runs after batch 5, and only once this row is final here.
 - Image slots: the table in [IMAGES.md](../IMAGES.md), such as `hero-shop`,
   `icon-websites`, `project-1` to `project-3`, `product-teams`.
 - Form endpoint: env var `PUBLIC_FORM_ENDPOINT` (unset, see Deferred).
