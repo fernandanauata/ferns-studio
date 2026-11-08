@@ -168,5 +168,3 @@ links set to `#` (phase 5 adds the guard).
   positions, both above the fold; proof line below it. 390x844: proof
   line 530 to 569. The phone sticky bar is hidden while the hero button is
   on screen, so the fold is the full screen height.
-- The meta description (`site.description` in `src/data/content.ts`)
-  still says "Clear, easy to use design". Not changed with the lede.

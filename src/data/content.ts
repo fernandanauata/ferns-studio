@@ -11,7 +11,7 @@ export const site = {
   locality: "Vancouver, BC",
   title: "Web & Logo Designer in Vancouver | Fernanda Nauata",
   description:
-    "Websites and logos for small businesses in Vancouver, BC. Clear, easy to use design that helps customers find you. Tell me about your business.",
+    "Websites and logos for small businesses in Vancouver, BC, made to help customers find you. Tell me about your business.",
 }
 
 export const nav = [

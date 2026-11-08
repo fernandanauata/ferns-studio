@@ -69,8 +69,6 @@ decision, not per file or token.
   long a project takes and who owns the files; the contact reply time.
   The build blocks until they are in. Send short notes and Claude turns
   them into options.
-- **Meta description.** `site.description` still says "Clear, easy to use
-  design". Say if it should follow the new hero lede.
 - **Figma phase 8 frame.** Not made yet. Its building blocks (Surface and
   Text) now exist in Figma, so it is the next Figma session. Add its link to
   `docs/handoff.md`, section 1, once it exists.
@@ -105,6 +103,24 @@ page. A stale dev server from an older checkout still answers on port 4321
 with the old four card grid; use the current one when diffing.
 
 ## 2026-11-08, ninth round (phase 3, session 3)
+
+### Meta description follows the hero lede
+
+**Decision.** `site.description` now reads: "Websites and logos for small
+businesses in Vancouver, BC, made to help customers find you. Tell me
+about your business." (was "...Vancouver, BC. Clear, easy to use design
+that helps customers find you. Tell me about your business.").
+
+**Why.** Fernanda asked for it to match the session 2 hero lede. It keeps
+"Vancouver, BC" for local search and ends on the call to action. 119
+characters, inside the usual search snippet length.
+
+**What changed.** `src/data/content.ts`, `site.description`. The meta
+description, `og:description` and `twitter:description` all read it.
+
+**How it was checked.** `npm run check` passes; no dashes. In the dev
+server all three meta tags show the new text. The page itself is
+unchanged, so no layout check was needed.
 
 ### Contact copy
 
