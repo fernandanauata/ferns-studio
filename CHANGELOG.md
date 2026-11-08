@@ -102,6 +102,30 @@ with the old four card grid; use the current one when diffing.
 
 ## 2026-11-08, eighth round (phase 3, session 2)
 
+### Questions copy
+
+**Decision.** Fernanda chose (A, B, A, B, in table order):
+- Heading: kept, "Questions."
+- "Do I need to know anything about design or websites?": question kept;
+  answer "No. Tell me about your business and I'll explain each step in
+  plain words."
+- "I already have a website or a logo. Can you help?": "Yes. I can work
+  with what you have, or start from scratch."
+- "Where are you based?": kept.
+- The cost answer (set earlier this round) and "Still unsure?" are
+  unchanged. The four answers on deposit, rounds of changes, timing and
+  file ownership stay `TODO(Fernanda)` until she sends the facts.
+
+**Why.** Shorter answers that say the same thing in everyday words.
+
+**What changed.** `src/data/content.ts`, `questions`, two answers.
+
+**How it was checked.** `npm run check` passes; no dashes. In the dev
+server at 320, 375 and 1440px, with every question opened at 320px: the
+new answers show, nothing scrolls sideways, and the smallest target in
+the section is 44px (the "Still unsure?" link; question toggles are 57px
+tall and up).
+
 ### Plans copy
 
 **Decision.** Fernanda took the recommended option for each part:

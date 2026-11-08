@@ -213,11 +213,11 @@ export const questions = {
   items: [
     {
       q: "Do I need to know anything about design or websites?",
-      a: "No. Tell me what your business does and who your customers are. I explain everything in plain language.",
+      a: "No. Tell me about your business and I'll explain each step in plain words.",
     },
     {
       q: "I already have a website or a logo. Can you help?",
-      a: "Yes. Whether you're starting from scratch or ready for a refresh, I can work with what you have.",
+      a: "Yes. I can work with what you have, or start from scratch.",
     },
     {
       q: "How much does it cost?",
