@@ -104,6 +104,29 @@ metadata; a flat Surface measures 24px padding and 12px radius, as on the
 page. A stale dev server from an older checkout still answers on port 4321
 with the old four card grid; use the current one when diffing.
 
+## 2026-11-08, ninth round (phase 3, session 3)
+
+### Product teams body
+
+**Decision.** Claude picked and applied, per Fernanda's ask for this
+session: "I'm also a product designer, with 8+ years of UX and UI work in
+games and software, including EA and ProtoPie. My portfolio shows how I
+work." (was "...8+ years in UX/UI across games and software, including
+work at EA and ProtoPie. If you need design for a product, my full
+portfolio shows how I work."). Heading, skills list, label and "See
+product work" are unchanged.
+
+**Why.** Same facts, fewer words; "UX and UI" reads easier than "UX/UI".
+The heading already asks if they build a product, so the "If you need
+design for a product" clause repeated it. No new facts.
+
+**What changed.** `src/data/content.ts`, `productTeams.body`.
+
+**How it was checked.** `npm run check` passes; no dashes. Dev server at
+320, 375 and 1440px: new text shows, nothing scrolls sideways, "See
+product work" is 288 by 51, 343 by 51 and 214 by 51px. Hero H1 and main
+button still end at 332 and 507px at 375x667.
+
 ## 2026-11-08, eighth round (phase 3, session 2)
 
 ### Phase 3, session 2 handoff

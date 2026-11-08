@@ -91,7 +91,7 @@ export const recentWork = {
 
 export const productTeams = {
   heading: "Building a product or an app?",
-  body: "I'm also a product designer with 8+ years in UX/UI across games and software, including work at EA and ProtoPie. If you need design for a product, my full portfolio shows how I work.",
+  body: "I'm also a product designer, with 8+ years of UX and UI work in games and software, including EA and ProtoPie. My portfolio shows how I work.",
   cta: "See product work",
   skillsLabel: "What I do for product teams",
   skills: [
