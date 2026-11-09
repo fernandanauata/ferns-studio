@@ -56,11 +56,23 @@ decision, not per file or token.
   checklist, real device testing and the optional springs move are parked
   in `docs/handoff.md`, section 6. The three items above on form, phones
   and springs belong to that list.
-- **Services icons (phase 2 waits on these).** Three illustrations to
-  match the hero art: `icon-websites`, `icon-logos`, `icon-print`. 192 ×
-  192 WebP with alpha, shown at 96px; sizes and file names are in
-  `IMAGES.md`. Phase 2 is done once they are in and
-  `node scripts/check-placeholders.mjs` lists no services slot.
+- **Favicon as SVG.** The last empty image slot. You delivered a 32px PNG
+  (now `public/favicon-32.png`, linked on the page), but the `favicon` slot
+  wants `public/favicon.svg` so the tab icon stays sharp. Export one, or
+  say so if the PNG alone is fine and the slot should point at it. The
+  production build blocks until this is settled.
+- **Alt text to confirm for the new art.** `hero-shop` says "Illustration
+  of a small neighbourhood shop with a bright new sign over the door."; the
+  art shows a shop with an awning and a laptop, no sign. `og-image` says
+  "Fernanda Nauata, web and logo designer in Vancouver, BC."; the art shows
+  a figure of a woman beside a computer screen. `product-teams` still fits.
+  Wording is yours to approve, so nothing was changed.
+- **`project-4` has no slot.** Converted to `public/images/project-4.webp`
+  but the page has three project cards. Recent work is hidden anyway;
+  decide on a fourth card when it comes back (phase 5). `project-1` to
+  `project-3` still need their alt text then.
+- **Original PNGs.** Moved to `image-sources/` at the project root (not in
+  git, not on the site). Keep or delete as you like.
 - **Phase 1, 2 and 3 meters.** Fill in the 5 hour and weekly meter changes
   for phases 1 and 2, and phase 3 sessions 1 to 4, in `docs/handoff.md`,
   section 5. Claude cannot read them.
@@ -71,6 +83,37 @@ decision, not per file or token.
 - **Figma phase 8 frame.** Not made yet. Its building blocks (Surface and
   Text) now exist in Figma, so it is the next Figma session. Add its link to
   `docs/handoff.md`, section 1, once it exists.
+
+## 2026-11-09, phase 4 (real images in)
+
+### Delivered PNGs converted and wired to their slots
+
+**Decision.** Every PNG Fernanda put in `public/images/` is converted to
+its slot's format and the slots point at the files. Originals move out of
+`public/` so they never ship. The `favicon` slot stays empty: it wants an
+SVG and only a 32px PNG came. Alt text is unchanged (hers to approve).
+
+**Why.** Fernanda asked for the right formats, optimized for web. The
+files were already at the export sizes in `IMAGES.md`, so nothing was
+resized.
+
+**What changed.**
+- `public/images/`: 14 WebP files at quality 86 (`hero-shop` 51 KB,
+  `hero-parrotlet` 14 KB, `product-teams` 55 KB, icons and steps 5 to 7 KB,
+  `project-1` to `project-4` 14 to 38 KB) and `og-image.jpg` (34 KB,
+  flattened on its own background colour). All under their limits.
+- `public/favicon-32.png` (1.8 KB) and `public/apple-touch-icon.png`
+  (19 KB), recompressed and moved up from `public/images/`. `favicon.png`
+  was a byte for byte copy of `favicon-32.png`, so it is not used.
+- `src/data/images.ts`: `src` set for every slot except `favicon`.
+- `.gitignore`: `image-sources/` (the 18 original PNGs, 8.7 MB).
+- `docs/handoff.md`: rows 3 and 4 and the phase 2 status.
+
+**How it was checked.** Dev server: all 10 images on the page load at
+their natural sizes, no `data-empty-slot` left; hero, services and steps
+looked at in the browser. `npm run check` passes. `npm run build` now
+stops only on the two copy facts and the `favicon` slot. Not rerun: the
+375 and 1440px layout shift check of phase 4, and the phase 2 check.
 
 ## 2026-11-09, phase 3 session 4 (facts into plain wording)
 
