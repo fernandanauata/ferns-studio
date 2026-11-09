@@ -9,10 +9,11 @@ file points to them instead of repeating them.
 
 Fernanda approved the Scope v2 plan on 2026-11-09
 ([scope-v2.md](scope-v2.md)): phases V1 to V6 in the section "Scope v2"
-below. **V1 and V2 are done (2026-11-09).** Next session starts at V3 (contact
-form), which needs Fernanda's answer to Q7 (budget question: remove or
-keep optional). The list under "Next session" is the older plan; the
-notes in its rows say where each item went.
+below. **V1, V2 and V3 are done (2026-11-09).** Next session starts at V4
+(contrast and hierarchy audit): measure, write the swap list, then stop
+for Fernanda's yes. It needs nothing from her to start. The list under
+"Next session" is the older plan; the notes in its rows say where each
+item went.
 
 ## Next session: starting point after 2026-11-09
 
@@ -119,7 +120,7 @@ Estimates use the old phase table as a guide. Every phase ends with
 |---|---|---|---|---|---|
 | V1 | **Done 2026-11-09.** Copy: hero, services, pricing, process. Includes the new button wording in all its places, the reassurance line, the services connecting line, the pricing line, small process edits, and a setting for the booking link | 1, 4 (copy), 7, 8 | ~40k | Nothing: answered 2026-11-09 | Options shown and approved before anything lands. No dashes (per Q4). Hero fold rule at 375x667 and 320x568. Header stays on one row from 768 to 1279px. 375 and 1440px. With no booking link set, no button points at a calendar |
 | V2 | **Done 2026-11-09: sage, cream, sky.** Services card backgrounds: propose three existing tokens with measured contrast, wait for your yes, apply | 4 (visual) | ~20k | Nothing | Heading and body text at 4.5:1 or better on each card. **The old phase 2 services row check**: 375, 768 and 1440px, `node scripts/check-placeholders.mjs` shows no services slot. Then Figma phase 8 is unblocked |
-| V3 | Contact form: fields, options, labels, errors, new lede | 6 | ~35k | Q7 | Keyboard only pass. Errors announced and tied to their fields. Input types and autocomplete correct. "Request this plan" still preselects. Ready state at 320px still says nothing was sent. Removed fields listed here |
+| V3 | **Done 2026-11-09.** Contact form: fields, options, labels, errors, new lede | 6 | ~35k | Q7 | Keyboard only pass. Errors announced and tied to their fields. Input types and autocomplete correct. "Request this plan" still preselects. Ready state at 320px still says nothing was sent. Removed fields listed here |
 | V4 | Contrast and hierarchy audit. Step 1: measure and write the swap list ("element: current style to design system style"), then stop. Step 2, after your yes: apply. Also confirms Product teams stays secondary | 3, 9 | ~45k, may split into two sessions | V1 to V3 done, so it measures final content | Group 1 of `npm run check:contrast` passes. No token value changed, `src/data/tokenOverrides.ts` still empty. Hover, focus and active states seen on every control. Tap targets on phones. Reduced motion. Anything not fixable is listed here with its measured value and 1 or 2 options |
 | V5 | Projects placeholder treatment: cards stop being links, "coming soon" wording, link field and work card contrast pairs removed | 5 | ~25k | Q9, Q11 | No anchor, tab stop, pointer, arrow or hover change on a card. No `TODO(Fernanda)` left from this section. **Layout shift check at 375 and 1440px** for the project images. Component still accepts a real title, service, description and image |
 | V6 | Illustration placeholders and asset list: two slots, final asset list, launch checklist line, then the closing report the scope asks for | 2, Deliverables | ~25k | Q10, Q12 | Each slot has fixed size, is hidden from assistive technology, is marked as a placeholder in code. **Layout shift check at 375 and 1440px** for every image on the page (closes old phase 4). `README.md` launch checklist has the new line. Build guard reports the two slots |
@@ -177,10 +178,8 @@ Left for V1 to propose, from these answers:
   ("hosting and domain costs are quoted separately"), so the two do not
   disagree. No fee amount is stated unless Fernanda gives one.
 
-Needed before V3:
-
-- **Q7. Budget question.** Remove it from the form (recommended, it moves
-  to your questionnaire) or keep it optional.
+Answered for V3 (2026-11-09): **Q7.** The budget question is removed
+from the form and kept for the questionnaire.
 
 Needed before V5:
 
@@ -207,20 +206,23 @@ Still open from before:
 No longer needed: project links, and for now any project text or image
 descriptions.
 
-### Fields leaving the contact form (for your questionnaire)
+### Fields removed from the contact form (for your questionnaire)
 
-Final list is confirmed in V3. From today's form:
+Removed in V3 (2026-11-09):
 
-- **Budget**, optional, one choice of: Under $1,000; $1,000 to $2,500;
-  $2,500 to $4,000; $4,000 to $6,000; $6,000 and up; Not sure yet.
-  (Leaves only if Q7 says so.)
+- **Budget**, was optional, one choice of: Under $1,000; $1,000 to
+  $2,500; $2,500 to $4,000; $4,000 to $6,000; $6,000 and up; Not sure
+  yet.
 - **"App or product design"** as a choice under "What do you need".
 - The message prompt **"Say what you do and who your customers are."**
-  The message becomes a short optional note, so this question is no
-  longer asked on the page.
+  The message is now a short optional note, so the page no longer asks
+  this.
+- Old choice names, if you want them as finer options: Logo; Website;
+  Logo and website; Print; Not sure.
 
-Staying: Name (required), Email (required), What do you need help with
-(becomes required), Business name (optional), Short message (optional).
+On the form now: Name (required), Email (required), What do you need
+help with? (required), Business name (optional), Short message
+(optional).
 
 ### Illustration asset list (motifs and sizes to confirm in V6)
 
@@ -396,6 +398,16 @@ Each one is in CHANGELOG.md with its reasons and checks.
   Logos and branding, Print and marketing). Fernanda chose sky over
   blush. The phase 2 services row check passed with it; phase 2 is
   closed.
+
+- V3 (2026-11-09): the contact form is name, email and need (required),
+  business name and short message (optional); budget removed. Each
+  plan's `need` in `src/data/content.ts` must equal one of `needOptions`
+  or "Request this plan" stops preselecting. Naming still differs across
+  sections (service "Logos and branding", plan "Logo and brand", form
+  "Logo and branding"); Fernanda has not asked to align them.
+- Testing note: the contact form island hydrates only once the Browser
+  pane has drawn a frame. In a hidden pane, take a screenshot before
+  testing the form.
 
 ## 4. Rules
 

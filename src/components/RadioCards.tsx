@@ -1,6 +1,7 @@
 import * as React from "react"
-import { Check } from "lucide-react"
+import { Check, CircleAlert } from "lucide-react"
 import { below, breakpoints, theme, transitionOf } from "../design-system/DesignSystem/Tokens.tsx"
+import { ErrorText } from "../design-system/Components/Atoms/ErrorText.tsx"
 import { HelperText } from "../design-system/Components/Atoms/HelperText.tsx"
 import { SystemIcon } from "../design-system/Components/Atoms/SystemIcon.tsx"
 import { animate, bindFeedback, fadeIn, markMotionReady, motionOK, pressedScale, softSpring } from "../scripts/motionKit.ts"
@@ -9,7 +10,9 @@ import { animate, bindFeedback, fadeIn, markMotionReady, motionOK, pressedScale,
 //
 // Native radio inputs in a fieldset with a legend, so the browser gives the
 // group one tab stop, arrow keys move and select, and screen readers announce
-// "radio, 2 of 6" with the legend as the group name. Each input covers its
+// "radio, 2 of 5" with the legend as the group name. The fieldset takes the
+// radiogroup role so it can carry aria-required and aria-invalid; the error
+// (ErrorText, like FormField) is tied to it with aria-describedby. Each input covers its
 // whole card (transparent, not hidden), so a tap anywhere on the card selects
 // it and the card is the 44px target.
 //
@@ -28,8 +31,8 @@ import { animate, bindFeedback, fadeIn, markMotionReady, motionOK, pressedScale,
 // draws its own edge as before and the ring is not shown.
 //
 // Layout: two columns when the group is at least breakpoints.phone wide, one
-// column below that, so every label stays on one line ("App or product
-// design" is the longest). It follows the group's own width, not the
+// column below that, so every label stays on one line ("Website and
+// branding" is the longest). It follows the group's own width, not the
 // screen's, because the form column is narrower at 768px than at 600px.
 
 const CLASS = "ln-radio-cards"
@@ -46,6 +49,8 @@ ${s}__legend {
     line-height: ${theme.typography.bodyS.line};
     color: ${theme.colors.text.secondary};
 }
+/* Same as FormLabel's "(required)". */
+${s}__required { color: ${theme.colors.text.muted}; }
 ${s}__frame { container-type: inline-size; }
 ${s}__options { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: ${theme.spacing[2]}; }
 @container ${below(breakpoints.phone)} {
@@ -122,10 +127,19 @@ export interface RadioCardsProps<T extends string> {
   value: T | ""
   onChange: (value: T) => void
   idPrefix: string
+  /** Shows "(required)" after the legend and marks the group required. */
+  required?: boolean
+  /** Error message. When set, the group is invalid and the message shows under the helper. */
+  error?: string
+  /** role="alert" on the error, for the first error after a submit. */
+  announceError?: boolean
 }
 
 export function RadioCards<T extends string>(props: RadioCardsProps<T>) {
   const helperId = props.helper ? `${props.idPrefix}-helper` : undefined
+  const legendId = `${props.idPrefix}-legend`
+  const errorId = props.error ? `${props.idPrefix}-error` : undefined
+  const describedBy = [helperId, errorId].filter(Boolean).join(" ") || undefined
   const optionsRef = React.useRef<HTMLDivElement>(null)
   const ringRef = React.useRef<HTMLSpanElement>(null)
   const ringOn = React.useRef<HTMLElement | null>(null)
@@ -189,9 +203,25 @@ export function RadioCards<T extends string>(props: RadioCardsProps<T>) {
   }, [])
 
   return (
-    <fieldset className={CLASS} aria-describedby={helperId}>
+    <fieldset
+      className={CLASS}
+      id={props.idPrefix}
+      role="radiogroup"
+      aria-labelledby={legendId}
+      aria-describedby={describedBy}
+      aria-required={props.required ? true : undefined}
+      aria-invalid={props.error ? true : undefined}
+    >
       <style dangerouslySetInnerHTML={{ __html: css }} />
-      <legend className={`${CLASS}__legend`}>{props.legend}</legend>
+      <legend className={`${CLASS}__legend`} id={legendId}>
+        {props.legend}
+        {props.required ? (
+          <span className={`${CLASS}__required`} aria-hidden="true">
+            {" "}
+            (required)
+          </span>
+        ) : null}
+      </legend>
       <div className={`${CLASS}__frame`}>
         <div className={`${CLASS}__options`} ref={optionsRef}>
           <span className={`${CLASS}__ring`} ref={ringRef} aria-hidden="true" />
@@ -220,6 +250,11 @@ export function RadioCards<T extends string>(props: RadioCardsProps<T>) {
         </div>
       </div>
       {props.helper ? <HelperText id={helperId}>{props.helper}</HelperText> : null}
+      {props.error ? (
+        <ErrorText id={errorId} announce={props.announceError} icon={<CircleAlert />}>
+          {props.error}
+        </ErrorText>
+      ) : null}
     </fieldset>
   )
 }

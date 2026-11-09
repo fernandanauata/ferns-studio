@@ -81,6 +81,46 @@ decision, not per file or token.
 
 ## 2026-11-09, Scope v2 (planning and V1 start)
 
+### V3: shorter contact form
+
+**Decision.**
+- Fields, in order: Name (required), Email (required), "What do you need
+  help with?" (required), Business name (optional), Short message
+  (optional).
+- Choices: Website, Logo and branding, Website and branding, Print and
+  marketing, Not sure yet.
+- The budget question and the "App or product design" choice are gone.
+  Fernanda chose to remove budget; it moves to her questionnaire.
+- New lede: "Have a project in mind, or just an idea? Tell me a little
+  about it and I'll get back to you."
+- Wording Claude wrote, open to change: the error "Pick what you need
+  help with. If you're unsure, pick Not sure yet.", and "Needs help with"
+  as the line in the composed message.
+- Sending is unchanged: "Your message is ready" with a copy button.
+
+**Why.** Scope v2 section 6: the form felt long for a first inquiry.
+
+**What changed.** `src/data/content.ts` (choices, labels, lede, each
+plan's `need` renamed to match, budget options removed),
+`src/components/ContactForm.tsx` (field order, need is validated, budget
+removed from the form, the message and the posted JSON, a plan button
+clears the need error), `src/components/RadioCards.tsx` (required marker,
+error text with the design system's ErrorText, `radiogroup` role with
+`aria-required`, `aria-invalid` and `aria-describedby`),
+`docs/handoff.md`.
+
+**How it was checked.** `npm run check` passes. In the browser, keyboard
+only at 375px: an empty submit shows three errors, focus goes to Name and
+only the first error is an alert; with name and email filled, focus goes
+to the first choice and its error is the alert; Space and arrow keys pick
+a choice and the error clears; submit shows "Your message is ready" with
+focus on its heading and "Needs help with: Logo and branding" in the
+message. "Request this plan" preselects the matching choice for all
+three plans and clears the need error. Input types and autocomplete:
+name, email, organization. 320px: choices in one column, 48px tall, no
+sideways scroll; 1440px: two columns. Not checked: a real send (no form
+service), and a screen reader.
+
 ### V2: each services card has its own background
 
 **Decision.** Websites stays sage, Logos and branding stays cream, Print

@@ -159,21 +159,9 @@ export const steps: {
 
 // Radio cards for "What do you need" in the contact form. A plan's need must
 // match one of these values exactly, so "Request this plan" can preselect it.
-export const needOptions = ["Logo", "Website", "Logo and website", "Print", "App or product design", "Not sure"] as const
+export const needOptions = ["Website", "Logo and branding", "Website and branding", "Print and marketing", "Not sure yet"] as const
 
 export type NeedOption = (typeof needOptions)[number]
-
-// Radio cards for the optional "Budget" question in the contact form.
-export const budgetOptions = [
-  "Under $1,000",
-  "$1,000 to $2,500",
-  "$2,500 to $4,000",
-  "$4,000 to $6,000",
-  "$6,000 and up",
-  "Not sure yet",
-] as const
-
-export type BudgetOption = (typeof budgetOptions)[number]
 
 // Starting prices in CAD, Fernanda's own (2026-11-09). Each price is set
 // once, as a number in plans.items (startingPrice), and every place on the
@@ -235,7 +223,7 @@ export const plans: {
         "Mini brand guide",
       ],
       turnaround: "2 to 3 weeks",
-      need: "Logo",
+      need: "Logo and branding",
       tone: "cream",
     },
     {
@@ -260,7 +248,7 @@ export const plans: {
       bestFor: "Everything you need to launch with a consistent look and feel.",
       included: ["Everything in Logo and brand", "The 5 page website, with your brand applied consistently"],
       turnaround: "4 to 6 weeks",
-      need: "Logo and website",
+      need: "Website and branding",
       tone: "cream",
     },
   ],
@@ -317,7 +305,7 @@ export const questions = {
 
 export const contact = {
   heading: "Tell me about your business.",
-  lede: "A few lines is enough. I'll reply with ideas and next steps.",
+  lede: "Have a project in mind, or just an idea? Tell me a little about it and I'll get back to you.",
   // When I reply. Shown under the lede and in the form's ready and sent states.
   replyTime: "TODO(Fernanda): reply time",
   emailIntro: "Or email me at",
@@ -335,19 +323,18 @@ export const form = {
     errorInvalid: "Enter an email address, like name@example.com.",
   },
   need: {
-    label: "What do you need",
+    label: "What do you need help with?",
+    // The line in the composed message: "Needs help with: Website".
+    summaryLabel: "Needs help with",
     helper: "Pick the closest one. We can change it later.",
-  },
-  budget: {
-    label: "Budget (optional)",
-    // The line in the composed message: "Budget: $1,000 to $2,500".
-    summaryLabel: "Budget",
+    error: "Pick what you need help with. If you're unsure, pick Not sure yet.",
   },
   message: {
-    label: "Message",
+    label: "Short message",
     placeholder: "I run a small bakery and need a simple website with our menu and hours.",
-    helper: "Say what you do and who your customers are.",
   },
+  // Shown after the label of fields that can stay empty.
+  optional: "(optional)",
   honeypot: "Leave this field empty",
   submit: "Send message",
   sending: "Sending message",

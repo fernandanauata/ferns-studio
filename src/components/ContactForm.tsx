@@ -12,7 +12,7 @@ import { Text } from "../design-system/Components/Atoms/Text.tsx"
 import { theme } from "../design-system/DesignSystem/Tokens.tsx"
 import { RadioCards } from "./RadioCards.tsx"
 import { TextareaField } from "./Textarea.tsx"
-import { budgetOptions, contact, form, needOptions, site, type BudgetOption, type NeedOption } from "../data/content.ts"
+import { contact, form, needOptions, site, type NeedOption } from "../data/content.ts"
 import { bindButton, calmSpring, enter, exit, lift, markMotionReady, motionOK, seconds, softSpring } from "../scripts/motionKit.ts"
 
 // The contact form: the only island on the page (client:visible).
@@ -40,10 +40,10 @@ type Values = {
   business: string
   email: string
   need: NeedOption | ""
-  budget: BudgetOption | ""
   message: string
 }
-type FieldKey = "name" | "email"
+type FieldKey = "name" | "email" | "need"
+const FIELD_KEYS = ["name", "email", "need"] as const
 type Errors = Partial<Record<FieldKey, string>>
 type Status = "idle" | "sending" | "sent" | "failed" | "ready"
 
@@ -52,7 +52,6 @@ const FIELD_IDS: Record<keyof Values | "failed", string> = {
   business: "contact-business",
   email: "contact-email",
   need: "contact-need",
-  budget: "contact-budget",
   message: "contact-message",
   failed: "contact-failed",
 }
@@ -69,6 +68,7 @@ function validate(values: Values): Errors {
   const email = values.email.trim()
   if (!email) errors.email = form.email.errorEmpty
   else if (!EMAIL_PATTERN.test(email)) errors.email = form.email.errorInvalid
+  if (!values.need) errors.need = form.need.error
   return errors
 }
 
@@ -79,8 +79,7 @@ function compose(values: Values): string {
     `${form.name.label}: ${values.name.trim()}`,
     `${form.business.label}: ${values.business.trim() || "Not given"}`,
     `${form.email.label}: ${values.email.trim()}`,
-    `${form.need.label}: ${values.need || "Not given"}`,
-    `${form.budget.summaryLabel}: ${values.budget || "Not given"}`,
+    `${form.need.summaryLabel}: ${values.need}`,
     "",
     values.message.trim() || "No message added.",
   ]
@@ -148,7 +147,7 @@ export interface ContactFormProps {
 
 export default function ContactForm(props: ContactFormProps) {
   const endpoint = props.endpoint?.trim() || undefined
-  const [values, setValues] = React.useState<Values>({ name: "", business: "", email: "", need: "", budget: "", message: "" })
+  const [values, setValues] = React.useState<Values>({ name: "", business: "", email: "", need: "", message: "" })
   const [errors, setErrors] = React.useState<Errors>({})
   const [submitted, setSubmitted] = React.useState(false)
   const [status, setStatus] = React.useState<Status>("idle")
@@ -169,7 +168,10 @@ export default function ContactForm(props: ContactFormProps) {
   // Preselect a plan chosen before or after hydration.
   React.useEffect(() => {
     const apply = (value: unknown) => {
-      if (isNeed(value)) setValues((v) => ({ ...v, need: value }))
+      if (!isNeed(value)) return
+      setValues((v) => ({ ...v, need: value }))
+      // A plan picked after a failed submit answers the question: drop its error.
+      setErrors(({ need: _fixed, ...rest }) => rest)
     }
     apply(window.__selectedPlan)
     const onSelect = (event: Event) => apply((event as CustomEvent<string>).detail)
@@ -201,7 +203,7 @@ export default function ContactForm(props: ContactFormProps) {
 
   // Field errors animate in when they appear.
   React.useLayoutEffect(() => {
-    ;(["name", "email"] as const).forEach((key) => {
+    FIELD_KEYS.forEach((key) => {
       if (errors[key] && !shownErrors.current[key]) {
         const el = errorElement(key)
         if (el) enter(el, { opacity: 0, translate: lift("--space-1") }, IN_TO, calmSpring())
@@ -229,7 +231,7 @@ export default function ContactForm(props: ContactFormProps) {
     // A fixed field's error animates out first, then goes.
     if (!submitted) return
     const nextErrors = validate(next)
-    const fixed = (["name", "email"] as const).filter((key) => errors[key] && !nextErrors[key])
+    const fixed = FIELD_KEYS.filter((key) => errors[key] && !nextErrors[key])
     const fading = fixed.map(errorElement).filter((el): el is HTMLElement => el !== null)
     if (!fading.length || !motionOK()) {
       setErrors(nextErrors)
@@ -261,9 +263,10 @@ export default function ContactForm(props: ContactFormProps) {
 
     const found = validate(values)
     setErrors(found)
-    const firstInvalid = (["name", "email"] as const).find((key) => found[key])
+    const firstInvalid = FIELD_KEYS.find((key) => found[key])
     if (firstInvalid) {
-      document.getElementById(FIELD_IDS[firstInvalid])?.focus()
+      // The radio group has no focusable box of its own: focus its first card.
+      document.getElementById(firstInvalid === "need" ? `${FIELD_IDS.need}-1` : FIELD_IDS[firstInvalid])?.focus()
       return
     }
 
@@ -283,7 +286,6 @@ export default function ContactForm(props: ContactFormProps) {
           business: values.business.trim(),
           email: values.email.trim(),
           need: values.need,
-          budget: values.budget,
           message: values.message.trim(),
           _subject: form.subject,
         }),
@@ -402,15 +404,6 @@ export default function ContactForm(props: ContactFormProps) {
           announceError={submitted && Boolean(errors.name)}
         />
         <FormField
-          id={FIELD_IDS.business}
-          name="business"
-          label={form.business.label}
-          placeholder={form.business.placeholder}
-          autoComplete="organization"
-          value={values.business}
-          onChange={update("business")}
-        />
-        <FormField
           id={FIELD_IDS.email}
           name="email"
           type="email"
@@ -433,21 +426,24 @@ export default function ContactForm(props: ContactFormProps) {
           options={needOptions}
           value={values.need}
           onChange={(value) => set("need", value)}
+          required
+          error={errors.need}
+          announceError={submitted && Boolean(errors.need) && !errors.name && !errors.email}
         />
-        <RadioCards
-          name="budget"
-          idPrefix={FIELD_IDS.budget}
-          legend={form.budget.label}
-          options={budgetOptions}
-          value={values.budget}
-          onChange={(value) => set("budget", value)}
+        <FormField
+          id={FIELD_IDS.business}
+          name="business"
+          label={`${form.business.label} ${form.optional}`}
+          placeholder={form.business.placeholder}
+          autoComplete="organization"
+          value={values.business}
+          onChange={update("business")}
         />
         <TextareaField
           id={FIELD_IDS.message}
           name="message"
-          label={form.message.label}
+          label={`${form.message.label} ${form.optional}`}
           placeholder={form.message.placeholder}
-          helper={form.message.helper}
           value={values.message}
           onChange={update("message")}
         />
