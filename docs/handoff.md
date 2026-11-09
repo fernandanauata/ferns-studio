@@ -9,8 +9,8 @@ file points to them instead of repeating them.
 
 Fernanda approved the Scope v2 plan on 2026-11-09
 ([scope-v2.md](scope-v2.md)): phases V1 to V6 in the section "Scope v2"
-below. **Next session starts at V1**, once Fernanda has answered Q1 to Q6
-and Q8 there. V2 needs no answers and can run first if they are missing.
+below. **Next session starts at V1**: Fernanda answered its questions on
+2026-11-09 (section "Scope v2", "What still needs Fernanda's input").
 The list under "Next session" is the older plan; the notes in its rows
 say where each item went.
 
@@ -72,14 +72,14 @@ means it is in the input list further down.
 | # | Area | Current plan or page | Scope v2 | Status |
 |---|---|---|---|---|
 | C1 | Page goal (section 5) | Get owners to send a message about a website or logo | First: book a free 30 minute consultation. Second: send a simple inquiry | Settled. Proposed new goal below |
-| C2 | One call to action (section 3, 2026-11-07) | One wording everywhere, "Tell me about your business", always to the form: header, hero, phone sticky bar, the lines after Testimonials and Questions | Main button "Book a free 30-minute chat" to a booking page; the form becomes the second path | Settled in direction. Which of the five places change: needs you (Q3) |
-| C3 | Booking link | None exists. Every main button goes to the form | Button must open real scheduling if a link is set; no fake calendar, no broken link | Needs you (Q1, Q2): the link, and what the button says and does until it exists |
-| C4 | "No dashes of any kind in page copy" (section 4) | Hyphens are banned too | "Book a free 30-minute chat" has a hyphen; the scope only bans em dashes. Scope headings also say "Four-Step", "non-judgmental" | Needs you (Q4) |
-| C5 | Button rule in `src/data/content.ts` | Buttons are one to three words | The new button is five words | Needs you (Q4). Also must fit the one row header from 768 to 1279px and the phone sticky bar; checked in V1 |
+| C2 | One call to action (section 3, 2026-11-07) | One wording everywhere, "Tell me about your business", always to the form: header, hero, phone sticky bar, the lines after Testimonials and Questions | Main button "Book a free 30-minute chat" to a booking page; the form becomes the second path | Settled (Q2, Q3): wording stays until the link exists; then header, hero and phone bar become "Book a free chat", the two text lines keep the form |
+| C3 | Booking link | None exists. Every main button goes to the form | Button must open real scheduling if a link is set; no fake calendar, no broken link | Q2 settled: button stays as is until the link exists. The link is still owed (Q1) |
+| C4 | "No dashes of any kind in page copy" (section 4) | Hyphens are banned too | "Book a free 30-minute chat" has a hyphen; the scope only bans em dashes. Scope headings also say "Four-Step", "non-judgmental" | Settled (Q4): "Book a free chat", "30 minute" without a hyphen. The no dashes rule stands |
+| C5 | Button rule in `src/data/content.ts` | Buttons are one to three words | The new button is five words | Settled (Q4): three words, the rule stands. Still must fit the one row header from 768 to 1279px and the phone sticky bar; checked in V1 |
 | C6 | Hero lede (approved, eighth round) | "Websites and logos for small businesses, made to help customers find you." | New lede about guidance from first idea to launch | Settled. Wording proposed in V1 |
 | C7 | Hero fold rule (section 3) | H1 and main button above the fold at 375x667 and 320x568. At 375 the button ends at 507px of 667 | Longer lede plus a reassurance line near the button | Rule stays. If the new copy breaks it, V1 stops and gives options |
-| C8 | Hero second button | "See plans", goes to Plans | "Keep the secondary CTA for exploring services" | Needs you (Q5): keep "See plans" or point it at Services |
-| C9 | Hero proof line (section 3) | "16+ years of design experience. Based in Vancouver, BC." | Adds "No pressure, no preparation needed." near the button | Needs you (Q6): both lines, or one |
+| C8 | Hero second button | "See plans", goes to Plans | "Keep the secondary CTA for exploring services" | Settled (Q5): "See plans" stays |
+| C9 | Hero proof line (section 3) | "16+ years of design experience. Based in Vancouver, BC." | Adds "No pressure, no preparation needed." near the button | Settled (Q6): only the "16+ years" line |
 | C10 | Services cards (section 3, phase 2; Figma phase 8 frame) | Sage, cream, cream. Copy final. Row called final apart from the check | Three different backgrounds from existing tokens; benefit led copy; one connecting line | Settled. Reopens phase 2 and the approved copy. Figma phase 8 waits until V2 is done. The frame note in section 1 changes then |
 | C11 | Token overrides (section 4) | "Add a token override only when group 1 of `npm run check:contrast` fails" | No overrides, no token changes, no one off rules. What cannot be fixed is listed for Fernanda | Settled: the scope rule is stricter and wins |
 | C12 | Recent work links (old phase 5) | Cards are links to `#`; plan was real links plus a build guard against `#` | Cards never link. No anchors, focus, arrows, labels, hover lift. Remove `url` from `src/data/projects.ts`. No link guard | Settled. Old phase 5 is replaced by V5. The guard was never built, so there is nothing to remove from the build; the three work card pairs in `scripts/check-contrast.mjs` go |
@@ -91,7 +91,7 @@ means it is in the input list further down.
 | C18 | Form sending | Shows "Your message is ready" with a copy button; never claims a send | Same, until a form service is picked at launch | No conflict. Stays deferred (section 6) |
 | C19 | Contact lede (approved, eighth round) | "A few lines is enough. I'll reply with ideas and next steps." | "Have a project in mind, or just an idea? Tell me a little about it and I'll get back to you." | Settled. The reply time fact is still open |
 | C20 | Under the plan cards | Three lines already: "These are starting prices. Your quote depends on what you need." above; "Flyers, brochures and extra pages are priced separately." and "Not sure which one fits?" below | Add "Every project starts with a clear scope and quote, so you know what to expect before we begin." | Settled. V1 proposes which line it replaces or joins, so the area does not grow to four lines |
-| C21 | Recurring costs | Questions says "Print production, photography, copywriting, hosting and domain costs are quoted separately." Nothing on who pays the yearly domain, hosting or platform fees | Explain only what is specified; flag the rest | Needs you (Q8). No policy will be written without your facts |
+| C21 | Recurring costs | Questions says "Print production, photography, copywriting, hosting and domain costs are quoted separately." Nothing on who pays the yearly domain, hosting or platform fees | Explain only what is specified; flag the rest | Settled (Q8): facts given, a new answer goes into Questions in V1 |
 | C22 | Naming across sections | Service "Logos and branding", plan "Logo and brand", form "Logo" | Form "Logo and branding", "Website and branding" | V1 and V3 list the names side by side for one decision. Plan names are not changed unless you say so |
 | C23 | Footer line | "Fernanda Nauata · Vancouver, BC" on the dark footer | Illustration beside "Independent designer based in Vancouver, BC." | Needs you (Q10): that sentence is not on the page today |
 | C24 | Hero art | `hero-shop` and `hero-parrotlet` | One more small decorative element | Settled. New slot in V6 |
@@ -103,7 +103,7 @@ means it is in the input list further down.
 | C30 | Page title and description | The description ends "Tell me about your business." | Not mentioned | V1 proposes whether to match the new button. The title stays |
 
 Not touched by the scope, so unchanged: Testimonials, Questions (apart
-from Q8), section order, motion rules, the design system copy and its
+from the new recurring costs answer), section order, motion rules, the design system copy and its
 sync, the two open copy facts (rounds of changes, reply time).
 
 ### Page goal (approved)
@@ -121,7 +121,7 @@ Estimates use the old phase table as a guide. Every phase ends with
 
 | # | Phase | Scope sections | Estimate | Needs before it starts | Exit checks |
 |---|---|---|---|---|---|
-| V1 | Copy: hero, services, pricing, process. Includes the new button wording in all its places, the reassurance line, the services connecting line, the pricing line, small process edits, and a setting for the booking link | 1, 4 (copy), 7, 8 | ~40k | Q1 to Q6, Q8 | Options shown and approved before anything lands. No dashes (per Q4). Hero fold rule at 375x667 and 320x568. Header stays on one row from 768 to 1279px. 375 and 1440px. With no booking link set, no button points at a calendar |
+| V1 | Copy: hero, services, pricing, process. Includes the new button wording in all its places, the reassurance line, the services connecting line, the pricing line, small process edits, and a setting for the booking link | 1, 4 (copy), 7, 8 | ~40k | Nothing: answered 2026-11-09 | Options shown and approved before anything lands. No dashes (per Q4). Hero fold rule at 375x667 and 320x568. Header stays on one row from 768 to 1279px. 375 and 1440px. With no booking link set, no button points at a calendar |
 | V2 | Services card backgrounds: propose three existing tokens with measured contrast, wait for your yes, apply | 4 (visual) | ~20k | Nothing | Heading and body text at 4.5:1 or better on each card. **The old phase 2 services row check**: 375, 768 and 1440px, `node scripts/check-placeholders.mjs` shows no services slot. Then Figma phase 8 is unblocked |
 | V3 | Contact form: fields, options, labels, errors, new lede | 6 | ~35k | Q7 | Keyboard only pass. Errors announced and tied to their fields. Input types and autocomplete correct. "Request this plan" still preselects. Ready state at 320px still says nothing was sent. Removed fields listed here |
 | V4 | Contrast and hierarchy audit. Step 1: measure and write the swap list ("element: current style to design system style"), then stop. Step 2, after your yes: apply. Also confirms Product teams stays secondary | 3, 9 | ~45k, may split into two sessions | V1 to V3 done, so it measures final content | Group 1 of `npm run check:contrast` passes. No token value changed, `src/data/tokenOverrides.ts` still empty. Hover, focus and active states seen on every control. Tap targets on phones. Reduced motion. Anything not fixable is listed here with its measured value and 1 or 2 options |
@@ -138,29 +138,48 @@ Row 7 stays deferred and gains the booking link.
 
 ### What still needs Fernanda's input
 
-Needed before V1:
+Answered for V1 (Fernanda, 2026-11-09). V1 can start:
 
-- **Q1. Booking link.** The scheduling page address (Calendly, Cal.com or
-  other). It would be set once, the same way as the form address. Until
-  it exists the page cannot book anything.
-- **Q2. The main button until the link exists.** (a) Keep "Tell me about
-  your business" to the form and switch wording and target together when
-  the link arrives. Recommended: the label never promises a booking the
-  page cannot make. (b) Use "Book a free 30-minute chat" now, going to the
-  form, with the form asking for a time.
-- **Q3. Where the new button goes.** All five places (header, hero, phone
-  sticky bar, the lines after Testimonials and Questions), or only some,
-  with the others kept as the path to the form.
-- **Q4. Hyphens and button length.** Allow "30-minute" as the one
-  exception to the no dashes rule, or write "30 minute". And accept a five
-  word button.
-- **Q5. Hero second button.** Keep "See plans", or change it to a link to
-  Services.
-- **Q6. Hero small print.** Keep the "16+ years" line and add "No
-  pressure, no preparation needed.", or keep only one.
-- **Q8. Recurring costs.** Who pays for the domain, hosting and any
-  platform subscription, and whether you want a line about it. Without
-  your facts the page keeps today's wording.
+- **Q1. Booking link.** None yet. Still owed; nothing on the page may
+  point at a calendar until it exists. It moves to the launch list.
+- **Q2. Main button until the link exists.** Keep "Tell me about your
+  business", going to the form. Wording and target switch together when
+  the link arrives.
+- **Q3. Where the booking button goes, once it exists.** Header, hero and
+  the phone sticky bar. The lines after Testimonials and after Questions
+  keep pointing to the form. V1 builds this split now, so the later
+  switch is one setting plus the link.
+- **Q4. Button wording.** "Book a free chat": three words, no hyphen, so
+  both rules stand (no dashes of any kind; buttons one to three words).
+  The 30 minutes is said in nearby text, written "30 minute".
+- **Q5. Hero second button.** Stays "See plans", to Plans.
+- **Q6. Hero small print.** Only "16+ years of design experience. Based
+  in Vancouver, BC." stays. "No pressure, no preparation needed." is not
+  added under the hero buttons.
+- **Q8. Recurring costs.** Facts for a new answer in Questions, which V1
+  drafts for approval:
+  - Domain and hosting: either Fernanda sets them up or the client does;
+    it is agreed in the first conversations and written into the
+    contract.
+  - If Fernanda sets them up, there is a service fee, and she hands over
+    every account detail and password.
+  - If the client sets them up, they give her the account access she
+    needs to connect the site, in time for the agreed launch date.
+  - Platform subscriptions (Framer, Squarespace, Shopify or similar),
+    domain and hosting are always paid on the client's own card.
+    Fernanda does not pay them on hers.
+  - For Fernanda's contract, not for the page: who sets up domain and
+    hosting; the service fee; the client's duty to give access on time.
+
+Left for V1 to propose, from these answers:
+
+- Where "30 minute" is said, since Q6 leaves no new line beside the hero
+  button. Candidates: the hero lede, or step 2 of How it works. Until the
+  booking link exists the page offers no booking, so V1 also proposes
+  whether the free chat is mentioned at all before then.
+- How the new recurring costs answer fits with today's cost answer
+  ("hosting and domain costs are quoted separately"), so the two do not
+  disagree. No fee amount is stated unless Fernanda gives one.
 
 Needed before V3:
 
