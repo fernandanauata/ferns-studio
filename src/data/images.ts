@@ -18,7 +18,7 @@ const slots = [
   {
     id: "hero-shop",
     src: "/images/hero-shop.webp",
-    alt: "Illustration of a small neighbourhood shop with a bright new sign over the door.",
+    alt: "Illustration of a small neighbourhood shop with an awning and a laptop out front.",
     width: 900,
     height: 1200,
   },
@@ -61,7 +61,7 @@ const slots = [
   {
     id: "og-image",
     src: "/images/og-image.jpg",
-    alt: "Fernanda Nauata, web and logo designer in Vancouver, BC.",
+    alt: "Illustration of a woman beside a computer screen showing a website.",
     width: 1200,
     height: 630,
   },

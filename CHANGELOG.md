@@ -59,12 +59,6 @@ decision, not per file or token.
 - **Favicon is a 32px PNG.** Your choice (2026-11-09). It can look soft
   on sharp screens and large shortcuts. If you export `public/favicon.svg`
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
-- **Alt text to confirm for the new art.** `hero-shop` says "Illustration
-  of a small neighbourhood shop with a bright new sign over the door."; the
-  art shows a shop with an awning and a laptop, no sign. `og-image` says
-  "Fernanda Nauata, web and logo designer in Vancouver, BC."; the art shows
-  a figure of a woman beside a computer screen. `product-teams` still fits.
-  Wording is yours to approve, so nothing was changed.
 - **`project-4` has no slot.** Converted to `public/images/project-4.webp`
   but the page has three project cards. Recent work is hidden anyway;
   decide on a fourth card when it comes back (phase 5). `project-1` to
@@ -83,6 +77,22 @@ decision, not per file or token.
   `docs/handoff.md`, section 1, once it exists.
 
 ## 2026-11-09, phase 4 (real images in)
+
+### Alt text for the hero shop and the share image
+
+**Decision.** `hero-shop`: "Illustration of a small neighbourhood shop with an awning and a laptop out front." `og-image`: "Illustration of a woman beside a computer screen showing a website."
+
+**Why.** The old wording described art that was not drawn (a sign over
+the door; no figure). Fernanda approved both suggestions.
+
+**What changed.** `src/data/images.ts` (two `alt` values), `IMAGES.md`
+and `public/images/README.md` (the two rows), `docs/handoff.md`.
+
+**How it was checked.** `npm run check` passes. `npm run build:preview`:
+the built page carries the new `hero-shop` text and still lists only the
+two copy facts. The `og-image` text is not in the build yet: the share
+image tags only appear once `SITE_URL` is set (launch), so it is unseen
+until then.
 
 ### Favicon slot uses the 32px PNG
 
