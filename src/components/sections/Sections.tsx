@@ -175,6 +175,7 @@ export function Services() {
             </li>
           ))}
         </ul>
+        <p className="services__note">{services.note}</p>
       </div>
     </section>
   )

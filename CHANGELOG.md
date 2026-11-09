@@ -10,9 +10,6 @@ decision, not per file or token.
   open questions (Q7, Q9 to Q12) and the illustration asset list are in
   `docs/handoff.md`, section "Scope v2". Your scope is in
   `docs/scope-v2.md`.
-- **V1 copy waits for your yes.** The proposed wording for the hero,
-  services, pricing, process and the new recurring costs answer was shown
-  in the session of 2026-11-09. Nothing lands until you approve it.
 - **Booking link.** Not provided yet. When you have a booking page, put
   its address in `PUBLIC_BOOKING_URL`; the header, hero and phone bar
   buttons then say "Book a free chat" and open it. Until then they keep
@@ -82,6 +79,43 @@ decision, not per file or token.
   `docs/handoff.md`, section 1, once it exists.
 
 ## 2026-11-09, Scope v2 (planning and V1 start)
+
+### V1 copy: hero, services, pricing, process and recurring costs
+
+**Decision.** Fernanda approved every pick:
+- Hero lede: "Custom websites and branding for Vancouver small
+  businesses. I'll guide you from first idea to launch, without the
+  agency hassle."
+- Services cards rewritten around the benefit (easy to use; looks
+  professional; everything looks like one business), plus one line under
+  the cards: "Need it all to feel connected? I can bring your website,
+  branding and print together, and guide you through each decision."
+- Under the plans: "Every project starts with a clear scope and quote, so
+  you know what to expect before we begin." joins the extras line as one
+  paragraph.
+- How it works: step 2 opens "We talk for about 30 minutes, free."; step
+  4 opens "Once you're happy,".
+- Questions: new "Who pays for the domain, hosting and other
+  subscriptions?" after the cost question; the cost answer no longer
+  lists hosting and domain as quoted separately.
+
+**Why.** Scope v2 sections 1, 4, 7 and 8, and Fernanda's facts for Q8.
+The free 30 minute chat sits in step 2 because no button can book it yet.
+"Packaging" was left out of the print card: it is not a service on the
+page.
+
+**What changed.** `src/data/content.ts` (the copy, new `services.note`),
+`src/components/sections/Sections.tsx` (the line under the service
+cards), `src/styles/site.ts` (that line shares the spacing of the line
+under the plans, `space-6`), `docs/handoff.md`.
+
+**How it was checked.** `npm run check` passes. No dash in any new line.
+Hero fold rule: main button ends at 532 of 667px (375x667) and 558 of
+568px (320x568), heading 116 to 332 at both; "See plans" is below the
+fold at both sizes now, which the rule allows. No sideways scroll at 320,
+375 and 1440px. Services line and plans paragraph seen at 1440px, hero at
+375px. Header row from 768 to 1279px not rechecked: its button did not
+change.
 
 ### Booking link setting, with no change to the page yet
 

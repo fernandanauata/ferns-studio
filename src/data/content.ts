@@ -56,7 +56,7 @@ export const header = {
 export const hero = {
   eyebrow: "Vancouver designer",
   heading: "Need a website or a logo? I'm a designer right in your neighbourhood.",
-  lede: "Websites and logos for small businesses, made to help customers find you.",
+  lede: "Custom websites and branding for Vancouver small businesses. I'll guide you from first idea to launch, without the agency hassle.",
   primaryCta: mainCta,
   secondaryCta: "See plans",
   note: "16+ years of design experience. Based in Vancouver, BC.",
@@ -74,25 +74,28 @@ export const ctaLines = {
 
 export const services: {
   heading: string
+  /** One line under the cards. */
+  note: string
   items: { title: string; body: string; image: ImageId; tone: "sage" | "cream" }[]
 } = {
   heading: "Design that helps your business get found and trusted.",
+  note: "Need it all to feel connected? I can bring your website, branding and print together, and guide you through each decision.",
   items: [
     {
       title: "Websites",
-      body: "A clear website that works well on phones, shows what you do, and makes it easy for customers to reach you.",
+      body: "A clear website your customers find easy to use, on any phone. It shows what you do and how to reach you.",
       image: "icon-websites",
       tone: "sage",
     },
     {
       title: "Logos and branding",
-      body: "A logo, colours and fonts that make your business easy to recognize, on your sign, your cards and online.",
+      body: "A logo, colours and fonts that make your business look professional and easy to recognize, on your sign, your cards and online.",
       image: "icon-logos",
       tone: "cream",
     },
     {
       title: "Print and marketing",
-      body: "Flyers, brochures, business cards and other printed pieces that match your logo, ready for the printer.",
+      body: "Flyers, brochures, business cards and other printed pieces that match your logo and website, so everything looks like one business.",
       image: "icon-print",
       tone: "cream",
     },
@@ -138,7 +141,7 @@ export const steps: {
     },
     {
       title: "We talk it through",
-      body: "I ask a few questions, suggest what you need, and send a clear quote.",
+      body: "We talk for about 30 minutes, free. I ask a few questions, suggest what you need, and send a clear quote.",
       image: "step-2",
     },
     {
@@ -148,7 +151,7 @@ export const steps: {
     },
     {
       title: "You're ready to go",
-      body: "I launch your website or send your files, and show you how to use them.",
+      body: "Once you're happy, I launch your website or send your files, and show you how to use them.",
       image: "step-4",
     },
   ],
@@ -217,7 +220,7 @@ export const plans: {
   cta: "Request this plan",
   /** Before each plan's turnaround on its card: "Takes about 2 to 3 weeks". */
   turnaroundLead: "Takes about",
-  extras: "Flyers, brochures and extra pages are priced separately.",
+  extras: "Every project starts with a clear scope and quote, so you know what to expect before we begin. Flyers, brochures and extra pages are priced separately.",
   note: { lead: "Not sure which one fits?", link: "Tell me about your business. I'll suggest one." },
   items: [
     {
@@ -282,7 +285,11 @@ export const questions = {
       q: "How much does it cost?",
       a: `The plans above start at ${listInWords(
         plans.items.map((plan) => `${formatPrice(plan.startingPrice)} for ${plan.name}`),
-      )}. After we talk, I send a clear quote for what you need. Print production, photography, copywriting, hosting and domain costs are quoted separately.`,
+      )}. After we talk, I send a clear quote for what you need. Print production, photography and copywriting are quoted separately.`,
+    },
+    {
+      q: "Who pays for the domain, hosting and other subscriptions?",
+      a: "You do, on your own card, so the accounts are always yours. We decide in our first conversations who sets them up. If I set them up, there's a setup fee and I hand you every login. If you set them up, I'll need access in time to connect your website before launch.",
     },
     {
       q: "Where are you based?",

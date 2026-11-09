@@ -9,15 +9,10 @@ file points to them instead of repeating them.
 
 Fernanda approved the Scope v2 plan on 2026-11-09
 ([scope-v2.md](scope-v2.md)): phases V1 to V6 in the section "Scope v2"
-below. **Next session starts at V1**: Fernanda answered its questions on
-2026-11-09 (section "Scope v2", "What still needs Fernanda's input").
-The list under "Next session" is the older plan; the notes in its rows
-say where each item went.
-
-V1 status (2026-11-09): the booking link setting is built
-(`PUBLIC_BOOKING_URL`, no visible change while it is empty). The copy
-options were shown to Fernanda and wait for her yes; nothing else of V1
-has landed. Fold measurements for the hero lede options are in section 7.
+below. **V1 is done (2026-11-09).** Next session starts at V2 (services card
+backgrounds), which needs nothing from Fernanda. The list under "Next
+session" is the older plan; the notes in its rows say where each item
+went.
 
 ## Next session: starting point after 2026-11-09
 
@@ -122,7 +117,7 @@ Estimates use the old phase table as a guide. Every phase ends with
 
 | # | Phase | Scope sections | Estimate | Needs before it starts | Exit checks |
 |---|---|---|---|---|---|
-| V1 | Copy: hero, services, pricing, process. Includes the new button wording in all its places, the reassurance line, the services connecting line, the pricing line, small process edits, and a setting for the booking link | 1, 4 (copy), 7, 8 | ~40k | Nothing: answered 2026-11-09 | Options shown and approved before anything lands. No dashes (per Q4). Hero fold rule at 375x667 and 320x568. Header stays on one row from 768 to 1279px. 375 and 1440px. With no booking link set, no button points at a calendar |
+| V1 | **Done 2026-11-09.** Copy: hero, services, pricing, process. Includes the new button wording in all its places, the reassurance line, the services connecting line, the pricing line, small process edits, and a setting for the booking link | 1, 4 (copy), 7, 8 | ~40k | Nothing: answered 2026-11-09 | Options shown and approved before anything lands. No dashes (per Q4). Hero fold rule at 375x667 and 320x568. Header stays on one row from 768 to 1279px. 375 and 1440px. With no booking link set, no button points at a calendar |
 | V2 | Services card backgrounds: propose three existing tokens with measured contrast, wait for your yes, apply | 4 (visual) | ~20k | Nothing | Heading and body text at 4.5:1 or better on each card. **The old phase 2 services row check**: 375, 768 and 1440px, `node scripts/check-placeholders.mjs` shows no services slot. Then Figma phase 8 is unblocked |
 | V3 | Contact form: fields, options, labels, errors, new lede | 6 | ~35k | Q7 | Keyboard only pass. Errors announced and tied to their fields. Input types and autocomplete correct. "Request this plan" still preselects. Ready state at 320px still says nothing was sent. Removed fields listed here |
 | V4 | Contrast and hierarchy audit. Step 1: measure and write the swap list ("element: current style to design system style"), then stop. Step 2, after your yes: apply. Also confirms Product teams stays secondary | 3, 9 | ~45k, may split into two sessions | V1 to V3 done, so it measures final content | Group 1 of `npm run check:contrast` passes. No token value changed, `src/data/tokenOverrides.ts` still empty. Hover, focus and active states seen on every control. Tap targets on phones. Reduced motion. Anything not fixable is listed here with its measured value and 1 or 2 options |
@@ -387,6 +382,15 @@ Each one is in CHANGELOG.md with its reasons and checks.
   - The skipped phase 2 and phase 4 checks are exit checks of V2, V5 and
     V6.
 
+- V1 copy (2026-11-09): hero lede, services cards and the line under
+  them, the plans paragraph, steps 2 and 4, the recurring costs answer.
+  Wording and checks: CHANGELOG, "V1 copy". The free 30 minute chat is
+  said in step 2 only, until a booking link exists.
+- Main button: `mainAction` in `src/data/content.ts`. With
+  `PUBLIC_BOOKING_URL` set, header, hero and phone bar say "Book a free
+  chat" and open it; the lines after Testimonials and Questions always
+  go to the form.
+
 ## 4. Rules
 
 - After every change, add a dated CHANGELOG.md entry and keep its "Open
@@ -452,7 +456,11 @@ The live list is "Open items for Fernanda" at the top of
 [CHANGELOG.md](../CHANGELOG.md). Not caught by any check today: project
 links set to `#` (phase 5 adds the guard).
 
-- Hero positions after the session 2 lede (from the top of the page):
+- Hero positions after the V1 lede (2026-11-09): main button ends at 532
+  (375x667) and 558 (320x568); "See plans" ends at 600 and 625, below
+  the fold at both, which the rule allows. Only 10px spare at 320x568:
+  any longer hero copy breaks the rule.
+- Older, before V1: hero positions after the session 2 lede (from the top of the page):
   375x667: H1 116 to 332px, main button 456 to 507, See plans 523 to 574,
   proof line 598 to 638, all above the fold. 320x568: same button
   positions, both above the fold; proof line below it. 390x844: proof

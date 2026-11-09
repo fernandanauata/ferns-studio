@@ -335,7 +335,7 @@ const cards = `
 .feature-list { display: grid; gap: var(--space-2); list-style: none; align-content: start; }
 .feature-list li { display: flex; gap: var(--space-2); align-items: flex-start; }
 .feature-list .ds-icon { margin-top: var(--space-1); color: var(--color-brand-primary-700); }
-.plans__extras { margin-top: var(--space-6); }
+.plans__extras, .services__note { margin-top: var(--space-6); }
 .plans__note { margin-top: var(--space-4); }
 
 /* Work cards: the whole card is one link. */
