@@ -14,9 +14,10 @@ below. **Next session starts at V1**: Fernanda answered its questions on
 The list under "Next session" is the older plan; the notes in its rows
 say where each item went.
 
-First step of the next session: add the CHANGELOG.md entry for the
-planning session of 2026-11-09 (it edited `docs/` only, on Fernanda's
-instruction, so none was written).
+V1 status (2026-11-09): the booking link setting is built
+(`PUBLIC_BOOKING_URL`, no visible change while it is empty). The copy
+options were shown to Fernanda and wait for her yes; nothing else of V1
+has landed. Fold measurements for the hero lede options are in section 7.
 
 ## Next session: starting point after 2026-11-09
 
@@ -457,3 +458,10 @@ links set to `#` (phase 5 adds the guard).
   positions, both above the fold; proof line below it. 390x844: proof
   line 530 to 569. The phone sticky bar is hidden while the hero button is
   on screen, so the fold is the full screen height.
+- Hero lede options measured for V1 (2026-11-09, bottom edge of the main
+  button; the fold rule needs it above 667 and 568): today's lede 507 and
+  507. Long option ("Custom websites and branding for Vancouver small
+  businesses. I'll guide you from first idea to launch, without the
+  agency hassle.") 532 at 375x667 and 558 at 320x568, which passes with
+  10px to spare. Short option (same without "without the agency hassle")
+  507 and 532.

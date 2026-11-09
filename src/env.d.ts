@@ -2,6 +2,7 @@
 
 interface ImportMetaEnv {
   readonly PUBLIC_FORM_ENDPOINT?: string
+  readonly PUBLIC_BOOKING_URL?: string
   readonly SITE_URL?: string
 }
 

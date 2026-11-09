@@ -12,6 +12,8 @@ import { DarkLink } from "../DarkLink.tsx"
 import {
   contact,
   ctaLines,
+  FORM_HREF,
+  mainAction,
   footer,
   formatPrice,
   header,
@@ -34,7 +36,6 @@ import { projects } from "../../data/projects.ts"
 // them ship JavaScript. Only the contact form is an island.
 
 // Every call to action goes straight to the form, not the section intro.
-const FORM_HREF = "#contact-form"
 
 function NavList() {
   return (
@@ -78,7 +79,7 @@ export function SiteHeader() {
             </nav>
           </details>
           <span className="site-header__cta">
-            <Button href={FORM_HREF} fullWidth="never">
+            <Button href={mainAction.href} fullWidth="never">
               {header.cta}
             </Button>
           </span>
@@ -99,7 +100,7 @@ export function Hero() {
           </Text>
           <p className="lede">{hero.lede}</p>
           <div className="button-row">
-            <Button href={FORM_HREF}>{hero.primaryCta}</Button>
+            <Button href={mainAction.href}>{hero.primaryCta}</Button>
             <Button href="#plans" variant="secondary">
               {hero.secondaryCta}
             </Button>
@@ -123,7 +124,7 @@ export function Hero() {
 export function StickyCta() {
   return (
     <div className="sticky-cta" data-sticky-cta="">
-      <Button href={FORM_HREF} fullWidth="always">
+      <Button href={mainAction.href} fullWidth="always">
         {stickyCta.label}
       </Button>
     </div>

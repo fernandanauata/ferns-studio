@@ -6,12 +6,21 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **Recent work needs its content.** The section and its "Work" nav link
-  are back, showing "TODO(Fernanda)" text. For each of the three projects:
-  title, service (Logo, Website, Print), the problem, what you delivered,
-  the link (`url` in `src/data/projects.ts`, now `#`), and what the image
-  shows (alt text). Plus one intro line under the heading. The production
-  build blocks until the text is in; it does not catch `#` links.
+- **Scope v2 is the plan now.** Approved 2026-11-09. Phases V1 to V6, the
+  open questions (Q7, Q9 to Q12) and the illustration asset list are in
+  `docs/handoff.md`, section "Scope v2". Your scope is in
+  `docs/scope-v2.md`.
+- **V1 copy waits for your yes.** The proposed wording for the hero,
+  services, pricing, process and the new recurring costs answer was shown
+  in the session of 2026-11-09. Nothing lands until you approve it.
+- **Booking link.** Not provided yet. When you have a booking page, put
+  its address in `PUBLIC_BOOKING_URL`; the header, hero and phone bar
+  buttons then say "Book a free chat" and open it. Until then they keep
+  "Tell me about your business" and go to the form.
+- **Recent work is a placeholder for now.** It shows "TODO(Fernanda)" text
+  until phase V5 gives it a "coming soon" treatment and removes the card
+  links. No project text or links are owed. The production build blocks
+  until V5.
 - **Token changes to copy into Portfolio-framer.** None. Every colour pair
   the page uses passes AA with the design system's own values, so
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
@@ -71,6 +80,50 @@ decision, not per file or token.
 - **Figma phase 8 frame.** Not made yet. Its building blocks (Surface and
   Text) now exist in Figma, so it is the next Figma session. Add its link to
   `docs/handoff.md`, section 1, once it exists.
+
+## 2026-11-09, Scope v2 (planning and V1 start)
+
+### Booking link setting, with no change to the page yet
+
+**Decision.** The main button (header, hero, phone sticky bar) reads its
+label and target from one place. With `PUBLIC_BOOKING_URL` set to an
+`https` address it says "Book a free chat" and opens that page. Empty, it
+stays "Tell me about your business" and goes to the form. The lines after
+Testimonials and Questions always go to the form.
+
+**Why.** Fernanda's answers to Q1 to Q4 (no booking page yet; keep the
+form wording until there is one; three places switch, two stay; three
+word button with no hyphen). The label never promises a booking the page
+cannot make.
+
+**What changed.** `src/data/content.ts` (`mainAction`, `FORM_HREF`, form
+wording kept for the two lines), `src/components/sections/Sections.tsx`
+(three buttons read `mainAction.href`), `src/env.d.ts`, `.env.example`,
+`README.md` (variable row, launch checklist line).
+
+**How it was checked.** `npm run check` passes. Preview build with no
+link: same count of "Tell me about your business" (13) and of form links
+(9) as before the change, no "Book a free chat". With a test `https`
+address: three "Book a free chat" buttons, three links to it, the two
+lines still on the form. With a `javascript:` value: ignored. Not checked:
+the longer or shorter label in the header row and phone bar by eye; do it
+when a real link is set.
+
+### Scope v2 saved and planned
+
+**Decision.** Fernanda's new scope is the plan: page goal is a free 30
+minute chat first and a short inquiry second; phases V1 to V6; project
+cards stay placeholders with no links; no token overrides.
+
+**Why.** Fernanda's scope of 2026-11-09, approved the same day.
+
+**What changed.** `docs/scope-v2.md` (the scope, word for word),
+`docs/handoff.md` (conflicts, phases, questions and answers, asset list,
+decisions, page goal). That session edited `docs/` only, so this entry
+was written at the start of V1.
+
+**How it was checked.** `npm run check` passes; every relative link in
+both docs resolves.
 
 ## 2026-11-09, phase 4 (real images in)
 

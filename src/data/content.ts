@@ -23,9 +23,27 @@ export const nav = [
   { label: "Questions", href: "#questions" },
 ]
 
-// The one call to action. Header button (tablet and up), hero button and the
-// sticky bar on phones all say this and go to the contact form.
-const mainCta = "Tell me about your business"
+// The way to the contact form. The lines after Testimonials and Questions
+// always say this and go to the form.
+const formCta = "Tell me about your business"
+export const FORM_HREF = "#contact-form"
+
+// The booking page for a free chat, from PUBLIC_BOOKING_URL (an https
+// address). Not set yet: Fernanda has no booking page. While it is empty
+// nothing on the page mentions or links to booking.
+const bookingUrl = (() => {
+  const value = (import.meta.env?.PUBLIC_BOOKING_URL ?? "").trim()
+  return /^https:\/\/\S+$/.test(value) ? value : null
+})()
+
+// The main button: header (tablet and up), hero and the sticky bar on
+// phones. With a booking page it says "Book a free chat" and opens that
+// page. Without one it keeps the form wording and goes to the form, so the
+// label never promises a booking the page cannot make.
+export const mainAction: { label: string; href: string } = bookingUrl
+  ? { label: "Book a free chat", href: bookingUrl }
+  : { label: formCta, href: FORM_HREF }
+const mainCta = mainAction.label
 
 export const header = {
   cta: mainCta,
@@ -50,8 +68,8 @@ export const stickyCta = { label: mainCta }
 
 // Short lines with a link to the form, after the testimonials and the FAQ.
 export const ctaLines = {
-  afterTestimonials: { lead: "Ready to start?", link: mainCta },
-  afterQuestions: { lead: "Still unsure?", link: mainCta },
+  afterTestimonials: { lead: "Ready to start?", link: formCta },
+  afterQuestions: { lead: "Still unsure?", link: formCta },
 }
 
 export const services: {

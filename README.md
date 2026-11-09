@@ -30,6 +30,7 @@ Environment variables (copy `.env.example` to `.env`):
 |---|---|
 | `SITE_URL` | Canonical address, such as `https://example.ca`. Turns on the canonical tag, absolute Open Graph URLs, the sitemap and the sitemap line in robots.txt. |
 | `PUBLIC_FORM_ENDPOINT` | Where the contact form posts JSON (`name`, `business`, `email`, `need`, `message`, `_subject`). Any service that accepts a JSON POST and answers 2xx on success works. Empty: the form shows "Your message is ready" with a copy button and never says it was sent. |
+| `PUBLIC_BOOKING_URL` | The booking page for a free chat, a full `https` address. Set: the header, hero and phone bar buttons say "Book a free chat" and open it. Empty: they keep "Tell me about your business" and go to the form. The lines after Testimonials and Questions always go to the form. |
 
 Design decisions, open items and how each change was checked: [CHANGELOG.md](CHANGELOG.md).
 
@@ -151,6 +152,7 @@ Nothing on the page or here promises search rankings.
 - [ ] Real artwork in every image slot, real prices, badge removed; `npm run build` passes.
 - [ ] `SITE_URL` set to the final canonical address, and that address is the only one that serves the page (other domains redirect to it).
 - [ ] `PUBLIC_FORM_ENDPOINT` set and a test message received.
+- [ ] `PUBLIC_BOOKING_URL` set, and each main button (header, hero, phone bar) opens the booking page.
 - [ ] Google Business Profile created or updated, with the page as its website.
 - [ ] Google Search Console set up for the domain, sitemap submitted.
 - [ ] Privacy friendly analytics added, if wanted (ask before adding a script). Only then does a UTM tagged QR link, such as `?utm_source=poster&utm_medium=qr`, count scans.
