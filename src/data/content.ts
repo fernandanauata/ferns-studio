@@ -141,16 +141,16 @@ export const needOptions = ["Logo", "Website", "Logo and website", "Print", "App
 
 export type NeedOption = (typeof needOptions)[number]
 
-// Prices are placeholders until Fernanda sets them. The production build
-// fails while "Placeholder", "$XXX" or "$X,XXX" is on the page.
+// Starting prices in CAD, Fernanda's own (2026-11-09).
 export const plans: {
   heading: string
   sub: string
-  placeholderBadge: string
-  mostChosenBadge: string
-  /** Name of the one plan that shows the "Most chosen" badge, or null for none. Off by default. */
-  mostChosen: string | null
+  bestValueBadge: string
+  /** Name of the one plan that shows the "Best value" badge, or null for none. */
+  bestValue: string | null
   cta: string
+  /** One line under the cards. */
+  extras: string
   note: { lead: string; link: string }
   items: {
     name: string
@@ -164,40 +164,49 @@ export const plans: {
 } = {
   heading: "Pick a starting point. I'll adjust it to fit your business.",
   sub: "These are starting prices. Your quote depends on what you need.",
-  placeholderBadge: "Placeholder",
-  mostChosenBadge: "Most chosen",
-  mostChosen: null,
+  bestValueBadge: "Best value",
+  bestValue: "Website and brand",
   cta: "Request this plan",
+  extras: "Flyers, brochures and extra pages are priced separately.",
   note: { lead: "Not sure which one fits?", link: "Tell me about your business. I'll suggest one." },
   items: [
     {
       name: "Logo and brand",
-      price: "from $XXX CAD",
-      bestFor: "TODO(Fernanda): ...",
-      included: ["A custom logo in a few versions", "Colours and fonts for your business", "Files ready for print and the web"],
-      turnaround: "TODO(Fernanda): ...",
+      price: "from $950 CAD",
+      bestFor: "A recognizable identity for your business.",
+      included: [
+        "2 initial logo concepts",
+        "Primary and secondary logo variations",
+        "Colour palette and typography",
+        "Final files for web and print",
+        "Mini brand guide",
+      ],
+      turnaround: "Takes about 2 to 3 weeks",
       need: "Logo",
       tone: "cream",
     },
     {
       name: "Website",
-      price: "from $X,XXX CAD",
-      bestFor: "TODO(Fernanda): ...",
+      price: "from $2,400 CAD",
+      bestFor: "A professional website that works for your business.",
       included: [
-        "A clear website that works on phones",
-        "Your hours, address and phone number, easy to find",
-        "I show you how to update it yourself",
+        "Up to 5 pages",
+        "Custom visual design",
+        "Mobile responsive layout",
+        "Contact form",
+        "Basic on page SEO",
+        "Launch and handover",
       ],
-      turnaround: "TODO(Fernanda): ...",
+      turnaround: "Takes about 3 to 5 weeks",
       need: "Website",
       tone: "sage",
     },
     {
       name: "Website and brand",
-      price: "from $X,XXX CAD",
-      bestFor: "TODO(Fernanda): ...",
-      included: ["Everything in Logo and brand", "Everything in Website", "One look on your sign, cards and website"],
-      turnaround: "TODO(Fernanda): ...",
+      price: "from $3,100 CAD",
+      bestFor: "Everything you need to launch with a consistent look and feel.",
+      included: ["Everything in Logo and brand", "The 5 page website, with your brand applied consistently"],
+      turnaround: "Takes about 4 to 6 weeks",
       need: "Logo and website",
       tone: "cream",
     },

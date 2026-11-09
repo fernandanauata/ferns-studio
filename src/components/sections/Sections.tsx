@@ -293,8 +293,8 @@ export function HowItWorks() {
   )
 }
 
-if (plans.mostChosen !== null && !plans.items.some((plan) => plan.name === plans.mostChosen))
-  throw new Error(`plans.mostChosen is "${plans.mostChosen}", which is not a plan name.`)
+if (plans.bestValue !== null && !plans.items.some((plan) => plan.name === plans.bestValue))
+  throw new Error(`plans.bestValue is "${plans.bestValue}", which is not a plan name.`)
 
 export function Plans() {
   return (
@@ -305,14 +305,13 @@ export function Plans() {
         </SectionIntro>
         <ul className="grid-3">
           {plans.items.map((plan) => {
-            const mostChosen = plan.name === plans.mostChosen
+            const bestValue = plan.name === plans.bestValue
             return (
-            <li key={plan.name} className={mostChosen ? "plan-card plan-card--recommended" : "plan-card"}>
+            <li key={plan.name} className={bestValue ? "plan-card plan-card--recommended" : "plan-card"}>
               <Surface tone={plan.tone} as="article">
                 <div className="plan">
                   <div className="plan__badges">
-                    <Badge size="md">{plans.placeholderBadge}</Badge>
-                    {mostChosen ? <Badge size="md">{plans.mostChosenBadge}</Badge> : null}
+                    {bestValue ? <Badge size="md">{plans.bestValueBadge}</Badge> : null}
                   </div>
                   <Text variant="h3" color="secondary">
                     {plan.name}
@@ -344,6 +343,7 @@ export function Plans() {
             )
           })}
         </ul>
+        <p className="plans__extras">{plans.extras}</p>
         <div className="plans__note">
           <CtaLine lead={plans.note.lead} link={plans.note.link} />
         </div>

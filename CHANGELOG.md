@@ -39,9 +39,9 @@ decision, not per file or token.
   form shows "Your message is ready" with a copy button and never says a
   message was sent. The new check mark on "Message sent" only shows once an
   endpoint is set, so you will not see it on the current build.
-- **"Most chosen" badge.** Off. To turn it on for one plan, set
-  `plans.mostChosen` in `src/data/content.ts` to that plan's name, such as
-  `mostChosen: "Website"`. The build stops if the name matches no plan.
+- **"Best value" badge.** On for Website and brand. To move it, set
+  `plans.bestValue` in `src/data/content.ts` to another plan's name, or
+  `null` to turn it off. The build stops if the name matches no plan.
 - **Motion on real phones.** Checked in headless Chrome only. Before launch,
   try the page on an iPhone (Safari) and an Android phone: tap a button, a
   plan card and a radio card, open and close a question, and scroll past the
@@ -72,6 +72,33 @@ decision, not per file or token.
 - **Figma phase 8 frame.** Not made yet. Its building blocks (Surface and
   Text) now exist in Figma, so it is the next Figma session. Add its link to
   `docs/handoff.md`, section 1, once it exists.
+
+## 2026-11-09, phase 3 session 4 (facts into plain wording)
+
+### Plan cards with real prices, lines, turnaround and inclusions
+
+**Decision.** The three plan cards show Fernanda's starting prices ($950,
+$2,400, $3,100 CAD), her "Best for" line, a turnaround line ("Takes about
+2 to 3 weeks" and so on) and her inclusions, in the same card layout. The
+"Placeholder" badges are gone. The "Most chosen" flag became "Best value"
+and is on for Website and brand only. A line under the cards says flyers,
+brochures and extra pages are priced separately.
+
+**Why.** Fernanda's confirmed facts for phase 3 session 4. "Takes about"
+marks the turnaround as an estimate, as she asked.
+
+**What changed.** `src/data/content.ts` (`plans`: prices, `bestFor`,
+`included`, `turnaround`, `bestValue`, `bestValueBadge`, new `extras`;
+`placeholderBadge` and `mostChosen` removed), `src/components/sections/Sections.tsx`
+(Plans renders the badge only on the best value card, plus the extras
+line), `src/styles/site.ts` (an empty badge row hides when cards stack and
+keeps one badge of height side by side, so plan names line up;
+`plans__extras` spacing).
+
+**How it was checked.** Dev server at 320x568, 375x667 and 1440x900: no
+sideways scroll, no target under 44 by 44, H1 and main button above the
+fold at 375x667 and 320x568 (H1 ends at 332px, button at 507px). Plan
+names line up from 768px up. `npm run check` passes.
 
 ## 2026-11-08, plan for 2026-11-09 confirmed
 
