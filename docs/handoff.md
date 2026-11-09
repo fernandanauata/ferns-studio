@@ -5,13 +5,18 @@ done, what was decided, the rules, and the work left in phases. Design
 decisions and their checks live in [CHANGELOG.md](../CHANGELOG.md); this
 file points to them instead of repeating them.
 
-## Read this first: new scope waiting for approval (2026-11-09)
+## Read this first: Scope v2 approved (2026-11-09)
 
-Fernanda gave a new scope on 2026-11-09 ([scope-v2.md](scope-v2.md)). The
-section "Scope v2" below lists its conflicts with this plan, the proposed
-phases V1 to V6 and what Fernanda still owes. **Wait for her approval
-before starting any of it.** The list under "Next session" is the old
-plan; the notes in its rows say what the new scope does to each.
+Fernanda approved the Scope v2 plan on 2026-11-09
+([scope-v2.md](scope-v2.md)): phases V1 to V6 in the section "Scope v2"
+below. **Next session starts at V1**, once Fernanda has answered Q1 to Q6
+and Q8 there. V2 needs no answers and can run first if they are missing.
+The list under "Next session" is the older plan; the notes in its rows
+say where each item went.
+
+First step of the next session: add the CHANGELOG.md entry for the
+planning session of 2026-11-09 (it edited `docs/` only, on Fernanda's
+instruction, so none was written).
 
 ## Next session: starting point after 2026-11-09
 
@@ -52,17 +57,12 @@ delivers the item named.
 Fernanda's choice (2026-11-08): keep the order as is. Start with row 1,
 then work down the list. Nothing dropped.
 
-## Scope v2 (2026-11-09): proposed, waiting for Fernanda's approval
+## Scope v2 (2026-11-09): approved, not started
 
-Fernanda's new scope is saved word for word in
-[scope-v2.md](scope-v2.md). It adds to this plan. **Nothing below is
-approved yet and no code has changed for it.** The session that wrote this
-edited `docs/` only, on Fernanda's instruction, so it has no CHANGELOG.md
-entry; add one in the next session that may edit outside `docs/`.
-
-Until Fernanda approves, start no v2 phase. On approval: move the settled
-conflicts into section 3, replace the page goal in section 5, and start at
-phase V1.
+Fernanda's scope is saved word for word in [scope-v2.md](scope-v2.md). It
+adds to this plan. She approved the phases, the page goal and the settled
+conflicts below on 2026-11-09. No code has changed for it yet. The
+questions Q1 to Q12 are still open; each phase waits for its own.
 
 ### Conflicts with the current plan
 
@@ -106,7 +106,7 @@ Not touched by the scope, so unchanged: Testimonials, Questions (apart
 from Q8), section order, motion rules, the design system copy and its
 sync, the two open copy facts (rounds of changes, reply time).
 
-### Proposed page goal
+### Page goal (approved)
 
 > Get small business owners in and around Vancouver to book a free 30
 > minute chat about a website, logo or branding, or to send a short
@@ -114,7 +114,7 @@ sync, the two open copy facts (rounds of changes, reply time).
 > that reaching out is easy. Product and app work is a secondary path to
 > my portfolio.
 
-### Proposed phases, one session each
+### Phases V1 to V6 (approved), one session each
 
 Estimates use the old phase table as a guide. Every phase ends with
 `npm run check`, a CHANGELOG.md entry and one commit per change.
@@ -137,10 +137,6 @@ and V6. Row 5 (Figma phase 8) waits for V2. Row 6 is replaced by V5.
 Row 7 stays deferred and gains the booking link.
 
 ### What still needs Fernanda's input
-
-Needed to approve the plan:
-
-- **Approval** of the phases above, or changes to them.
 
 Needed before V1:
 
@@ -211,7 +207,7 @@ Final list is confirmed in V3. From today's form:
 Staying: Name (required), Email (required), What do you need help with
 (becomes required), Business name (optional), Short message (optional).
 
-### Illustration asset list (proposed, to confirm in V6)
+### Illustration asset list (motifs and sizes to confirm in V6)
 
 Fernanda makes both. Claude builds only the empty slots. Sizes follow
 the rule in `IMAGES.md`: export at 2 times the largest size shown. The
@@ -353,6 +349,24 @@ Each one is in CHANGELOG.md with its reasons and checks.
   links. Icons are Fernanda's own illustrations, not design system icons
   (sixth round, "Services row").
 
+- Scope v2 (approved 2026-11-09), full list in the section "Scope v2":
+  - Page goal: book a free 30 minute chat first, a short inquiry second.
+    This replaces "One call to action" once V1 lands; where and how is
+    open (Q1 to Q4).
+  - Recent work cards are placeholders and never link. No link guard.
+    No project text is owed for now.
+  - Services cards get three different backgrounds from existing tokens
+    (V2). "Sage, cream, cream" ends then.
+  - The contact form asks for name, email and what you need (required),
+    business name and a short message (optional). "App or product
+    design" leaves the form.
+  - No token overrides, no token value changes, no one off style rules.
+    What cannot be fixed with the design system is listed for Fernanda.
+  - The form keeps "Your message is ready"; the form service stays
+    deferred until launch.
+  - The skipped phase 2 and phase 4 checks are exit checks of V2, V5 and
+    V6.
+
 ## 4. Rules
 
 - After every change, add a dated CHANGELOG.md entry and keep its "Open
@@ -363,7 +377,9 @@ Each one is in CHANGELOG.md with its reasons and checks.
   against it. Do it early (phase 2).
 - Never edit `src/design-system` directly; changes go to Portfolio-framer
   and sync back.
-- Add a token override only when group 1 of `npm run check:contrast` fails.
+- No token overrides (Scope v2, 2026-11-09). If group 1 of
+  `npm run check:contrast` fails and no existing token fixes it, list it
+  for Fernanda with the measured value and 1 or 2 options.
 - Run `npm run check` before every commit. Commit directly to `main`,
   one commit per change, no branches.
 - Respect reduced motion.
@@ -372,13 +388,21 @@ Each one is in CHANGELOG.md with its reasons and checks.
 
 One session each. Page goal, used from phase 1 on:
 
-> Get small business owners in Vancouver to send me a message about a
-> website or logo, by showing what I offer, how it works, what it costs,
-> and that past clients trust me. Product and app work is a secondary path
-> to my portfolio.
+> Get small business owners in and around Vancouver to book a free 30
+> minute chat about a website, logo or branding, or to send a short
+> inquiry, by showing what I offer, how I guide them, what it costs, and
+> that reaching out is easy. Product and app work is a secondary path to
+> my portfolio.
 
-Scope v2 proposes a new page goal and phases V1 to V6 (section "Scope
-v2"). They replace nothing here until Fernanda approves.
+Goal until 2026-11-09, which phases 0 to 5 were judged against: "Get
+small business owners in Vancouver to send me a message about a website
+or logo, by showing what I offer, how it works, what it costs, and that
+past clients trust me. Product and app work is a secondary path to my
+portfolio."
+
+Phases V1 to V6 (section "Scope v2", approved 2026-11-09) come next.
+Phase 5 below is replaced by V5; the open checks of phases 2 and 4 are
+exit checks of V2, V5 and V6.
 
 Fill in the three meter columns at the end of each session.
 
