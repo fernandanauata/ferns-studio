@@ -75,6 +75,32 @@ decision, not per file or token.
 
 ## 2026-11-09, phase 3 session 4 (facts into plain wording)
 
+### Questions: cost, deposit, project length and file ownership answered
+
+**Decision.** Four answers now use Fernanda's facts only. Cost: the three
+starting prices, then "Print production, photography, copywriting, hosting
+and domain costs are quoted separately." Deposit: 50% to start, the rest
+before final delivery or launch. How long: each plan's weeks, marked as
+estimates that assume timely feedback and content. Files: hers once the
+final invoice is paid, except third party fonts, stock assets and platform
+licences. The rounds of changes answer stays a placeholder: Website and
+Website and brand have no number yet. The four approved answers are
+unchanged.
+
+**Why.** Fernanda's scope item 3; a blank fact keeps its placeholder.
+
+**What changed.** `src/data/content.ts` (`questions`; each plan's
+`turnaround` is now just the weeks, read by both the card and the "How
+long" answer; new `plans.turnaroundLead`, "Takes about"; a note on the
+rounds answer recording Logo and brand's 2 rounds), `src/components/sections/Sections.tsx`
+(the turnaround line reads `turnaroundLead`). The cards still read "Takes
+about 2 to 3 weeks" and so on.
+
+**How it was checked.** Dev server at 320x568, 375x667 and 1440x900 with
+every question open: no sideways scroll, no target under 44 by 44, H1 and
+main button above the fold. Answers read back from the page match the
+facts. `npm run check` passes.
+
 ### One source for the plan prices
 
 **Decision.** Each starting price is set once, as a number

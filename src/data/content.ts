@@ -163,6 +163,7 @@ export const plans: {
   /** Name of the one plan that shows the "Best value" badge, or null for none. */
   bestValue: string | null
   cta: string
+  turnaroundLead: string
   /** One line under the cards. */
   extras: string
   note: { lead: string; link: string }
@@ -172,6 +173,7 @@ export const plans: {
     startingPrice: number
     bestFor: string
     included: string[]
+    /** Estimated length, such as "2 to 3 weeks". The card and the "How long" answer read it. */
     turnaround: string
     need: NeedOption
     tone: "sage" | "cream"
@@ -182,6 +184,8 @@ export const plans: {
   bestValueBadge: "Best value",
   bestValue: "Website and brand",
   cta: "Request this plan",
+  /** Before each plan's turnaround on its card: "Takes about 2 to 3 weeks". */
+  turnaroundLead: "Takes about",
   extras: "Flyers, brochures and extra pages are priced separately.",
   note: { lead: "Not sure which one fits?", link: "Tell me about your business. I'll suggest one." },
   items: [
@@ -196,7 +200,7 @@ export const plans: {
         "Final files for web and print",
         "Mini brand guide",
       ],
-      turnaround: "Takes about 2 to 3 weeks",
+      turnaround: "2 to 3 weeks",
       need: "Logo",
       tone: "cream",
     },
@@ -212,7 +216,7 @@ export const plans: {
         "Basic on page SEO",
         "Launch and handover",
       ],
-      turnaround: "Takes about 3 to 5 weeks",
+      turnaround: "3 to 5 weeks",
       need: "Website",
       tone: "sage",
     },
@@ -221,7 +225,7 @@ export const plans: {
       startingPrice: 3100,
       bestFor: "Everything you need to launch with a consistent look and feel.",
       included: ["Everything in Logo and brand", "The 5 page website, with your brand applied consistently"],
-      turnaround: "Takes about 4 to 6 weeks",
+      turnaround: "4 to 6 weeks",
       need: "Logo and website",
       tone: "cream",
     },
@@ -247,16 +251,29 @@ export const questions = {
       q: "How much does it cost?",
       a: `The plans above start at ${listInWords(
         plans.items.map((plan) => `${formatPrice(plan.startingPrice)} for ${plan.name}`),
-      )}. After we talk, I send a clear quote for what you need.`,
+      )}. After we talk, I send a clear quote for what you need. Print production, photography, copywriting, hosting and domain costs are quoted separately.`,
     },
     {
       q: "Where are you based?",
       a: "I'm in Vancouver, BC, and I focus on small businesses in the area.",
     },
-    { q: "Do you ask for a deposit?", a: "TODO(Fernanda): answer" },
+    {
+      q: "Do you ask for a deposit?",
+      a: "Yes. I ask for 50% to start. The rest is due before I deliver the final files or launch your website.",
+    },
+    // Blocked: rounds for Website and for Website and brand are not set yet.
+    // Logo and brand includes 2 rounds (Fernanda, 2026-11-09).
     { q: "How many rounds of changes are included?", a: "TODO(Fernanda): answer" },
-    { q: "How long does a project take?", a: "TODO(Fernanda): answer" },
-    { q: "Who owns the files when we finish?", a: "TODO(Fernanda): answer" },
+    {
+      q: "How long does a project take?",
+      a: `It depends on the plan: about ${listInWords(
+        plans.items.map((plan) => `${plan.turnaround} for ${plan.name}`),
+      )}. These are estimates and assume I get your feedback and content on time.`,
+    },
+    {
+      q: "Who owns the files when we finish?",
+      a: "You do, once the final invoice is paid. You get the final design files and ownership of the original work. This does not cover third party fonts, stock assets or platform licences.",
+    },
   ],
 }
 

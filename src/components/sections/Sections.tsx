@@ -329,7 +329,7 @@ export function Plans() {
                       </li>
                     ))}
                   </ul>
-                  <p className="plan__turnaround">{plan.turnaround}</p>
+                  <p className="plan__turnaround">{plans.turnaroundLead} {plan.turnaround}</p>
                   <Button
                     href={FORM_HREF}
                     fullWidth="always"
