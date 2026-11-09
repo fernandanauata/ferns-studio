@@ -36,7 +36,7 @@ delivers the item named.
 | 1 | Fill the usage meters for phases 1, 2 and 3 (sessions 1 to 3), section 5 | none (Fernanda's own step) | **Yes: usage meters** | Read the 5 hour and weekly meters |
 | 2 | Phase 3 session 4: facts into plain wording. **Done 2026-11-09** except two facts: rounds of changes (Website, Website and brand) and the contact reply time | ~35k (one phase 3 session) | **Yes: two facts left** | Rounds of changes for Website and for Website and brand; reply time |
 | 3 | Close phase 2: the three services icons are in (2026-11-09). Left: rerun the phase 2 check at 375 and 1440px | ~10k | No | Nothing |
-| 4 | Phase 4: all delivered art is in (2026-11-09) except `favicon.svg`. Left: favicon SVG, alt text for `hero-shop` and `og-image`, layout shift check at 375 and 1440px | ~10k | **Yes: favicon SVG, alt text approval** | `favicon.svg`; yes or new wording for the two alts (CHANGELOG open items) |
+| 4 | Phase 4: all delivered art is in (2026-11-09); the favicon is the 32px PNG by Fernanda's choice. Left: alt text for `hero-shop` and `og-image`, layout shift check at 375 and 1440px | ~10k | **Yes: alt text approval** | Yes or new wording for the two alts (CHANGELOG open items) |
 | 5 | Figma phase 8: services row frame, then add its link to section 1 | Not in the phase table | **Yes: icons** (row must be final) and the Figma file moved out of Drafts | Move the Figma file into a team project |
 | 6 | Phase 5: bring Recent work back, real project links, guard against `href="#"` | ~25k | **Yes: case studies and their URLs** | Nothing tonight unless case studies are live |
 | 7 | Deferred until launch (section 6): form service, hosting and staging, launch checklist, real device testing, optional springs move | Not in the phase table | **Yes: form service** (pick one, for `PUBLIC_FORM_ENDPOINT`) and **URL** (domain and host); device testing needs Fernanda's phones | Only if launch is near: pick a form service and a domain |
@@ -59,8 +59,8 @@ then work down the list. Nothing dropped.
   sharing or publishing it.
 - Phase 2 status: layout, copy and links are final; the three services
   icons are in (2026-11-09). Rerun the phase 2 check to close it.
-- Images (2026-11-09): every slot has its file except `favicon` (needs
-  `public/favicon.svg`). Original PNGs sit in `image-sources/`, ignored by
+- Images (2026-11-09): every slot has its file. The favicon is
+  `public/favicon-32.png` by Fernanda's choice, no SVG. Original PNGs sit in `image-sources/`, ignored by
   git. `project-4.webp` exists without a slot.
 - Phase 3 status: session 4 (2026-11-09) put Fernanda's facts in; only
   the rounds of changes answer and the contact reply time are left (see

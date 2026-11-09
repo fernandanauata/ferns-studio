@@ -65,7 +65,8 @@ const slots = [
     width: 1200,
     height: 630,
   },
-  { id: "favicon", src: null, alt: "", width: 512, height: 512 },
+  // A 32px PNG for now (Fernanda, 2026-11-09). Swap to "/favicon.svg" if an SVG arrives.
+  { id: "favicon", src: "/favicon-32.png", alt: "", width: 32, height: 32 },
 ] as const satisfies readonly ImageSlot[]
 
 export type ImageId = (typeof slots)[number]["id"]

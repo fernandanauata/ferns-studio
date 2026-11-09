@@ -56,11 +56,9 @@ decision, not per file or token.
   checklist, real device testing and the optional springs move are parked
   in `docs/handoff.md`, section 6. The three items above on form, phones
   and springs belong to that list.
-- **Favicon as SVG.** The last empty image slot. You delivered a 32px PNG
-  (now `public/favicon-32.png`, linked on the page), but the `favicon` slot
-  wants `public/favicon.svg` so the tab icon stays sharp. Export one, or
-  say so if the PNG alone is fine and the slot should point at it. The
-  production build blocks until this is settled.
+- **Favicon is a 32px PNG.** Your choice (2026-11-09). It can look soft
+  on sharp screens and large shortcuts. If you export `public/favicon.svg`
+  later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Alt text to confirm for the new art.** `hero-shop` says "Illustration
   of a small neighbourhood shop with a bright new sign over the door."; the
   art shows a shop with an awning and a laptop, no sign. `og-image` says
@@ -85,6 +83,20 @@ decision, not per file or token.
   `docs/handoff.md`, section 1, once it exists.
 
 ## 2026-11-09, phase 4 (real images in)
+
+### Favicon slot uses the 32px PNG
+
+**Decision.** The `favicon` slot points at `/favicon-32.png`. No SVG.
+
+**Why.** Fernanda chose the PNG she delivered over exporting an SVG.
+
+**What changed.** `src/data/images.ts` (favicon `src`, size 32),
+`src/pages/index.astro` (the page links the PNG once, not twice),
+`IMAGES.md` and `public/images/README.md` (favicon row), `docs/handoff.md`.
+
+**How it was checked.** `npm run check` passes. `npm run build:preview`
+lists no empty image slot; the built page has one `rel="icon"` link, to
+`/favicon-32.png`.
 
 ### Delivered PNGs converted and wired to their slots
 

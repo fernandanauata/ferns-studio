@@ -92,7 +92,7 @@ const jsonLd = {
     <meta name="theme-color" content={theme.colors.background.default} />
     {canonical && <link rel="canonical" href={canonical} />}
     {favicon32 && <link rel="icon" type="image/png" sizes="32x32" href={favicon32} />}
-    {favicon.src ? <link rel="icon" href={favicon.src} /> : <link rel="icon" href="data:," />}
+    {favicon.src ? favicon.src !== favicon32 && <link rel="icon" href={favicon.src} /> : <link rel="icon" href="data:," />}
     {!favicon.src && <meta name="empty-image-slot" content="favicon" />}
     {!og.src && <meta name="empty-image-slot" content="og-image" />}
 
