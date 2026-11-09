@@ -59,9 +59,6 @@ decision, not per file or token.
 - **Favicon is a 32px PNG.** Your choice (2026-11-09). It can look soft
   on sharp screens and large shortcuts. If you export `public/favicon.svg`
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
-- **Three or four project cards.** You delivered four project images; the
-  section shows three. `public/images/project-4.webp` is unused. A fourth
-  card needs a layout decision (three across today).
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
 - **Phase 1, 2 and 3 meters.** Fill in the 5 hour and weekly meter changes
@@ -76,6 +73,19 @@ decision, not per file or token.
   `docs/handoff.md`, section 1, once it exists.
 
 ## 2026-11-09, phase 4 (real images in)
+
+### Recent work stays at three cards
+
+**Decision.** Three project cards. The fourth image is not used.
+
+**Why.** Fernanda chose three; the row is three across.
+
+**What changed.** `public/images/project-4.webp` removed so an unused
+file does not ship. The original stays in `image-sources/project-4.png`.
+`docs/handoff.md` (phase 5 row).
+
+**How it was checked.** `npm run check` passes; nothing references
+`project-4`.
 
 ### Recent work back on the page
 

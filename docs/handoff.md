@@ -38,7 +38,7 @@ delivers the item named.
 | 3 | Close phase 2: the three services icons are in (2026-11-09). Left: rerun the phase 2 check at 375 and 1440px | ~10k | No | Nothing |
 | 4 | Phase 4: all delivered art is in, alt text approved (2026-11-09); the favicon is the 32px PNG by Fernanda's choice. Left: layout shift check at 375 and 1440px | ~5k | No | Nothing |
 | 5 | Figma phase 8: services row frame, then add its link to section 1 | Not in the phase table | **Yes: icons** (row must be final) and the Figma file moved out of Drafts | Move the Figma file into a team project |
-| 6 | Phase 5: Recent work is back (2026-11-09). Left: the copy and links for each project, alt text for `project-1` to `project-3`, three or four cards (`project-4.webp` has no slot), guard against `href="#"` | ~25k | **Yes: project facts and URLs** | Per project: title, service, problem, what you delivered, link, what the image shows; one intro line |
+| 6 | Phase 5: Recent work is back (2026-11-09). Left: the copy and links for each project, alt text for `project-1` to `project-3` (three cards, decided 2026-11-09), guard against `href="#"` | ~25k | **Yes: project facts and URLs** | Per project: title, service, problem, what you delivered, link, what the image shows; one intro line |
 | 7 | Deferred until launch (section 6): form service, hosting and staging, launch checklist, real device testing, optional springs move | Not in the phase table | **Yes: form service** (pick one, for `PUBLIC_FORM_ENDPOINT`) and **URL** (domain and host); device testing needs Fernanda's phones | Only if launch is near: pick a form service and a domain |
 
 Fernanda's choice (2026-11-08): keep the order as is. Start with row 1,
@@ -61,7 +61,7 @@ then work down the list. Nothing dropped.
   icons are in (2026-11-09). Rerun the phase 2 check to close it.
 - Images (2026-11-09): every slot has its file. The favicon is
   `public/favicon-32.png` by Fernanda's choice, no SVG. Original PNGs sit in `image-sources/`, ignored by
-  git. `project-4.webp` exists without a slot.
+  git.
 - Phase 3 status: session 4 (2026-11-09) put Fernanda's facts in; only
   the rounds of changes answer and the contact reply time are left (see
   "Next session"). Earlier notes: sessions 1 to 3 (2026-11-07 and 11-08) done. Copy is
