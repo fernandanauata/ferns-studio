@@ -5,6 +5,14 @@ done, what was decided, the rules, and the work left in phases. Design
 decisions and their checks live in [CHANGELOG.md](../CHANGELOG.md); this
 file points to them instead of repeating them.
 
+## Read this first: new scope waiting for approval (2026-11-09)
+
+Fernanda gave a new scope on 2026-11-09 ([scope-v2.md](scope-v2.md)). The
+section "Scope v2" below lists its conflicts with this plan, the proposed
+phases V1 to V6 and what Fernanda still owes. **Wait for her approval
+before starting any of it.** The list under "Next session" is the old
+plan; the notes in its rows say what the new scope does to each.
+
 ## Next session: starting point after 2026-11-09
 
 Phase 3 session 4 ran on 2026-11-09 (row 2 below). Done: plan prices,
@@ -35,14 +43,201 @@ delivers the item named.
 |---|---|---|---|---|
 | 1 | Fill the usage meters for phases 1, 2 and 3 (sessions 1 to 3), section 5 | none (Fernanda's own step) | **Yes: usage meters** | Read the 5 hour and weekly meters |
 | 2 | Phase 3 session 4: facts into plain wording. **Done 2026-11-09** except two facts: rounds of changes (Website, Website and brand) and the contact reply time | ~35k (one phase 3 session) | **Yes: two facts left** | Rounds of changes for Website and for Website and brand; reply time |
-| 3 | Close phase 2: the three services icons are in (2026-11-09). Left: rerun the phase 2 check at 375 and 1440px | ~10k | No | Nothing |
-| 4 | Phase 4: all delivered art is in, alt text approved (2026-11-09); the favicon is the 32px PNG by Fernanda's choice. Left: layout shift check at 375 and 1440px | ~5k | No | Nothing |
-| 5 | Figma phase 8: services row frame, then add its link to section 1 | Not in the phase table | **Yes: icons** (row must be final) and the Figma file moved out of Drafts | Move the Figma file into a team project |
-| 6 | Phase 5: Recent work is back (2026-11-09). Left: the copy and links for each project, alt text for `project-1` to `project-3` (three cards, decided 2026-11-09), guard against `href="#"` | ~25k | **Yes: project facts and URLs** | Per project: title, service, problem, what you delivered, link, what the image shows; one intro line |
-| 7 | Deferred until launch (section 6): form service, hosting and staging, launch checklist, real device testing, optional springs move | Not in the phase table | **Yes: form service** (pick one, for `PUBLIC_FORM_ENDPOINT`) and **URL** (domain and host); device testing needs Fernanda's phones | Only if launch is near: pick a form service and a domain |
+| 3 | Close phase 2: services icons are in (2026-11-09). **The check is skipped for now and folds into V2** (Scope v2) | Part of V2 | No | Nothing |
+| 4 | Phase 4: all delivered art is in, alt text approved (2026-11-09); the favicon is the 32px PNG by Fernanda's choice. **The layout shift check is skipped for now and folds into V5 and V6** (Scope v2) | Part of V5 and V6 | No | Nothing |
+| 5 | Figma phase 8: services row frame, then add its link to section 1. **Waits for V2**: the card backgrounds and copy change (Scope v2) | Not in the phase table | **Yes: Figma file moved out of Drafts**; V2 done | Move the Figma file into a team project |
+| 6 | Phase 5: Recent work is back on the page (2026-11-09). **Replaced by V5** (Scope v2): cards stay placeholders and never link; no link guard; no project text owed for now | See V5 | See Q9 and Q11 in Scope v2 | Nothing |
+| 7 | Deferred until launch (section 6): form service, booking link (Scope v2, Q1), hosting and staging, launch checklist, real device testing, optional springs move | Not in the phase table | **Yes: form service** (pick one, for `PUBLIC_FORM_ENDPOINT`) and **URL** (domain and host); device testing needs Fernanda's phones | Only if launch is near: pick a form service and a domain |
 
 Fernanda's choice (2026-11-08): keep the order as is. Start with row 1,
 then work down the list. Nothing dropped.
+
+## Scope v2 (2026-11-09): proposed, waiting for Fernanda's approval
+
+Fernanda's new scope is saved word for word in
+[scope-v2.md](scope-v2.md). It adds to this plan. **Nothing below is
+approved yet and no code has changed for it.** The session that wrote this
+edited `docs/` only, on Fernanda's instruction, so it has no CHANGELOG.md
+entry; add one in the next session that may edit outside `docs/`.
+
+Until Fernanda approves, start no v2 phase. On approval: move the settled
+conflicts into section 3, replace the page goal in section 5, and start at
+phase V1.
+
+### Conflicts with the current plan
+
+"Settled" means Fernanda already decided it in the scope. "Needs you"
+means it is in the input list further down.
+
+| # | Area | Current plan or page | Scope v2 | Status |
+|---|---|---|---|---|
+| C1 | Page goal (section 5) | Get owners to send a message about a website or logo | First: book a free 30 minute consultation. Second: send a simple inquiry | Settled. Proposed new goal below |
+| C2 | One call to action (section 3, 2026-11-07) | One wording everywhere, "Tell me about your business", always to the form: header, hero, phone sticky bar, the lines after Testimonials and Questions | Main button "Book a free 30-minute chat" to a booking page; the form becomes the second path | Settled in direction. Which of the five places change: needs you (Q3) |
+| C3 | Booking link | None exists. Every main button goes to the form | Button must open real scheduling if a link is set; no fake calendar, no broken link | Needs you (Q1, Q2): the link, and what the button says and does until it exists |
+| C4 | "No dashes of any kind in page copy" (section 4) | Hyphens are banned too | "Book a free 30-minute chat" has a hyphen; the scope only bans em dashes. Scope headings also say "Four-Step", "non-judgmental" | Needs you (Q4) |
+| C5 | Button rule in `src/data/content.ts` | Buttons are one to three words | The new button is five words | Needs you (Q4). Also must fit the one row header from 768 to 1279px and the phone sticky bar; checked in V1 |
+| C6 | Hero lede (approved, eighth round) | "Websites and logos for small businesses, made to help customers find you." | New lede about guidance from first idea to launch | Settled. Wording proposed in V1 |
+| C7 | Hero fold rule (section 3) | H1 and main button above the fold at 375x667 and 320x568. At 375 the button ends at 507px of 667 | Longer lede plus a reassurance line near the button | Rule stays. If the new copy breaks it, V1 stops and gives options |
+| C8 | Hero second button | "See plans", goes to Plans | "Keep the secondary CTA for exploring services" | Needs you (Q5): keep "See plans" or point it at Services |
+| C9 | Hero proof line (section 3) | "16+ years of design experience. Based in Vancouver, BC." | Adds "No pressure, no preparation needed." near the button | Needs you (Q6): both lines, or one |
+| C10 | Services cards (section 3, phase 2; Figma phase 8 frame) | Sage, cream, cream. Copy final. Row called final apart from the check | Three different backgrounds from existing tokens; benefit led copy; one connecting line | Settled. Reopens phase 2 and the approved copy. Figma phase 8 waits until V2 is done. The frame note in section 1 changes then |
+| C11 | Token overrides (section 4) | "Add a token override only when group 1 of `npm run check:contrast` fails" | No overrides, no token changes, no one off rules. What cannot be fixed is listed for Fernanda | Settled: the scope rule is stricter and wins |
+| C12 | Recent work links (old phase 5) | Cards are links to `#`; plan was real links plus a build guard against `#` | Cards never link. No anchors, focus, arrows, labels, hover lift. Remove `url` from `src/data/projects.ts`. No link guard | Settled. Old phase 5 is replaced by V5. The guard was never built, so there is nothing to remove from the build; the three work card pairs in `scripts/check-contrast.mjs` go |
+| C13 | Recent work content Fernanda owed | Intro line and, per project, title, service, problem, what was delivered, link, image description | Placeholders with a "coming soon" treatment. No invented work | Settled: nothing is owed now. "Link" is off the list for good. The rest comes back only when real projects exist |
+| C14 | Recent work card fields | Title, service badge, "Problem", "What I delivered" | "Ready to take a real title, service, description and image" | Needs you (Q9): one description, or keep the two facts |
+| C15 | Build guard and the word "Placeholder" | The production build fails on `TODO(Fernanda)` text, on the word "Placeholder" in the page, and on empty image slots | Projects stay unfinished on purpose; two new illustration slots stay empty until the art exists | V5 writes real "coming soon" wording so no `TODO` is left. The two new slots keep blocking the production build until the art is in, which is what "cannot ship by accident" asks for. The guard itself stays (section 3) |
+| C16 | Contact form options (section 3, "Sixth radio card") | Logo, Website, Logo and website, Print, App or product design, Not sure. Choosing one is not required | Website, Logo and branding, Website and branding, Print and marketing, Not sure yet. Required | Settled. "App or product design" leaves the form; product visitors keep the portfolio button. Each plan's `need` in `src/data/content.ts` must match the new names so "Request this plan" still preselects |
+| C17 | Budget question (added 2026-11-09 at Fernanda's request) | Optional group of six radio cards | Not required; optional or moved to a later conversation; short form | Needs you (Q7). Proposal: remove it and keep it for the questionnaire |
+| C18 | Form sending | Shows "Your message is ready" with a copy button; never claims a send | Same, until a form service is picked at launch | No conflict. Stays deferred (section 6) |
+| C19 | Contact lede (approved, eighth round) | "A few lines is enough. I'll reply with ideas and next steps." | "Have a project in mind, or just an idea? Tell me a little about it and I'll get back to you." | Settled. The reply time fact is still open |
+| C20 | Under the plan cards | Three lines already: "These are starting prices. Your quote depends on what you need." above; "Flyers, brochures and extra pages are priced separately." and "Not sure which one fits?" below | Add "Every project starts with a clear scope and quote, so you know what to expect before we begin." | Settled. V1 proposes which line it replaces or joins, so the area does not grow to four lines |
+| C21 | Recurring costs | Questions says "Print production, photography, copywriting, hosting and domain costs are quoted separately." Nothing on who pays the yearly domain, hosting or platform fees | Explain only what is specified; flag the rest | Needs you (Q8). No policy will be written without your facts |
+| C22 | Naming across sections | Service "Logos and branding", plan "Logo and brand", form "Logo" | Form "Logo and branding", "Website and branding" | V1 and V3 list the names side by side for one decision. Plan names are not changed unless you say so |
+| C23 | Footer line | "Fernanda Nauata · Vancouver, BC" on the dark footer | Illustration beside "Independent designer based in Vancouver, BC." | Needs you (Q10): that sentence is not on the page today |
+| C24 | Hero art | `hero-shop` and `hero-parrotlet` | One more small decorative element | Settled. New slot in V6 |
+| C25 | Launch checklist | Lives in `README.md` | Add "replace illustration placeholders" | Done in V6; it could not be done in a `docs/` only session |
+| C26 | Open phase 2 and phase 4 checks | Services row check; layout shift check at 375 and 1440px | Skip now, fold into the new phases | Settled: services row check is an exit check of V2; layout shift check is an exit check of V5 and V6 |
+| C27 | Accessibility target | WCAG AA, checked with `npm run check:contrast` and by hand | WCAG 2.2 AA | Compatible. V4 adds the 2.2 points (target size, focus not hidden behind the sticky bar) |
+| C28 | Hierarchy fixes | Group 1 of the contrast check passes today with the design system's own values | "Some headings and labels blend into the soft backgrounds" | V4 measures first. A heading can pass AA and still read weak; then the fix is an existing type style, or it is listed for you |
+| C29 | How it works, step 1 | "Tell me about your business: Use the form below or email me." | Booking a chat is now the first move | V1 proposes a small wording change. "No timelines in How it works" (section 3) stays |
+| C30 | Page title and description | The description ends "Tell me about your business." | Not mentioned | V1 proposes whether to match the new button. The title stays |
+
+Not touched by the scope, so unchanged: Testimonials, Questions (apart
+from Q8), section order, motion rules, the design system copy and its
+sync, the two open copy facts (rounds of changes, reply time).
+
+### Proposed page goal
+
+> Get small business owners in and around Vancouver to book a free 30
+> minute chat about a website, logo or branding, or to send a short
+> inquiry, by showing what I offer, how I guide them, what it costs, and
+> that reaching out is easy. Product and app work is a secondary path to
+> my portfolio.
+
+### Proposed phases, one session each
+
+Estimates use the old phase table as a guide. Every phase ends with
+`npm run check`, a CHANGELOG.md entry and one commit per change.
+
+| # | Phase | Scope sections | Estimate | Needs before it starts | Exit checks |
+|---|---|---|---|---|---|
+| V1 | Copy: hero, services, pricing, process. Includes the new button wording in all its places, the reassurance line, the services connecting line, the pricing line, small process edits, and a setting for the booking link | 1, 4 (copy), 7, 8 | ~40k | Q1 to Q6, Q8 | Options shown and approved before anything lands. No dashes (per Q4). Hero fold rule at 375x667 and 320x568. Header stays on one row from 768 to 1279px. 375 and 1440px. With no booking link set, no button points at a calendar |
+| V2 | Services card backgrounds: propose three existing tokens with measured contrast, wait for your yes, apply | 4 (visual) | ~20k | Nothing | Heading and body text at 4.5:1 or better on each card. **The old phase 2 services row check**: 375, 768 and 1440px, `node scripts/check-placeholders.mjs` shows no services slot. Then Figma phase 8 is unblocked |
+| V3 | Contact form: fields, options, labels, errors, new lede | 6 | ~35k | Q7 | Keyboard only pass. Errors announced and tied to their fields. Input types and autocomplete correct. "Request this plan" still preselects. Ready state at 320px still says nothing was sent. Removed fields listed here |
+| V4 | Contrast and hierarchy audit. Step 1: measure and write the swap list ("element: current style to design system style"), then stop. Step 2, after your yes: apply. Also confirms Product teams stays secondary | 3, 9 | ~45k, may split into two sessions | V1 to V3 done, so it measures final content | Group 1 of `npm run check:contrast` passes. No token value changed, `src/data/tokenOverrides.ts` still empty. Hover, focus and active states seen on every control. Tap targets on phones. Reduced motion. Anything not fixable is listed here with its measured value and 1 or 2 options |
+| V5 | Projects placeholder treatment: cards stop being links, "coming soon" wording, link field and work card contrast pairs removed | 5 | ~25k | Q9, Q11 | No anchor, tab stop, pointer, arrow or hover change on a card. No `TODO(Fernanda)` left from this section. **Layout shift check at 375 and 1440px** for the project images. Component still accepts a real title, service, description and image |
+| V6 | Illustration placeholders and asset list: two slots, final asset list, launch checklist line, then the closing report the scope asks for | 2, Deliverables | ~25k | Q10, Q12 | Each slot has fixed size, is hidden from assistive technology, is marked as a placeholder in code. **Layout shift check at 375 and 1440px** for every image on the page (closes old phase 4). `README.md` launch checklist has the new line. Build guard reports the two slots |
+
+Scope section 10 ("before editing" and "during implementation") applies
+to every phase.
+
+What happens to the old list at the top of this file: rows 1 and 2 stay
+(your meters, your two facts). Row 3 folds into V2. Row 4 folds into V5
+and V6. Row 5 (Figma phase 8) waits for V2. Row 6 is replaced by V5.
+Row 7 stays deferred and gains the booking link.
+
+### What still needs Fernanda's input
+
+Needed to approve the plan:
+
+- **Approval** of the phases above, or changes to them.
+
+Needed before V1:
+
+- **Q1. Booking link.** The scheduling page address (Calendly, Cal.com or
+  other). It would be set once, the same way as the form address. Until
+  it exists the page cannot book anything.
+- **Q2. The main button until the link exists.** (a) Keep "Tell me about
+  your business" to the form and switch wording and target together when
+  the link arrives. Recommended: the label never promises a booking the
+  page cannot make. (b) Use "Book a free 30-minute chat" now, going to the
+  form, with the form asking for a time.
+- **Q3. Where the new button goes.** All five places (header, hero, phone
+  sticky bar, the lines after Testimonials and Questions), or only some,
+  with the others kept as the path to the form.
+- **Q4. Hyphens and button length.** Allow "30-minute" as the one
+  exception to the no dashes rule, or write "30 minute". And accept a five
+  word button.
+- **Q5. Hero second button.** Keep "See plans", or change it to a link to
+  Services.
+- **Q6. Hero small print.** Keep the "16+ years" line and add "No
+  pressure, no preparation needed.", or keep only one.
+- **Q8. Recurring costs.** Who pays for the domain, hosting and any
+  platform subscription, and whether you want a line about it. Without
+  your facts the page keeps today's wording.
+
+Needed before V3:
+
+- **Q7. Budget question.** Remove it from the form (recommended, it moves
+  to your questionnaire) or keep it optional.
+
+Needed before V5:
+
+- **Q9. Project card fields.** One description, or keep "Problem" and
+  "What I delivered".
+- **Q11. Wording and section name.** "Projects coming soon" or "Case
+  studies in progress", and whether the heading "Recent work" and the
+  "Work" nav link keep their names.
+
+Needed before V6:
+
+- **Q10. Footer line.** Change it to "Independent designer based in
+  Vancouver, BC." or keep "Fernanda Nauata · Vancouver, BC".
+- **Q12. Motifs.** Yes to the two suggested below, or your own pick.
+
+Still open from before:
+
+- Rounds of changes for Website and for Website and brand.
+- Contact reply time.
+- Usage meters in section 5.
+- Move the Figma file out of Drafts.
+- At launch: form service, domain and hosting.
+
+No longer needed: project links, and for now any project text or image
+descriptions.
+
+### Fields leaving the contact form (for your questionnaire)
+
+Final list is confirmed in V3. From today's form:
+
+- **Budget**, optional, one choice of: Under $1,000; $1,000 to $2,500;
+  $2,500 to $4,000; $4,000 to $6,000; $6,000 and up; Not sure yet.
+  (Leaves only if Q7 says so.)
+- **"App or product design"** as a choice under "What do you need".
+- The message prompt **"Say what you do and who your customers are."**
+  The message becomes a short optional note, so this question is no
+  longer asked on the page.
+
+Staying: Name (required), Email (required), What do you need help with
+(becomes required), Business name (optional), Short message (optional).
+
+### Illustration asset list (proposed, to confirm in V6)
+
+Fernanda makes both. Claude builds only the empty slots. Sizes follow
+the rule in `IMAGES.md`: export at 2 times the largest size shown. The
+shown sizes below are planned, not measured; V6 measures them in the
+browser and corrects this table before you draw.
+
+| | Hero element | Footer illustration |
+|---|---|---|
+| Where | Hero, beside the shop on its ground line, on the side away from the bird | Footer, left of the footer line |
+| Suggested motif | A West Coast evergreen or cedar: it stands on the ground like the shop, is tall and narrow, and stays quiet next to the bird | A mountain silhouette with an ocean wave at its base: a wide, low shape that reads at small size |
+| Why not the others | A second bird competes with the parrotlet; a coffee cup is not Vancouver on its own; a ferry needs water the hero does not have | A ferry is too detailed at this size; an evergreen would repeat the hero |
+| File name | `hero-evergreen.webp` | `footer-mountains.webp` |
+| Folder | `public/images/` | `public/images/` |
+| Largest shown (planned) | 160 × 240 | 120 × 80 |
+| Export | 320 × 480 | 240 × 160 |
+| Ratio | 2:3 | 3:2 |
+| Export scale | 2× | 2× |
+| Format | WebP with alpha | WebP with alpha |
+| Transparent | Yes, it sits on the hero gradient and overlaps the shop | Yes, it sits on the dark footer |
+| Target size | 40 KB | 20 KB |
+| Match | The shop's glossy clay look and its three quarter view; the same light as `hero-shop` (check your source file for its direction); sage greens with a cream or blush detail; no plum, that is the bird's colour | Same material and light. It sits on the dark forest green footer, so use the lighter sage and cream tones and check the edges on dark |
+| Alt text | `""`, decorative | `""`, decorative |
+
+File names follow the slot naming in `IMAGES.md` (place, then subject,
+lowercase with hyphens). If you pick another motif, the name changes with
+it, before the slot is built.
 
 ## 1. Identifiers
 
@@ -182,6 +377,9 @@ One session each. Page goal, used from phase 1 on:
 > and that past clients trust me. Product and app work is a secondary path
 > to my portfolio.
 
+Scope v2 proposes a new page goal and phases V1 to V6 (section "Scope
+v2"). They replace nothing here until Fernanda approves.
+
 Fill in the three meter columns at the end of each session.
 
 | # | Phase | Estimate | Actual context growth | 5 hour meter change | Weekly meter change | Check | Done criteria |
@@ -198,6 +396,7 @@ Fill in the three meter columns at the end of each session.
 Not planned now. Pick these up at launch.
 
 - Form service and backend (`PUBLIC_FORM_ENDPOINT`)
+- Booking link for the main button (Scope v2, Q1). Not provided yet
 - Hosting and staging
 - The launch checklist in [README.md](../README.md#launch-checklist)
 - Real device testing (iPhone Safari, Android, Reduce Motion)
