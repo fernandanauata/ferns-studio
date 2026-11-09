@@ -75,6 +75,30 @@ decision, not per file or token.
 
 ## 2026-11-09, phase 3 session 4 (facts into plain wording)
 
+### Optional budget question in the contact form
+
+**Decision.** A "Budget (optional)" group sits between "What do you need"
+and "Message", with six radio cards: Under $1,000, $1,000 to $2,500,
+$2,500 to $4,000, $4,000 to $6,000, $6,000 and up, Not sure yet. Nothing is
+picked by default and the form sends without it. The choice goes into the
+composed message ("Budget: ...", or "Not given") and into the JSON the form
+posts once an endpoint is set. The contact reply time is still blank, so
+its placeholder stays.
+
+**Why.** Fernanda's scope item 4. Radio cards match the "What do you need"
+group, so the form keeps one look and every option is a 44px target.
+
+**What changed.** `src/data/content.ts` (new `budgetOptions` and
+`form.budget`), `src/components/ContactForm.tsx` (new `budget` value,
+radio card group, message line and posted field).
+
+**How it was checked.** Dev server at 320x568: picked "$1,000 to $2,500",
+filled a test name and email, sent; the ready panel's message read
+"Budget: $1,000 to $2,500". At 320, 375 and 1440: no sideways scroll, no
+target under 44 by 44 (each budget card 48px tall), two columns of cards
+at every width. The hero is untouched by this change. `npm run check`
+passes.
+
 ### Questions: cost, deposit, project length and file ownership answered
 
 **Decision.** Four answers now use Fernanda's facts only. Cost: the three

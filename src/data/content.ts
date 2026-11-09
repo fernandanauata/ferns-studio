@@ -141,6 +141,18 @@ export const needOptions = ["Logo", "Website", "Logo and website", "Print", "App
 
 export type NeedOption = (typeof needOptions)[number]
 
+// Radio cards for the optional "Budget" question in the contact form.
+export const budgetOptions = [
+  "Under $1,000",
+  "$1,000 to $2,500",
+  "$2,500 to $4,000",
+  "$4,000 to $6,000",
+  "$6,000 and up",
+  "Not sure yet",
+] as const
+
+export type BudgetOption = (typeof budgetOptions)[number]
+
 // Starting prices in CAD, Fernanda's own (2026-11-09). Each price is set
 // once, as a number in plans.items (startingPrice), and every place on the
 // page that shows it reads it from there: the plan cards and the cost answer
@@ -299,6 +311,11 @@ export const form = {
   need: {
     label: "What do you need",
     helper: "Pick the closest one. We can change it later.",
+  },
+  budget: {
+    label: "Budget (optional)",
+    // The line in the composed message: "Budget: $1,000 to $2,500".
+    summaryLabel: "Budget",
   },
   message: {
     label: "Message",

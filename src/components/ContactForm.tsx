@@ -12,7 +12,7 @@ import { Text } from "../design-system/Components/Atoms/Text.tsx"
 import { theme } from "../design-system/DesignSystem/Tokens.tsx"
 import { RadioCards } from "./RadioCards.tsx"
 import { TextareaField } from "./Textarea.tsx"
-import { contact, form, needOptions, site, type NeedOption } from "../data/content.ts"
+import { budgetOptions, contact, form, needOptions, site, type BudgetOption, type NeedOption } from "../data/content.ts"
 import { bindButton, calmSpring, enter, exit, lift, markMotionReady, motionOK, seconds, softSpring } from "../scripts/motionKit.ts"
 
 // The contact form: the only island on the page (client:visible).
@@ -35,7 +35,14 @@ declare global {
   }
 }
 
-type Values = { name: string; business: string; email: string; need: NeedOption | ""; message: string }
+type Values = {
+  name: string
+  business: string
+  email: string
+  need: NeedOption | ""
+  budget: BudgetOption | ""
+  message: string
+}
 type FieldKey = "name" | "email"
 type Errors = Partial<Record<FieldKey, string>>
 type Status = "idle" | "sending" | "sent" | "failed" | "ready"
@@ -45,6 +52,7 @@ const FIELD_IDS: Record<keyof Values | "failed", string> = {
   business: "contact-business",
   email: "contact-email",
   need: "contact-need",
+  budget: "contact-budget",
   message: "contact-message",
   failed: "contact-failed",
 }
@@ -72,6 +80,7 @@ function compose(values: Values): string {
     `${form.business.label}: ${values.business.trim() || "Not given"}`,
     `${form.email.label}: ${values.email.trim()}`,
     `${form.need.label}: ${values.need || "Not given"}`,
+    `${form.budget.summaryLabel}: ${values.budget || "Not given"}`,
     "",
     values.message.trim() || "No message added.",
   ]
@@ -139,7 +148,7 @@ export interface ContactFormProps {
 
 export default function ContactForm(props: ContactFormProps) {
   const endpoint = props.endpoint?.trim() || undefined
-  const [values, setValues] = React.useState<Values>({ name: "", business: "", email: "", need: "", message: "" })
+  const [values, setValues] = React.useState<Values>({ name: "", business: "", email: "", need: "", budget: "", message: "" })
   const [errors, setErrors] = React.useState<Errors>({})
   const [submitted, setSubmitted] = React.useState(false)
   const [status, setStatus] = React.useState<Status>("idle")
@@ -274,6 +283,7 @@ export default function ContactForm(props: ContactFormProps) {
           business: values.business.trim(),
           email: values.email.trim(),
           need: values.need,
+          budget: values.budget,
           message: values.message.trim(),
           _subject: form.subject,
         }),
@@ -423,6 +433,14 @@ export default function ContactForm(props: ContactFormProps) {
           options={needOptions}
           value={values.need}
           onChange={(value) => set("need", value)}
+        />
+        <RadioCards
+          name="budget"
+          idPrefix={FIELD_IDS.budget}
+          legend={form.budget.label}
+          options={budgetOptions}
+          value={values.budget}
+          onChange={(value) => set("budget", value)}
         />
         <TextareaField
           id={FIELD_IDS.message}
