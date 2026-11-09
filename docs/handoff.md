@@ -5,7 +5,26 @@ done, what was decided, the rules, and the work left in phases. Design
 decisions and their checks live in [CHANGELOG.md](../CHANGELOG.md); this
 file points to them instead of repeating them.
 
-## Next session: plan for 2026-11-09
+## Next session: starting point after 2026-11-09
+
+Phase 3 session 4 ran on 2026-11-09 (row 2 below). Done: plan prices,
+"Best for" lines, turnaround and inclusions; the "Placeholder" badges are
+off; "Best value" on Website and brand; the line under the plans; prices
+stored once (`startingPrice`) and reused in the cost answer; the cost,
+deposit, project length and file ownership answers; the optional budget
+question in the contact form. Fernanda widened the scope past row 2 on
+purpose (badge, line under the plans, one price source, budget field).
+
+Still blocked on Fernanda from row 2, and the only copy placeholders left:
+
+- **Rounds of changes** for Website and for Website and brand. Logo and
+  brand is 2 rounds (recorded beside the answer in `src/data/content.ts`).
+  Once both numbers are in, write the "How many rounds of changes are
+  included?" answer.
+- **Contact reply time** (`contact.replyTime`).
+
+Next session starts with these two facts if Fernanda has them (a short
+session, well under ~35k), then row 3. Otherwise start at row 3.
 
 Ordered by what unblocks the most. Estimates come from the phase table in
 section 5 (the handoff has no separate multipliers; items outside that
@@ -15,7 +34,7 @@ delivers the item named.
 | # | Work | Estimate | Blocked on Fernanda | Prepare tonight |
 |---|---|---|---|---|
 | 1 | Fill the usage meters for phases 1, 2 and 3 (sessions 1 to 3), section 5 | none (Fernanda's own step) | **Yes: usage meters** | Read the 5 hour and weekly meters |
-| 2 | Phase 3 session 4: facts into plain wording. Plan prices, "Best for" and turnaround for each plan, the four Questions answers, the contact reply time; then the "Placeholder" badges come off the plans | ~35k (one phase 3 session) | **Yes: facts** | Short notes for each: three prices in CAD, three "Best for" lines, three turnarounds, deposit (yes or no, how much), rounds of changes, project length, file ownership and when it transfers, reply time |
+| 2 | Phase 3 session 4: facts into plain wording. **Done 2026-11-09** except two facts: rounds of changes (Website, Website and brand) and the contact reply time | ~35k (one phase 3 session) | **Yes: two facts left** | Rounds of changes for Website and for Website and brand; reply time |
 | 3 | Close phase 2 and phase 4 batch 1: the three services icons in, rerun the phase 2 check | ~20k (one phase 4 batch) | **Yes: icons** | `icon-websites`, `icon-logos`, `icon-print`, 192 by 192 WebP with alpha (sizes in `IMAGES.md`) |
 | 4 | Phase 4 batch 2: hero art (`hero-shop`, `hero-parrotlet`), `step-1` to `step-4`, `product-teams`, `favicon`, `og-image` | ~20k a batch, likely two batches (~40k) | **Yes: images** | The files plus a description for each image that needs one (`IMAGES.md`) |
 | 5 | Figma phase 8: services row frame, then add its link to section 1 | Not in the phase table | **Yes: icons** (row must be final) and the Figma file moved out of Drafts | Move the Figma file into a team project |
@@ -41,7 +60,9 @@ then work down the list. Nothing dropped.
 - Phase 2 status: layout, copy and links are final; **open until the three
   services icons (`icon-websites`, `icon-logos`, `icon-print`) arrive.**
   Drop them in, then rerun the phase 2 check.
-- Phase 3 status: sessions 1 to 3 (2026-11-07 and 11-08) done. Copy is
+- Phase 3 status: session 4 (2026-11-09) put Fernanda's facts in; only
+  the rounds of changes answer and the contact reply time are left (see
+  "Next session"). Earlier notes: sessions 1 to 3 (2026-11-07 and 11-08) done. Copy is
   final for every section. Only Fernanda's facts are left: plan prices,
   "Best for" and turnaround; the four `TODO(Fernanda)` answers in
   Questions; the contact reply time. Session 3 got a blank fact list, so
@@ -120,6 +141,11 @@ Each one is in CHANGELOG.md with its reasons and checks.
 - Hero fold rule: the H1 and the main button must sit above the fold at
   375x667 and 320x568. "See plans" and the proof line do not have to
   (session 2). Today both buttons fit at both sizes.
+- Plans facts (phase 3 session 4, 2026-11-09): prices are set once as
+  `startingPrice` and each plan's weeks once as `turnaround`; the cards and
+  the Questions answers read them. "Best value" badge on Website and brand
+  (`plans.bestValue`). How it works gets no timelines. Optional budget
+  radio cards in the form. CHANGELOG entries of that date.
 - One word for the final price: "quote", in How it works, Plans and
   Questions (eighth round).
 - Hero lede, Plans and Questions copy (phase 3): eighth round entries.
@@ -160,7 +186,7 @@ Fill in the three meter columns at the end of each session.
 | 0 | Write this file and the CLAUDE.md "Reference files" section | ~15k | Not measured | Not measured | Not measured | Every link in this file resolves; `npm run check` | This file and the CLAUDE.md section exist, Fernanda approved them |
 | 1 | Structure audit: keep, cut, merge or reorder each section against the page goal. No copy. | ~30k | Not measured | Fernanda to fill | Fernanda to fill | Each section has a verdict tied to the page goal | Fernanda decided every section; the order is recorded here |
 | 2 | First end to end test: finish the services cards row | ~40k | Not measured | Fernanda to fill | Fernanda to fill | Check at 375 and 1440px; `npm run check`; `node scripts/check-placeholders.mjs` shows no services slot | Final copy, real icons, working links if the row gets any; a layout for three cards (today they sit two plus one at 1440px); Figma phase 8 can diff against it |
-| 3 | Copy for the other sections, 2 or 3 per session | ~35k a session | Sessions 1 to 3: not measured | Fernanda to fill (sessions 1 to 3) | Fernanda to fill (sessions 1 to 3) | `npm run check`; no dashes in copy; 375 and 1440px | Fernanda approved the copy for those sections |
+| 3 | Copy for the other sections, 2 or 3 per session | ~35k a session | Sessions 1 to 4: not measured | Fernanda to fill (sessions 1 to 4) | Fernanda to fill (sessions 1 to 4) | `npm run check`; no dashes in copy; 375 and 1440px | Fernanda approved the copy for those sections |
 | 4 | Real images, as Fernanda delivers them | ~20k a batch | | | | `npm run build` passes for those slots; no layout shift at 375 and 1440px | Every delivered slot has its final file |
 | 5 | Bring Recent work back, real project links and a guard against `href="#"`, once case studies exist | ~25k | | | | The guard fails on `#` and passes with real links | Every project card links to its case study |
 

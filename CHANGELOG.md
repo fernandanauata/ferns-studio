@@ -62,18 +62,32 @@ decision, not per file or token.
   `IMAGES.md`. Phase 2 is done once they are in and
   `node scripts/check-placeholders.mjs` lists no services slot.
 - **Phase 1, 2 and 3 meters.** Fill in the 5 hour and weekly meter changes
-  for phases 1 and 2, and phase 3 sessions 1 to 3, in `docs/handoff.md`,
+  for phases 1 and 2, and phase 3 sessions 1 to 4, in `docs/handoff.md`,
   section 5. Claude cannot read them.
-- **Facts for Plans and Questions.** Plan prices, "Best for" and
-  turnaround for each plan; answers on deposit, rounds of changes, how
-  long a project takes and who owns the files; the contact reply time.
-  The build blocks until they are in. Send short notes and Claude turns
-  them into options.
+- **Two facts left for Questions and Contact.** Rounds of changes for
+  Website and for Website and brand (Logo and brand is 2, already noted),
+  and the contact reply time. The production build blocks until both are
+  in. Everything else from session 4 is on the page.
 - **Figma phase 8 frame.** Not made yet. Its building blocks (Surface and
   Text) now exist in Figma, so it is the next Figma session. Add its link to
   `docs/handoff.md`, section 1, once it exists.
 
 ## 2026-11-09, phase 3 session 4 (facts into plain wording)
+
+### Session 4 close: handoff updated
+
+**Decision.** Phase 3 session 4 recorded as done except two facts. The
+handoff's "Next session" now starts with those two facts, then row 3.
+
+**Why.** End of session steps Fernanda asked for.
+
+**What changed.** `docs/handoff.md` (next session starting point, row 2
+status, phase 3 status, a decisions line for the plans facts, meter
+columns now cover session 4), this file's open items.
+
+**How it was checked.** `npm run check` passes. `npm run build:preview`
+lists 2 copy placeholders (rounds of changes answer, reply time) and 12
+empty image slots; no "Placeholder" badge or "$XXX" price is left.
 
 ### Optional budget question in the contact form
 
