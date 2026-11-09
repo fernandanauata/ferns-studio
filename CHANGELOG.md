@@ -6,12 +6,12 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **Recent work is hidden.** The section and its "Work" nav link are off
-  the page until you have projects to show. `src/data/projects.ts` and the
-  `project-1` to `project-3` slots stay. To bring it back, follow the note
-  in `src/pages/index.astro`. When it returns, each card still links to
-  `href="#"`: set the real address in `src/data/projects.ts`, field `url`,
-  for projects 1 to 3. The build guard does not catch `#` links.
+- **Recent work needs its content.** The section and its "Work" nav link
+  are back, showing "TODO(Fernanda)" text. For each of the three projects:
+  title, service (Logo, Website, Print), the problem, what you delivered,
+  the link (`url` in `src/data/projects.ts`, now `#`), and what the image
+  shows (alt text). Plus one intro line under the heading. The production
+  build blocks until the text is in; it does not catch `#` links.
 - **Token changes to copy into Portfolio-framer.** None. Every colour pair
   the page uses passes AA with the design system's own values, so
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
@@ -59,10 +59,9 @@ decision, not per file or token.
 - **Favicon is a 32px PNG.** Your choice (2026-11-09). It can look soft
   on sharp screens and large shortcuts. If you export `public/favicon.svg`
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
-- **`project-4` has no slot.** Converted to `public/images/project-4.webp`
-  but the page has three project cards. Recent work is hidden anyway;
-  decide on a fourth card when it comes back (phase 5). `project-1` to
-  `project-3` still need their alt text then.
+- **Three or four project cards.** You delivered four project images; the
+  section shows three. `public/images/project-4.webp` is unused. A fourth
+  card needs a layout decision (three across today).
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
 - **Phase 1, 2 and 3 meters.** Fill in the 5 hour and weekly meter changes
@@ -77,6 +76,27 @@ decision, not per file or token.
   `docs/handoff.md`, section 1, once it exists.
 
 ## 2026-11-09, phase 4 (real images in)
+
+### Recent work back on the page
+
+**Decision.** The Recent work section returns after Services, with its
+"Work" nav link. Its copy stays placeholder until Fernanda supplies it.
+
+**Why.** Fernanda asked for the section back now that the project images
+exist. Reverses "Recent work hidden" (seventh round).
+
+**What changed.** `src/pages/index.astro` (section imported and rendered,
+the hiding note removed), `src/data/content.ts` (nav link),
+`scripts/check-contrast.mjs` (the three work card pairs return),
+`IMAGES.md` and `public/images/README.md` (project rows no longer say
+hidden), `docs/handoff.md`.
+
+**How it was checked.** Dev server at 1440x900 and 375x667: section sits
+between Services (grey) and How it works (pale sage) on white, three
+cards across on desktop and stacked at 343px on the phone, the three
+project images load, nothing scrolls sideways, "Work" is in the nav.
+`npm run check` passes, with the work card pairs at 4.76:1 or better.
+`npm run build` stops on the section's placeholder text, as intended.
 
 ### Alt text for the hero shop and the share image
 

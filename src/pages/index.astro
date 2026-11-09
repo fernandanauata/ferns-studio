@@ -22,6 +22,7 @@ import {
   StickyCta,
   Hero,
   Services,
+  RecentWork,
   ProductTeams,
   HowItWorks,
   Plans,
@@ -30,9 +31,6 @@ import {
   ContactIntro,
   SiteFooter,
 } from "../components/sections/Sections.tsx"
-// RecentWork is hidden for now: no projects to show yet. Its code, copy,
-// styles, projects.ts and the project image slots stay. To bring it back,
-// import it here, render it after <Services />, and add the "Work" nav link.
 import ContactForm from "../components/ContactForm.tsx"
 
 // The token font stack names "Inter Display" first. It is the same Inter
@@ -122,6 +120,7 @@ const jsonLd = {
     <main id="main" tabindex="-1">
       <Hero />
       <Services />
+      <RecentWork />
       <HowItWorks />
       <Plans />
       <Testimonials />

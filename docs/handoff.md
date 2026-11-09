@@ -38,7 +38,7 @@ delivers the item named.
 | 3 | Close phase 2: the three services icons are in (2026-11-09). Left: rerun the phase 2 check at 375 and 1440px | ~10k | No | Nothing |
 | 4 | Phase 4: all delivered art is in, alt text approved (2026-11-09); the favicon is the 32px PNG by Fernanda's choice. Left: layout shift check at 375 and 1440px | ~5k | No | Nothing |
 | 5 | Figma phase 8: services row frame, then add its link to section 1 | Not in the phase table | **Yes: icons** (row must be final) and the Figma file moved out of Drafts | Move the Figma file into a team project |
-| 6 | Phase 5: bring Recent work back, real project links, guard against `href="#"` | ~25k | **Yes: case studies and their URLs** | Nothing tonight unless case studies are live |
+| 6 | Phase 5: Recent work is back (2026-11-09). Left: the copy and links for each project, alt text for `project-1` to `project-3`, three or four cards (`project-4.webp` has no slot), guard against `href="#"` | ~25k | **Yes: project facts and URLs** | Per project: title, service, problem, what you delivered, link, what the image shows; one intro line |
 | 7 | Deferred until launch (section 6): form service, hosting and staging, launch checklist, real device testing, optional springs move | Not in the phase table | **Yes: form service** (pick one, for `PUBLIC_FORM_ENDPOINT`) and **URL** (domain and host); device testing needs Fernanda's phones | Only if launch is near: pick a form service and a domain |
 
 Fernanda's choice (2026-11-08): keep the order as is. Start with row 1,
@@ -90,7 +90,7 @@ in section 5.
 | 1 | `SiteHeader` (with `StickyCta` on phones) | white | Keep | The one call to action at every scroll depth |
 | 2 | `Hero` | gradient | Keep | Says who it is for and where; first call to action |
 | 3 | `Services` (`#services`) | light grey | Keep, app card cut | "What I offer": Websites, Logos and branding, Print and marketing. The app card repeated Product teams |
-| 4 | `RecentWork` (`#work`, three project cards) | white | **Hidden for now** (phase 3); code, `projects.ts` and image slots kept | No projects to show yet. Comes back with real projects (phase 5); see the note in `src/pages/index.astro` |
+| 4 | `RecentWork` (`#work`, three project cards) | white | **Back on the page** (2026-11-09), with placeholder copy until Fernanda gives the project facts | "Past clients trust me": real examples. Needs titles, service, problem, what was delivered, links and image alt text |
 | 5 | `HowItWorks` (`#how-it-works`, steps) | pale sage | Keep | "How it works" |
 | 6 | `Plans` (`#plans`) | light grey | Keep | "What it costs" |
 | 7 | `Testimonials` (`#testimonials`) | white | Keep | "Past clients trust me", right after the prices |
@@ -99,8 +99,8 @@ in section 5.
 | 10 | `ContactIntro` and the contact form (`ContactForm.tsx`, `RadioCards.tsx`) | dark | Keep | Where the goal is met |
 | 11 | `SiteFooter` | dark | Keep | Portfolio link backs up the secondary path |
 
-No two neighbouring sections share a background, with Recent work hidden
-too (Services grey, then How it works pale sage).
+No two neighbouring sections share a background (Services grey, Recent
+work white, How it works pale sage).
 
 - Copy and data: `src/data/content.ts`, `projects.ts`, `testimonials.ts`,
   `images.ts`, `tokenOverrides.ts` (empty on purpose).
@@ -151,7 +151,8 @@ Each one is in CHANGELOG.md with its reasons and checks.
 - One word for the final price: "quote", in How it works, Plans and
   Questions (eighth round).
 - Hero lede, Plans and Questions copy (phase 3): eighth round entries.
-- Recent work is hidden, code kept (seventh round, "Recent work hidden").
+- Recent work is back on the page with its "Work" nav link (2026-11-09,
+  "Recent work back on the page"). It was hidden in the seventh round.
 - Services row (phase 2): stacked on phones, one card per row with the
   icon beside the text from 768 to 1023px, three across from 1024px. No
   links. Icons are Fernanda's own illustrations, not design system icons
