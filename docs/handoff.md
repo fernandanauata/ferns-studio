@@ -9,10 +9,10 @@ file points to them instead of repeating them.
 
 Fernanda approved the Scope v2 plan on 2026-11-09
 ([scope-v2.md](scope-v2.md)): phases V1 to V6 in the section "Scope v2"
-below. **V1 is done (2026-11-09).** Next session starts at V2 (services card
-backgrounds), which needs nothing from Fernanda. The list under "Next
-session" is the older plan; the notes in its rows say where each item
-went.
+below. **V1 and V2 are done (2026-11-09).** Next session starts at V3 (contact
+form), which needs Fernanda's answer to Q7 (budget question: remove or
+keep optional). The list under "Next session" is the older plan; the
+notes in its rows say where each item went.
 
 ## Next session: starting point after 2026-11-09
 
@@ -44,9 +44,9 @@ delivers the item named.
 |---|---|---|---|---|
 | 1 | Fill the usage meters for phases 1, 2 and 3 (sessions 1 to 3), section 5 | none (Fernanda's own step) | **Yes: usage meters** | Read the 5 hour and weekly meters |
 | 2 | Phase 3 session 4: facts into plain wording. **Done 2026-11-09** except two facts: rounds of changes (Website, Website and brand) and the contact reply time | ~35k (one phase 3 session) | **Yes: two facts left** | Rounds of changes for Website and for Website and brand; reply time |
-| 3 | Close phase 2: services icons are in (2026-11-09). **The check is skipped for now and folds into V2** (Scope v2) | Part of V2 | No | Nothing |
+| 3 | Close phase 2. **Done 2026-11-09 in V2**: icons in, row check passed | Done | No | Nothing |
 | 4 | Phase 4: all delivered art is in, alt text approved (2026-11-09); the favicon is the 32px PNG by Fernanda's choice. **The layout shift check is skipped for now and folds into V5 and V6** (Scope v2) | Part of V5 and V6 | No | Nothing |
-| 5 | Figma phase 8: services row frame, then add its link to section 1. **Waits for V2**: the card backgrounds and copy change (Scope v2) | Not in the phase table | **Yes: Figma file moved out of Drafts**; V2 done | Move the Figma file into a team project |
+| 5 | Figma phase 8: services row frame, then add its link to section 1. The row is final since V2 (sage, cream, sky) | Not in the phase table | **Yes: Figma file moved out of Drafts** | Move the Figma file into a team project |
 | 6 | Phase 5: Recent work is back on the page (2026-11-09). **Replaced by V5** (Scope v2): cards stay placeholders and never link; no link guard; no project text owed for now | See V5 | See Q9 and Q11 in Scope v2 | Nothing |
 | 7 | Deferred until launch (section 6): form service, booking link (Scope v2, Q1), hosting and staging, launch checklist, real device testing, optional springs move | Not in the phase table | **Yes: form service** (pick one, for `PUBLIC_FORM_ENDPOINT`) and **URL** (domain and host); device testing needs Fernanda's phones | Only if launch is near: pick a form service and a domain |
 
@@ -118,7 +118,7 @@ Estimates use the old phase table as a guide. Every phase ends with
 | # | Phase | Scope sections | Estimate | Needs before it starts | Exit checks |
 |---|---|---|---|---|---|
 | V1 | **Done 2026-11-09.** Copy: hero, services, pricing, process. Includes the new button wording in all its places, the reassurance line, the services connecting line, the pricing line, small process edits, and a setting for the booking link | 1, 4 (copy), 7, 8 | ~40k | Nothing: answered 2026-11-09 | Options shown and approved before anything lands. No dashes (per Q4). Hero fold rule at 375x667 and 320x568. Header stays on one row from 768 to 1279px. 375 and 1440px. With no booking link set, no button points at a calendar |
-| V2 | Services card backgrounds: propose three existing tokens with measured contrast, wait for your yes, apply | 4 (visual) | ~20k | Nothing | Heading and body text at 4.5:1 or better on each card. **The old phase 2 services row check**: 375, 768 and 1440px, `node scripts/check-placeholders.mjs` shows no services slot. Then Figma phase 8 is unblocked |
+| V2 | **Done 2026-11-09: sage, cream, sky.** Services card backgrounds: propose three existing tokens with measured contrast, wait for your yes, apply | 4 (visual) | ~20k | Nothing | Heading and body text at 4.5:1 or better on each card. **The old phase 2 services row check**: 375, 768 and 1440px, `node scripts/check-placeholders.mjs` shows no services slot. Then Figma phase 8 is unblocked |
 | V3 | Contact form: fields, options, labels, errors, new lede | 6 | ~35k | Q7 | Keyboard only pass. Errors announced and tied to their fields. Input types and autocomplete correct. "Request this plan" still preselects. Ready state at 320px still says nothing was sent. Removed fields listed here |
 | V4 | Contrast and hierarchy audit. Step 1: measure and write the swap list ("element: current style to design system style"), then stop. Step 2, after your yes: apply. Also confirms Product teams stays secondary | 3, 9 | ~45k, may split into two sessions | V1 to V3 done, so it measures final content | Group 1 of `npm run check:contrast` passes. No token value changed, `src/data/tokenOverrides.ts` still empty. Hover, focus and active states seen on every control. Tap targets on phones. Reduced motion. Anything not fixable is listed here with its measured value and 1 or 2 options |
 | V5 | Projects placeholder treatment: cards stop being links, "coming soon" wording, link field and work card contrast pairs removed | 5 | ~25k | Q9, Q11 | No anchor, tab stop, pointer, arrow or hover change on a card. No `TODO(Fernanda)` left from this section. **Layout shift check at 375 and 1440px** for the project images. Component still accepts a real title, service, description and image |
@@ -263,8 +263,8 @@ it, before the slot is built.
   `Portfolio-framer/docs/figma-sync.md`).
 - The Figma file is still in Drafts. Move it into a team project before
   sharing or publishing it.
-- Phase 2 status: layout, copy and links are final; the three services
-  icons are in (2026-11-09). Rerun the phase 2 check to close it.
+- Phase 2 status: **closed 2026-11-09** in V2. Icons in, new copy (V1),
+  backgrounds sage, cream, sky, row check passed at 375, 768 and 1440px.
 - Images (2026-11-09): every slot has its file. The favicon is
   `public/favicon-32.png` by Fernanda's choice, no SVG. Original PNGs sit in `image-sources/`, ignored by
   git.
@@ -279,8 +279,9 @@ it, before the slot is built.
   exist yet.** Add its node link here once it does. Its atoms exist since
   2026-11-08 (Figma batch 1, page "Atoms": Surface, Text, Eyebrow). The
   row reads, in page order: Text h2 heading, then three flat Surface
-  cards, sage, cream, cream, each with an image slot, Text h3 title and
-  Text sub body. Figma phase 8 runs after batch 5, and only once this row is final here.
+  cards, sage, cream, sky, each with an image slot, Text h3 title and
+  Text sub body, then one line of body text under the cards. The row is
+  final here since V2 (2026-11-09). Figma phase 8 runs after batch 5.
 - Image slots: the table in [IMAGES.md](../IMAGES.md), such as `hero-shop`,
   `icon-websites`, `project-1` to `project-3`, `product-teams`.
 - Form endpoint: env var `PUBLIC_FORM_ENDPOINT` (unset, see Deferred).
@@ -390,6 +391,11 @@ Each one is in CHANGELOG.md with its reasons and checks.
   `PUBLIC_BOOKING_URL` set, header, hero and phone bar say "Book a free
   chat" and open it; the lines after Testimonials and Questions always
   go to the form.
+
+- V2 (2026-11-09): services cards are sage, cream and sky (Websites,
+  Logos and branding, Print and marketing). Fernanda chose sky over
+  blush. The phase 2 services row check passed with it; phase 2 is
+  closed.
 
 ## 4. Rules
 

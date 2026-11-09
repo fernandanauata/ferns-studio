@@ -76,7 +76,7 @@ export const services: {
   heading: string
   /** One line under the cards. */
   note: string
-  items: { title: string; body: string; image: ImageId; tone: "sage" | "cream" }[]
+  items: { title: string; body: string; image: ImageId; tone: "sage" | "cream" | "sky" }[]
 } = {
   heading: "Design that helps your business get found and trusted.",
   note: "Need it all to feel connected? I can bring your website, branding and print together, and guide you through each decision.",
@@ -97,7 +97,7 @@ export const services: {
       title: "Print and marketing",
       body: "Flyers, brochures, business cards and other printed pieces that match your logo and website, so everything looks like one business.",
       image: "icon-print",
-      tone: "cream",
+      tone: "sky",
     },
   ],
 }

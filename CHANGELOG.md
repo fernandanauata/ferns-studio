@@ -74,11 +74,34 @@ decision, not per file or token.
   Website and for Website and brand (Logo and brand is 2, already noted),
   and the contact reply time. The production build blocks until both are
   in. Everything else from session 4 is on the page.
-- **Figma phase 8 frame.** Not made yet. Its building blocks (Surface and
-  Text) now exist in Figma, so it is the next Figma session. Add its link to
-  `docs/handoff.md`, section 1, once it exists.
+- **Figma phase 8 frame.** Not made yet, and now unblocked on the page
+  side: the services row is final (sage, cream, sky, with one line under
+  the cards). It still needs the Figma file moved out of Drafts. Add its
+  link to `docs/handoff.md`, section 1, once it exists.
 
 ## 2026-11-09, Scope v2 (planning and V1 start)
+
+### V2: each services card has its own background
+
+**Decision.** Websites stays sage, Logos and branding stays cream, Print
+and marketing becomes sky (`surfaces.light.sky`, #DCE8ED). Fernanda chose
+sky over the proposed blush.
+
+**Why.** Scope v2 section 4: two cards shared cream, so the three did not
+read as separate services. All three are existing surface tokens; no
+token value changed and no override was added.
+
+**What changed.** `src/data/content.ts` (third card's tone, `sky` allowed
+for service cards), `scripts/check-contrast.mjs` (two pairs for the sky
+card: body text and heading), `docs/handoff.md`.
+
+**How it was checked.** Contrast on sky: heading 13.93:1, body 6.98:1
+(sage 14.02 and 7.03, cream 14.95 and 7.49). `npm run check` passes.
+Services row check, folded in from phase 2, in the browser: 375px stacked
+at 343px wide; 768px one card per row with the 96px icon beside the text;
+1440px three across at 344px, equal height. Icons 96 by 96 at every
+width, no sideways scroll, no services slot in
+`node scripts/check-placeholders.mjs`. This closes phase 2.
 
 ### V1 copy: hero, services, pricing, process and recurring costs
 
