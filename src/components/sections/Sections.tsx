@@ -13,6 +13,7 @@ import {
   contact,
   ctaLines,
   footer,
+  formatPrice,
   header,
   hero,
   nav,
@@ -316,7 +317,7 @@ export function Plans() {
                   <Text variant="h3" color="secondary">
                     {plan.name}
                   </Text>
-                  <p className="plan__price">{plan.price}</p>
+                  <p className="plan__price">from {formatPrice(plan.startingPrice)}</p>
                   <p className="plan__best-for">{plan.bestFor}</p>
                   <ul className="feature-list">
                     {plan.included.map((feature) => (

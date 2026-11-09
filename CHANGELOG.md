@@ -75,6 +75,26 @@ decision, not per file or token.
 
 ## 2026-11-09, phase 3 session 4 (facts into plain wording)
 
+### One source for the plan prices
+
+**Decision.** Each starting price is set once, as a number
+(`startingPrice`) on its plan in `src/data/content.ts`. The plan cards and
+the cost answer in Questions both read it and format it the same way
+("$2,400 CAD"). The cost answer now names all three starting prices.
+
+**Why.** Fernanda's scope: store the prices once and reuse them everywhere,
+so a price change is one edit and the page never disagrees with itself.
+
+**What changed.** `src/data/content.ts` (`startingPrice` replaces `price`;
+new `formatPrice`; the cost answer is built from `plans.items`),
+`src/components/sections/Sections.tsx` (the card price reads
+`formatPrice`). No other place on the page shows a price.
+
+**How it was checked.** Dev server at 320x568, 375x667 and 1440x900: the
+cards read "from $950 CAD", "from $2,400 CAD", "from $3,100 CAD"; the cost
+answer reads the same three numbers; no sideways scroll, no small targets,
+H1 and main button above the fold. `npm run check` passes.
+
 ### Plan cards with real prices, lines, turnaround and inclusions
 
 **Decision.** The three plan cards show Fernanda's starting prices ($950,

@@ -141,7 +141,21 @@ export const needOptions = ["Logo", "Website", "Logo and website", "Print", "App
 
 export type NeedOption = (typeof needOptions)[number]
 
-// Starting prices in CAD, Fernanda's own (2026-11-09).
+// Starting prices in CAD, Fernanda's own (2026-11-09). Each price is set
+// once, as a number in plans.items (startingPrice), and every place on the
+// page that shows it reads it from there: the plan cards and the cost answer
+// in Questions.
+
+/** 2400 becomes "$2,400 CAD". */
+export function formatPrice(amount: number): string {
+  return `$${String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ",")} CAD`
+}
+
+/** ["a", "b", "c"] becomes "a, b and c". */
+function listInWords(parts: string[]): string {
+  return parts.length < 2 ? parts.join("") : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`
+}
+
 export const plans: {
   heading: string
   sub: string
@@ -154,7 +168,8 @@ export const plans: {
   note: { lead: string; link: string }
   items: {
     name: string
-    price: string
+    /** Starting price in CAD. The only place it is set. */
+    startingPrice: number
     bestFor: string
     included: string[]
     turnaround: string
@@ -172,7 +187,7 @@ export const plans: {
   items: [
     {
       name: "Logo and brand",
-      price: "from $950 CAD",
+      startingPrice: 950,
       bestFor: "A recognizable identity for your business.",
       included: [
         "2 initial logo concepts",
@@ -187,7 +202,7 @@ export const plans: {
     },
     {
       name: "Website",
-      price: "from $2,400 CAD",
+      startingPrice: 2400,
       bestFor: "A professional website that works for your business.",
       included: [
         "Up to 5 pages",
@@ -203,7 +218,7 @@ export const plans: {
     },
     {
       name: "Website and brand",
-      price: "from $3,100 CAD",
+      startingPrice: 3100,
       bestFor: "Everything you need to launch with a consistent look and feel.",
       included: ["Everything in Logo and brand", "The 5 page website, with your brand applied consistently"],
       turnaround: "Takes about 4 to 6 weeks",
@@ -230,7 +245,9 @@ export const questions = {
     },
     {
       q: "How much does it cost?",
-      a: "The plans above show starting prices. After we talk, I send a clear quote for what you need.",
+      a: `The plans above start at ${listInWords(
+        plans.items.map((plan) => `${formatPrice(plan.startingPrice)} for ${plan.name}`),
+      )}. After we talk, I send a clear quote for what you need.`,
     },
     {
       q: "Where are you based?",
