@@ -19,11 +19,8 @@ decision, not per file or token.
   scrim colour token for the backdrop. The prototype is at
   `/prototype/work-dialog` in `npm run dev`. The live page still has the
   static cards.
-- **Testimonial carousel: pick the wording.** The carousel is on the page
-  and tested in the preview. The heading stays "What my clients say." and
-  the intro is empty until you choose from the options offered on
-  2026-11-13. Still to check by hand: a real phone swipe, a screen reader,
-  and the smooth slide with the preview on screen.
+- **Testimonial carousel: checks left for you.** A real phone swipe, a
+  screen reader, and the smooth slide with the preview on screen.
 - **Design system copy is behind.** `npm run check:sync` fails since
   Portfolio-framer changed `Components/Atoms/Button.tsx` and
   `DesignSystem/Tokens.tsx` after the copy here. Decide when to recopy
@@ -78,6 +75,20 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-13, testimonials heading and intro
+
+**Why.** The split layout has room for a heading and one line. Fernanda
+chose from four options.
+
+**What changed.** `testimonialsCopy` in `src/data/section-copy.ts`: the
+heading is "Good work. Happy clients." (was "What my clients say.") and
+the intro is "A few words from people I've designed for." The handoff
+records it.
+
+**Checked.** In the preview at 1024 and 375px the heading and intro show
+beside and above the card with no sideways scroll. No dashes in the copy.
+`typecheck` passes.
 
 ## 2026-11-13, testimonial carousel: fixes from testing
 

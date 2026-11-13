@@ -91,10 +91,10 @@ export const steps: {
 }
 
 export const testimonialsCopy = {
-  heading: "What my clients say.",
-  // One or two short sentences under the heading. Empty until Fernanda
-  // picks the wording; while empty, nothing is shown.
-  intro: "",
+  heading: "Good work. Happy clients.",
+  // One short line under the heading (Fernanda, 2026-11-13). Leave empty
+  // to show none.
+  intro: "A few words from people I've designed for.",
   // Names for screen readers and the counter under the quote.
   carouselLabel: "Client testimonials",
   previous: "Previous testimonial",

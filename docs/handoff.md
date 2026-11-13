@@ -422,8 +422,9 @@ Each one is in CHANGELOG.md with its reasons and checks.
   On lavender use text.secondary or text.primary only; text.muted,
   text.onTint and sage text fail contrast. This is not a token override:
   `src/data/tokenOverrides.ts` stays empty.
-- Testimonials wording: the heading stays "What my clients say." and
-  `testimonialsCopy.intro` is empty until Fernanda picks from options.
+- Testimonials wording (Fernanda, 2026-11-13): heading "Good work. Happy
+  clients." and intro "A few words from people I've designed for." This
+  replaces "What my clients say." from the seventh round.
 - Hero proof line stays "16+ years of design experience. Based in
   Vancouver, BC." Fernanda chose it over three short client quotes
   (phase 3, session 1).
