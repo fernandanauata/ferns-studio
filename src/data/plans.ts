@@ -1,0 +1,89 @@
+// Edit plan names, starting prices, timing and included services here.
+
+import type { NeedOption } from "./contact-copy.ts"
+
+// Starting prices in CAD, Fernanda's own (2026-11-09). Each price is set
+// once, as a number in plans.items (startingPrice), and every place on the
+// page that shows it reads it from there: the plan cards and the cost answer
+// in Questions.
+
+/** 2400 becomes "$2,400 CAD". */
+export function formatPrice(amount: number): string {
+  return `$${String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ",")} CAD`
+}
+
+export const plans: {
+  heading: string
+  sub: string
+  bestValueBadge: string
+  /** Name of the one plan that shows the "Best value" badge, or null for none. */
+  bestValue: string | null
+  cta: string
+  turnaroundLead: string
+  /** One line under the cards. */
+  extras: string
+  note: { lead: string; link: string }
+  items: {
+    name: string
+    /** Starting price in CAD. The only place it is set. */
+    startingPrice: number
+    bestFor: string
+    included: string[]
+    /** Estimated length, such as "2 to 3 weeks". The card and the "How long" answer read it. */
+    turnaround: string
+    need: NeedOption
+    tone: "sage" | "cream"
+  }[]
+} = {
+  heading: "Pick a starting point. I'll adjust it to fit your business.",
+  sub: "These are starting prices. Your quote depends on what you need.",
+  bestValueBadge: "Best value",
+  bestValue: "Website and brand",
+  cta: "Request this plan",
+  /** Before each plan's turnaround on its card: "Takes about 2 to 3 weeks". */
+  turnaroundLead: "Takes about",
+  extras: "Your quote shows what's included before we begin. Flyers, brochures and extra pages are priced separately.",
+  note: { lead: "Not sure which one fits?", link: "Tell me about your business. I'll suggest one." },
+  items: [
+    {
+      name: "Logo and brand",
+      startingPrice: 950,
+      bestFor: "A recognizable identity for your business.",
+      included: [
+        "2 initial logo concepts",
+        "Primary and secondary logo variations",
+        "Colour palette and typography",
+        "Final files for web and print",
+        "Mini brand guide",
+      ],
+      turnaround: "2 to 3 weeks",
+      need: "Logo and branding",
+      tone: "cream",
+    },
+    {
+      name: "Website",
+      startingPrice: 2400,
+      bestFor: "A professional website that works for your business.",
+      included: [
+        "Up to 5 pages",
+        "Custom visual design",
+        "Mobile responsive layout",
+        "Contact form",
+        "Basic on page SEO",
+        "Launch and handover",
+      ],
+      turnaround: "3 to 5 weeks",
+      need: "Website",
+      tone: "sage",
+    },
+    {
+      name: "Website and brand",
+      startingPrice: 3100,
+      bestFor: "Everything you need to launch with a consistent look and feel.",
+      included: ["Everything in Logo and brand", "The 5 page website, with your brand applied consistently"],
+      turnaround: "4 to 6 weeks",
+      need: "Website and branding",
+      tone: "cream",
+    },
+  ],
+}

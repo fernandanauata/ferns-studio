@@ -71,7 +71,7 @@ const jsonLd = {
     addressRegion: "BC",
     addressCountry: "CA",
   },
-  areaServed: { "@type": "City", name: "Vancouver" },
+  areaServed: site.serviceAreas,
   knowsAbout: services.items.map((s) => s.title),
   makesOffer: services.items.map((s) => ({
     "@type": "Offer",

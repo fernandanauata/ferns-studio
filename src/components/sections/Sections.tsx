@@ -157,7 +157,9 @@ export function Services() {
   return (
     <section id="services" className="section section--subtle" aria-labelledby="services-heading">
       <div className="container">
-        <SectionIntro id="services-heading" heading={services.heading} />
+        <SectionIntro id="services-heading" heading={services.heading}>
+          <p className="lede">{services.intro}</p>
+        </SectionIntro>
         {/* Phones: stacked. 768 to 1023px: one card per row, icon beside the
             text. 1024px and up: three across. No links: the one call to
             action stays the form, and the plans below have their own buttons. */}

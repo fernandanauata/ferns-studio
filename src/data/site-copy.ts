@@ -1,0 +1,77 @@
+// Edit the site title, navigation, hero, shared buttons and footer here.
+
+const serviceAreas = ["Greater Vancouver", "Fraser Valley"] as const
+const [greaterVancouver, fraserValley] = serviceAreas
+export const serviceRegion = `${greaterVancouver} and the ${fraserValley}`
+
+export const site = {
+  name: "Fernanda Nauata",
+  email: "contact@fernandanauata.com",
+  portfolioUrl: "https://fernandanauata.com/",
+  locality: "Vancouver, BC",
+  serviceAreas,
+  title: "Web & Logo Designer in Vancouver | Fernanda Nauata",
+  description: `Websites, branding and print for small businesses across ${serviceRegion}. Based in Vancouver, BC.`,
+}
+
+export const nav = [
+  { label: "Services", href: "#services" },
+  { label: "Work", href: "#work" },
+  { label: "How it works", href: "#how-it-works" },
+  { label: "Plans", href: "#plans" },
+  { label: "Testimonials", href: "#testimonials" },
+  { label: "Questions", href: "#questions" },
+]
+
+// The way to the contact form. The lines after Testimonials and Questions
+// always say this and go to the form.
+const formCta = "Tell me about your business"
+export const FORM_HREF = "#contact-form"
+
+// The booking page for a free chat, from PUBLIC_BOOKING_URL (an https
+// address). Not set yet: Fernanda has no booking page. While it is empty
+// nothing on the page mentions or links to booking.
+const bookingUrl = (() => {
+  const value = (import.meta.env?.PUBLIC_BOOKING_URL ?? "").trim()
+  return /^https:\/\/\S+$/.test(value) ? value : null
+})()
+
+// The main button: header (tablet and up), hero and the sticky bar on
+// phones. With a booking page it says "Book a free chat" and opens that
+// page. Without one it keeps the form wording and goes to the form, so the
+// label never promises a booking the page cannot make.
+export const mainAction: { label: string; href: string } = bookingUrl
+  ? { label: "Book a free chat", href: bookingUrl }
+  : { label: formCta, href: FORM_HREF }
+const mainCta = mainAction.label
+
+export const header = {
+  cta: mainCta,
+  skipLink: "Skip to main content",
+  // Accessible name for the hamburger button.
+  menu: "Menu",
+}
+
+export const hero = {
+  eyebrow: "Vancouver designer",
+  heading: "Need a website or a logo? I'm a designer right in your neighbourhood.",
+  lede: "Custom websites and branding for Vancouver small businesses. I'll guide you from first idea to launch, without the agency hassle.",
+  primaryCta: mainCta,
+  secondaryCta: "See plans",
+  note: "16+ years of design experience. Based in Vancouver, BC.",
+}
+
+// Phones only: a bar fixed to the bottom of the screen, hidden while the
+// contact form is on screen.
+export const stickyCta = { label: mainCta }
+
+// Short lines with a link to the form, after the testimonials and the FAQ.
+export const ctaLines = {
+  afterTestimonials: { lead: "Ready to start?", link: formCta },
+  afterQuestions: { lead: "Still unsure?", link: formCta },
+}
+
+export const footer = {
+  line: "Fernanda Nauata · Vancouver, BC",
+  portfolio: "My portfolio",
+}
