@@ -372,7 +372,7 @@ const cards = `
 `
 
 const faq = `
-.faq { display: grid; gap: var(--space-3); max-width: var(--layout-max-width-text); }
+.faq { display: grid; gap: var(--space-3); }
 .faq details {
   border-radius: var(--radius-container);
   background-color: var(--color-background-default);
@@ -404,6 +404,7 @@ const faq = `
   :root:not([data-motion]) .faq summary .ds-icon { transition: ${transitionOf(["transform"])}; }
 }
 .faq__answer { padding: 0 var(--space-6) var(--space-6); color: var(--color-text-primary); }
+.faq__answer p { max-width: var(--layout-max-width-text); }
 `
 
 const form = `
