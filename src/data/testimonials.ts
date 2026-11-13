@@ -20,7 +20,7 @@ export const testimonials: Testimonial[] = [
     projectType: "Logo design",
     featured: true,
     quote:
-      "WOW, The perfect Freelancer, fast, proactive, talented, great value for money and a fantastic communicator. Highly recommended!! and will hire her again for sure.",
+      "WOW, Fernanda is the perfect Freelancer, fast, proactive, talented, great value for money and a fantastic communicator. Highly recommended!! and will hire her again for sure.",
   },
   {
     name: "Jeffrey",
@@ -41,12 +41,12 @@ export const testimonials: Testimonial[] = [
     name: "David",
     projectType: "Brochure design",
     quote:
-      "never had such a great experience with a freelancer before, i admire the patience and the creativity will definitely hire again soon",
+      "Never had such a great experience with a freelancer before, i admire the patience and the creativity will definitely hire again soon",
   },
   {
     name: "Tamilchelvan",
     projectType: "Brochure design",
-    quote: "very good design sense and always on time. looking forward to work in future",
+    quote: "Very good design sense and always on time. Looking forward to work in future",
   },
   {
     name: "Stephen",
