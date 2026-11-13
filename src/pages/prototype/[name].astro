@@ -1,0 +1,119 @@
+---
+// PROTOTYPE ONLY. Pages for exploring an idea before a decision.
+//   npm run dev, then open /prototype/work-dialog
+// getStaticPaths returns no pages in a production build, so nothing here
+// is ever built into dist, the sitemap or the live page.
+import "../../data/tokenOverrides.ts"
+import "@fontsource/inter/latin-300.css"
+import "@fontsource/inter/latin-400.css"
+import "@fontsource/inter/latin-500.css"
+import "@fontsource/inter/latin-600.css"
+import inter300 from "@fontsource/inter/files/inter-latin-300-normal.woff2?url"
+import inter400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url"
+import inter500 from "@fontsource/inter/files/inter-latin-500-normal.woff2?url"
+import inter600 from "@fontsource/inter/files/inter-latin-600-normal.woff2?url"
+
+import { rootCSS } from "../../styles/tokenVars.ts"
+import { siteCSS } from "../../styles/site.ts"
+import { workPreviewCSS } from "../../components/prototype/workPreviewCSS.ts"
+import { WorkPreviewPrototype } from "../../components/prototype/WorkPreview.tsx"
+
+export function getStaticPaths() {
+  return import.meta.env.PROD ? [] : [{ params: { name: "work-dialog" } }]
+}
+
+const displayFaces = [
+  [300, inter300],
+  [400, inter400],
+  [500, inter500],
+  [600, inter600],
+]
+  .map(
+    ([weight, url]) =>
+      `@font-face{font-family:"Inter Display";font-style:normal;font-display:swap;font-weight:${weight};src:url(${url}) format("woff2");}`,
+  )
+  .join("")
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prototype: project preview dialog</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:," />
+    <style is:inline set:html={displayFaces + rootCSS + siteCSS + workPreviewCSS}></style>
+  </head>
+  <body data-preview-mode="single">
+    <div class="proto-bar">
+      <div class="container proto-bar__inner">
+        <p><strong>Prototype.</strong> Project preview dialog with placeholder content. Not on the live page.</p>
+        <fieldset>
+          <legend>Layout</legend>
+          <label><input type="radio" name="preview-mode" value="single" checked /> One image</label>
+          <label><input type="radio" name="preview-mode" value="gallery" /> Small gallery</label>
+        </fieldset>
+      </div>
+    </div>
+    <main id="main">
+      <WorkPreviewPrototype />
+    </main>
+    <script is:inline>
+      // Layout switch: one image, or a small gallery with thumbnails.
+      document.addEventListener("change", function (event) {
+        var input = event.target
+        if (input instanceof HTMLInputElement && input.name === "preview-mode") {
+          document.body.setAttribute("data-preview-mode", input.value)
+        }
+      })
+
+      var opener = null
+      function showImage(dialog, thumb) {
+        var main = dialog.querySelector("[data-preview-main]")
+        main.src = thumb.getAttribute("data-src")
+        main.alt = thumb.getAttribute("data-alt")
+        dialog.querySelectorAll("[data-preview-thumb]").forEach(function (other) {
+          if (other === thumb) other.setAttribute("aria-current", "true")
+          else other.removeAttribute("aria-current")
+        })
+        dialog.querySelector("[data-preview-count]").textContent = thumb.getAttribute("data-position")
+      }
+
+      document.addEventListener("click", function (event) {
+        var target = event.target instanceof Element ? event.target : null
+        if (!target) return
+
+        // A card opens its dialog. showModal() makes the page behind inert,
+        // keeps focus inside and closes on Escape.
+        var open = target.closest("[data-preview-open]")
+        if (open) {
+          var dialog = document.getElementById(open.getAttribute("data-preview-open"))
+          opener = open
+          showImage(dialog, dialog.querySelector("[data-preview-thumb]"))
+          dialog.querySelector(".work-preview__body").scrollTop = 0
+          dialog.showModal()
+          return
+        }
+
+        var thumb = target.closest("[data-preview-thumb]")
+        if (thumb) {
+          showImage(thumb.closest("dialog"), thumb)
+          return
+        }
+
+        // Close button, the call to action, or a click on the backdrop.
+        var closer = target.closest("[data-preview-close]")
+        if (closer) closer.closest("dialog").close()
+        else if (target instanceof HTMLDialogElement && target.matches("[data-preview]")) target.close()
+      })
+
+      // Focus goes back to the card that opened the dialog.
+      document.querySelectorAll("[data-preview]").forEach(function (dialog) {
+        dialog.addEventListener("close", function () {
+          if (opener) opener.focus()
+          opener = null
+        })
+      })
+    </script>
+  </body>
+</html>

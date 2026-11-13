@@ -66,6 +66,12 @@ Add its link to [section 1](#1-identifiers) when ready.
 
 See the [changelog](../CHANGELOG.md) for the decisions and verification.
 
+**Prototype awaiting review (2026-11-12).** A project preview dialog for
+Recent work, at `/prototype/work-dialog` in `npm run dev` only. Files:
+`src/pages/prototype/` and `src/components/prototype/`. It is an
+exploration with placeholder content. The live page keeps the static cards
+until Fernanda decides.
+
 ## Earlier plan and remaining items (2026-11-09)
 
 Phase 3 session 4 ran on 2026-11-09 (row 2 below). Done: plan prices,

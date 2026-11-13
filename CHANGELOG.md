@@ -12,6 +12,11 @@ decision, not per file or token.
   time in [contact-copy.ts](src/data/contact-copy.ts). Run the production
   build after the content is ready. See the
   [handoff](docs/handoff.md#current-next-steps).
+- **Project preview dialog prototype to review.** Run `npm run dev` and
+  open `/prototype/work-dialog`. Decide: keep the interaction or not, one
+  image or a small gallery, and how much text each project gets. The live
+  page still has the static cards, and the prototype is not in any
+  production build.
 - **Design system copy is behind.** `npm run check:sync` fails since
   Portfolio-framer changed `Components/Atoms/Button.tsx` and
   `DesignSystem/Tokens.tsx` after the copy here. Decide when to recopy
@@ -66,6 +71,40 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-12, prototype a project preview dialog
+
+**Why.** The temporary handoff proposes that Recent work cards open a
+short preview. Fernanda wants to see and use it before deciding, and to
+compare one image with a small gallery. This is an exploration, not an
+approval. The static cards from Scope v2 stay on the page.
+
+**What changed.** A dev only page, `src/pages/prototype/[name].astro`,
+opened at `/prototype/work-dialog`. It lists no pages in a production
+build. `src/components/prototype/` holds the cards and dialogs
+(`WorkPreview.tsx`), the styles (`workPreviewCSS.ts`) and the placeholder
+content (`placeholderProjects.ts`): three labelled placeholder projects
+with short, medium and long text, using the sample artwork. The dialog is a
+native `<dialog>` built from the Badge, Button, Surface, Text and
+SystemIcon atoms and token variables. A switch at the top changes between
+one image and a three image gallery. Phones get a full screen sheet; from
+768px it is a centred panel. `Sections.tsx`, the live styles and the data
+files are unchanged.
+
+**Checked.** In the preview at 1280 and 375px: a card opens its dialog,
+Tab stays inside it, Escape, the Close button and a click outside close
+it, focus returns to the card, the page behind does not scroll, thumbnails
+change the image and the counter, and the long example scrolls inside the
+sheet with no sideways scroll. `typecheck`, `check:tokens`,
+`check:contrast` and `check:springs` pass; `check:sync` still fails as
+before. `npm run build:preview` output has no prototype page. Not checked:
+a real phone, a screen reader, and the new colour pairs in the contrast
+script.
+
+**For Fernanda.** The design system has no scrim colour, so the backdrop
+mixes `background.inverse` with `effects.opacity.subtle`. If the dialog
+stays, that needs a token decision. On phones the two badges and the Close
+button share a tight row.
 
 ## 2026-11-12, record the Astro and SiteGround idea as a future exploration
 
