@@ -6,18 +6,32 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **Scope v2 is the plan now.** Approved 2026-11-09. Phases V1 to V6, the
-  open questions (Q7, Q9 to Q12) and the illustration asset list are in
-  `docs/handoff.md`, section "Scope v2". Your scope is in
-  `docs/scope-v2.md`.
-- **Booking link.** Not provided yet. When you have a booking page, put
-  its address in `PUBLIC_BOOKING_URL`; the header, hero and phone bar
-  buttons then say "Book a free chat" and open it. Until then they keep
-  "Tell me about your business" and go to the form.
-- **Recent work is a placeholder for now.** It shows "TODO(Fernanda)" text
-  until phase V5 gives it a "coming soon" treatment and removes the card
-  links. No project text or links are owed. The production build blocks
-  until V5.
+- **Next session (planned for 2026-11-10).** Finish all three Recent work
+  cards in [projects.ts](src/data/projects.ts), replace the sample artwork
+  and add alt text in [images.ts](src/data/images.ts), and set the reply
+  time in [contact-copy.ts](src/data/contact-copy.ts). Run the production
+  build after the content is ready. See the
+  [handoff](docs/handoff.md#current-next-steps).
+- **Design system copy is behind.** `npm run check:sync` fails since
+  Portfolio-framer changed `Components/Atoms/Button.tsx` and
+  `DesignSystem/Tokens.tsx` after the copy here. Decide when to recopy
+  them, following [SYNC.md](src/design-system/SYNC.md). `npm run check`
+  stops at this step until then.
+- **Testimonial wording.** Three quotes in `src/data/testimonials.ts`
+  were edited with no changelog entry: "Fernanda is the perfect
+  Freelancer" (was "The perfect Freelancer") and capital letters in
+  David's and Tamilchelvan's quotes. The earlier decision was to keep
+  quotes word for word. Confirm the edits or ask to restore them.
+- **Launch prep.** Set up staging and the final domain, connect the form
+  using the [contact form backend plan](docs/handoff.md#contact-form-backend-plan)
+  and test delivery, and set the booking URL. The header, hero and phone
+  bar buttons go to the form until a booking URL is set. The
+  [launch checklist](README.md#launch-checklist) tracks these and the
+  remaining device and motion checks.
+- **Earlier plan carryovers.** Fill in the phase 1 and 2 usage meters and
+  phase 3 sessions 1 to 4 in the [handoff](docs/handoff.md#5-phases).
+  Move the Figma file out of Drafts so the phase 8 services-row frame
+  can be made, then add its link to the handoff.
 - **Token changes to copy into Portfolio-framer.** None. Every colour pair
   the page uses passes AA with the design system's own values, so
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
@@ -41,43 +55,256 @@ decision, not per file or token.
     `brand.primary[200]`, `semantic.error.soft`
 
   Sage, cream, blush, sky and stone are the `surfaces.light` tones.
-- **Form service.** Not chosen yet. Until `PUBLIC_FORM_ENDPOINT` is set, the
-  form shows "Your message is ready" with a copy button and never says a
-  message was sent. The new check mark on "Message sent" only shows once an
-  endpoint is set, so you will not see it on the current build.
+- **Form service.** Google Sheets and Apps Script are planned. Until
+  `PUBLIC_FORM_ENDPOINT` is set, the form offers "Your message is ready"
+  with a copy button.
 - **"Best value" badge.** On for Website and brand. To move it, set
-  `plans.bestValue` in `src/data/content.ts` to another plan's name, or
+  `plans.bestValue` in `src/data/plans.ts` to another plan's name, or
   `null` to turn it off. The build stops if the name matches no plan.
-- **Motion on real phones.** Checked in headless Chrome only. Before launch,
-  try the page on an iPhone (Safari) and an Android phone: tap a button, a
-  plan card and a radio card, open and close a question, and scroll past the
-  services, steps and testimonials. Then turn on Reduce Motion (iPhone:
-  Settings, Accessibility, Motion) and check that nothing moves.
 - **Spring settings for Portfolio-framer.** The two springs live in
   `src/scripts/springs.ts` (no bounce for text, 0.15 bounce for shapes, both
   on `motion.duration.normal`). They are candidates for motion tokens in the
   design system if you want them there; nothing in `src/design-system` was
   changed.
-- **Deferred until launch.** Form service, hosting and staging, the launch
-  checklist, real device testing and the optional springs move are parked
-  in `docs/handoff.md`, section 6. The three items above on form, phones
-  and springs belong to that list.
 - **Favicon is a 32px PNG.** Your choice (2026-11-09). It can look soft
   on sharp screens and large shortcuts. If you export `public/favicon.svg`
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
-- **Phase 1, 2 and 3 meters.** Fill in the 5 hour and weekly meter changes
-  for phases 1 and 2, and phase 3 sessions 1 to 4, in `docs/handoff.md`,
-  section 5. Claude cannot read them.
-- **Two facts left for Questions and Contact.** Rounds of changes for
-  Website and for Website and brand (Logo and brand is 2, already noted),
-  and the contact reply time. The production build blocks until both are
-  in. Everything else from session 4 is on the page.
-- **Figma phase 8 frame.** Not made yet, and now unblocked on the page
-  side: the services row is final (sage, cream, sky, with one line under
-  the cards). It still needs the Figma file moved out of Drafts. Add its
-  link to `docs/handoff.md`, section 1, once it exists.
+
+## 2026-11-12, commit the work since V3
+
+**Why.** Everything after the V3 contact form commit lived only in the
+working tree. The project rule is one commit per change on `main`.
+
+**What changed.** No page or copy edits. The existing work went into
+separate commits: V4 contrast and FAQ controls, V5 static Recent work
+cards, V6 illustrations, the header hamburger, full width FAQ cards,
+product skill chips, the copy files with the service area and FAQ
+wording, the testimonial wording, and the docs. The copy file split
+and the FAQ and service area wording share one commit, since the
+wording now lives in the new files. Two open items were added above:
+the design system copy is behind, and the testimonial wording needs a
+yes.
+
+**Checked.** `typecheck`, `check:tokens`, `check:contrast` and
+`check:springs` pass on the final state. `check:sync` fails because
+Portfolio-framer moved ahead for `Button.tsx` and `Tokens.tsx`; nothing
+in `src/design-system` was edited here. Only the final commit was
+checked: the commits in between share files and were not built one by
+one. The local preview was opened after the commits.
+
+## 2026-11-09, plan contact form delivery with Google Sheets
+
+**Why.** Keep a record of inquiries and send Fernanda an email while
+avoiding a paid automation subscription if the free quotas cover usage.
+
+**What changed.** Added the recommended Sheets and Apps Script flow,
+the Zapier option and staging checks to `docs/handoff.md`. Linked the
+backend plan from the launch checklist in `README.md`. Implementation
+and deployment remain open.
+
+**Checked.** Read the existing form's JSON request and response handling
+and checked the published Google, Zapier and hosting quotas.
+
+## 2026-11-09, reconcile the handoff and launch checklist
+
+**Why.** Give the next session a clear starting point and separate
+finished implementation from content inputs and launch verification.
+
+**What changed.** `docs/handoff.md` records V1 to V6 status and the
+subsequent header, FAQ, service-area, chip and copy-file updates.
+`README.md` gives content, staging and real-device checks their own
+checklist items. The open items above point to those lists and retain
+the Figma frame and usage meters as earlier plan carryovers.
+
+**Checked.** Compared the open content items and responsive header
+notes with the current source. Checked the updated links and checklist
+against the recorded phase decisions.
+
+## 2026-11-09, organize editable page copy
+
+**Why.** Make it easier to find and edit wording without opening the
+page or form components.
+
+**What changed.** Split `src/data/content.ts` into `site-copy.ts`,
+`section-copy.ts`, `plans.ts`, `questions.ts` and `contact-copy.ts`
+in the same folder. Existing imports still work through `content.ts`.
+The FAQ still reads prices and timelines from the plans. Added
+`docs/editing-copy.md` and linked it from the README and handoff.
+
+**Checked.** `npm run check` and `npm run build:preview` passed.
+Compared rendered text, links, image sources and alt text, metadata
+and form placeholders with the previous preview. They matched.
+
+## 2026-11-09, use design system chips for product skills
+
+The product section presents its six skills as medium soft pill chips.
+`src/components/Chip.tsx` and `site.ts` adapt the static style from the
+portfolio's `Components/UI/Chips.tsx` for Astro. `Sections.tsx` uses
+the chip inside each list item. The contrast check measures the chip
+label against its own fill at 7.95:1.
+
+Project checks and the preview build passed. The browser showed all
+six labels without horizontal overflow at 320 and 1440px. The chips
+are plain labels in the accessibility list.
+
+## 2026-11-09, update redesign and questionnaire copy
+
+The FAQ directly asks about redesigning an existing website or logo.
+The preparation answer explains that Fernanda sends a brief
+questionnaire before the first conversation and helps the client gather
+materials after the call. The wording lives in `src/data/content.ts`.
+Project checks and the preview build passed. The browser showed the new
+wording in the 12-question FAQ.
+
+## 2026-11-09, clarify the FAQ and plan quote
+
+The FAQ groups price, deposit and recurring costs before questions
+about timing, preparation, revisions, ownership and support. The copy
+uses the same wording as Plans and How it works for quotes, first
+conversations and launch handover. The revision answer records two
+rounds per phase and explains extra charges. Clients can discuss
+post-launch help during the project conversation. The answer leaves
+support terms to that discussion.
+
+The copy lives in `src/data/content.ts`. Prices and timing still come
+from the plan data. The README and handoff track the remaining launch
+copy.
+
+Project checks and the preview build passed. Verified the question
+order and the price and revision answers at 375px.
+
+## 2026-11-09, name both service areas
+
+The Services intro names Greater Vancouver and the Fraser Valley so
+businesses in both regions can see they are served. The location FAQ
+keeps Vancouver, BC as Fernanda's base and notes her work in both areas.
+The page description and structured data use the same regions from
+`src/data/content.ts`. `Sections.tsx` renders the Services intro, and
+`index.astro` uses the regions in the business markup.
+
+Project checks and the preview build passed. Verified the Services
+intro, FAQ answer, and metadata in the browser at 375px.
+
+## 2026-11-09, FAQ cards span the content container
+
+The Questions cards now fill the content container to use the open
+space on the right. In `site.ts`, the reading-width cap applies to the
+answer paragraphs. The browser confirmed that the cards match the
+container at 1440 and 375px, with no horizontal overflow. Project
+checks and the preview build passed.
+
+## 2026-11-09, header CTA before the hamburger
+
+The hamburger sits to the right of the header CTA when both appear.
+The visible Menu label is hidden across the hamburger layouts, with
+the accessible name and 44px tap target intact. `Sections.tsx` groups
+the controls in visual and keyboard order, and `site.ts` sets the gap.
+Project checks and the preview build passed. Verified phone, 770px,
+1279px and 1280px layouts, and keyboard navigation from CTA to Menu.
+
+## 2026-11-09, hamburger menu on small screens
+
+Phones can reach the same six section links as tablets through the
+header Menu. The label and hamburger icon appear below 1280px, and the
+menu scrolls when the viewport is too short to show every link.
+`Sections.tsx` supplies the icon, `site.ts` sets the responsive layout,
+and `index.astro` documents the existing dismissal behaviour.
+
+Project checks and the preview build passed. The browser showed a 44px
+tap target at 320 and 375px, full navigation at 1280px, and no horizontal
+overflow at the tested widths. Enter opened the menu, Escape closed it
+and restored focus, and tapping Services closed it and jumped to the
+section. The hero CTA remained above the fold at 320 × 568.
+
+## 2026-11-09, V6: install the final illustrations
+
+Converted Fernanda's two source PNGs to optimized transparent WebP.
+The evergreen is 256 × 384 and 7,790 bytes. The footer mountains are
+240 × 160 and 5,388 bytes. Both retain the original alpha channel.
+`src/data/images.ts` points the existing decorative slots to the files
+in `public/images/`. The launch checklist and asset guides record the
+artwork as installed.
+
+Project checks and the preview build passed. Both files loaded in the
+browser at 375 and 1440px and kept the reserved slot dimensions.
+
+## 2026-11-09, documentation handoff
+
+The current launch work is at the top of `docs/handoff.md`, and the old
+linked-card plan is marked as superseded. The root README describes the
+current production checks and outstanding content. The image folder
+points to `IMAGES.md` for export and alt text instructions so the two
+guides do not drift.
+
+Checked the handoff against the project data and placeholder checker.
+
+## 2026-11-09, V6: reserve room for two Vancouver illustrations
+
+The evergreen sits behind the left side of the shop, away from the bird.
+The mountains and wave sit to the left of the existing footer line.
+Both slots use the existing image component and are decorative. The
+footer has enough bottom padding on phones to clear the fixed CTA.
+
+`Sections.tsx`, `src/data/images.ts` and `site.ts` define the slots and
+placement. `IMAGES.md` and `docs/handoff.md` record the export specs.
+`README.md` adds both illustrations to the launch checklist.
+
+`npm run check` and the preview build passed. The placeholder guard
+reported both illustration IDs. At 375 and 1440px all 13 existing
+images loaded and the 15 slot sizes were stable. The browser showed no
+horizontal overflow at the measured widths, and the hero CTA remained
+above the fold at 320 × 568 and 375 × 667.
+
+## 2026-11-09, V5: show the full card layout in previews
+
+Recent work shows the title, category badge, and outcome line even while
+the real project copy is being prepared. Empty fields use neutral labels
+from `src/data/content.ts` in `src/components/sections/Sections.tsx`.
+The production build still flags all three incomplete projects.
+
+## 2026-11-09, V5: recent work cards
+
+**Decision and why.** Keep three static cards under "Recent work" and
+keep "Work" in the navigation. Each card has an image, a project or
+client title, a category badge, and one outcome sentence. The preview
+shows the sample images and omits empty fields. Fernanda plans to finish
+this section before launch, so it has no interim status message.
+
+**What changed.** Simplified the cards in `Sections.tsx`, the data in
+`src/data/{content,projects,images}.ts`, and the styles and motion in
+`site.ts` and `pageMotion.ts`. Removed the obsolete link contrast
+checks. The placeholder check reports cards that lack project copy or
+descriptive image alt text.
+
+**How it was checked.** `npm run check` passed. The preview build passed,
+and the production build reported all three incomplete project cards.
+At 375 and 1440px, the three 4:3 slots held their dimensions and
+positions before and after image loading. The browser found no controls
+or tab stops inside the cards.
+
+## 2026-11-09, V4: supporting copy and FAQ controls
+
+**Decision and why.** Use `text.primary` for the process intro and step
+descriptions and the Product teams intro. Contrast on sage rises from
+4.60:1 to 7.75:1. Keep the outlined portfolio button so it reads as a
+secondary action. Use `emphasisLarge` for FAQ questions to make them
+easier to scan at the same 18px size. Give the FAQ summaries the same
+sage hover and pressed fills as secondary buttons.
+
+**What changed.** `src/components/sections/Sections.tsx`,
+`src/styles/site.ts` and `scripts/check-contrast.mjs`. The shared design
+system values and the empty token override list stay as they were.
+
+**How it was checked.** `npm run check` passed, including 104 page
+contrast pairs. The FAQ question text and chevron measure 15.46:1 on
+hover and 13.70:1 when pressed. The preview showed the expected type and
+colours at 375 and 1440px. At 375px, Enter opened the native FAQ with
+its focus ring visible, and the tested Tab target settled fully above
+the sticky CTA. The new FAQ feedback uses static fills. Reduced motion
+was reviewed in code. Switching the setting during motion and checking
+on real phones remain open.
 
 ## 2026-11-09, Scope v2 (planning and V1 start)
 

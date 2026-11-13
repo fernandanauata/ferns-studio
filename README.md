@@ -1,8 +1,8 @@
 # Neighbourhood landing page
 
 One page for Fernanda Nauata's freelance web and logo design, for small
-businesses in Vancouver. People arrive from a QR code on a poster, mostly on
-phones.
+businesses across Greater Vancouver and the Fraser Valley. People arrive
+from a QR code on a poster, mostly on phones.
 
 Astro with static output, plain CSS on the design system's CSS variables,
 React only for the design system atoms. Every section renders to static HTML;
@@ -39,7 +39,7 @@ Design decisions, open items and how each change was checked: [CHANGELOG.md](CHA
 | Command | What it checks |
 |---|---|
 | `npm run check:tokens` | No hex colour anywhere in `src/` outside `src/design-system/` and `src/data/`. |
-| `npm run check:placeholders` | Runs inside `npm run build`. Fails while the built HTML contains "Placeholder", "$XXX", "$X,XXX" or an image slot with `src: null`. `ALLOW_PLACEHOLDERS=1` reports without failing (that is what `build:preview` sets). On its own it checks `dist/`; `node scripts/check-placeholders.mjs <folder>` checks another folder. |
+| `npm run check:placeholders` | Runs inside `npm run build`. Fails on unfinished copy, sample prices, empty image slots, or incomplete Recent work cards. `ALLOW_PLACEHOLDERS=1` reports without failing (that is what `build:preview` sets). On its own it checks `dist/`; `node scripts/check-placeholders.mjs <folder>` checks another folder. |
 
 `npm run build` (`scripts/build.mjs`) builds into `.dist-tmp/`, runs
 `check:placeholders` on it, and only then replaces `dist/`. If the build or
@@ -73,24 +73,18 @@ shift. Keep `alt` true to the final image; decorative images keep `alt: ""`.
 Which files to make, at what size and format, and where each one goes:
 [IMAGES.md](IMAGES.md). `og-image` needs `SITE_URL` for its absolute URL.
 
-Prices: the three plans in `src/data/content.ts` show "$XXX" and "$X,XXX" and a
-"Placeholder" badge. Set the prices, then remove the badge from the plan card
-in `src/components/sections/Sections.tsx` (or empty `placeholderBadge` and its
-use). The plan feature lists are a first draft: check that they match what you
-offer.
+Recent work: fill in the title, category, and one outcome sentence per
+project in `src/data/projects.ts`. Replace the sample images and add
+descriptive alt text in `src/data/images.ts`. The preview shows neutral
+labels for empty fields. The production build flags any incomplete cards.
+
+The contact reply time still has `TODO(Fernanda)` copy in
+`src/data/contact-copy.ts`.
 
 ## Where to edit copy
 
-| What | File |
-|---|---|
-| All page text: header, hero, services, product teams, steps, plans, questions, contact, form labels, helper text, errors, footer, page title and description | `src/data/content.ts` |
-| Testimonials (verbatim quotes only) | `src/data/testimonials.ts` |
-| Image slots and alt text | `src/data/images.ts` |
-| Layout and styles | `src/styles/site.ts` |
-
-Copy rules from the design system: sentence case, plain words, no dashes of any
-kind. Buttons start with a verb and stay one to three words. Links say where
-they go. Never reword a testimonial.
+The [copy editing guide](docs/editing-copy.md) maps each page section to
+its file and shows how to edit and preview the copy.
 
 ## Design system
 
@@ -132,6 +126,7 @@ other than `~/Developer/Portfolio-framer`.
 | `src/components/Textarea.tsx` (`Textarea`, `TextareaField`) | FormField handles one line of text only. Textarea is in `docs/deferred-atoms.json`; this page is the consumer its trigger asks for. | Same styling as TextInput, `resize: vertical`, `colorScheme: light`. |
 | `src/components/DarkLink.tsx` | Link has no on dark style; its primary[700] text and sage focus ring fail on inverseBrand. | An `isOnDark` prop on Link: text.onDark and outline.focusRingOnDark, like Button. |
 | `src/components/ImagePlaceholder.tsx` | Page specific. | Stays local. |
+| `src/components/Chip.tsx` | The portfolio Chip lives in a Framer module. This adapter uses its static medium soft pill style. | A shared Chip module that can run in Astro and Framer. |
 
 The contact form sits on a light Surface inside the dark contact section,
 because FormLabel (text.secondary), HelperText (text.muted) and the sage focus
@@ -149,10 +144,14 @@ Nothing on the page or here promises search rankings.
 
 ## Launch checklist
 
-- [ ] Real artwork in every image slot, real prices, badge removed; `npm run build` passes.
-- [ ] `SITE_URL` set to the final canonical address, and that address is the only one that serves the page (other domains redirect to it).
-- [ ] `PUBLIC_FORM_ENDPOINT` set and a test message received.
-- [ ] `PUBLIC_BOOKING_URL` set, and each main button (header, hero, phone bar) opens the booking page.
+- [x] Replace illustration placeholders in the hero and footer using the export specs in [IMAGES.md](IMAGES.md).
+- [ ] Finish the three Recent work cards with project names, categories, one-sentence outcomes, and final images with alt text. See the [copy editing guide](docs/editing-copy.md#common-edits).
+- [ ] Set the contact reply time in [contact-copy.ts](src/data/contact-copy.ts).
+- [ ] Run `npm run check` and confirm `npm run build` passes with the final content.
+- [ ] Choose hosting and deploy to staging. Set `SITE_URL` to the final canonical address for production and redirect other domains to it.
+- [ ] Build and configure the [contact form backend](docs/handoff.md#contact-form-backend-plan), set `PUBLIC_FORM_ENDPOINT`, and verify that a test inquiry creates one Sheet row and sends one email.
+- [ ] Set `PUBLIC_BOOKING_URL` and check that the header, hero and phone bar buttons open the booking page.
+- [ ] Test on iPhone Safari and Android. Check the hamburger menu, plan buttons, form and FAQ. Check Reduce Motion, including switching it during an animation.
 - [ ] Google Business Profile created or updated, with the page as its website.
 - [ ] Google Search Console set up for the domain, sitemap submitted.
 - [ ] Privacy friendly analytics added, if wanted (ask before adding a script). Only then does a UTM tagged QR link, such as `?utm_source=poster&utm_medium=qr`, count scans.

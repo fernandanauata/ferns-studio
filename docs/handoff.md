@@ -7,15 +7,66 @@ file points to them instead of repeating them.
 
 ## Read this first: Scope v2 approved (2026-11-09)
 
-Fernanda approved the Scope v2 plan on 2026-11-09
-([scope-v2.md](scope-v2.md)): phases V1 to V6 in the section "Scope v2"
-below. **V1, V2 and V3 are done (2026-11-09).** Next session starts at V4
-(contrast and hierarchy audit): measure, write the swap list, then stop
-for Fernanda's yes. It needs nothing from her to start. The list under
-"Next session" is the older plan; the notes in its rows say where each
-item went.
+Fernanda approved [Scope v2](scope-v2.md) on 2026-11-09. The V1 to V6
+implementation is in. V5 still needs final project content, and V4 has
+motion checks left. V6's final hero evergreen and footer mountains are
+installed. See the [phase table](#phases-v1-to-v6-approved-one-session-each)
+for each phase's status.
 
-## Next session: starting point after 2026-11-09
+## Current next steps
+
+**Next work session (planned for 2026-11-10)**
+
+1. Finish the three Recent work cards. In [projects.ts](../src/data/projects.ts),
+   add each project or client name, category and one sentence about the
+   outcome or transformation. Replace the sample artwork and add
+   descriptive alt text in [images.ts](../src/data/images.ts). The cards
+   stay static.
+2. Choose the reply time to publish and update `contact.replyTime` in
+   [contact-copy.ts](../src/data/contact-copy.ts).
+3. Review the finished copy and images in the local preview. Run
+   `npm run check` and `npm run build` once both content items are filled
+   in. The production build flags the reply-time placeholder and incomplete
+   project cards. See the [copy editing guide](editing-copy.md).
+
+**Before launch**
+
+Build and test the [contact form backend](#contact-form-backend-plan)
+using a private Google Sheet and email alerts within free quotas.
+Follow the [launch checklist](../README.md#launch-checklist) for staging
+and the final domain, receiving a test form submission, checking the
+booking buttons, and testing on iPhone Safari and Android. Include
+switching Reduce Motion during an animation. The checklist also covers
+Google Business Profile, Search Console and mobile Lighthouse.
+
+**Earlier plan carryovers**
+
+Fill in the 5 hour and weekly usage meters for phases 1 and 2 and
+phase 3 sessions 1 to 4 in [section 5](#5-phases). The Figma phase 8
+services-row frame can be made after the Figma file moves out of Drafts.
+Add its link to [section 1](#1-identifiers) when ready.
+
+**What is in the current build**
+
+- Services icons are optimized WebPs. The final hero and footer
+  illustrations are in place.
+- The header uses an icon-only hamburger below 1280px. From 768px to
+  1279px the hamburger sits to the right of the header CTA.
+- FAQ cards fill the container. The 12 answers cover costs, ownership,
+  timing, revisions, what to provide, updates and service areas. The
+  FAQ describes a brief questionnaire before the first conversation.
+- The Services intro, location FAQ, page description and structured
+  data name Greater Vancouver and the Fraser Valley. Vancouver, BC is
+  the business base.
+- The product design section uses the design system chip style for
+  its six skills.
+- Copy lives in section-specific files listed in the
+  [copy editing guide](editing-copy.md). The FAQ pulls pricing and
+  timelines from the plans.
+
+See the [changelog](../CHANGELOG.md) for the decisions and verification.
+
+## Earlier plan and remaining items (2026-11-09)
 
 Phase 3 session 4 ran on 2026-11-09 (row 2 below). Done: plan prices,
 "Best for" lines, turnaround and inclusions; the "Placeholder" badges are
@@ -25,41 +76,33 @@ deposit, project length and file ownership answers; the optional budget
 question in the contact form. Fernanda widened the scope past row 2 on
 purpose (badge, line under the plans, one price source, budget field).
 
-Still blocked on Fernanda from row 2, and the only copy placeholders left:
+The FAQ now explains the supplied revision policy of two rounds per
+project phase, with the phases outlined in the quote. The remaining
+copy placeholder from row 2 is the **contact reply time**.
 
-- **Rounds of changes** for Website and for Website and brand. Logo and
-  brand is 2 rounds (recorded beside the answer in `src/data/content.ts`).
-  Once both numbers are in, write the "How many rounds of changes are
-  included?" answer.
-- **Contact reply time** (`contact.replyTime`).
+The table records the earlier plan and its original ordering. See
+[Current next steps](#current-next-steps) for the next session. Estimates
+come from section 5.
 
-Next session starts with these two facts if Fernanda has them (a short
-session, well under ~35k), then row 3. Otherwise start at row 3.
-
-Ordered by what unblocks the most. Estimates come from the phase table in
-section 5 (the handoff has no separate multipliers; items outside that
-table say so). **Blocked** means Claude cannot start until Fernanda
-delivers the item named.
-
-| # | Work | Estimate | Blocked on Fernanda | Prepare tonight |
+| # | Work | Estimate | Blocked on Fernanda | Input to prepare |
 |---|---|---|---|---|
 | 1 | Fill the usage meters for phases 1, 2 and 3 (sessions 1 to 3), section 5 | none (Fernanda's own step) | **Yes: usage meters** | Read the 5 hour and weekly meters |
-| 2 | Phase 3 session 4: facts into plain wording. **Done 2026-11-09** except two facts: rounds of changes (Website, Website and brand) and the contact reply time | ~35k (one phase 3 session) | **Yes: two facts left** | Rounds of changes for Website and for Website and brand; reply time |
+| 2 | Phase 3 session 4: facts into plain wording. **Done 2026-11-09** except the contact reply time | ~35k (one phase 3 session) | **Yes: reply time** | Choose the reply time to publish |
 | 3 | Close phase 2. **Done 2026-11-09 in V2**: icons in, row check passed | Done | No | Nothing |
 | 4 | Phase 4: all delivered art is in, alt text approved (2026-11-09); the favicon is the 32px PNG by Fernanda's choice. **The layout shift check is skipped for now and folds into V5 and V6** (Scope v2) | Part of V5 and V6 | No | Nothing |
 | 5 | Figma phase 8: services row frame, then add its link to section 1. The row is final since V2 (sage, cream, sky) | Not in the phase table | **Yes: Figma file moved out of Drafts** | Move the Figma file into a team project |
-| 6 | Phase 5: Recent work is back on the page (2026-11-09). **Replaced by V5** (Scope v2): cards stay placeholders and never link; no link guard; no project text owed for now | See V5 | See Q9 and Q11 in Scope v2 | Nothing |
-| 7 | Deferred until launch (section 6): form service, booking link (Scope v2, Q1), hosting and staging, launch checklist, real device testing, optional springs move | Not in the phase table | **Yes: form service** (pick one, for `PUBLIC_FORM_ENDPOINT`) and **URL** (domain and host); device testing needs Fernanda's phones | Only if launch is near: pick a form service and a domain |
+| 6 | **V5 layout is in.** Recent work has three static cards. Before launch, add the real projects and their images | See V5 | Project copy and final artwork before launch | See Q9 and Q11 |
+| 7 | Deferred until launch (section 6): form service, booking link (Scope v2, Q1), hosting and staging, launch checklist, real device testing, optional springs move | Not in the phase table | **Yes: Google account, notification inbox, domain and host**. Device testing needs Fernanda's phones | See the contact form backend plan below |
 
-Fernanda's choice (2026-11-08): keep the order as is. Start with row 1,
-then work down the list. Nothing dropped.
+Fernanda kept this order on 2026-11-08. The current next steps above
+reflect the work completed since then.
 
-## Scope v2 (2026-11-09): approved, not started
+## Scope v2 (2026-11-09): implementation in, launch work open
 
 Fernanda's scope is saved word for word in [scope-v2.md](scope-v2.md). It
 adds to this plan. She approved the phases, the page goal and the settled
-conflicts below on 2026-11-09. No code has changed for it yet. The
-questions Q1 to Q12 are still open; each phase waits for its own.
+conflicts below on 2026-11-09. The phase table records progress and the
+input list records which questions still need an answer.
 
 ### Conflicts with the current plan
 
@@ -80,9 +123,9 @@ means it is in the input list further down.
 | C10 | Services cards (section 3, phase 2; Figma phase 8 frame) | Sage, cream, cream. Copy final. Row called final apart from the check | Three different backgrounds from existing tokens; benefit led copy; one connecting line | Settled. Reopens phase 2 and the approved copy. Figma phase 8 waits until V2 is done. The frame note in section 1 changes then |
 | C11 | Token overrides (section 4) | "Add a token override only when group 1 of `npm run check:contrast` fails" | No overrides, no token changes, no one off rules. What cannot be fixed is listed for Fernanda | Settled: the scope rule is stricter and wins |
 | C12 | Recent work links (old phase 5) | Cards are links to `#`; plan was real links plus a build guard against `#` | Cards never link. No anchors, focus, arrows, labels, hover lift. Remove `url` from `src/data/projects.ts`. No link guard | Settled. Old phase 5 is replaced by V5. The guard was never built, so there is nothing to remove from the build; the three work card pairs in `scripts/check-contrast.mjs` go |
-| C13 | Recent work content Fernanda owed | Intro line and, per project, title, service, problem, what was delivered, link, image description | Placeholders with a "coming soon" treatment. No invented work | Settled: nothing is owed now. "Link" is off the list for good. The rest comes back only when real projects exist |
-| C14 | Recent work card fields | Title, service badge, "Problem", "What I delivered" | "Ready to take a real title, service, description and image" | Needs you (Q9): one description, or keep the two facts |
-| C15 | Build guard and the word "Placeholder" | The production build fails on `TODO(Fernanda)` text, on the word "Placeholder" in the page, and on empty image slots | Projects stay unfinished on purpose; two new illustration slots stay empty until the art exists | V5 writes real "coming soon" wording so no `TODO` is left. The two new slots keep blocking the production build until the art is in, which is what "cannot ship by accident" asks for. The guard itself stays (section 3) |
+| C13 | Recent work content before launch | Intro line, project copy, link and image description | Show sample images and label any blank card fields in the preview | Settled (Q11): no interim message; real project copy and images are due before launch |
+| C14 | Recent work card fields | Title, service badge, "Problem", "What I delivered" | Image, title or client name, category badge, one outcome sentence | Settled (Q9): focus the sentence on a real business outcome or visual transformation |
+| C15 | Build guard and the word "Placeholder" | The production build fails on `TODO(Fernanda)` text, the word "Placeholder", and empty image slots | Incomplete projects also block production | V5 checks for missing project titles, categories, outcomes and descriptive image alt text. V6 uses the existing empty image slot check |
 | C16 | Contact form options (section 3, "Sixth radio card") | Logo, Website, Logo and website, Print, App or product design, Not sure. Choosing one is not required | Website, Logo and branding, Website and branding, Print and marketing, Not sure yet. Required | Settled. "App or product design" leaves the form; product visitors keep the portfolio button. Each plan's `need` in `src/data/content.ts` must match the new names so "Request this plan" still preselects |
 | C17 | Budget question (added 2026-11-09 at Fernanda's request) | Optional group of six radio cards | Not required; optional or moved to a later conversation; short form | Needs you (Q7). Proposal: remove it and keep it for the questionnaire |
 | C18 | Form sending | Shows "Your message is ready" with a copy button; never claims a send | Same, until a form service is picked at launch | No conflict. Stays deferred (section 6) |
@@ -99,9 +142,8 @@ means it is in the input list further down.
 | C29 | How it works, step 1 | "Tell me about your business: Use the form below or email me." | Booking a chat is now the first move | V1 proposes a small wording change. "No timelines in How it works" (section 3) stays |
 | C30 | Page title and description | The description ends "Tell me about your business." | Not mentioned | V1 proposes whether to match the new button. The title stays |
 
-Not touched by the scope, so unchanged: Testimonials, Questions (apart
-from the new recurring costs answer), section order, motion rules, the design system copy and its
-sync, the two open copy facts (rounds of changes, reply time).
+The original scope left testimonials, section order, motion rules and
+design system sync in place. The later FAQ update is in the changelog.
 
 ### Page goal (approved)
 
@@ -121,16 +163,16 @@ Estimates use the old phase table as a guide. Every phase ends with
 | V1 | **Done 2026-11-09.** Copy: hero, services, pricing, process. Includes the new button wording in all its places, the reassurance line, the services connecting line, the pricing line, small process edits, and a setting for the booking link | 1, 4 (copy), 7, 8 | ~40k | Nothing: answered 2026-11-09 | Options shown and approved before anything lands. No dashes (per Q4). Hero fold rule at 375x667 and 320x568. Header stays on one row from 768 to 1279px. 375 and 1440px. With no booking link set, no button points at a calendar |
 | V2 | **Done 2026-11-09: sage, cream, sky.** Services card backgrounds: propose three existing tokens with measured contrast, wait for your yes, apply | 4 (visual) | ~20k | Nothing | Heading and body text at 4.5:1 or better on each card. **The old phase 2 services row check**: 375, 768 and 1440px, `node scripts/check-placeholders.mjs` shows no services slot. Then Figma phase 8 is unblocked |
 | V3 | **Done 2026-11-09.** Contact form: fields, options, labels, errors, new lede | 6 | ~35k | Q7 | Keyboard only pass. Errors announced and tied to their fields. Input types and autocomplete correct. "Request this plan" still preselects. Ready state at 320px still says nothing was sent. Removed fields listed here |
-| V4 | Contrast and hierarchy audit. Step 1: measure and write the swap list ("element: current style to design system style"), then stop. Step 2, after your yes: apply. Also confirms Product teams stays secondary | 3, 9 | ~45k, may split into two sessions | V1 to V3 done, so it measures final content | Group 1 of `npm run check:contrast` passes. No token value changed, `src/data/tokenOverrides.ts` still empty. Hover, focus and active states seen on every control. Tap targets on phones. Reduced motion. Anything not fixable is listed here with its measured value and 1 or 2 options |
-| V5 | Projects placeholder treatment: cards stop being links, "coming soon" wording, link field and work card contrast pairs removed | 5 | ~25k | Q9, Q11 | No anchor, tab stop, pointer, arrow or hover change on a card. No `TODO(Fernanda)` left from this section. **Layout shift check at 375 and 1440px** for the project images. Component still accepts a real title, service, description and image |
-| V6 | Illustration placeholders and asset list: two slots, final asset list, launch checklist line, then the closing report the scope asks for | 2, Deliverables | ~25k | Q10, Q12 | Each slot has fixed size, is hidden from assistive technology, is marked as a placeholder in code. **Layout shift check at 375 and 1440px** for every image on the page (closes old phase 4). `README.md` launch checklist has the new line. Build guard reports the two slots |
+| V4 | **Audit and approved swaps applied 2026-11-09.** Stronger contrast for process and Product teams copy, stronger FAQ labels, and sage FAQ hover and pressed feedback. The portfolio button stays secondary | 3, 9 | ~45k, may split into two sessions | V1 to V3 done | All 104 page contrast checks pass. Token values are unchanged and `src/data/tokenOverrides.ts` is empty. See the changelog for viewport and focus checks. Switching the reduced motion preference during an animation and real phone checks remain open |
+| V5 | **Layout and checks done 2026-11-09.** Static project cards with an image, title, category badge and one outcome sentence. Preview labels keep blank fields visible | 5 | ~25k | Q9 and Q11 settled | No links, tab stops or card motion. Image slots held their layout at 375 and 1440px. The production build reports incomplete projects. Add final content and artwork before launch |
+| V6 | **Complete 2026-11-09.** Hero evergreen and footer mountains with a wave | 2, Deliverables | ~25k | Q10 and Q12 defaults below | Both final transparent WebPs are installed. The decorative slots reserve their space at mobile and desktop widths. The launch checklist records both illustrations as done |
 
 Scope section 10 ("before editing" and "during implementation") applies
 to every phase.
 
 What happens to the old list at the top of this file: rows 1 and 2 stay
-(your meters, your two facts). Row 3 folds into V2. Row 4 folds into V5
-and V6. Row 5 (Figma phase 8) waits for V2. Row 6 is replaced by V5.
+(usage meters and the contact reply time). Row 3 folds into V2. Row 4 folds into V5
+and V6. Row 5 (Figma phase 8) is ready on the page side after V2. Row 6 is replaced by V5.
 Row 7 stays deferred and gains the booking link.
 
 ### What still needs Fernanda's input
@@ -181,30 +223,29 @@ Left for V1 to propose, from these answers:
 Answered for V3 (2026-11-09): **Q7.** The budget question is removed
 from the form and kept for the questionnaire.
 
-Needed before V5:
+Answered for V5 (2026-11-09):
 
-- **Q9. Project card fields.** One description, or keep "Problem" and
-  "What I delivered".
-- **Q11. Wording and section name.** "Projects coming soon" or "Case
-  studies in progress", and whether the heading "Recent work" and the
-  "Work" nav link keep their names.
+- **Q9. Project card fields.** Image, project title or client name,
+  category tag, and one sentence about the outcome or transformation.
+- **Q11. Wording and section name.** Omit the interim message. Keep
+  "Recent work" and "Work". Finish the project content before launch.
 
-Needed before V6:
+Defaults used in V6 (2026-11-09):
 
-- **Q10. Footer line.** Change it to "Independent designer based in
-  Vancouver, BC." or keep "Fernanda Nauata · Vancouver, BC".
-- **Q12. Motifs.** Yes to the two suggested below, or your own pick.
+- **Q10. Footer line.** Keep "Fernanda Nauata · Vancouver, BC".
+- **Q12. Motifs.** Use the proposed evergreen and mountains with a wave
+  for the reserved slots.
 
 Still open from before:
 
-- Rounds of changes for Website and for Website and brand.
 - Contact reply time.
 - Usage meters in section 5.
 - Move the Figma file out of Drafts.
-- At launch: form service, domain and hosting.
+- At launch: Google account, notification inbox, domain and hosting.
 
-No longer needed: project links, and for now any project text or image
-descriptions.
+Before launch: add the real project titles, categories, and outcomes in
+`src/data/projects.ts`. Replace the sample images and add alt text in
+`src/data/images.ts`.
 
 ### Fields removed from the contact form (for your questionnaire)
 
@@ -224,12 +265,11 @@ On the form now: Name (required), Email (required), What do you need
 help with? (required), Business name (optional), Short message
 (optional).
 
-### Illustration asset list (motifs and sizes to confirm in V6)
+### Illustration asset list
 
-Fernanda makes both. Claude builds only the empty slots. Sizes follow
-the rule in `IMAGES.md`: export at 2 times the largest size shown. The
-shown sizes below are planned, not measured; V6 measures them in the
-browser and corrects this table before you draw.
+Fernanda made both illustrations. The built slots were measured at 320,
+360, 375, 767, 768, 1280, 1440 and 1920px. Export at twice the largest
+displayed size, as listed in `IMAGES.md`.
 
 | | Hero element | Footer illustration |
 |---|---|---|
@@ -238,8 +278,8 @@ browser and corrects this table before you draw.
 | Why not the others | A second bird competes with the parrotlet; a coffee cup is not Vancouver on its own; a ferry needs water the hero does not have | A ferry is too detailed at this size; an evergreen would repeat the hero |
 | File name | `hero-evergreen.webp` | `footer-mountains.webp` |
 | Folder | `public/images/` | `public/images/` |
-| Largest shown (planned) | 160 × 240 | 120 × 80 |
-| Export | 320 × 480 | 240 × 160 |
+| Largest shown | 128 × 192 at 767px | 120 × 80 at every measured width |
+| Export | 256 × 384 | 240 × 160 |
 | Ratio | 2:3 | 3:2 |
 | Export scale | 2× | 2× |
 | Format | WebP with alpha | WebP with alpha |
@@ -249,8 +289,7 @@ browser and corrects this table before you draw.
 | Alt text | `""`, decorative | `""`, decorative |
 
 File names follow the slot naming in `IMAGES.md` (place, then subject,
-lowercase with hyphens). If you pick another motif, the name changes with
-it, before the slot is built.
+lowercase with hyphens).
 
 ## 1. Identifiers
 
@@ -270,9 +309,9 @@ it, before the slot is built.
 - Images (2026-11-09): every slot has its file. The favicon is
   `public/favicon-32.png` by Fernanda's choice, no SVG. Original PNGs sit in `image-sources/`, ignored by
   git.
-- Phase 3 status: session 4 (2026-11-09) put Fernanda's facts in; only
-  the rounds of changes answer and the contact reply time are left (see
-  "Next session"). Earlier notes: sessions 1 to 3 (2026-11-07 and 11-08) done. Copy is
+- Phase 3 status: session 4 (2026-11-09) put Fernanda's facts in. The FAQ
+  now has the revision answer, and the contact reply time is still open.
+  Earlier notes: sessions 1 to 3 (2026-11-07 and 11-08) done. Copy is
   final for every section. Only Fernanda's facts are left: plan prices,
   "Best for" and turnaround; the four `TODO(Fernanda)` answers in
   Questions; the contact reply time. Session 3 got a blank fact list, so
@@ -303,7 +342,7 @@ in section 5.
 | 5 | `HowItWorks` (`#how-it-works`, steps) | pale sage | Keep | "How it works" |
 | 6 | `Plans` (`#plans`) | light grey | Keep | "What it costs" |
 | 7 | `Testimonials` (`#testimonials`) | white | Keep | "Past clients trust me", right after the prices |
-| 8 | `Questions` (`#questions`, FAQ) | light grey | Keep | Handles objections before the form |
+| 8 | `Questions` (`#questions`, FAQ) | light grey | Keep | Cards span the content container. Answer text uses the shared reading width. Handles objections before the form |
 | 9 | `ProductTeams` (secondary path) | pale sage | Keep, moved from after Recent work to before Contact | The secondary path; no longer splits the main sell |
 | 10 | `ContactIntro` and the contact form (`ContactForm.tsx`, `RadioCards.tsx`) | dark | Keep | Where the goal is met |
 | 11 | `SiteFooter` | dark | Keep | Portfolio link backs up the secondary path |
@@ -311,8 +350,8 @@ in section 5.
 No two neighbouring sections share a background (Services grey, Recent
 work white, How it works pale sage).
 
-- Copy and data: `src/data/content.ts`, `projects.ts`, `testimonials.ts`,
-  `images.ts`, `tokenOverrides.ts` (empty on purpose).
+- Copy and data are mapped in the [editing guide](editing-copy.md).
+  `src/data/tokenOverrides.ts` is empty on purpose.
 - Motion: `src/scripts/pageMotion.ts`, `motionKit.ts`, `springs.ts`.
 - Checks: `check:tokens`, `check:contrast`, `check:sync`, `check:springs`,
   `typecheck` (all in `npm run check`), and `check:placeholders`, which runs
@@ -329,8 +368,9 @@ Each one is in CHANGELOG.md with its reasons and checks.
   (2026-11-07, "Call to action wording and placement").
 - Radio card form, with App or product design as the sixth card
   (2026-11-07 "Form and radio cards"; second round "Sixth radio card").
-- Header stays on one row from 768 to 1279px with a Menu button (second
-  round).
+- Header stays on one row with an icon-only hamburger below 1280px.
+  The header CTA appears from 768px, to the left of the hamburger.
+  Phones use the sticky bottom CTA. The menu keeps its accessible name.
 - Without an endpoint the form shows "Your message is ready" with a copy
   button and never claims it was sent (open items, "Form service").
 - Springs: no bounce for text, 0.15 for shapes, settled within 400ms;
@@ -371,8 +411,8 @@ Each one is in CHANGELOG.md with its reasons and checks.
   - Page goal: book a free 30 minute chat first, a short inquiry second.
     This replaces "One call to action" once V1 lands; where and how is
     open (Q1 to Q4).
-  - Recent work cards are placeholders and never link. No link guard.
-    No project text is owed for now.
+  - Recent work cards are static. The preview uses sample images while
+    the real project content is prepared for launch.
   - Services cards get three different backgrounds from existing tokens
     (V2). "Sage, cream, cream" ends then.
   - The contact form asks for name, email and what you need (required),
@@ -389,7 +429,7 @@ Each one is in CHANGELOG.md with its reasons and checks.
   them, the plans paragraph, steps 2 and 4, the recurring costs answer.
   Wording and checks: CHANGELOG, "V1 copy". The free 30 minute chat is
   said in step 2 only, until a booking link exists.
-- Main button: `mainAction` in `src/data/content.ts`. With
+- Main button: `mainAction` in `src/data/site-copy.ts`. With
   `PUBLIC_BOOKING_URL` set, header, hero and phone bar say "Book a free
   chat" and open it; the lines after Testimonials and Questions always
   go to the form.
@@ -401,7 +441,8 @@ Each one is in CHANGELOG.md with its reasons and checks.
 
 - V3 (2026-11-09): the contact form is name, email and need (required),
   business name and short message (optional); budget removed. Each
-  plan's `need` in `src/data/content.ts` must equal one of `needOptions`
+  plan's `need` in `src/data/plans.ts` must equal one of `needOptions`
+  in `src/data/contact-copy.ts`
   or "Request this plan" stops preselecting. Naming still differs across
   sections (service "Logos and branding", plan "Logo and brand", form
   "Logo and branding"); Fernanda has not asked to align them.
@@ -442,9 +483,9 @@ or logo, by showing what I offer, how it works, what it costs, and that
 past clients trust me. Product and app work is a secondary path to my
 portfolio."
 
-Phases V1 to V6 (section "Scope v2", approved 2026-11-09) come next.
-Phase 5 below is replaced by V5; the open checks of phases 2 and 4 are
-exit checks of V2, V5 and V6.
+This table records the original phases. The Scope v2 table above has
+current status. V2 closed the services row check. V5 and V6 covered the
+image layout checks.
 
 Fill in the three meter columns at the end of each session.
 
@@ -455,24 +496,72 @@ Fill in the three meter columns at the end of each session.
 | 2 | First end to end test: finish the services cards row | ~40k | Not measured | Fernanda to fill | Fernanda to fill | Check at 375 and 1440px; `npm run check`; `node scripts/check-placeholders.mjs` shows no services slot | Final copy, real icons, working links if the row gets any; a layout for three cards (today they sit two plus one at 1440px); Figma phase 8 can diff against it |
 | 3 | Copy for the other sections, 2 or 3 per session | ~35k a session | Sessions 1 to 4: not measured | Fernanda to fill (sessions 1 to 4) | Fernanda to fill (sessions 1 to 4) | `npm run check`; no dashes in copy; 375 and 1440px | Fernanda approved the copy for those sections |
 | 4 | Real images, as Fernanda delivers them | ~20k a batch | | | | `npm run build` passes for those slots; no layout shift at 375 and 1440px | Every delivered slot has its final file |
-| 5 | Bring Recent work back, real project links and a guard against `href="#"`, once case studies exist | ~25k | | | | The guard fails on `#` and passes with real links | Every project card links to its case study |
+| 5 | **Superseded by V5.** See the Scope v2 table for the static Recent work cards and the production content check. | ~25k | | | | | |
 
 ## 6. Deferred until launch
 
-Not planned now. Pick these up at launch.
+Pick these up once the final content is ready. Track verification in
+the [launch checklist](../README.md#launch-checklist).
 
-- Form service and backend (`PUBLIC_FORM_ENDPOINT`)
+- Build and configure the [contact form backend](#contact-form-backend-plan)
 - Booking link for the main button (Scope v2, Q1). Not provided yet
 - Hosting and staging
 - The launch checklist in [README.md](../README.md#launch-checklist)
 - Real device testing (iPhone Safari, Android, Reduce Motion)
 - Optional: moving the springs into Portfolio-framer motion tokens
 
+### Contact form backend plan
+
+**Recommended flow.** The existing contact form posts to a small endpoint
+on the same site. The endpoint forwards the inquiry to Google Apps Script,
+which saves one row in a private Google Sheet and uses MailApp to notify
+Fernanda. This can run with no paid form or automation subscription while
+within the free quotas. A personal Google account currently has a MailApp
+limit of 100 recipients per day. Cloudflare Pages Functions is one hosting
+option if we need a free server-side endpoint. The host is still open.
+See [Google quotas](https://developers.google.com/apps-script/guides/services/quotas)
+and [Cloudflare pricing](https://developers.cloudflare.com/pages/functions/pricing/).
+
+1. Confirm the Google account that will own the Sheet and Script, the
+   notification inbox and the site host. Create a private staging Sheet
+   with columns for timestamp, submission ID, name, business, email,
+   service requested, message and notification status.
+2. Keep the existing form fields and JSON request. Set
+   `PUBLIC_FORM_ENDPOINT` to the same-origin route, for example
+   `/api/contact`. Add a submission ID that stays the same when the visitor
+   retries the same inquiry. Validate fields and lengths server-side and add spam
+   controls. Keep the Apps Script URL and shared secret server-side.
+   The proxy follows Google's response redirect, checks the JSON result,
+   and returns success to the form only once the Sheet write is confirmed.
+   See [Apps Script web apps](https://developers.google.com/apps-script/guides/web)
+   and [Content Service redirects](https://developers.google.com/apps-script/guides/content).
+3. Deploy the script to run as the Sheet owner and verify the shared secret
+   before writing. Save user input as plain text, and use a submission ID
+   with a locked check-and-write so retries don't create duplicate rows.
+   After saving, email the fixed owner inbox. If email fails, keep the row,
+   mark the notification as failed and provide a manual resend from the
+   saved row. Keep inquiry bodies out of application logs.
+   The saved row is the source of truth for whether the form was received.
+4. Test on staging with fake data. Confirm one row and one email for a
+   valid request, no duplicate row on retry, and no write for invalid or
+   blocked requests. Simulate a Sheet failure to verify the form reports
+   an error and preserves the visitor's input. Simulate an email failure
+   to verify the inquiry still appears in the Sheet and can be recovered.
+   After staging passes, point production at its own Sheet and send a
+   final test from the live site.
+
+**Zapier option.** Once the endpoint writes rows, Zapier can watch for
+a new spreadsheet row and send one email as a two-step workflow. Zapier
+Free currently includes 100 tasks per month, and Email by Zapier allows
+up to five sends per day on Free. Apps Script email is the planned default
+because the same script can save the inquiry and send the alert.
+See [Zapier Free limits](https://help.zapier.com/hc/en-us/articles/32337438839565-What-s-included-in-Zapier-s-Free-plan)
+and [Sheets to Email by Zapier](https://zapier.com/apps/email/integrations/google-sheets).
+
 ## 7. Open issues
 
 The live list is "Open items for Fernanda" at the top of
-[CHANGELOG.md](../CHANGELOG.md). Not caught by any check today: project
-links set to `#` (phase 5 adds the guard).
+[CHANGELOG.md](../CHANGELOG.md).
 
 - Hero positions after the V1 lede (2026-11-09): main button ends at 532
   (375x667) and 558 (320x568); "See plans" ends at 600 and 625, below
