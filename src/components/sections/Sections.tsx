@@ -1,7 +1,8 @@
 import * as React from "react"
-import { Check, ChevronDown, Menu } from "lucide-react"
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Menu } from "lucide-react"
 import { Badge } from "../../design-system/Components/Atoms/Badge.tsx"
 import { Button } from "../../design-system/Components/Atoms/Button.tsx"
+import { IconButton } from "../../design-system/Components/Atoms/IconButton.tsx"
 import { Eyebrow } from "../../design-system/Components/Atoms/Eyebrow.tsx"
 import { Link } from "../../design-system/Components/Atoms/Link.tsx"
 import { Surface } from "../../design-system/Components/Atoms/Surface.tsx"
@@ -337,21 +338,50 @@ export function Plans() {
   )
 }
 
-const QUOTE_TONES = ["cream", "sage"] as const
-
-// The featured review comes first and shows as the larger card; the rest
-// keep their order in testimonials.ts.
+// The first review shown is the one marked featured; the rest keep their
+// order in testimonials.ts.
 const orderedTestimonials = [...testimonials.filter((t) => t.featured), ...testimonials.filter((t) => !t.featured)]
 
+// Split layout: heading on the left, one review at a time in the lavender
+// card on the right. The card holds a scroll snap track with every review
+// in it, the same structure as Nest Atlas KindWordsCarousel (focusable
+// region, arrow keys, previous and next buttons), one review per view.
+// All reviews are in the HTML, so they can be reached by swiping or
+// scrolling even if the script in index.astro never runs; the buttons and
+// the counter appear only once it has.
 export function Testimonials() {
+  const total = orderedTestimonials.length
+  const count = (n: number) => testimonialsCopy.count.replace("{n}", String(n)).replace("{total}", String(total))
   return (
     <section id="testimonials" className="section" aria-labelledby="testimonials-heading">
-      <div className="container">
-        <SectionIntro id="testimonials-heading" heading={testimonialsCopy.heading} />
-        <ul className="testimonial-grid">
-          {orderedTestimonials.map((t, index) => (
-            <li key={t.name} className={t.featured ? "testimonial testimonial--featured" : "testimonial"}>
-              <Surface tone={t.featured ? "sage" : QUOTE_TONES[(index + 1) % QUOTE_TONES.length]}>
+      <div className="container testimonials">
+        <div className="testimonials__intro">
+          <Text variant="h2" color="secondary" id="testimonials-heading">
+            {testimonialsCopy.heading}
+          </Text>
+          {testimonialsCopy.intro ? <p className="lede">{testimonialsCopy.intro}</p> : null}
+          <CtaLine {...ctaLines.afterTestimonials} />
+        </div>
+        <div className="testimonials__card" data-testimonials>
+          <span className="testimonials__mark" aria-hidden="true">
+            “
+          </span>
+          <div
+            className="testimonials__track"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label={testimonialsCopy.carouselLabel}
+            tabIndex={0}
+            data-testimonials-track
+          >
+            {orderedTestimonials.map((t, index) => (
+              <div
+                key={t.name}
+                className="testimonials__slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={count(index + 1)}
+              >
                 <figure className="quote">
                   <blockquote>
                     <p>{t.quote}</p>
@@ -361,12 +391,25 @@ export function Testimonials() {
                     <span className="quote__project">{t.projectType}</span>
                   </figcaption>
                 </figure>
-              </Surface>
-            </li>
-          ))}
-        </ul>
-        <div className="section__cta">
-          <CtaLine {...ctaLines.afterTestimonials} />
+              </div>
+            ))}
+          </div>
+          <div className="testimonials__controls" data-testimonials-controls hidden>
+            <p
+              className="testimonials__count"
+              aria-live="polite"
+              data-testimonials-count
+              data-template={testimonialsCopy.count}
+            >
+              {count(1)}
+            </p>
+            <IconButton variant="onPage" label={testimonialsCopy.previous} data-testimonials-prev disabled>
+              <ChevronLeft />
+            </IconButton>
+            <IconButton variant="onPage" label={testimonialsCopy.next} data-testimonials-next>
+              <ChevronRight />
+            </IconButton>
+          </div>
         </div>
       </div>
     </section>

@@ -19,6 +19,7 @@
 import { tokenOverrides } from "../src/data/tokenOverrides.ts"
 import { theme, calculateContrastRatio, getSemanticTokens } from "../src/design-system/DesignSystem/Tokens.tsx"
 import { heroGradientStops } from "../src/styles/heroGradient.ts"
+import { serviceTokens } from "../src/data/serviceTokens.ts"
 
 const c = theme.colors
 const p = c.brand.primary
@@ -100,6 +101,14 @@ add("Error text", "semantic.error.strong", c.semantic.error.strong, "background.
 add("Send failed message", "semantic.error.strong", c.semantic.error.strong, "semantic.error.soft", c.semantic.error.soft)
 add("Message sent box", "text.secondary", c.text.secondary, "semantic.success.soft", c.semantic.success.soft)
 add("Message sent check mark", "semantic.success.strong", c.semantic.success.strong, "semantic.success.soft", c.semantic.success.soft, "ui")
+// Testimonial card: this page's own lavender surface (src/data/serviceTokens.ts).
+const lavender = serviceTokens.surfaces.lavender
+add("Testimonial quote, name and quote mark", "text.secondary", c.text.secondary, "services.surfaces.lavender", lavender)
+add("Testimonial project type and counter", "text.primary", c.text.primary, "services.surfaces.lavender", lavender)
+add("Testimonial arrow button edge", "border.control", c.border.control, "services.surfaces.lavender", lavender, "ui")
+add("Testimonial arrow icon on its fill", "text.primary", c.text.primary, "background.default", c.background.default, "ui")
+add("Testimonial arrow, hover edge", "brand.primary[800]", p[800], "services.surfaces.lavender", lavender, "ui")
+add("Focus ring on the testimonial card", "tone.focus (primary[700])", focusSage, "services.surfaces.lavender", lavender, "ui")
 add("FAQ question", "text.secondary", c.text.secondary, "background.default", c.background.default)
 add("FAQ question, hover", "text.secondary", c.text.secondary, "brand.primary[100]", p[100])
 add("FAQ question, pressed", "text.secondary", c.text.secondary, "brand.primary[200]", p[200])

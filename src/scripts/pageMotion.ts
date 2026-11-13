@@ -186,7 +186,7 @@ function connectors() {
   )
 }
 
-// Service cards, steps and testimonials: each fades and rises 12px into
+// Service cards, steps and the testimonial card: each fades and rises 12px into
 // place the first time it comes on screen. Cards that arrive together are
 // staggered 50ms apart (at most 150ms in all), so a row reads as one
 // movement and nothing waits long. Only cards still below the screen when
@@ -194,7 +194,7 @@ function connectors() {
 // is never touched. No scroll linked motion and no parallax.
 function reveals() {
   const items = [
-    ...document.querySelectorAll<HTMLElement>("#services .service-grid > li, .steps > .step, .testimonial-grid > li"),
+    ...document.querySelectorAll<HTMLElement>("#services .service-grid > li, .steps > .step, .testimonials__card"),
   ].filter(belowScreen)
   if (!items.length) return
   const gap = seconds("--motion-duration-fast") / 2

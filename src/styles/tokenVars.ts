@@ -8,6 +8,7 @@
 
 import { allCSSVars, theme, semanticSpacing } from "../design-system/DesignSystem/Tokens.tsx"
 import { assertTokenOverrides } from "../data/tokenOverrides.ts"
+import { serviceTokens } from "../data/serviceTokens.ts"
 
 // The :root variables are computed when Tokens.tsx loads. If that happened
 // before src/data/tokenOverrides.ts ran, they hold the old values: fail.
@@ -40,6 +41,8 @@ export const localCSSVars: Record<string, string> = {
   ...flatten(theme.fonts, "--fonts"),
   ...typographyVars,
   ...flatten(semanticSpacing, "--semantic-spacing"),
+  // This page's own tokens (src/data/serviceTokens.ts), not Nest Atlas.
+  ...flatten(serviceTokens, "--services"),
 }
 
 export const rootCSS =

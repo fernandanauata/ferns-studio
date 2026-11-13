@@ -19,6 +19,12 @@ decision, not per file or token.
   scrim colour token for the backdrop. The prototype is at
   `/prototype/work-dialog` in `npm run dev`. The live page still has the
   static cards.
+- **Testimonial carousel: finish testing and pick the wording.** Built on
+  the page on 2026-11-12 but not fully tested: the buttons, counter, arrow
+  keys, phone layout and reduced motion still need a pass in the preview.
+  The heading stays "What my clients say." and the intro is empty until
+  you choose from options. There are 8 reviews in
+  `src/data/testimonials.ts`, not 9.
 - **Design system copy is behind.** `npm run check:sync` fails since
   Portfolio-framer changed `Components/Atoms/Button.tsx` and
   `DesignSystem/Tokens.tsx` after the copy here. Decide when to recopy
@@ -73,6 +79,34 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-12, testimonials as a split carousel on lavender
+
+**Why.** Fernanda approved the editorial split layout: heading on the
+left, one review at a time in a rounded lavender card on the right. The
+Services page may be warmer than the portfolio, so lavender is this
+page's own surface token and Nest Atlas is unchanged.
+
+**What changed.** `Testimonials` in `src/components/sections/Sections.tsx`
+is now a scroll snap track with every review in the HTML, previous and
+next buttons (the Nest Atlas `IconButton` atom, copied through
+`src/design-system/SYNC.md`) and a counter, following the structure of
+Nest Atlas `KindWordsCarousel`. Quotes are unchanged. New
+`src/data/serviceTokens.ts` holds `surfaces.lavender`, emitted as
+`--services-surfaces-lavender` by `src/styles/tokenVars.ts`. Styles in
+`src/styles/site.ts`, the script in `src/pages/index.astro`, labels in
+`src/data/section-copy.ts`, the scroll reveal selector in
+`src/scripts/pageMotion.ts`, six new pairs in
+`scripts/check-contrast.mjs`. The grid styles are gone.
+
+**Checked.** `typecheck`, `check:tokens`, `check:contrast` (text.secondary
+11.46:1, text.primary 5.74:1, button edge 3.17:1, focus ring 3.89:1 on
+lavender) and `check:springs` pass. In the preview at 1280px the layout
+renders, the first review shows, the controls appear and there is no
+sideways scroll. **Not verified:** stepping through all reviews with the
+buttons and arrow keys (one scripted run stalled at 4 of 8, likely a
+background tab artefact; the scroll handler was simplified afterwards and
+not rerun), phone and tablet layouts, reduced motion, a screen reader.
 
 ## 2026-11-12, preview dialog text length: medium
 

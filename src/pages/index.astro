@@ -181,6 +181,51 @@ const jsonLd = {
         window.__selectedPlan = plan
         window.dispatchEvent(new CustomEvent("plan-selected", { detail: plan }))
       })
+      // Testimonials: previous and next buttons and the counter for the
+      // scroll snap track. Without this script the reviews still scroll and
+      // swipe; with it the buttons show and the scrollbar hides (CSS).
+      var quotes = document.querySelector("[data-testimonials]")
+      if (quotes) {
+        var quoteTrack = quotes.querySelector("[data-testimonials-track]")
+        var quotePrev = quotes.querySelector("[data-testimonials-prev]")
+        var quoteNext = quotes.querySelector("[data-testimonials-next]")
+        var quoteCount = quotes.querySelector("[data-testimonials-count]")
+        var quoteTotal = quoteTrack.children.length
+        var quoteIndex = function () {
+          return Math.max(0, Math.min(quoteTotal - 1, Math.round(quoteTrack.scrollLeft / quoteTrack.clientWidth)))
+        }
+        var quoteUpdate = function () {
+          var i = quoteIndex()
+          var atStart = i === 0
+          var atEnd = i === quoteTotal - 1
+          // A button about to be disabled hands focus to the other one, so
+          // keyboard focus is never dropped at either end.
+          if (atStart && document.activeElement === quotePrev) quoteNext.focus()
+          if (atEnd && document.activeElement === quoteNext) quotePrev.focus()
+          quotePrev.disabled = atStart
+          quoteNext.disabled = atEnd
+          var text = quoteCount.getAttribute("data-template").replace("{n}", i + 1).replace("{total}", quoteTotal)
+          if (quoteCount.textContent !== text) quoteCount.textContent = text
+        }
+        // Smooth or instant comes from CSS scroll-behavior, which is smooth
+        // only when reduced motion is off.
+        var quoteGo = function (step) {
+          var i = Math.max(0, Math.min(quoteTotal - 1, quoteIndex() + step))
+          quoteTrack.scrollTo({ left: i * quoteTrack.clientWidth })
+        }
+        quotePrev.addEventListener("click", function () { quoteGo(-1) })
+        quoteNext.addEventListener("click", function () { quoteGo(1) })
+        quoteTrack.addEventListener("keydown", function (event) {
+          if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return
+          event.preventDefault()
+          quoteGo(event.key === "ArrowRight" ? 1 : -1)
+        })
+        quoteTrack.addEventListener("scroll", quoteUpdate, { passive: true })
+        window.addEventListener("resize", quoteUpdate)
+        quotes.querySelector("[data-testimonials-controls]").hidden = false
+        quotes.setAttribute("data-ready", "")
+        quoteUpdate()
+      }
       if ("IntersectionObserver" in window) {
         // Phones: hide the sticky "Tell me about your business" bar while the
         // form is on screen, and while the hero's own button is on screen (so

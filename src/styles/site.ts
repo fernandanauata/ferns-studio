@@ -367,21 +367,54 @@ const cards = `
 .quote__name { font-weight: var(--typography-emphasis-weight); color: var(--color-text-secondary); }
 .quote__project { font-size: var(--typography-body-s-size); line-height: var(--typography-body-s-line); }
 
-/* One featured review and seven others. Tablet: the featured card runs
-   down three rows beside three others, then two rows of two (10 cells).
-   Desktop: it spans two columns of the first row (9 cells, 3 by 3). Either
-   way the last row is full. One column on phones. */
-.testimonial-grid { display: grid; gap: var(--space-6); list-style: none; }
-.testimonial-grid > li { display: grid; }
-.testimonial-grid > li > .ds-surface { height: 100%; }
-.testimonial--featured .quote blockquote { align-self: center; font-family: var(--fonts-display); font-size: var(--typography-h3-size); font-weight: var(--typography-h3-weight); line-height: var(--typography-h3-line); }
+/* Testimonials: heading beside one review at a time in a lavender card
+   (--services-surfaces-lavender, this page's own token). On it, text is
+   text.secondary or text.primary only; muted and sage text fail contrast.
+   One column until desktop. */
+.testimonials { display: grid; gap: var(--space-8); align-items: center; }
+.testimonials__intro { display: grid; gap: var(--semantic-spacing-stack-default); align-content: start; max-width: var(--layout-max-width-text); }
+.testimonials__card {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+  padding: var(--semantic-spacing-inset-card);
+  border-radius: var(--radius-outer);
+  background-color: var(--services-surfaces-lavender);
+  color: var(--color-text-primary);
+}
+.testimonials__mark {
+  height: var(--space-8);
+  color: var(--color-text-secondary);
+  font-family: var(--fonts-display);
+  font-size: var(--typography-h1-size);
+  line-height: 1;
+}
+.testimonials__track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  border-radius: var(--radius-small);
+}
+/* The scrollbar goes only once the buttons are there to replace it. */
+[data-ready] > .testimonials__track { scrollbar-width: none; }
+[data-ready] > .testimonials__track::-webkit-scrollbar { display: none; }
+.testimonials__track:focus { outline: none; }
+.testimonials__track:focus-visible { outline: var(--outline-focus-ring); outline-offset: var(--outline-focus-offset); }
+.testimonials__slide { flex: 0 0 100%; min-width: 0; display: grid; scroll-snap-align: start; scroll-snap-stop: always; }
+.testimonials__slide .quote blockquote { align-self: center; font-family: var(--fonts-display); font-size: var(--typography-h3-size); font-weight: var(--typography-h3-weight); line-height: var(--typography-h3-line); }
+.testimonials__slide .quote p { margin: 0; }
+.testimonials__controls { display: flex; align-items: center; gap: var(--space-3); }
+.testimonials__controls[hidden] { display: none; }
+.testimonials__count { margin: 0 auto 0 0; font-size: var(--typography-body-s-size); line-height: var(--typography-body-s-line); }
 @media ${tablet} {
-  .testimonial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .testimonial--featured { grid-row: span 3; }
+  .testimonials__card { padding: var(--semantic-spacing-inset-hero); }
 }
 @media ${desktop} {
-  .testimonial-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .testimonial--featured { grid-row: auto; grid-column: span 2; }
+  .testimonials { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--space-12); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .testimonials__track { scroll-behavior: smooth; }
 }
 `
 

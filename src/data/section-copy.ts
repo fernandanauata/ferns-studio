@@ -92,4 +92,13 @@ export const steps: {
 
 export const testimonialsCopy = {
   heading: "What my clients say.",
+  // One or two short sentences under the heading. Empty until Fernanda
+  // picks the wording; while empty, nothing is shown.
+  intro: "",
+  // Names for screen readers and the counter under the quote.
+  carouselLabel: "Client testimonials",
+  previous: "Previous testimonial",
+  next: "Next testimonial",
+  /** {n} and {total} are filled in: "3 of 9". */
+  count: "{n} of {total}",
 }
