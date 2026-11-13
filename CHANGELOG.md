@@ -15,12 +15,7 @@ decision, not per file or token.
   after the content is ready. See the
   [handoff](docs/handoff.md#current-next-steps).
 - **Review the three refinements of 2026-11-13** in `npm run dev`: the
-  Recent work cards and their dialog, the shorter contact form, and the
-  About photo directions at `/prototype/about`.
-- **Choose an About photo direction.** A floating icons, B tags and a
-  sparkle, C layered card and the parrotlet, or none. Say too if you want
-  scroll linked parallax; it was left out because the page's motion rule
-  excludes it.
+  Recent work cards and their dialog, and the shorter contact form.
 - **Discovery questionnaire (future).** Not built. Its topics and the
   fields removed from the page form are in the
   [handoff](docs/handoff.md#client-onboarding-two-stages).
@@ -29,8 +24,11 @@ decision, not per file or token.
   phone and a screen reader.
 - **Mini About: kept with its dialog (2026-11-13).** It goes on the page
   after Recent work once you provide a portrait and approve the wording.
-  The draft, with the three photo directions, is at `/prototype/about` in
-  `npm run dev`.
+  The draft, with the photo decorations you chose (two tags and a
+  sparkle), is at `/prototype/about` in `npm run dev`. Once the portrait
+  is in, check that the tags do not cover your face. Say if you want
+  scroll linked parallax; it was left out because the page's motion rule
+  excludes it.
 - **Testimonial carousel: checks left for you.** A real phone swipe, a
   screen reader, and the smooth slide with the preview on screen.
 - **Design system copy is behind.** `npm run check:sync` fails since
@@ -87,6 +85,26 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-13, About photo: tags and a sparkle chosen
+
+**Why.** Fernanda compared the three directions and chose B.
+
+**What changed.** The prototype at `/prototype/about` now shows only the
+chosen treatment: "16+ years of design" on the top edge, "Based in
+Vancouver, BC" on the bottom edge and one sparkle in the accent colour.
+Directions A (floating icons) and C (layered card and the parrotlet) and
+their styles are removed; they are in git at commit `ad2237c`. Files:
+`src/components/prototype/AboutPreview.tsx`,
+`src/components/prototype/workPreviewCSS.ts`,
+`src/pages/prototype/[name].astro`. `docs/handoff.md` records the choice.
+The live page is unchanged: the section still waits for a portrait and
+approved wording.
+
+**Checked.** At 1440px and 320px in the local preview: the three pieces
+stay inside the screen (4px to 316px at 320px wide), no sideways scroll,
+text and button not covered. `npm run typecheck` passes. Not checked:
+against a real portrait.
 
 ## 2026-11-13, contact form reduced to a three field first contact
 

@@ -22,7 +22,7 @@ export const workPreviewCSS = `
 `
 
 // The About prototype: a photo beside a short intro, and the same dialog.
-// The decorations are three directions to compare. They use transform and
+// The photo decorations (two tags and a sparkle) use transform and
 // opacity only, no JavaScript beyond one IntersectionObserver that marks a
 // figure once it is on screen, and nothing moves with reduced motion.
 // The slow drift has no token of its own: it is a multiple of
@@ -36,13 +36,10 @@ export const aboutPreviewCSS = `
 .about-dialog__photo { aspect-ratio: 4 / 5; max-width: var(--space-32); }
 .about-dialog__link { margin: 0; }
 .about-dialog__link .ds-link { display: inline-block; padding-block: var(--space-2); }
-.about-option + .about-option { border-top: var(--border-width-hairline) solid var(--color-border-default); }
-.about-option__label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-8); font-size: var(--typography-body-s-size); line-height: var(--typography-body-s-line); }
 
 /* Decorations sit on the corners and edges; the middle of the photo stays clear. */
 .about__decorations { position: absolute; inset: 0; pointer-events: none; }
 .about-deco { position: absolute; display: block; }
-.about-deco--icon { width: 26%; height: auto; }
 .about-deco--top-end { top: calc(-1 * var(--space-4)); right: calc(-1 * var(--space-3)); }
 .about-deco--bottom-start { bottom: var(--space-6); left: calc(-1 * var(--space-3)); }
 .about-deco--tag {
@@ -58,18 +55,6 @@ export const aboutPreviewCSS = `
 }
 .about-deco--tag.about-deco--top-end { top: var(--space-6); }
 .about-deco--sparkle { top: calc(-1 * var(--space-4)); left: var(--space-6); color: var(--color-brand-accent-default); }
-/* The layered card goes behind the photo. */
-[data-direction="layers"] > .ds-surface { position: relative; z-index: 1; }
-[data-direction="layers"] .about__decorations { z-index: 2; }
-[data-direction="layers"]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-container);
-  background-color: var(--services-surfaces-lavender);
-  transform: rotate(-4deg) translate(calc(-1 * var(--space-3)), var(--space-2));
-}
-.about-deco--bird { width: 30%; height: auto; top: calc(-1 * var(--space-16)); right: var(--space-3); }
 
 @keyframes about-drift {
   from { translate: 0 0; }

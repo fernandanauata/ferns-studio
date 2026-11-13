@@ -23,9 +23,8 @@ for each phase's status.
    has the length guide. Replace the sample artwork and add descriptive
    alt text in [images.ts](../src/data/images.ts). Until then the cards
    and their dialogs show labelled sample text.
-1a. Choose the About photo direction (A, B, C or none) at
-   `/prototype/about`, then provide the portrait and approve the wording
-   so the section can move to the page.
+1a. Provide the About portrait and approve the wording, so the section
+   can move to the page with its chosen photo decorations.
 2. Choose the reply time to publish and update `contact.replyTime` in
    [contact-copy.ts](../src/data/contact-copy.ts).
 3. Review the finished copy and images in the local preview. Run
@@ -79,12 +78,16 @@ See the [changelog](../CHANGELOG.md) for the decisions and verification.
   `effects.opacity.subtle`), no new token. One image per project; more
   images can be revisited once real projects are in. Still open: a real
   phone and a screen reader check of the dialog.
-- **About photo: three directions to choose from.** Prototype only, at
-  `/prototype/about`: A floating service icons, B two tags and a sparkle,
-  C a lavender card behind the photo with the parrotlet. The section's
-  structure and copy are unchanged. The choice, the portrait and the
-  wording are Fernanda's before it goes live. Scroll linked parallax was
-  left out because of the page's motion rule; the drift is time based.
+- **About photo: tags and a sparkle (chosen by Fernanda).** Two small
+  labels on the edges of the photo, "16+ years of design" and "Based in
+  Vancouver, BC", and one sparkle in the accent colour. They arrive once
+  when the photo comes on screen and then drift slowly; nothing moves
+  with reduced motion. Prototype only, at `/prototype/about`. The
+  section's structure and copy are unchanged. Not chosen: floating
+  service icons, and a lavender card with the parrotlet. Scroll linked
+  parallax was left out because of the page's motion rule. Before it
+  goes live: the portrait, the wording, and a check that the tags clear
+  her face.
 - **Contact form: three required fields.** Name, email, message. The
   service picker and the business name are gone. "Request this plan" adds
   a removable "Asking about" line above the message. The section heading
@@ -469,8 +472,8 @@ Each one is in CHANGELOG.md with its reasons and checks.
   reads "Fernanda is the perfect Freelancer", and David's and
   Tamilchelvan's quotes start sentences with capitals.
 - Mini About: approved with its dialog, not on the live page yet
-  (Fernanda, 2026-11-13). Three photo decoration directions were added
-  to the prototype the same day for her to choose from. A short section after Recent work (photo on
+  (Fernanda, 2026-11-13). The same day she chose its photo decorations:
+  two tags and a sparkle. A short section after Recent work (photo on
   blush, heading, two sentences, "More about me") and a brief dialog, the
   same dialog as the project preview. The prototype is at
   `/prototype/about` in `npm run dev` only, in
