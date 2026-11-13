@@ -13,8 +13,9 @@ decision, not per file or token.
   build after the content is ready. See the
   [handoff](docs/handoff.md#current-next-steps).
 - **Project preview dialog prototype to review.** Run `npm run dev` and
-  open `/prototype/work-dialog`. Decide: keep the interaction or not, one
-  image or a small gallery, and how much text each project gets. The live
+  open `/prototype/work-dialog`. One image is decided (2026-11-12). Still
+  to decide: keep the interaction or not, and how much text each project
+  gets (the short, medium or long example). The live
   page still has the static cards, and the prototype is not in any
   production build.
 - **Design system copy is behind.** `npm run check:sync` fails since
@@ -71,6 +72,22 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-12, preview dialog prototype: one image
+
+**Why.** Fernanda compared the two layouts and chose one image over the
+small gallery. Whether the dialog goes on the live page is still open.
+
+**What changed.** The gallery is removed from the prototype: the layout
+switch, the thumbnails, the counter and their script and styles. Each
+placeholder project now has one image. Files:
+`src/components/prototype/WorkPreview.tsx`, `workPreviewCSS.ts`,
+`placeholderProjects.ts` and `src/pages/prototype/[name].astro`. The live
+page is unchanged.
+
+**Checked.** In the preview: the dialog opens with one image, a click
+outside closes it, focus returns to the card, no console errors.
+`typecheck` passes.
 
 ## 2026-11-12, prototype a project preview dialog
 

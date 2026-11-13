@@ -8,7 +8,7 @@ const tablet = `(min-width: ${px(breakpoints.tablet)})`
 const belowTablet = below(breakpoints.tablet)
 
 export const workPreviewCSS = `
-/* Prototype bar: says what this page is and switches the two layouts. */
+/* Prototype bar: says what this page is. */
 .proto-bar {
   background-color: var(--color-brand-primary-100);
   color: var(--color-text-secondary);
@@ -18,10 +18,6 @@ export const workPreviewCSS = `
 }
 .proto-bar__inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); padding-block: var(--space-3); }
 .proto-bar p { margin: 0; }
-.proto-bar fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; border: 0; }
-.proto-bar legend { float: left; padding: 0; margin-inline-end: var(--space-4); font-weight: var(--typography-emphasis-weight); }
-.proto-bar label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--size-touch-target); cursor: pointer; }
-.proto-bar input { accent-color: var(--color-brand-primary-700); }
 
 /* Cards: the title is a button whose ::after covers the whole card. */
 .work-card { position: relative; }
@@ -99,24 +95,6 @@ dialog.work-preview::backdrop {
 .work-preview__block { display: grid; gap: var(--space-2); }
 .work-preview__cta { margin-top: var(--space-2); }
 
-/* Gallery layout only: three thumbnails and a counter under the image. */
-.work-preview__thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
-.work-preview__thumb {
-  display: block;
-  min-height: var(--size-touch-target);
-  padding: 0;
-  border: var(--border-width-strong) solid transparent;
-  border-radius: var(--radius-card);
-  background: none;
-  overflow: hidden;
-  cursor: pointer;
-}
-.work-preview__thumb img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.work-preview__thumb[aria-current="true"] { border-color: var(--color-border-strong); }
-.work-preview__thumb:focus { outline: none; }
-.work-preview__thumb:focus-visible { outline: var(--outline-focus-ring); outline-offset: var(--outline-focus-offset); }
-.work-preview__count { margin: 0; font-size: var(--typography-body-s-size); line-height: var(--typography-body-s-line); }
-[data-preview-mode="single"] [data-gallery-only] { display: none; }
 
 @media ${tablet} {
   dialog.work-preview {

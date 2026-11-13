@@ -44,40 +44,17 @@ const displayFaces = [
     <link rel="icon" href="data:," />
     <style is:inline set:html={displayFaces + rootCSS + siteCSS + workPreviewCSS}></style>
   </head>
-  <body data-preview-mode="single">
+  <body>
     <div class="proto-bar">
       <div class="container proto-bar__inner">
         <p><strong>Prototype.</strong> Project preview dialog with placeholder content. Not on the live page.</p>
-        <fieldset>
-          <legend>Layout</legend>
-          <label><input type="radio" name="preview-mode" value="single" checked /> One image</label>
-          <label><input type="radio" name="preview-mode" value="gallery" /> Small gallery</label>
-        </fieldset>
       </div>
     </div>
     <main id="main">
       <WorkPreviewPrototype />
     </main>
     <script is:inline>
-      // Layout switch: one image, or a small gallery with thumbnails.
-      document.addEventListener("change", function (event) {
-        var input = event.target
-        if (input instanceof HTMLInputElement && input.name === "preview-mode") {
-          document.body.setAttribute("data-preview-mode", input.value)
-        }
-      })
-
       var opener = null
-      function showImage(dialog, thumb) {
-        var main = dialog.querySelector("[data-preview-main]")
-        main.src = thumb.getAttribute("data-src")
-        main.alt = thumb.getAttribute("data-alt")
-        dialog.querySelectorAll("[data-preview-thumb]").forEach(function (other) {
-          if (other === thumb) other.setAttribute("aria-current", "true")
-          else other.removeAttribute("aria-current")
-        })
-        dialog.querySelector("[data-preview-count]").textContent = thumb.getAttribute("data-position")
-      }
 
       document.addEventListener("click", function (event) {
         var target = event.target instanceof Element ? event.target : null
@@ -89,15 +66,8 @@ const displayFaces = [
         if (open) {
           var dialog = document.getElementById(open.getAttribute("data-preview-open"))
           opener = open
-          showImage(dialog, dialog.querySelector("[data-preview-thumb]"))
           dialog.querySelector(".work-preview__body").scrollTop = 0
           dialog.showModal()
-          return
-        }
-
-        var thumb = target.closest("[data-preview-thumb]")
-        if (thumb) {
-          showImage(thumb.closest("dialog"), thumb)
           return
         }
 

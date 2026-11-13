@@ -13,13 +13,13 @@ export interface PlaceholderProject {
   needed: string
   delivered: string[]
   tone: "sage" | "cream"
-  /** Sample artwork already in public/images. The first is the main image. */
-  images: { src: string; alt: string }[]
+  /** Sample artwork already in public/images. */
+  image: { src: string; alt: string }
 }
 
-const sample = (n: number, project: number, position: number) => ({
+const sample = (n: number) => ({
   src: `/images/project-${n}.webp`,
-  alt: `Placeholder image ${position} of 3 for placeholder project ${project}`,
+  alt: `Placeholder image for placeholder project ${n}`,
 })
 
 export const placeholderProjects: PlaceholderProject[] = [
@@ -31,7 +31,7 @@ export const placeholderProjects: PlaceholderProject[] = [
     needed: "Placeholder. One sentence on what the client needed.",
     delivered: ["Placeholder item one", "Placeholder item two"],
     tone: "cream",
-    images: [sample(1, 1, 1), sample(2, 1, 2), sample(3, 1, 3)],
+    image: sample(1),
   },
   {
     id: "two",
@@ -48,7 +48,7 @@ export const placeholderProjects: PlaceholderProject[] = [
       "Placeholder item four",
     ],
     tone: "sage",
-    images: [sample(2, 2, 1), sample(3, 2, 2), sample(1, 2, 3)],
+    image: sample(2),
   },
   {
     id: "three",
@@ -67,6 +67,6 @@ export const placeholderProjects: PlaceholderProject[] = [
       "Placeholder item six",
     ],
     tone: "cream",
-    images: [sample(3, 3, 1), sample(1, 3, 2), sample(2, 3, 3)],
+    image: sample(3),
   },
 ]
