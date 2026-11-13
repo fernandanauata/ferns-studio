@@ -583,3 +583,60 @@ The live list is "Open items for Fernanda" at the top of
   agency hassle.") 532 at 375x667 and 558 at 320x568, which passes with
   10px to spare. Short option (same without "without the agency hassle")
   507 and 532.
+
+## 8. Future exploration: this page as the first Astro and SiteGround experiment
+
+**Status: Future exploration. Not approved, not scheduled, not in
+progress.** Recorded 2026-11-12. It is not part of the next steps, the
+phases or the launch list above, and it changes none of them. No work
+starts until Fernanda asks to revisit it.
+
+The full record, with the findings, the open technical questions and the
+possible sequence, is in `~/Developer/Portfolio-framer/docs/portability.md`,
+"Possible move to Astro (future exploration)". That section covers the
+portfolio. This one covers only what concerns this page.
+
+**The idea.** The portfolio may one day move from Framer to a static Astro
+site on the SiteGround hosting that already serves the domain. This page is
+already Astro, so it could be the first test of the deploy workflow and of
+sharing Nest Atlas, and could later be served at
+`fernandanauata.com/design-services`.
+
+**Verified on 2026-11-12**
+
+- `fernandanauata.com` is served by SiteGround, which also holds the DNS
+  and the email. Every path on the domain, `/design-services` included,
+  redirects to the root of `fernandanauata.framer.ai`.
+- This repo has no remote, no deploy setup and no base path. Astro builds
+  it as static files, with one interactive island, the contact form.
+- The design system reaches this page as 15 copied files checked by
+  `npm run check:sync`.
+- SiteGround StartUp lists SSH, free SSL and daily backups, and no Git or
+  staging tool.
+
+**What this page would need, if revisited**
+
+- Nest Atlas: use the tokens and components from Portfolio-framer through
+  one shared source instead of copies. How (a pinned dependency, or one
+  repo holding both) is undecided and untested.
+- SiteGround: an isolated test location first, a deploy by one local
+  command or GitHub Actions, and a tested rollback. SFTP or rsync, a
+  preview subdomain, redirects and cache purging on StartUp are not
+  confirmed.
+- Routing: a base path of `/design-services`, with image and link paths
+  that follow it. The domain wide redirect would have to leave that path
+  alone, without disturbing the Framer portfolio or the email.
+- A prototype would be isolated, not a public launch.
+
+**Where it sits in the possible sequence** (details in the portability
+doc): phase 1 validates SiteGround deployment, phase 2 prototypes this
+page there, phase 3 reproduces one portfolio case study, phase 4 compares
+the results with Framer, phase 5 looks at publishing under the domain. A
+full migration needs separate approval.
+
+**Reported dates to verify in SiteGround billing before any related
+decision:** domain expires 2026-12-16, hosting renews 2027-03-08.
+
+**Related, also on hold.** The audit of the temporary
+`docs/FREELANCE_LANDING_HANDOFF.md` ended with its decisions parked. That
+file is untouched and untracked.

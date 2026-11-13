@@ -67,6 +67,24 @@ decision, not per file or token.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
 
+## 2026-11-12, record the Astro and SiteGround idea as a future exploration
+
+**Why.** Fernanda wants to keep the architecture research without
+committing to it. Status: future exploration, not approved, not scheduled,
+not in progress. It stays out of the open items above and out of the next
+steps.
+
+**What changed.** Docs only. `docs/handoff.md` gained section 8, which
+records this page as a possible first Astro and SiteGround experiment: what
+was verified, what the page would need, and where it sits in the possible
+sequence. The full record lives in
+`~/Developer/Portfolio-framer/docs/portability.md`, and the "Framer exit"
+row of that repo's `docs/backlog.md` points to it. No code, configuration,
+deployment, DNS, hosting or Framer change was made.
+
+**Checked.** Read both records side by side: same status line, same five
+phases, same dates. `git status` shows only the two docs changed here.
+
 ## 2026-11-12, keep the edited testimonial quotes
 
 **Why.** Fernanda confirmed the edits. This replaces the earlier
