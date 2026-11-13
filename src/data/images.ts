@@ -23,6 +23,7 @@ const slots = [
     height: 1200,
   },
   { id: "hero-parrotlet", src: "/images/hero-parrotlet.webp", alt: "", width: 300, height: 380 },
+  { id: "hero-evergreen", src: "/images/hero-evergreen.webp", alt: "", width: 256, height: 384 },
   { id: "icon-websites", src: "/images/icon-websites.webp", alt: "", width: 256, height: 256 },
   { id: "icon-logos", src: "/images/icon-logos.webp", alt: "", width: 256, height: 256 },
   { id: "icon-print", src: "/images/icon-print.webp", alt: "", width: 256, height: 256 },
@@ -65,6 +66,7 @@ const slots = [
     width: 1200,
     height: 630,
   },
+  { id: "footer-mountains", src: "/images/footer-mountains.webp", alt: "", width: 240, height: 160 },
   // A 32px PNG for now (Fernanda, 2026-11-09). Swap to "/favicon.svg" if an SVG arrives.
   { id: "favicon", src: "/favicon-32.png", alt: "", width: 32, height: 32 },
 ] as const satisfies readonly ImageSlot[]

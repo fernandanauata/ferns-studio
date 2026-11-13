@@ -15,21 +15,26 @@ sizes are 2× the largest size, rounded up to the slot's exact aspect ratio.
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `hero-shop` | Hero | 271×361 / 178×237 / 230×306 | 515×686 at 767px | 1050 × 1400 | 3:4 | WebP with alpha | Yes, sits on the hero gradient | 150 KB (it becomes the LCP image) | `public/images/hero-shop.webp`, `src: "/images/hero-shop.webp"` | "Illustration of a small neighbourhood shop with an awning and a laptop out front." | Done 2026-11-09, matches the art |
 | `hero-parrotlet` | Hero | 98×124 / 64×81 / 83×105 | 185×235 at 767px | 375 × 475 | 15:19 | WebP with alpha | Yes, overlaps the shop and the gradient | 40 KB | `public/images/hero-parrotlet.webp`, `src: "/images/hero-parrotlet.webp"` | `""` (decorative) | Keep `""` unless the bird carries meaning |
+| `hero-evergreen` | Hero | 76×114 / 49×73 / 61×92 | 128×192 at 767px | 256 × 384 | 2:3 | WebP with alpha | Yes | 40 KB | `public/images/hero-evergreen.webp`, `src: "/images/hero-evergreen.webp"` | `""` (decorative) | Keep `""` |
 | `icon-websites` | Services | 96×96 at every width | 96×96 | 192 × 192 | 1:1 | WebP with alpha | Yes, sits on sage and cream cards | 20 KB | `public/images/icon-websites.webp`, `src: "/images/icon-websites.webp"` | `""` (the card title says it) | Keep `""` |
 | `icon-logos` | Services | 96×96 at every width | 96×96 | 192 × 192 | 1:1 | WebP with alpha | Yes | 20 KB | `public/images/icon-logos.webp`, `src: "/images/icon-logos.webp"` | `""` | Keep `""` |
 | `icon-print` | Services | 96×96 at every width | 96×96 | 192 × 192 | 1:1 | WebP with alpha | Yes | 20 KB | `public/images/icon-print.webp`, `src: "/images/icon-print.webp"` | `""` | Keep `""` |
-| `project-1` | Recent work | 294×221 / 290×218 / 278×209 | 685×514 at 767px | 1400 × 1050 | 4:3 | WebP (lossy) | No, the card clips its corners | 120 KB | `public/images/project-1.webp`, `src: "/images/project-1.webp"` | "TODO(Fernanda): describe what the project 1 image shows" | Must change: describe what the image shows. The build fails until it does |
-| `project-2` | Recent work | 294×221 / 290×218 / 278×209 | 685×514 at 767px | 1400 × 1050 | 4:3 | WebP (lossy) | No | 120 KB | `public/images/project-2.webp`, `src: "/images/project-2.webp"` | "TODO(Fernanda): describe what the project 2 image shows" | Must change |
-| `project-3` | Recent work | 294×221 / 290×218 / 278×209 | 685×514 at 767px | 1400 × 1050 | 4:3 | WebP (lossy) | No | 120 KB | `public/images/project-3.webp`, `src: "/images/project-3.webp"` | "TODO(Fernanda): describe what the project 3 image shows" | Must change |
+| `project-1` | Recent work | 294×221 / 290×218 / 278×209 | 685×514 at 767px | 1400 × 1050 | 4:3 | WebP (lossy) | No, the card clips its corners | 120 KB | `public/images/project-1.webp`, `src: "/images/project-1.webp"` | `""` (sample image) | Must change: describe what the image shows. The build fails until it does |
+| `project-2` | Recent work | 294×221 / 290×218 / 278×209 | 685×514 at 767px | 1400 × 1050 | 4:3 | WebP (lossy) | No | 120 KB | `public/images/project-2.webp`, `src: "/images/project-2.webp"` | `""` (sample image) | Must change |
+| `project-3` | Recent work | 294×221 / 290×218 / 278×209 | 685×514 at 767px | 1400 × 1050 | 4:3 | WebP (lossy) | No | 120 KB | `public/images/project-3.webp`, `src: "/images/project-3.webp"` | `""` (sample image) | Must change |
 | `product-teams` | Product teams | 514×386 / 337×252 / 328×246 | 735×551 at 767px | 1480 × 1110 | 4:3 | WebP with alpha | Yes, sits on the pale sage section | 120 KB | `public/images/product-teams.webp`, `src: "/images/product-teams.webp"` | "Illustration of app screens and interface parts laid out side by side." | Check it matches the final art |
 | `step-1` | How it works | 96×96 at every width | 96×96 | 192 × 192 | 1:1 | WebP with alpha | Yes, sits on the pale sage section | 20 KB | `public/images/step-1.webp`, `src: "/images/step-1.webp"` | `""` (the step title says it) | Keep `""` |
 | `step-2` | How it works | 96×96 at every width | 96×96 | 192 × 192 | 1:1 | WebP with alpha | Yes | 20 KB | `public/images/step-2.webp`, `src: "/images/step-2.webp"` | `""` | Keep `""` |
 | `step-3` | How it works | 96×96 at every width | 96×96 | 192 × 192 | 1:1 | WebP with alpha | Yes | 20 KB | `public/images/step-3.webp`, `src: "/images/step-3.webp"` | `""` | Keep `""` |
 | `step-4` | How it works | 96×96 at every width | 96×96 | 192 × 192 | 1:1 | WebP with alpha | Yes | 20 KB | `public/images/step-4.webp`, `src: "/images/step-4.webp"` | `""` | Keep `""` |
+| `footer-mountains` | Footer | 120×80 at every width | 120×80 | 240 × 160 | 3:2 | WebP with alpha | Yes | 20 KB | `public/images/footer-mountains.webp`, `src: "/images/footer-mountains.webp"` | `""` (decorative) | Keep `""` |
 | `og-image` | Social preview (not on the page) | Not shown on the page | 1200×630 in link previews | 1200 × 630 | 40:21 (1.91:1) | JPG | No, link previews drop transparency | 300 KB | `public/images/og-image.jpg`, `src: "/images/og-image.jpg"` | "Illustration of a woman beside a computer screen showing a website." | Done 2026-11-09, matches the art |
 | `favicon` | Browser tab (not on the page) | Not shown on the page | 16 to 32px in tabs | 32 × 32 | 1:1 | PNG (an SVG is optional and sharper) | Yes, can be transparent | 5 KB | `public/favicon-32.png`, `src: "/favicon-32.png"` | `""` | Keep `""` |
 | (no slot) 32px favicon | Browser tab fallback | Not shown on the page | 32×32 | 32 × 32 | 1:1 | PNG | Yes | 5 KB | `public/favicon-32.png` | none | Linked from the page head automatically once the file is in `public/` |
 | (no slot) Apple touch icon | iPhone home screen | Not shown on the page | 180×180 | 180 × 180 | 1:1 | PNG | No: iOS fills transparent areas with black, so use a solid background | 30 KB | `public/apple-touch-icon.png` | none | iOS finds it at this exact path without a `<link>` |
+
+The evergreen and footer mountains are installed. Their optimized WebPs
+are 7,790 and 5,388 bytes. The source PNGs are in `image-sources/`.
 
 Your starting sizes were close for the hero, but the service icons
 display at 96px, not 256px, so 192 × 192 is enough. The hero shop, the project
@@ -94,8 +99,8 @@ ask for them by a fixed address. `robots.txt` is generated at build by
    `src: "/images/hero-shop.webp"`. Change nothing else, except the alt text
    where the table says it must change.
 4. Run `npm run build:preview` and `npm run preview`, and look at the page.
-5. When every slot has a `src` and no `TODO(Fernanda)` is left,
-   `npm run build` passes.
+5. Run `npm run build` for production. It also checks for unfinished
+   copy and missing Recent work details, including project image alt text.
 
 ## Layout shift
 

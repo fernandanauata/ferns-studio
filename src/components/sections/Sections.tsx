@@ -111,6 +111,7 @@ export function Hero() {
         <div className="hero__art">
           <div className="hero__hill" aria-hidden="true" />
           <div className="hero__figure">
+            <ImagePlaceholder id="hero-evergreen" className="hero__evergreen" loading="eager" />
             <ImagePlaceholder id="hero-shop" loading="eager" priority />
             <ImagePlaceholder id="hero-parrotlet" className="hero__bird" loading="eager" />
           </div>
@@ -416,7 +417,10 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="container site-footer__inner">
-        <p>{footer.line}</p>
+        <div className="site-footer__identity">
+          <ImagePlaceholder id="footer-mountains" className="site-footer__illustration" />
+          <p>{footer.line}</p>
+        </div>
         <DarkLink href={`mailto:${site.email}`}>{site.email}</DarkLink>
         <DarkLink href={site.portfolioUrl}>{footer.portfolio}</DarkLink>
       </div>
