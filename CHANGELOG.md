@@ -17,11 +17,6 @@ decision, not per file or token.
   `DesignSystem/Tokens.tsx` after the copy here. Decide when to recopy
   them, following [SYNC.md](src/design-system/SYNC.md). `npm run check`
   stops at this step until then.
-- **Testimonial wording.** Three quotes in `src/data/testimonials.ts`
-  were edited with no changelog entry: "Fernanda is the perfect
-  Freelancer" (was "The perfect Freelancer") and capital letters in
-  David's and Tamilchelvan's quotes. The earlier decision was to keep
-  quotes word for word. Confirm the edits or ask to restore them.
 - **Launch prep.** Set up staging and the final domain, connect the form
   using the [contact form backend plan](docs/handoff.md#contact-form-backend-plan)
   and test delivery, and set the booking URL. The header, hero and phone
@@ -71,6 +66,19 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-12, keep the edited testimonial quotes
+
+**Why.** Fernanda confirmed the edits. This replaces the earlier
+decision to keep every quote word for word.
+
+**What changed.** No new edits. `src/data/testimonials.ts` keeps
+"Fernanda is the perfect Freelancer" (was "The perfect Freelancer") and
+the capital letters in David's and Tamilchelvan's quotes. The open item
+is closed and `docs/handoff.md` records the decision.
+
+**Checked.** Read the three quotes in the file against the commit
+`8e39961`.
 
 ## 2026-11-12, commit the work since V3
 

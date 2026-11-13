@@ -382,8 +382,11 @@ Each one is in CHANGELOG.md with its reasons and checks.
 - Services has three cards: Websites, Logos and branding, Print and
   marketing. App work lives only in Product teams (fifth round).
 - Testimonials (phase 3): no stars and no star text; heading "What my
-  clients say."; quotes stay word for word, "The perfect Freelancer"
-  stays featured for now (seventh round, "Testimonials copy and cards").
+  clients say."; "The perfect Freelancer" stays featured for now (seventh
+  round, "Testimonials copy and cards"). Quotes were word for word until
+  2026-11-12, when Fernanda approved light edits: the featured quote
+  reads "Fernanda is the perfect Freelancer", and David's and
+  Tamilchelvan's quotes start sentences with capitals.
 - Hero proof line stays "16+ years of design experience. Based in
   Vancouver, BC." Fernanda chose it over three short client quotes
   (phase 3, session 1).
