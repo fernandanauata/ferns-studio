@@ -135,9 +135,12 @@ const header = `
   color: var(--color-text-secondary);
   white-space: nowrap;
 }
-/* Phones: the name only. The sticky bar at the bottom carries the call to
-   action, so the header stays one short row. */
+/* Phones: keep the header compact and leave the CTA in the bottom bar. */
+@media ${belowTablet} {
+  .site-header__inner { padding-block: 0; }
+}
 .site-header__nav, .site-header__cta { display: none; }
+.site-header__actions { display: flex; align-items: center; gap: var(--space-4); }
 .site-header__nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); list-style: none; }
 @media ${desktop} { .site-header__nav ul { gap: 0 var(--space-6); } }
 /* 44 by 44 at least, for touch. */
@@ -148,13 +151,12 @@ const header = `
   min-height: var(--size-touch-target);
   min-width: var(--size-touch-target);
 }
-/* 768 to 1279px: Menu button that opens the same links in a panel under it. */
-.site-header__menu { display: none; position: relative; margin-inline-start: auto; }
+/* Below 1280px the section links open in a menu panel. */
+.site-header__menu { position: relative; }
 .site-header__menu summary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
   min-height: var(--size-touch-target);
   min-width: var(--size-touch-target);
   padding-inline: var(--space-3);
@@ -167,11 +169,12 @@ const header = `
 .site-header__menu summary:hover, .site-header__menu[open] summary { background-color: var(--color-brand-primary-100); }
 .site-header__menu summary:focus { outline: none; }
 .site-header__menu summary:focus-visible { outline: var(--outline-focus-ring); outline-offset: var(--outline-focus-offset); }
-.site-header__menu[open] summary .ds-icon { transform: rotate(180deg); }
 .site-header__menu-panel {
   position: absolute;
   top: calc(100% + var(--space-2));
   right: 0;
+  max-height: calc(100dvh - var(--size-touch-target) - var(--space-8));
+  overflow-y: auto;
   padding: var(--space-2);
   background-color: var(--color-background-default);
   border: var(--border-width-hairline) solid var(--color-border-default);
@@ -186,12 +189,8 @@ const header = `
   padding-inline: var(--space-3);
   white-space: nowrap;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .site-header__menu summary .ds-icon { transition: ${transitionOf(["transform"])}; }
-}
 @media ${tablet} {
   .site-header__cta { display: block; }
-  .site-header__menu { display: block; }
 }
 @media ${wide} {
   .site-header__nav { display: block; }
@@ -428,8 +427,6 @@ const sticky = `
     border-top: var(--border-width-hairline) solid var(--color-border-default);
   }
   .sticky-cta[data-hidden]:not(:focus-within) { translate: 0 100%; opacity: 0; pointer-events: none; }
-  /* Room under the footer, so the bar never covers its last line. */
-  .site-footer { padding-bottom: calc(var(--space-10) + var(--space-16)); }
 }
 `
 
@@ -446,6 +443,10 @@ const dark = `
 .on-dark .ds-link:focus-visible { outline: var(--outline-focus-ring-on-dark); }
 
 .site-footer { padding-block: var(--space-10); background-color: var(--color-background-inverseBrand); color: var(--color-text-onDark); }
+@media ${belowTablet} {
+  /* Room under the footer, so the fixed CTA never covers its last line. */
+  .site-footer { padding-bottom: calc(var(--space-10) + var(--space-16)); }
+}
 .site-footer__inner {
   display: flex;
   flex-wrap: wrap;

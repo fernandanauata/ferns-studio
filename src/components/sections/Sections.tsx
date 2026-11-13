@@ -65,25 +65,25 @@ export function SiteHeader() {
           <nav className="site-header__nav" aria-label="Page sections">
             <NavList />
           </nav>
-          {/* 768 to 1279px: the same links behind a Menu button, so the name,
-              the menu and the call to action fit on one row. Only one of the
-              two navs is displayed at any width. */}
-          <details className="site-header__menu" data-header-menu>
-            <summary>
-              <span>{header.menu}</span>
-              <SystemIcon size="sm">
-                <ChevronDown />
-              </SystemIcon>
-            </summary>
-            <nav className="site-header__menu-panel" aria-label="Page sections">
-              <NavList />
-            </nav>
-          </details>
-          <span className="site-header__cta">
-            <Button href={mainAction.href} fullWidth="never">
-              {header.cta}
-            </Button>
-          </span>
+          <div className="site-header__actions">
+            <span className="site-header__cta">
+              <Button href={mainAction.href} fullWidth="never">
+                {header.cta}
+              </Button>
+            </span>
+            {/* Below 1280px: the same links behind a Menu button. */}
+            <details className="site-header__menu" data-header-menu>
+              <summary>
+                <span className="visually-hidden">{header.menu}</span>
+                <SystemIcon size="sm">
+                  <Menu />
+                </SystemIcon>
+              </summary>
+              <nav className="site-header__menu-panel" aria-label="Page sections">
+                <NavList />
+              </nav>
+            </details>
+          </div>
         </div>
       </header>
     </>
