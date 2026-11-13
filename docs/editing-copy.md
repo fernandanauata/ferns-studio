@@ -32,8 +32,8 @@ the current wording or the name in the middle column.
   length guide is in the comment above it: heading up to 36 characters,
   intro up to 170, dialog title up to 24, two paragraphs up to 200 each,
   the two photo tags up to 24 each. Set `draft` to `false` when the
-  wording is final. Put the portrait at `public/images/about-portrait.webp`
-  (800 × 1000, WebP) and set its `src` and alt text in `images.ts`.
+  wording is final. The portrait is `public/images/about-portrait.webp`;
+  the [image guide](../IMAGES.md) says how it is cropped by screen width.
 - **Finish a Recent work card.** In `projects.ts`, fill in `title`,
   `service`, `outcome`, `needed` and `delivered`, and add a `link` if the
   project has a real destination. Keep the title to one line (up to 22

@@ -22,13 +22,12 @@ decision, not per file or token.
 - **Project preview dialog: on the page (2026-11-13).** With sample
   content until the real projects are in. Checks left for you: a real
   phone and a screen reader.
-- **About: on the page, waiting for your portrait and wording.** Save the
-  photo as `public/images/about-portrait.webp` (800 × 1000, WebP) and set
-  its `src` and alt text in [images.ts](src/data/images.ts). Edit `about`
-  in [section-copy.ts](src/data/section-copy.ts) within its length guide
-  and set `draft` to `false`. Then check the tags do not cover your face.
-  Say if you want scroll linked parallax; it was left out because the
-  page's motion rule excludes it.
+- **About: on the page, waiting for your wording.** The portrait is in.
+  Edit `about` in [section-copy.ts](src/data/section-copy.ts) within its
+  length guide and set `draft` to `false`. Say if you prefer 4:3 over
+  16:9 on small phones (55px taller, shows your shoulders), or if you
+  want scroll linked parallax; it was left out because the page's motion
+  rule excludes it.
 - **Testimonial carousel: checks left for you.** A real phone swipe, a
   screen reader, and the smooth slide with the preview on screen.
 - **Design system copy is behind.** `npm run check:sync` fails since
@@ -85,6 +84,53 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-13, About portrait added and cropped by screen width
+
+**Why.** Fernanda supplied the photograph and asked that it not take too
+much height on phones: 4:5 on desktop, 4:3 on tablet where the layout
+suits it, and a test of 16:9 against 4:3 on small phones.
+
+**What changed.**
+
+- Image: `image-sources/about-portrait.png` (800 × 1000, untouched)
+  converted to `public/images/about-portrait.webp`, lossy WebP at quality
+  90, 800 × 1000, 47 KB. Not resized or cropped; the unused alpha channel
+  is dropped. `src/data/images.ts` points to it, with alt text describing
+  the photo.
+- Ratios, one file with `object-fit: cover` (`.about__photo` in
+  `src/styles/site.ts`): 16:9 up to 425px, 4:3 from 426 to 767px, 4:5 from
+  768px. `object-position: 54% 6%`, measured on the photograph: her face
+  is right of centre in the top third.
+- Tablet differs from the request on purpose. From 768px the photo sits
+  beside the text in a column 174 to 242px wide. At 4:3 it would be 174 ×
+  131px there, so the whole 4:5 portrait is kept from 768px, not from
+  1024px. 4:3 applies to the stacked layout from 426 to 767px.
+- 16:9 against 4:3 on small phones: both keep the whole face. 16:9 is 45
+  to 55px shorter (photo 163px tall at 375px wide against 218px) with
+  26px under the chin; 4:3 also shows the shoulders. 16:9 is used, since
+  the aim was a shorter section. No extra maximum height was needed: the
+  figure is already capped at 340px wide, so the photo is at most 163px
+  tall at 16:9 and 218px at 4:3.
+- Tags: below 1024px they now sit across the top and bottom edges of the
+  blush card instead of on the photo, where they covered her forehead and
+  chin in the wide crops and on the small tablet portrait. From 1024px
+  they stay on the photo's top right and bottom left corners, the top one
+  raised from `space.6` to `space.3`. The sparkle is unchanged. Nothing is
+  hidden at any width, and the motion is as before.
+- `ImagePlaceholder` takes `ratio="css"` so a stylesheet can set the box
+  shape. The About copy and the dialog are unchanged; the dialog shows the
+  whole portrait.
+
+**Checked.** At 1440, 1024, 768, 425, 390, 375 and 320px in the local
+preview: the face is whole at every width (12px or more above the
+forehead line, 22px or more under the chin), no tag or sparkle touches
+it, no decoration is clipped, no sideways scroll. The WebP was compared
+with the PNG (44.6 dB PSNR) and a crop of the face inspected: no visible
+artifacts. `npm run typecheck`, `check:tokens`, `check:springs` and
+`check:contrast` pass; `npm run build:preview` no longer reports an empty
+portrait slot. The PNG's checksum is the same before and after. Not
+checked: a real phone.
 
 ## 2026-11-13, About section moved onto the page
 

@@ -13,6 +13,8 @@ export interface ImagePlaceholderProps {
   loading?: "eager" | "lazy"
   /** Sets fetchpriority="high" on the image, for the main hero image only. */
   priority?: boolean
+  /** "css": the stylesheet sets the box's aspect ratio and crops the image to it. Default: the slot's own ratio. */
+  ratio?: "slot" | "css"
   /** Replaces the slot's alt text here only. "" makes this use decorative. */
   alt?: string
 }
@@ -20,7 +22,7 @@ export interface ImagePlaceholderProps {
 export function ImagePlaceholder(props: ImagePlaceholderProps) {
   const { id, className, loading = "lazy", priority = false } = props
   const slot = { ...images[id], alt: props.alt ?? images[id].alt }
-  const style = { aspectRatio: `${slot.width} / ${slot.height}` }
+  const style = props.ratio === "css" ? undefined : { aspectRatio: `${slot.width} / ${slot.height}` }
   const classes = (extra: string) => ["img-slot", extra, className].filter(Boolean).join(" ")
 
   if (slot.src) {

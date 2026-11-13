@@ -343,7 +343,7 @@ export function About() {
       <div className="container about">
         <div className="about__figure" data-about-figure>
           <Surface tone="blush">
-            <ImagePlaceholder id="about-portrait" className="about__photo" />
+            <ImagePlaceholder id="about-portrait" className="about__photo" ratio="css" />
           </Surface>
           <div className="about__decorations" aria-hidden="true">
             <span className="about-deco about-deco--tag about-deco--top-end">{about.tags.top}</span>

@@ -146,7 +146,7 @@ Nothing on the page or here promises search rankings.
 
 - [x] Replace illustration placeholders in the hero and footer using the export specs in [IMAGES.md](IMAGES.md).
 - [ ] Finish the three Recent work cards with project names, categories, one-sentence outcomes, and final images with alt text. See the [copy editing guide](docs/editing-copy.md#common-edits).
-- [ ] Finish the About section: add `public/images/about-portrait.webp` (800 × 1000) with its `src` and alt text in [images.ts](src/data/images.ts), finalize the wording in `about` in [section-copy.ts](src/data/section-copy.ts) and set `draft` to `false`.
+- [ ] Finish the About section: finalize the wording in `about` in [section-copy.ts](src/data/section-copy.ts) and set `draft` to `false`. The portrait is in.
 - [ ] Set the contact reply time in [contact-copy.ts](src/data/contact-copy.ts).
 - [ ] Run `npm run check` and confirm `npm run build` passes with the final content.
 - [ ] Choose hosting and deploy to staging. Set `SITE_URL` to the final canonical address for production and redirect other domains to it.

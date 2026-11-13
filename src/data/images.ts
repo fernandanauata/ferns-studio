@@ -52,9 +52,17 @@ const slots = [
     width: 640,
     height: 480,
   },
-  // Fernanda's portrait for the About section and its dialog. Set src to
-  // "/images/about-portrait.webp" once the file is in public/images/.
-  { id: "about-portrait", src: null, alt: "Portrait of Fernanda Nauata.", width: 800, height: 1000 },
+  // Fernanda's portrait for the About section and its dialog. Converted
+  // from image-sources/about-portrait.png (800 × 1000, WebP quality 90).
+  // The section crops it by screen width with object-fit: see .about__photo
+  // in src/styles/site.ts.
+  {
+    id: "about-portrait",
+    src: "/images/about-portrait.webp",
+    alt: "Fernanda Nauata smiling over her shoulder, with long dark wavy hair and a cream jacket.",
+    width: 800,
+    height: 1000,
+  },
   {
     id: "product-teams",
     src: "/images/product-teams.webp",

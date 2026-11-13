@@ -16,6 +16,9 @@ const belowTablet = below(breakpoints.tablet)
 // row only from layout.maxWidth.wide (1280px). From 768 to 1279px the links
 // sit behind a Menu button instead, so the header stays one row.
 const wide = atLeast(parseInt(theme.layout.maxWidth.wide, 10))
+// The About photo changes shape above small phones (Fernanda, 2026-11-13:
+// 425px and below is "small mobile"). No breakpoint token sits there.
+const aboveSmallPhone = "(min-width: 426px)"
 
 const base = `
 *, *::before, *::after { box-sizing: border-box; }
@@ -670,6 +673,16 @@ dialog.work-preview::backdrop {
 const aboutSection = `
 .about { display: grid; gap: var(--space-8); align-items: center; }
 .about__figure { position: relative; max-width: calc(var(--layout-max-width-text) / 2); }
+/* The photo: one file, cropped by screen width so it never fills a phone
+   screen. Small phones 16:9, larger phones and narrow tablets 4:3, and the
+   whole 4:5 portrait once it sits beside the text (768px and up). The crop
+   is anchored on the face, which is right of centre and in the top third
+   of the photograph. */
+.about__photo { position: relative; aspect-ratio: 16 / 9; }
+.about__photo img { position: absolute; inset: 0; object-fit: cover; object-position: 54% 6%; }
+@media ${aboveSmallPhone} {
+  .about__photo { aspect-ratio: 4 / 3; }
+}
 .about__copy { display: grid; gap: var(--semantic-spacing-stack-default); align-content: start; max-width: var(--layout-max-width-text); }
 /* Phones: a small portrait, so the text is on the first screen. */
 .about-dialog__photo { max-width: var(--space-32); }
@@ -677,8 +690,11 @@ const aboutSection = `
 /* Decorations sit on the corners and edges; the middle of the photo stays clear. */
 .about__decorations { position: absolute; inset: 0; pointer-events: none; }
 .about-deco { position: absolute; display: block; }
+/* Below 1024px the photo is either a wide crop filled by the face or a
+   small portrait, so the tags sit across the card's top and bottom edges,
+   on the blush frame, not on the photo. */
 .about-deco--top-end { top: calc(-1 * var(--space-4)); right: calc(-1 * var(--space-3)); }
-.about-deco--bottom-start { bottom: var(--space-6); left: calc(-1 * var(--space-3)); }
+.about-deco--bottom-start { bottom: calc(-1 * var(--space-4)); left: calc(-1 * var(--space-3)); }
 .about-deco--tag {
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-full);
@@ -690,7 +706,6 @@ const aboutSection = `
   font-weight: var(--typography-emphasis-weight);
   white-space: nowrap;
 }
-.about-deco--tag.about-deco--top-end { top: var(--space-6); }
 .about-deco--sparkle { top: calc(-1 * var(--space-4)); left: var(--space-6); color: var(--color-brand-accent-default); }
 
 @keyframes about-drift {
@@ -715,8 +730,16 @@ const aboutSection = `
 @media ${tablet} {
   .about { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: var(--space-12); }
   .about__figure { max-width: none; }
+  .about__photo { aspect-ratio: 4 / 5; }
   .about-dialog { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
   .about-dialog__photo { max-width: none; }
+}
+@media ${desktop} {
+  /* From 1024px the portrait is large enough to leave room around the
+     face: the tags move onto the photo's top right and bottom left
+     corners. */
+  .about-deco--tag.about-deco--top-end { top: var(--space-3); }
+  .about-deco--bottom-start { bottom: var(--space-6); }
 }
 `
 

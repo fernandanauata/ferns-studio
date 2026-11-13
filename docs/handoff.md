@@ -23,13 +23,10 @@ for each phase's status.
    has the length guide. Replace the sample artwork and add descriptive
    alt text in [images.ts](../src/data/images.ts). Until then the cards
    and their dialogs show labelled sample text.
-1a. Finish the About section, which is on the page since 2026-11-13 with
-   an empty portrait slot and draft wording. Add
-   `public/images/about-portrait.webp` (800 × 1000, 4:5, WebP) and set its
-   `src` and alt text in [images.ts](../src/data/images.ts). Finalize
-   `about` in [section-copy.ts](../src/data/section-copy.ts), within the
-   length guide written there, and set `draft` to `false`. Then check that
-   the two tags clear your face.
+1a. Finish the About section, on the page since 2026-11-13. The portrait
+   is in. Finalize `about` in
+   [section-copy.ts](../src/data/section-copy.ts), within the length guide
+   written there, and set `draft` to `false`.
 2. Choose the reply time to publish and update `contact.replyTime` in
    [contact-copy.ts](../src/data/contact-copy.ts).
 3. Review the finished copy and images in the local preview. Run
@@ -91,9 +88,18 @@ See the [changelog](../CHANGELOG.md) for the decisions and verification.
   and a lavender card with the parrotlet. They arrive once when the photo
   comes on screen and then drift slowly; nothing moves with reduced
   motion. Scroll linked parallax was left out because of the page's
-  motion rule. The portrait slot `about-portrait` is empty and the copy
-  is flagged `draft`, so the production build stops on both. The header
-  has no About link: it fits six links on one row.
+  motion rule. The copy is flagged `draft`, so the production build stops
+  on it. The header has no About link: it fits six links on one row.
+- **About photo: one file, cropped by width (2026-11-13).**
+  `public/images/about-portrait.webp`, 800 × 1000, converted from
+  `image-sources/about-portrait.png`. 16:9 up to 425px, 4:3 from 426 to
+  767px, the whole 4:5 portrait from 768px, where it sits beside the
+  text. Fernanda proposed 4:3 for all of 426 to 1023px; from 768px the
+  photo column is only 174 to 242px wide, so 4:3 there would be a
+  thumbnail and 4:5 was kept. `object-position: 54% 6%` anchors the crop
+  on her face. Below 1024px the two tags sit across the card's top and
+  bottom edges, on the blush frame; from 1024px they sit on the photo's
+  corners. The dialog always shows the whole portrait.
 - **Contact form: three required fields.** Name, email, message. The
   service picker and the business name are gone. "Request this plan" adds
   a removable "Asking about" line above the message. The section heading
