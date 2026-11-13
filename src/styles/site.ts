@@ -297,10 +297,24 @@ const cards = `
 
 .product { display: grid; gap: var(--semantic-spacing-fluid-content-block); align-items: center; }
 .product__copy { display: grid; gap: var(--space-6); justify-items: start; }
-/* Skills as flat text tags: no fill, no pill, a small dot before each. */
-.tag-list { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); list-style: none; }
-.tag { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text-secondary); }
-.tag::before { content: ""; width: var(--space-1); height: var(--space-1); border-radius: var(--radius-full); background-color: var(--color-border-strong); }
+.skill-chip-list { display: flex; flex-wrap: wrap; gap: var(--semantic-spacing-inline-sm); list-style: none; }
+.skill-chip-list > li { min-width: 0; }
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  vertical-align: top;
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width-hairline) solid transparent;
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-subtle);
+  color: var(--color-text-primary);
+  font-family: var(--fonts-body);
+  font-size: var(--typography-body-s-size);
+  font-weight: var(--typography-body-s-weight);
+  line-height: var(--typography-body-s-line);
+  overflow-wrap: anywhere;
+}
 @media ${tablet} { .product { grid-template-columns: 1fr 1fr; } }
 
 .steps { display: grid; gap: var(--space-8); list-style: none; }

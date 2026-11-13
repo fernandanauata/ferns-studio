@@ -118,7 +118,7 @@ for (const [name, bg] of Object.entries(surfaces)) add("Most chosen plan border 
 for (const [name, bg] of Object.entries({ "background.default": c.background.default, "background.subtle": c.background.subtle, "brand.primary[100]": p[100] }))
   add("Call to action line link", "brand.primary[700]", p[700], name, bg)
 add("Sticky bar button edge", "action.primary", action.primary, "background.default", c.background.default, "ui")
-add("Product skill tags", "text.secondary", c.text.secondary, "brand.primary[100]", p[100])
+add("Product skill chips", "text.primary", c.text.primary, "background.subtle", c.background.subtle)
 add("Radio card label", "text.secondary", c.text.secondary, "background.subtle", c.background.subtle)
 add("Radio card label, checked", "text.secondary", c.text.secondary, "brand.primary[100]", p[100])
 add("Radio card border", "border.control", c.border.control, "background.subtle", c.background.subtle, "ui")

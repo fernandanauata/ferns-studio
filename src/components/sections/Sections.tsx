@@ -8,6 +8,7 @@ import { Surface } from "../../design-system/Components/Atoms/Surface.tsx"
 import { SystemIcon } from "../../design-system/Components/Atoms/SystemIcon.tsx"
 import { Text } from "../../design-system/Components/Atoms/Text.tsx"
 import { ImagePlaceholder } from "../ImagePlaceholder.tsx"
+import { Chip } from "../Chip.tsx"
 import { DarkLink } from "../DarkLink.tsx"
 import {
   contact,
@@ -225,10 +226,10 @@ export function ProductTeams() {
           <p className="visually-hidden" id="product-skills">
             {productTeams.skillsLabel}
           </p>
-          <ul className="tag-list" aria-labelledby="product-skills">
+          <ul className="skill-chip-list" role="list" aria-labelledby="product-skills">
             {productTeams.skills.map((skill) => (
-              <li key={skill} className="tag">
-                {skill}
+              <li key={skill}>
+                <Chip label={skill} />
               </li>
             ))}
           </ul>
