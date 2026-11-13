@@ -122,3 +122,21 @@ dialog.work-preview::backdrop {
   dialog.work-preview[open] { animation: panel-in var(--motion-duration-normal) var(--motion-easing-ease-out); }
 }
 `
+
+// The About prototype: a photo beside a short intro, and the same dialog.
+export const aboutPreviewCSS = `
+.about { display: grid; gap: var(--space-8); align-items: center; }
+.about > .ds-surface { max-width: calc(var(--layout-max-width-text) / 2); }
+.about__photo { aspect-ratio: 4 / 5; }
+.about__copy { display: grid; gap: var(--semantic-spacing-stack-default); align-content: start; max-width: var(--layout-max-width-text); }
+/* Phones: a small portrait, so the text is on the first screen. */
+.about-dialog__photo { aspect-ratio: 4 / 5; max-width: var(--space-32); }
+.about-dialog__link { margin: 0; }
+.about-dialog__link .ds-link { display: inline-block; padding-block: var(--space-2); }
+@media ${tablet} {
+  .about { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: var(--space-12); }
+  .about > .ds-surface { max-width: none; }
+  .about-dialog { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+  .about-dialog__photo { max-width: none; }
+}
+`

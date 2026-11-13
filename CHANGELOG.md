@@ -19,6 +19,10 @@ decision, not per file or token.
   scrim colour token for the backdrop. The prototype is at
   `/prototype/work-dialog` in `npm run dev`. The live page still has the
   static cards.
+- **Mini About prototype to review.** Run `npm run dev` and open
+  `/prototype/about`. Decide: keep the section or not, with or without
+  the "More about me" dialog, and the wording. It needs a real portrait
+  of you before it can go on the page.
 - **Testimonial carousel: checks left for you.** A real phone swipe, a
   screen reader, and the smooth slide with the preview on screen.
 - **Design system copy is behind.** `npm run check:sync` fails since
@@ -75,6 +79,30 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-13, prototype a mini About section
+
+**Why.** The temporary handoff proposes a short About section with a
+"More about me" dialog. Fernanda wants to see it before deciding. This is
+an exploration, not an approval.
+
+**What changed.** A second dev only prototype at `/prototype/about`:
+`src/components/prototype/AboutPreview.tsx`, styles added to
+`workPreviewCSS.ts`, and `src/pages/prototype/[name].astro` now serves
+both prototypes. The section has a placeholder photo on a blush Surface,
+the heading "A real person behind the pixels.", two draft sentences and a
+secondary button. The dialog is the same one as the project preview, with
+two short draft paragraphs, the usual contact button and a portfolio
+link. The draft copy only restates facts already on the page (16+ years,
+8+ years of UX and UI including EA and ProtoPie, Vancouver). The live
+page is unchanged.
+
+**Checked.** In the preview at 1024 and 375px: the button opens the
+dialog, focus moves inside, Escape closes it and focus returns to the
+button, the page behind does not scroll, no sideways scroll, no console
+errors. `typecheck` and `check:tokens` pass, and `npm run build:preview`
+output has no prototype page. Not checked: a real phone and a screen
+reader.
 
 ## 2026-11-13, Recent work is client work only
 

@@ -1,6 +1,6 @@
 ---
 // PROTOTYPE ONLY. Pages for exploring an idea before a decision.
-//   npm run dev, then open /prototype/work-dialog
+//   npm run dev, then open /prototype/work-dialog or /prototype/about
 // getStaticPaths returns no pages in a production build, so nothing here
 // is ever built into dist, the sitemap or the live page.
 import "../../data/tokenOverrides.ts"
@@ -15,12 +15,26 @@ import inter600 from "@fontsource/inter/files/inter-latin-600-normal.woff2?url"
 
 import { rootCSS } from "../../styles/tokenVars.ts"
 import { siteCSS } from "../../styles/site.ts"
-import { workPreviewCSS } from "../../components/prototype/workPreviewCSS.ts"
+import { workPreviewCSS, aboutPreviewCSS } from "../../components/prototype/workPreviewCSS.ts"
 import { WorkPreviewPrototype } from "../../components/prototype/WorkPreview.tsx"
+import { AboutPreviewPrototype } from "../../components/prototype/AboutPreview.tsx"
 
 export function getStaticPaths() {
-  return import.meta.env.PROD ? [] : [{ params: { name: "work-dialog" } }]
+  return import.meta.env.PROD ? [] : [{ params: { name: "work-dialog" } }, { params: { name: "about" } }]
 }
+
+const pages = {
+  "work-dialog": {
+    title: "Prototype: project preview dialog",
+    note: "Project preview dialog with placeholder content. Not on the live page.",
+  },
+  about: {
+    title: "Prototype: mini About",
+    note: "Mini About section and dialog, with draft copy and a placeholder photo. Not on the live page. It would sit after Recent work.",
+  },
+}
+const name = Astro.params.name as keyof typeof pages
+const page = pages[name]
 
 const displayFaces = [
   [300, inter300],
@@ -39,19 +53,19 @@ const displayFaces = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Prototype: project preview dialog</title>
+    <title>{page.title}</title>
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="data:," />
-    <style is:inline set:html={displayFaces + rootCSS + siteCSS + workPreviewCSS}></style>
+    <style is:inline set:html={displayFaces + rootCSS + siteCSS + workPreviewCSS + aboutPreviewCSS}></style>
   </head>
   <body>
     <div class="proto-bar">
       <div class="container proto-bar__inner">
-        <p><strong>Prototype.</strong> Project preview dialog with placeholder content. Not on the live page.</p>
+        <p><strong>Prototype.</strong> {page.note}</p>
       </div>
     </div>
     <main id="main">
-      <WorkPreviewPrototype />
+      {name === "about" ? <AboutPreviewPrototype /> : <WorkPreviewPrototype />}
     </main>
     <script is:inline>
       var opener = null
