@@ -408,6 +408,12 @@ Each one is in CHANGELOG.md with its reasons and checks.
   2026-11-12, when Fernanda approved light edits: the featured quote
   reads "Fernanda is the perfect Freelancer", and David's and
   Tamilchelvan's quotes start sentences with capitals.
+- Card colours (Fernanda, 2026-11-13): every row of three cards uses
+  three different tones from the existing Nest Atlas surfaces. Services
+  sage, cream, sky. Recent work cream, sage, sky. Plans cream, sage,
+  blush, with "Best value" on the blush card. Section backgrounds are
+  unchanged. `scripts/check-contrast.mjs` measures every card pair on all
+  four tones.
 - Testimonials layout (2026-11-12, tested 2026-11-13): a split layout,
   heading on the left and one review at a time in a rounded lavender card
   on the right, with previous and next buttons and a counter. All 8

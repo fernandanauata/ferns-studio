@@ -29,10 +29,15 @@ const action = getSemanticTokens().action
 // TokenPrimitives sets to brand.primary[700]. Measured with that hex.
 const focusSage = p[700]
 
-// Cards on the page use the sage and cream tones. The Print and marketing
-// service card alone uses sky; it holds a heading and body text only, so it
-// gets its own two pairs below and stays out of this list.
-const surfaces = { "surfaces.light.sage": s.sage, "surfaces.light.cream": s.cream }
+// Cards on the page use four tones, three per row of cards: Services
+// sage, cream, sky; Recent work cream, sage, sky; Plans cream, sage, blush.
+// Every card pair below is measured on all four.
+const surfaces = {
+  "surfaces.light.sage": s.sage,
+  "surfaces.light.cream": s.cream,
+  "surfaces.light.sky": s.sky,
+  "surfaces.light.blush": s.blush,
+}
 const lightBackgrounds = {
   "background.default": c.background.default,
   "background.subtle": c.background.subtle,
@@ -56,8 +61,6 @@ for (const [name, bg] of Object.entries(surfaces)) {
   add("Card body text", "text.primary", c.text.primary, name, bg)
   add("Card headings, quotes, prices", "text.secondary", c.text.secondary, name, bg)
 }
-add("Print service card body text", "text.primary", c.text.primary, "surfaces.light.sky", s.sky)
-add("Print service card heading", "text.secondary", c.text.secondary, "surfaces.light.sky", s.sky)
 // Eyebrow, step numbers, links, nav, secondary buttons
 add("Eyebrow", "brand.primary[700]", p[700], "background.default", c.background.default)
 add("Inline link, page", "brand.primary[700]", p[700], "background.default", c.background.default)

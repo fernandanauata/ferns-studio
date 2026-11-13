@@ -12,7 +12,7 @@ export interface PlaceholderProject {
   outcome: string
   needed: string
   delivered: string[]
-  tone: "sage" | "cream"
+  tone: "sage" | "cream" | "sky"
   /** Sample artwork already in public/images. */
   image: { src: string; alt: string }
 }
@@ -66,7 +66,7 @@ export const placeholderProjects: PlaceholderProject[] = [
       "Placeholder item five",
       "Placeholder item six",
     ],
-    tone: "cream",
+    tone: "sky",
     image: sample(3),
   },
 ]

@@ -76,6 +76,25 @@ decision, not per file or token.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
 
+## 2026-11-13, three tones per card row
+
+**Why.** Fernanda wants the Services page warmer and more colourful than
+the portfolio. Services already used three tones; Plans and Recent work
+only alternated cream and sage, and blush was unused.
+
+**What changed.** `src/data/plans.ts`: the third plan, Website and brand,
+is blush (was cream). `src/data/projects.ts`: the third project is sky
+(was cream); the dialog prototype's placeholder data matches. Existing
+Nest Atlas surface tones only, no new token. `scripts/check-contrast.mjs`
+now measures every card pair on sage, cream, sky and blush. Section
+backgrounds are unchanged.
+
+**Checked.** `check:contrast` passes: on blush, body text 6.91:1, headings
+and prices 13.79:1, check icons and the best value border 4.68:1; on sky,
+6.98:1, 13.93:1 and 4.73:1. `typecheck` passes. In the preview at 1280px
+the Plans row reads cream, sage, blush and Recent work cream, sage, sky,
+with no sideways scroll and no console errors.
+
 ## 2026-11-13, testimonials heading and intro
 
 **Why.** The split layout has room for a heading and one line. Fernanda

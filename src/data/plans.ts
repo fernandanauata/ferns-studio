@@ -32,7 +32,7 @@ export const plans: {
     /** Estimated length, such as "2 to 3 weeks". The card and the "How long" answer read it. */
     turnaround: string
     need: NeedOption
-    tone: "sage" | "cream"
+    tone: "sage" | "cream" | "blush"
   }[]
 } = {
   heading: "Pick a starting point. I'll adjust it to fit your business.",
@@ -83,7 +83,7 @@ export const plans: {
       included: ["Everything in Logo and brand", "The 5 page website, with your brand applied consistently"],
       turnaround: "4 to 6 weeks",
       need: "Website and branding",
-      tone: "cream",
+      tone: "blush",
     },
   ],
 }

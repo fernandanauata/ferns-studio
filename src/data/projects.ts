@@ -12,7 +12,7 @@ export interface Project {
   /** One sentence about the business outcome or visual transformation. */
   outcome: string
   image: ImageId
-  tone: "sage" | "cream"
+  tone: "sage" | "cream" | "sky"
 }
 
 export const projects: Project[] = [
@@ -35,6 +35,6 @@ export const projects: Project[] = [
     service: "",
     outcome: "",
     image: "project-3",
-    tone: "cream",
+    tone: "sky",
   },
 ]
