@@ -12,12 +12,12 @@ decision, not per file or token.
   time in [contact-copy.ts](src/data/contact-copy.ts). Run the production
   build after the content is ready. See the
   [handoff](docs/handoff.md#current-next-steps).
-- **Project preview dialog prototype to review.** Run `npm run dev` and
-  open `/prototype/work-dialog`. One image is decided (2026-11-12). Still
-  to decide: keep the interaction or not, and how much text each project
-  gets (the short, medium or long example). The live
-  page still has the static cards, and the prototype is not in any
-  production build.
+- **Project preview dialog: kept, one image (2026-11-12).** It moves to
+  the live page once the real projects are in. Still yours to decide: how
+  much text each project gets (the short, medium or long example at
+  `/prototype/work-dialog` in `npm run dev`), and a scrim colour token for
+  the backdrop. Each project will also need "what was needed" and a short
+  "what I delivered" list. The live page still has the static cards.
 - **Design system copy is behind.** `npm run check:sync` fails since
   Portfolio-framer changed `Components/Atoms/Button.tsx` and
   `DesignSystem/Tokens.tsx` after the copy here. Decide when to recopy
@@ -72,6 +72,20 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-12, keep the project preview dialog
+
+**Why.** Fernanda used the prototype and decided to keep the interaction.
+This replaces the Scope v2 decision that Recent work cards never open
+anything (C12 in the handoff).
+
+**What changed.** Docs only. `docs/handoff.md` records the decision, what
+is needed before the dialog moves to the live page, and the two extra
+fields each project will need. The open item above is updated. No page,
+style or data file changed; the live page keeps the static cards until
+the real projects are in.
+
+**Checked.** Read the handoff note against the prototype files it names.
 
 ## 2026-11-12, preview dialog prototype: one image
 

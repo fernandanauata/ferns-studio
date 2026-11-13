@@ -21,7 +21,8 @@ for each phase's status.
    add each project or client name, category and one sentence about the
    outcome or transformation. Replace the sample artwork and add
    descriptive alt text in [images.ts](../src/data/images.ts). The cards
-   stay static.
+   stay static until the approved preview dialog moves to the live page
+   (see "Project preview dialog" below); that adds two fields per project.
 2. Choose the reply time to publish and update `contact.replyTime` in
    [contact-copy.ts](../src/data/contact-copy.ts).
 3. Review the finished copy and images in the local preview. Run
@@ -66,11 +67,24 @@ Add its link to [section 1](#1-identifiers) when ready.
 
 See the [changelog](../CHANGELOG.md) for the decisions and verification.
 
-**Prototype awaiting review (2026-11-12).** A project preview dialog for
-Recent work, at `/prototype/work-dialog` in `npm run dev` only. Files:
-`src/pages/prototype/` and `src/components/prototype/`. It is an
-exploration with placeholder content. The live page keeps the static cards
-until Fernanda decides.
+**Project preview dialog: approved, not on the live page yet
+(2026-11-12).** Fernanda reviewed the prototype and decided to keep the
+interaction, with one image per project. This replaces the Scope v2
+decision that Recent work cards never open anything (C12). The prototype
+is at `/prototype/work-dialog` in `npm run dev` only, in
+`src/pages/prototype/` and `src/components/prototype/`. The live page
+keeps the static cards until the real projects are in. Before it moves to
+the live page:
+
+- Fernanda decides how much text each project gets (short, medium or long
+  example in the prototype).
+- Each project needs, on top of today's fields: what was needed, and a
+  short list of what was delivered. `src/data/projects.ts` and the
+  incomplete project check gain those fields then.
+- A scrim colour for the backdrop needs a token decision. The prototype
+  mixes `background.inverse` with `effects.opacity.subtle`.
+- The new colour pairs go into `scripts/check-contrast.mjs`, and the
+  dialog gets a real phone and a screen reader check.
 
 ## Earlier plan and remaining items (2026-11-09)
 
