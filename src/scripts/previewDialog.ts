@@ -1,6 +1,6 @@
-// Opens and closes the preview dialogs: the Recent work project previews on
-// the page, and the About prototype. Plain script text, set inline by
-// index.astro and prototype/[name].astro, so it ships no module and the
+// Opens and closes the preview dialogs: the Recent work project previews and
+// the About dialog. Plain script text, set inline by
+// index.astro, so it ships no module and the
 // dialogs work before anything else loads.
 //
 // A trigger carries data-preview-open="<dialog id>". Inside a dialog,

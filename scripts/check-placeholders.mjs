@@ -31,6 +31,7 @@ const checks = [
   ["incomplete project details", /data-incomplete-project="([^"]+)"/g],
   ["project text over its length limit", /data-project-too-long="([^"]+)"/g],
   ["Sample content badge", /Sample content/g],
+  ["draft copy not approved", /data-draft-copy="([^"]+)"/g],
   ["empty image slot", /data-empty-slot="([^"]+)"/g],
   ["empty image slot", /name="empty-image-slot" content="([^"]+)"/g],
 ]

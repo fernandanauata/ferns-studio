@@ -10,6 +10,7 @@ the current wording or the name in the middle column.
 | Plan names, starting prices, timelines and what's included | `plans.items` | [plans.ts](../src/data/plans.ts) |
 | FAQ heading, questions and answers | `questions.items` | [questions.ts](../src/data/questions.ts) |
 | Contact intro and reply time, form labels, errors and messages | `contact`, `form` | [contact-copy.ts](../src/data/contact-copy.ts) |
+| The About section and its "More about me" dialog | `about` | [section-copy.ts](../src/data/section-copy.ts) |
 | The three Recent work cards | `projects` | [projects.ts](../src/data/projects.ts) |
 | Client names, project types and original quotes | `testimonials` | [testimonials.ts](../src/data/testimonials.ts) |
 | Image filenames and alt text | Find the slot ID, such as `project-1` | [images.ts](../src/data/images.ts) |
@@ -27,6 +28,12 @@ the current wording or the name in the middle column.
   picks up both changes automatically. If you rename a plan, check
   `bestValue`. A plan's `need` is the text the contact form shows after
   "Asking about" when someone clicks "Request this plan".
+- **Finish the About section.** In `section-copy.ts`, edit `about`. The
+  length guide is in the comment above it: heading up to 36 characters,
+  intro up to 170, dialog title up to 24, two paragraphs up to 200 each,
+  the two photo tags up to 24 each. Set `draft` to `false` when the
+  wording is final. Put the portrait at `public/images/about-portrait.webp`
+  (800 × 1000, WebP) and set its `src` and alt text in `images.ts`.
 - **Finish a Recent work card.** In `projects.ts`, fill in `title`,
   `service`, `outcome`, `needed` and `delivered`, and add a `link` if the
   project has a real destination. Keep the title to one line (up to 22

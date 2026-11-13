@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Menu, X } from "lucide-react"
+import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Menu, Sparkle, X } from "lucide-react"
 import { Badge } from "../../design-system/Components/Atoms/Badge.tsx"
 import { Button } from "../../design-system/Components/Atoms/Button.tsx"
 import { IconButton } from "../../design-system/Components/Atoms/IconButton.tsx"
@@ -12,6 +12,7 @@ import { ImagePlaceholder } from "../ImagePlaceholder.tsx"
 import { Chip } from "../Chip.tsx"
 import { DarkLink } from "../DarkLink.tsx"
 import {
+  about,
   contact,
   ctaLines,
   FORM_HREF,
@@ -328,6 +329,80 @@ export function RecentWork() {
       {projects.map((project) => (
         <ProjectPreview key={project.id} project={project} />
       ))}
+    </section>
+  )
+}
+
+// About: a photo beside a short intro, and a "More about me" dialog (the
+// same dialog as the project previews). The two tags and the sparkle on the
+// photo are decorative: hidden from screen readers and not clickable. They
+// sit on the edges so the middle of the portrait stays clear.
+export function About() {
+  return (
+    <section id="about" className="section section--subtle" aria-labelledby="about-heading" data-draft-copy={about.draft ? "about" : undefined}>
+      <div className="container about">
+        <div className="about__figure" data-about-figure>
+          <Surface tone="blush">
+            <ImagePlaceholder id="about-portrait" className="about__photo" />
+          </Surface>
+          <div className="about__decorations" aria-hidden="true">
+            <span className="about-deco about-deco--tag about-deco--top-end">{about.tags.top}</span>
+            <span className="about-deco about-deco--tag about-deco--bottom-start about-deco--late">{about.tags.bottom}</span>
+            <span className="about-deco about-deco--sparkle">
+              <SystemIcon size="lg">
+                <Sparkle />
+              </SystemIcon>
+            </span>
+          </div>
+        </div>
+        <div className="about__copy">
+          <Text variant="h2" color="secondary" id="about-heading">
+            {about.heading}
+          </Text>
+          <p className="lede">{about.intro}</p>
+          <div>
+            <Button variant="secondary" fullWidth="never" aria-haspopup="dialog" data-preview-open="preview-about">
+              {about.more}
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <dialog className="work-preview" id="preview-about" aria-labelledby="preview-about-title" data-preview>
+        <div className="work-preview__top">
+          <div className="work-preview__badges">
+            {about.draft ? (
+              <Badge size="md" tone="brand">
+                {about.draftBadge}
+              </Badge>
+            ) : null}
+          </div>
+          <Button variant="secondary" fullWidth="never" icon={<X />} data-preview-close>
+            {about.close}
+          </Button>
+        </div>
+        <div className="work-preview__body about-dialog">
+          <div className="work-preview__media">
+            <ImagePlaceholder id="about-portrait" className="about-dialog__photo" />
+          </div>
+          <div className="work-preview__copy">
+            <Text variant="h3" as="h2" color="secondary" id="preview-about-title">
+              {about.dialogTitle}
+            </Text>
+            {about.paragraphs.map((paragraph) => (
+              <Text key={paragraph} variant="sub" color="primary">
+                {paragraph}
+              </Text>
+            ))}
+            <div className="work-preview__cta">
+              <Button href={FORM_HREF} data-preview-close>
+                {ctaLines.afterTestimonials.link}
+              </Button>
+              <Link href={site.portfolioUrl}>{about.portfolio}</Link>
+            </div>
+          </div>
+        </div>
+      </dialog>
     </section>
   )
 }

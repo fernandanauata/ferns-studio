@@ -75,6 +75,10 @@ for (const [name, bg] of Object.entries({ "surfaces.light.cream": s.cream, "surf
   add("Recent work card cue", "brand.primary[700]", p[700], name, bg)
   add("Recent work card cue, hover", "brand.primary[900]", p[900], name, bg)
 }
+// About: the tags on the photo, and the sparkle (decorative, measured as UI).
+add("About photo tags", "text.secondary", c.text.secondary, "background.default", c.background.default)
+add("About sparkle", "brand.accent.default", c.brand.accent.default, "background.subtle", c.background.subtle, "ui")
+add("About sparkle on the photo card", "brand.accent.default", c.brand.accent.default, "surfaces.light.blush", s.blush, "ui")
 add("Preview dialog headings", "text.secondary", c.text.secondary, "background.default", c.background.default)
 add("Preview dialog text", "text.primary", c.text.primary, "background.default", c.background.default)
 add("Preview dialog check marks", "brand.primary[700]", p[700], "background.default", c.background.default, "ui")

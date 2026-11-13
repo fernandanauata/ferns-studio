@@ -57,6 +57,34 @@ export const recentWork = {
   },
 }
 
+// The short About section after Recent work, and its "More about me"
+// dialog. Length guide, so the layout holds at every width:
+//   heading         one or two lines: up to 36 characters
+//   intro           two sentences: up to 170 characters
+//   more            the button: one to three words
+//   dialogTitle     one line: up to 24 characters
+//   paragraphs      two paragraphs, up to 200 characters each
+//   tags            the two labels on the photo: up to 24 characters each
+// Set draft to false once the wording is approved. While it is true the
+// dialog shows a "Draft copy" badge and the production build stops.
+export const about = {
+  draft: true,
+  draftBadge: "Draft copy",
+  heading: "A real person behind the pixels.",
+  intro:
+    "I'm Fernanda, a designer based in Vancouver, BC. When you work with me, you talk directly with the person designing your website or logo.",
+  more: "More about me",
+  close: "Close",
+  dialogTitle: "Hi, I'm Fernanda.",
+  paragraphs: [
+    "I'm a designer based in Vancouver, BC, with 16+ years of design experience. That includes 8+ years of UX and UI work for games and software teams, including EA and ProtoPie.",
+    "I bring the same care to small businesses. You talk directly with me from the first conversation to launch, and I explain each step along the way.",
+  ],
+  portfolio: "See my portfolio",
+  // Decorative labels on the photo. They restate the hero proof line.
+  tags: { top: "16+ years of design", bottom: "Based in Vancouver, BC" },
+}
+
 export const productTeams = {
   heading: "Building a product or an app?",
   body: "I'm also a product designer, with 8+ years of UX and UI work in games and software, including EA and ProtoPie. My portfolio shows how I work.",

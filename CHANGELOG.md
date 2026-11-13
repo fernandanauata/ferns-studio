@@ -22,13 +22,13 @@ decision, not per file or token.
 - **Project preview dialog: on the page (2026-11-13).** With sample
   content until the real projects are in. Checks left for you: a real
   phone and a screen reader.
-- **Mini About: kept with its dialog (2026-11-13).** It goes on the page
-  after Recent work once you provide a portrait and approve the wording.
-  The draft, with the photo decorations you chose (two tags and a
-  sparkle), is at `/prototype/about` in `npm run dev`. Once the portrait
-  is in, check that the tags do not cover your face. Say if you want
-  scroll linked parallax; it was left out because the page's motion rule
-  excludes it.
+- **About: on the page, waiting for your portrait and wording.** Save the
+  photo as `public/images/about-portrait.webp` (800 × 1000, WebP) and set
+  its `src` and alt text in [images.ts](src/data/images.ts). Edit `about`
+  in [section-copy.ts](src/data/section-copy.ts) within its length guide
+  and set `draft` to `false`. Then check the tags do not cover your face.
+  Say if you want scroll linked parallax; it was left out because the
+  page's motion rule excludes it.
 - **Testimonial carousel: checks left for you.** A real phone swipe, a
   screen reader, and the smooth slide with the preview on screen.
 - **Design system copy is behind.** `npm run check:sync` fails since
@@ -85,6 +85,44 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-13, About section moved onto the page
+
+**Why.** Fernanda approved moving it, and asked for the copy lengths and
+the photo's name and format so she can supply both.
+
+**What changed.**
+
+- `About` in `src/components/sections/Sections.tsx`, placed after Recent
+  work in `src/pages/index.astro`: photo on a blush card, heading, two
+  sentences and "More about me", which opens the shared dialog. The two
+  tags and the sparkle she chose sit on the photo's edges, decorative and
+  hidden from screen readers. Light grey background, between white and
+  pale sage, so no two neighbours match.
+- Copy in `about` in `src/data/section-copy.ts`, with a length guide:
+  heading up to 36 characters, intro up to 170, button one to three
+  words, dialog title up to 24, two paragraphs up to 200 each, tags up to
+  24 each. The wording is still the draft, flagged `draft: true`: the
+  dialog shows a "Draft copy" badge and the production build stops until
+  it is set to `false` (`scripts/check-placeholders.mjs`).
+- New image slot `about-portrait` in `src/data/images.ts`, empty for now:
+  `public/images/about-portrait.webp`, 800 × 1000 (4:5), lossy WebP, not
+  transparent, up to 100 KB. Row added to `IMAGES.md`. The empty slot also
+  stops the production build.
+- Styles moved to `src/styles/site.ts`; the small observer that starts the
+  decorations is inline in `index.astro`. Three pairs added to
+  `scripts/check-contrast.mjs`.
+- Removed: `src/pages/prototype/` and `src/components/prototype/`. No
+  prototype pages are left.
+- No About link in the header: it holds six links on one row.
+
+**Checked.** In the local preview: photo slot 311×389 at 1440 and 1280px,
+174×218 at 768px, 278×348 at 360px, up to 349×437 in the dialog; no
+sideways scroll at 360px; the dialog opens with focus on Close and shows
+the draft badge. `npm run typecheck`, `check:tokens`, `check:springs` and
+`check:contrast` pass. `npm run build:preview` reports the empty portrait
+slot and the draft copy. Not checked: a real portrait under the tags, a
+real phone, a screen reader.
 
 ## 2026-11-13, About photo: tags and a sparkle chosen
 

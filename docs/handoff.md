@@ -23,8 +23,13 @@ for each phase's status.
    has the length guide. Replace the sample artwork and add descriptive
    alt text in [images.ts](../src/data/images.ts). Until then the cards
    and their dialogs show labelled sample text.
-1a. Provide the About portrait and approve the wording, so the section
-   can move to the page with its chosen photo decorations.
+1a. Finish the About section, which is on the page since 2026-11-13 with
+   an empty portrait slot and draft wording. Add
+   `public/images/about-portrait.webp` (800 × 1000, 4:5, WebP) and set its
+   `src` and alt text in [images.ts](../src/data/images.ts). Finalize
+   `about` in [section-copy.ts](../src/data/section-copy.ts), within the
+   length guide written there, and set `draft` to `false`. Then check that
+   the two tags clear your face.
 2. Choose the reply time to publish and update `contact.replyTime` in
    [contact-copy.ts](../src/data/contact-copy.ts).
 3. Review the finished copy and images in the local preview. Run
@@ -78,16 +83,17 @@ See the [changelog](../CHANGELOG.md) for the decisions and verification.
   `effects.opacity.subtle`), no new token. One image per project; more
   images can be revisited once real projects are in. Still open: a real
   phone and a screen reader check of the dialog.
-- **About photo: tags and a sparkle (chosen by Fernanda).** Two small
-  labels on the edges of the photo, "16+ years of design" and "Based in
-  Vancouver, BC", and one sparkle in the accent colour. They arrive once
-  when the photo comes on screen and then drift slowly; nothing moves
-  with reduced motion. Prototype only, at `/prototype/about`. The
-  section's structure and copy are unchanged. Not chosen: floating
-  service icons, and a lavender card with the parrotlet. Scroll linked
-  parallax was left out because of the page's motion rule. Before it
-  goes live: the portrait, the wording, and a check that the tags clear
-  her face.
+- **About: live, after Recent work.** Fernanda approved moving it on
+  2026-11-13. A photo on a blush card beside a heading, two sentences and
+  "More about me", which opens the shared dialog. On the photo: two small
+  tags, "16+ years of design" and "Based in Vancouver, BC", and one
+  sparkle in the accent colour, her choice over floating service icons
+  and a lavender card with the parrotlet. They arrive once when the photo
+  comes on screen and then drift slowly; nothing moves with reduced
+  motion. Scroll linked parallax was left out because of the page's
+  motion rule. The portrait slot `about-portrait` is empty and the copy
+  is flagged `draft`, so the production build stops on both. The header
+  has no About link: it fits six links on one row.
 - **Contact form: three required fields.** Name, email, message. The
   service picker and the business name are gone. "Request this plan" adds
   a removable "Asking about" line above the message. The section heading
@@ -363,7 +369,7 @@ question, so any of them can be reopened.
 | SERV-004 | Recent work cards open a preview dialog | Approved after a prototype: one image, medium text length. Replaces C12. On the live page since 2026-11-13, with labelled sample content until real projects are in | "Project preview dialog" under Current next steps |
 | SERV-005 | Category filters on Recent work | Not adopted: three cards | This table |
 | (5.3) | Label work as client or concept | Decided: client work only, no label | Section 3 |
-| SERV-006 | Mini About with a "More about me" dialog | Approved after a prototype, with the dialog. Needs a portrait and approved wording before it goes live | Section 3, "Mini About" |
+| SERV-006 | Mini About with a "More about me" dialog | Approved after a prototype, with the dialog. On the live page since 2026-11-13; the portrait and final wording are still owed | Section 3, "Mini About" |
 | SERV-007 | Keep the four step process | Kept, as before | Section 2 |
 | SERV-008 | Pricing: hide inclusions behind a disclosure | Not adopted: the lists are short and comparison matters. "Request this plan" preselect already existed | This table |
 | SERV-009 | Testimonials as a split layout with a lavender quote card | Approved and built: split carousel, heading "Good work. Happy clients." | Section 3, "Testimonials layout" and "Testimonials wording" |
@@ -422,6 +428,7 @@ in section 5.
 | 1 | `SiteHeader` (with `StickyCta` on phones) | white | Keep | The one call to action at every scroll depth |
 | 2 | `Hero` | gradient | Keep | Says who it is for and where; first call to action |
 | 3 | `Services` (`#services`) | light grey | Keep, app card cut | "What I offer": Websites, Logos and branding, Print and marketing. The app card repeated Product teams |
+| 4a | `About` (`#about`, added 2026-11-13) | light grey | Added | "That reaching out is easy": a real person, right after the work. Sits between white and pale sage |
 | 4 | `RecentWork` (`#work`, three project cards) | white | **Back on the page** (2026-11-09), with placeholder copy until Fernanda gives the project facts | "Past clients trust me": real examples. Needs titles, service, problem, what was delivered, links and image alt text |
 | 5 | `HowItWorks` (`#how-it-works`, steps) | pale sage | Keep | "How it works" |
 | 6 | `Plans` (`#plans`) | light grey | Keep | "What it costs" |
@@ -471,9 +478,12 @@ Each one is in CHANGELOG.md with its reasons and checks.
   2026-11-12, when Fernanda approved light edits: the featured quote
   reads "Fernanda is the perfect Freelancer", and David's and
   Tamilchelvan's quotes start sentences with capitals.
-- Mini About: approved with its dialog, not on the live page yet
-  (Fernanda, 2026-11-13). The same day she chose its photo decorations:
-  two tags and a sparkle. A short section after Recent work (photo on
+- Mini About: approved with its dialog (Fernanda, 2026-11-13), then moved
+  to the live page the same day with her chosen photo decorations, two
+  tags and a sparkle. The prototype notes that follow are history: the
+  component is `About` in `src/components/sections/Sections.tsx`, its copy
+  is `about` in `src/data/section-copy.ts`, and `src/pages/prototype/` and
+  `src/components/prototype/` no longer exist. A short section after Recent work (photo on
   blush, heading, two sentences, "More about me") and a brief dialog, the
   same dialog as the project preview. The prototype is at
   `/prototype/about` in `npm run dev` only, in

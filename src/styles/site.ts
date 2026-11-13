@@ -543,7 +543,7 @@ const dark = `
 
 // Recent work: the cards as dialog triggers and the project preview dialog
 // (native <dialog>, opened by src/scripts/previewDialog.ts). The About
-// prototype uses the same dialog.
+// dialog uses the same one.
 const preview = `
 /* Cards: the title is a button whose ::after covers the whole card. */
 .work-card { position: relative; }
@@ -662,6 +662,64 @@ dialog.work-preview::backdrop {
 .work-preview__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
 `
 
+// About: a photo beside a short intro, with two tags and a sparkle on the
+// photo. The decorations use transform and opacity only; one
+// IntersectionObserver in index.astro marks the figure once it is on
+// screen, and nothing moves with reduced motion. The slow drift has no
+// token of its own: it is a multiple of motion.duration.loop.
+const aboutSection = `
+.about { display: grid; gap: var(--space-8); align-items: center; }
+.about__figure { position: relative; max-width: calc(var(--layout-max-width-text) / 2); }
+.about__copy { display: grid; gap: var(--semantic-spacing-stack-default); align-content: start; max-width: var(--layout-max-width-text); }
+/* Phones: a small portrait, so the text is on the first screen. */
+.about-dialog__photo { max-width: var(--space-32); }
+
+/* Decorations sit on the corners and edges; the middle of the photo stays clear. */
+.about__decorations { position: absolute; inset: 0; pointer-events: none; }
+.about-deco { position: absolute; display: block; }
+.about-deco--top-end { top: calc(-1 * var(--space-4)); right: calc(-1 * var(--space-3)); }
+.about-deco--bottom-start { bottom: var(--space-6); left: calc(-1 * var(--space-3)); }
+.about-deco--tag {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-full);
+  background-color: var(--color-background-default);
+  color: var(--color-text-secondary);
+  box-shadow: var(--elevation-modal);
+  font-size: var(--typography-body-s-size);
+  line-height: var(--typography-body-s-line);
+  font-weight: var(--typography-emphasis-weight);
+  white-space: nowrap;
+}
+.about-deco--tag.about-deco--top-end { top: var(--space-6); }
+.about-deco--sparkle { top: calc(-1 * var(--space-4)); left: var(--space-6); color: var(--color-brand-accent-default); }
+
+@keyframes about-drift {
+  from { translate: 0 0; }
+  to { translate: 0 calc(-1 * var(--space-2)); }
+}
+@keyframes about-arrive {
+  from { opacity: 0; scale: 0.9; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Hidden until the figure is on screen, then each piece arrives once and
+     keeps a slow drift. Without the script the pieces simply show. */
+  [data-about-figure][data-waiting] .about-deco { opacity: 0; }
+  [data-about-figure][data-in] .about-deco {
+    animation:
+      about-arrive var(--motion-duration-deliberate) var(--motion-easing-gentle) backwards,
+      about-drift calc(var(--motion-duration-loop) * 5) var(--motion-easing-ease-in-out) var(--motion-duration-deliberate) infinite alternate;
+  }
+  [data-about-figure][data-in] .about-deco--late { animation-delay: var(--motion-duration-normal), calc(var(--motion-duration-loop) * 2); }
+  [data-about-figure][data-in] .about-deco--sparkle { animation-delay: var(--motion-duration-slow), calc(var(--motion-duration-loop) * 3); }
+}
+@media ${tablet} {
+  .about { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: var(--space-12); }
+  .about__figure { max-width: none; }
+  .about-dialog { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+  .about-dialog__photo { max-width: none; }
+}
+`
+
 // Motion. Only transform and opacity animate, every effect is under 400ms
 // (theme.motion durations: smooth 160ms, normal 200ms, slow 350ms), nothing
 // loops, nothing flashes, nothing is tied to the scroll position, and the
@@ -728,4 +786,4 @@ const motion = `
 }
 `
 
-export const siteCSS = base + header + hero + imageSlot + cards + faq + form + sticky + dark + preview + systemIconCSS + motion
+export const siteCSS = base + header + hero + imageSlot + cards + faq + form + sticky + dark + preview + aboutSection + systemIconCSS + motion
