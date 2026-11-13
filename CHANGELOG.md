@@ -79,6 +79,54 @@ decision, not per file or token.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
 
+## 2026-11-13, Recent work cards open the project preview dialog
+
+**Why.** Fernanda asked to move the approved dialog onto the page and to
+refine the cards: show enough to create interest, reveal more when asked.
+She decided the two open points: every dialog ends with the button to the
+form, plus a quieter link when the project has a real destination; and the
+backdrop keeps the mix of existing tokens (`background.inverse` at
+`effects.opacity.subtle`), with no new token.
+
+**What changed.**
+
+- Cards (`RecentWork` in `src/components/sections/Sections.tsx`): one
+  structure for every card, image, title on one line, category badge, one
+  outcome sentence, then "View project" with an arrow pinned to the bottom
+  edge. The title is the button and covers the whole card, so each card is
+  one tab stop. The image is decorative on the card; its alt text is read
+  in the dialog.
+- Dialog: category, featured image, title, outcome, "What was needed",
+  "What I delivered", the form button and an optional project link. A
+  native `<dialog>`, a full screen sheet on phones and a centred panel from
+  768px. Built here from the Badge, Button, Link, Surface, SystemIcon and
+  Text atoms. Nest Atlas has no dialog component and none was added.
+- Data: `src/data/projects.ts` gains `id`, `needed`, `delivered` and an
+  optional `link`, plus a length guide (title up to 22 characters, outcome
+  up to 110). Empty fields show labelled sample text from `recentWork.sample`
+  in `src/data/section-copy.ts`, and the dialog shows a "Sample content"
+  badge. No client, project or outcome was invented.
+- The production build still stops on incomplete projects, and now also on
+  the "Sample content" badge and on a title or outcome over its limit
+  (`scripts/check-placeholders.mjs`).
+- Styles moved from the prototype into `src/styles/site.ts`; the open and
+  close script is `src/scripts/previewDialog.ts`, shared with the About
+  prototype. `ImagePlaceholder` takes an optional `alt` for one use.
+- Removed: `/prototype/work-dialog`, `WorkPreview.tsx` and
+  `placeholderProjects.ts`. The page is now the place to review it.
+- Hover on a card grows its image slightly (`effects.scale.active`), only
+  with a mouse and with reduced motion off.
+
+**Checked.** In the local preview at 1440px and 375px: three cards of the
+same height (507px and 501px), titles on one line, the cue at the same
+distance from the bottom edge, no sideways scroll. A click opens the
+dialog, focus moves to Close, Escape closes it and focus returns to the
+card. On a phone the dialog fills the screen and its body scrolls.
+`npm run typecheck`, `check:tokens`, `check:springs` and `check:contrast`
+pass; the nine new pairs are 4.73:1 or better. `npm run build:preview`
+reports the three sample projects. Not checked: a real phone and a screen
+reader.
+
 ## 2026-11-13, temporary handoff consolidated and removed
 
 **Why.** `docs/FREELANCE_LANDING_HANDOFF.md` was a temporary exploration

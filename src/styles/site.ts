@@ -511,6 +511,127 @@ const dark = `
 .site-footer .ds-link { display: inline-block; padding-block: var(--space-1); }
 `
 
+// Recent work: the cards as dialog triggers and the project preview dialog
+// (native <dialog>, opened by src/scripts/previewDialog.ts). The About
+// prototype uses the same dialog.
+const preview = `
+/* Cards: the title is a button whose ::after covers the whole card. */
+.work-card { position: relative; }
+.work-card__trigger {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.work-card__trigger::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-container); }
+.work-card__trigger:focus { outline: none; }
+.work-card__trigger:focus-visible::after { outline: var(--outline-focus-ring); outline-offset: var(--outline-focus-offset); }
+.work-card__cue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch-target);
+  color: var(--color-brand-primary-700);
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-width-hairline);
+  text-underline-offset: var(--text-decoration-offset);
+}
+@media (hover: hover) {
+  .work-card:hover .work-card__cue { color: var(--color-brand-primary-900); text-decoration-thickness: var(--border-width-strong); }
+}
+
+/* The page behind does not scroll while a dialog is open. */
+html:has(dialog.work-preview[open]) { overflow: hidden; }
+
+/* Dialog. Phones: a full screen sheet. Tablet and up: a centred panel. */
+dialog.work-preview {
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-background-default);
+  color: var(--color-text-primary);
+  font-family: var(--fonts-body);
+  overflow: hidden;
+}
+dialog.work-preview[open] { display: flex; flex-direction: column; }
+dialog.work-preview::backdrop {
+  background-color: color-mix(in srgb, var(--color-background-inverse) calc(var(--effects-opacity-subtle) * 100%), transparent);
+  backdrop-filter: var(--effects-backdrop-blur-sm);
+}
+.work-preview__top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--layout-gutter-mobile);
+  border-bottom: var(--border-width-hairline) solid var(--color-border-default);
+}
+.work-preview__badges { display: flex; flex-wrap: wrap; gap: var(--semantic-spacing-inline-sm); min-width: 0; }
+.work-preview__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+  padding: var(--layout-gutter-mobile);
+}
+.work-preview__media { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+.work-preview__copy { display: grid; gap: var(--semantic-spacing-stack-default); align-content: start; min-width: 0; }
+.work-preview__copy p, .work-preview__copy h2, .work-preview__copy h3 { margin: 0; }
+.work-preview__block { display: grid; gap: var(--space-2); }
+.work-preview__cta { margin-top: var(--space-2); }
+
+
+@media ${tablet} {
+  dialog.work-preview {
+    width: min(100% - 2 * var(--layout-gutter-tablet), var(--layout-max-width-content));
+    height: fit-content;
+    max-height: calc(100dvh - 2 * var(--layout-gutter-tablet));
+    margin: auto;
+    border: var(--border-width-hairline) solid var(--color-border-default);
+    border-radius: var(--radius-outer);
+    box-shadow: var(--elevation-modal);
+  }
+  .work-preview__top { padding: var(--space-4) var(--semantic-spacing-inset-card); }
+  .work-preview__body {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-8);
+    padding: var(--semantic-spacing-inset-card);
+  }
+}
+@media ${belowTablet} {
+  /* Phones: the call to action fills the sheet width. */
+  .work-preview__cta .ds-button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.work-preview[open] { animation: panel-in var(--motion-duration-normal) var(--motion-easing-ease-out); }
+}
+
+/* Recent work cards keep one structure, so a row stays level without extra
+   padding: image, title on one line, category, outcome, then the cue pinned
+   to the bottom edge. Text lengths are set in src/data/projects.ts. */
+.work-card > .ds-surface { display: grid; }
+.project--card { grid-template-rows: auto auto auto 1fr auto; height: 100%; }
+.project--card .img-slot { width: 100%; }
+.work-card__cue { align-self: end; font-weight: var(--typography-emphasis-weight); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work-card .img-slot img { transition: transform var(--motion-duration-normal) var(--motion-easing-ease-out); }
+  .work-card:hover .img-slot img { transform: scale(var(--effects-scale-active)); }
+}
+.work-preview__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
+`
+
 // Motion. Only transform and opacity animate, every effect is under 400ms
 // (theme.motion durations: smooth 160ms, normal 200ms, slow 350ms), nothing
 // loops, nothing flashes, nothing is tied to the scroll position, and the
@@ -577,4 +698,4 @@ const motion = `
 }
 `
 
-export const siteCSS = base + header + hero + imageSlot + cards + faq + form + sticky + dark + systemIconCSS + motion
+export const siteCSS = base + header + hero + imageSlot + cards + faq + form + sticky + dark + preview + systemIconCSS + motion

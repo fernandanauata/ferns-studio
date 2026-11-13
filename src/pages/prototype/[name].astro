@@ -1,6 +1,7 @@
 ---
 // PROTOTYPE ONLY. Pages for exploring an idea before a decision.
-//   npm run dev, then open /prototype/work-dialog or /prototype/about
+//   npm run dev, then open /prototype/about
+// The project preview dialog moved to the live page on 2026-11-13.
 // getStaticPaths returns no pages in a production build, so nothing here
 // is ever built into dist, the sitemap or the live page.
 import "../../data/tokenOverrides.ts"
@@ -16,18 +17,14 @@ import inter600 from "@fontsource/inter/files/inter-latin-600-normal.woff2?url"
 import { rootCSS } from "../../styles/tokenVars.ts"
 import { siteCSS } from "../../styles/site.ts"
 import { workPreviewCSS, aboutPreviewCSS } from "../../components/prototype/workPreviewCSS.ts"
-import { WorkPreviewPrototype } from "../../components/prototype/WorkPreview.tsx"
+import { previewDialogScript } from "../../scripts/previewDialog.ts"
 import { AboutPreviewPrototype } from "../../components/prototype/AboutPreview.tsx"
 
 export function getStaticPaths() {
-  return import.meta.env.PROD ? [] : [{ params: { name: "work-dialog" } }, { params: { name: "about" } }]
+  return import.meta.env.PROD ? [] : [{ params: { name: "about" } }]
 }
 
 const pages = {
-  "work-dialog": {
-    title: "Prototype: project preview dialog",
-    note: "Project preview dialog with placeholder content. Not on the live page.",
-  },
   about: {
     title: "Prototype: mini About",
     note: "Mini About section and dialog, with draft copy and a placeholder photo. Not on the live page. It would sit after Recent work.",
@@ -65,39 +62,8 @@ const displayFaces = [
       </div>
     </div>
     <main id="main">
-      {name === "about" ? <AboutPreviewPrototype /> : <WorkPreviewPrototype />}
+      <AboutPreviewPrototype />
     </main>
-    <script is:inline>
-      var opener = null
-
-      document.addEventListener("click", function (event) {
-        var target = event.target instanceof Element ? event.target : null
-        if (!target) return
-
-        // A card opens its dialog. showModal() makes the page behind inert,
-        // keeps focus inside and closes on Escape.
-        var open = target.closest("[data-preview-open]")
-        if (open) {
-          var dialog = document.getElementById(open.getAttribute("data-preview-open"))
-          opener = open
-          dialog.querySelector(".work-preview__body").scrollTop = 0
-          dialog.showModal()
-          return
-        }
-
-        // Close button, the call to action, or a click on the backdrop.
-        var closer = target.closest("[data-preview-close]")
-        if (closer) closer.closest("dialog").close()
-        else if (target instanceof HTMLDialogElement && target.matches("[data-preview]")) target.close()
-      })
-
-      // Focus goes back to the card that opened the dialog.
-      document.querySelectorAll("[data-preview]").forEach(function (dialog) {
-        dialog.addEventListener("close", function () {
-          if (opener) opener.focus()
-          opener = null
-        })
-      })
-    </script>
+    <script is:inline set:html={previewDialogScript}></script>
   </body>
 </html>

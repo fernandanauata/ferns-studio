@@ -15,6 +15,7 @@ import inter600 from "@fontsource/inter/files/inter-latin-600-normal.woff2?url"
 import { theme } from "../design-system/DesignSystem/Tokens.tsx"
 import { rootCSS } from "../styles/tokenVars.ts"
 import { siteCSS } from "../styles/site.ts"
+import { previewDialogScript } from "../scripts/previewDialog.ts"
 import { site, services } from "../data/content.ts"
 import { images } from "../data/images.ts"
 import {
@@ -281,6 +282,7 @@ const jsonLd = {
         }
       }
     </script>
+    <script is:inline set:html={previewDialogScript}></script>
     <script>
       // Motion (motion.dev) for the page: pageMotion.ts. Loaded only when
       // reduced motion is off, and only once the browser is idle, so it

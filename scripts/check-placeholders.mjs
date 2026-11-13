@@ -29,6 +29,8 @@ const checks = [
   ["$X,XXX price", /\$X,XXX/g],
   ["TODO(Fernanda) copy", /TODO\(Fernanda\)[^<"]*/g],
   ["incomplete project details", /data-incomplete-project="([^"]+)"/g],
+  ["project text over its length limit", /data-project-too-long="([^"]+)"/g],
+  ["Sample content badge", /Sample content/g],
   ["empty image slot", /data-empty-slot="([^"]+)"/g],
   ["empty image slot", /name="empty-image-slot" content="([^"]+)"/g],
 ]

@@ -37,10 +37,23 @@ export const services: {
 
 export const recentWork = {
   heading: "Recent work",
-  preview: {
-    title: "Project title",
-    service: "Category",
-    outcome: "One sentence about the project outcome.",
+  // The words under each card that say it opens more.
+  cue: "View project",
+  // Dialog labels.
+  close: "Close",
+  needed: "What was needed",
+  delivered: "What I delivered",
+  // Shown while a project in projects.ts is not filled in. Not real work:
+  // each line says it is a sample, at the length the real text should be.
+  sampleBadge: "Sample content",
+  sample: {
+    title: "Sample project",
+    service: "Sample category",
+    outcome: "Sample outcome. One medium sentence on what the project delivered or changed.",
+    needed:
+      "Sample text. Two sentences on what the client or project needed. This is about the length the real text should be.",
+    delivered: ["Sample item one", "Sample item two", "Sample item three", "Sample item four"],
+    imageAlt: "Sample image. The real project image goes here.",
   },
 }
 

@@ -70,6 +70,14 @@ add("Skip link", "brand.primary[700]", p[700], "background.default", c.backgroun
 for (const [name, bg] of Object.entries({ "background.default": c.background.default, "brand.primary[100]": p[100], ...surfaces })) {
   add("Secondary button label", "brand.primary[700]", p[700], name, bg)
 }
+// Recent work: the "View project" cue on its card, and the preview dialog.
+for (const [name, bg] of Object.entries({ "surfaces.light.cream": s.cream, "surfaces.light.sage": s.sage, "surfaces.light.sky": s.sky })) {
+  add("Recent work card cue", "brand.primary[700]", p[700], name, bg)
+  add("Recent work card cue, hover", "brand.primary[900]", p[900], name, bg)
+}
+add("Preview dialog headings", "text.secondary", c.text.secondary, "background.default", c.background.default)
+add("Preview dialog text", "text.primary", c.text.primary, "background.default", c.background.default)
+add("Preview dialog check marks", "brand.primary[700]", p[700], "background.default", c.background.default, "ui")
 add("Secondary button label, hover", "brand.primary[700]", p[700], "brand.primary[100]", p[100])
 add("Secondary button label, pressed", "brand.primary[700]", p[700], "brand.primary[200]", p[200])
 // Hero text over the drifting gradient (heroGradient.ts). Each solid stop is

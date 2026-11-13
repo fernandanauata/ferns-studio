@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Menu } from "lucide-react"
+import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Menu, X } from "lucide-react"
 import { Badge } from "../../design-system/Components/Atoms/Badge.tsx"
 import { Button } from "../../design-system/Components/Atoms/Button.tsx"
 import { IconButton } from "../../design-system/Components/Atoms/IconButton.tsx"
@@ -33,7 +33,7 @@ import {
 } from "../../data/content.ts"
 import { testimonials } from "../../data/testimonials.ts"
 import { images } from "../../data/images.ts"
-import { projects } from "../../data/projects.ts"
+import { projects, projectLimits, type Project } from "../../data/projects.ts"
 
 // Page sections. Every one renders to static HTML at build time; none of
 // them ship JavaScript. Only the contact form is an island.
@@ -187,32 +187,147 @@ export function Services() {
   )
 }
 
+// Recent work: three cards, each opening a preview dialog. Static HTML; the
+// script in src/scripts/previewDialog.ts opens and closes the dialogs.
+// Empty fields in projects.ts show labelled sample text, and the card is
+// marked so the production build stops (scripts/check-placeholders.mjs).
+function projectView(project: Project) {
+  const sample = recentWork.sample
+  const title = project.title.trim()
+  const service = project.service.trim()
+  const outcome = project.outcome.trim()
+  const needed = project.needed.trim()
+  const delivered = project.delivered.map((item) => item.trim()).filter(Boolean)
+  const alt = images[project.image].alt.trim()
+  const complete = Boolean(title && service && outcome && needed && delivered.length && alt)
+  const tooLong = [
+    title.length > projectLimits.title ? "title" : "",
+    outcome.length > projectLimits.outcome ? "outcome" : "",
+  ].filter(Boolean)
+  return {
+    id: `preview-${project.id}`,
+    complete,
+    tooLong,
+    title: title || sample.title,
+    service: service || sample.service,
+    outcome: outcome || sample.outcome,
+    needed: needed || sample.needed,
+    delivered: delivered.length ? delivered : sample.delivered,
+    alt: alt || sample.imageAlt,
+  }
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  const view = projectView(project)
+  return (
+    <li
+      className="work-card"
+      data-incomplete-project={view.complete ? undefined : project.image}
+      data-project-too-long={view.tooLong.length ? `${project.image} ${view.tooLong.join(" and ")}` : undefined}
+    >
+      <Surface tone={project.tone}>
+        <div className="project project--card">
+          {/* Decorative here: the title names the project, the dialog's image has the alt text. */}
+          <ImagePlaceholder id={project.image} alt="" />
+          <Text variant="h3" color="secondary">
+            {/* The title is the button. Its ::after covers the card, so the
+                whole card opens the dialog with one tab stop. */}
+            <button type="button" className="work-card__trigger" aria-haspopup="dialog" data-preview-open={view.id}>
+              {view.title}
+            </button>
+          </Text>
+          <Badge size="md">{view.service}</Badge>
+          <Text variant="sub">{view.outcome}</Text>
+          <span className="work-card__cue" aria-hidden="true">
+            {recentWork.cue}
+            <SystemIcon size="sm">
+              <ArrowUpRight />
+            </SystemIcon>
+          </span>
+        </div>
+      </Surface>
+    </li>
+  )
+}
+
+function ProjectPreview({ project }: { project: Project }) {
+  const view = projectView(project)
+  const titleId = `${view.id}-title`
+  return (
+    <dialog className="work-preview" id={view.id} aria-labelledby={titleId} data-preview>
+      <div className="work-preview__top">
+        <div className="work-preview__badges">
+          <Badge size="md">{view.service}</Badge>
+          {view.complete ? null : (
+            <Badge size="md" tone="brand">
+              {recentWork.sampleBadge}
+            </Badge>
+          )}
+        </div>
+        <Button variant="secondary" fullWidth="never" icon={<X />} data-preview-close>
+          {recentWork.close}
+        </Button>
+      </div>
+      <div className="work-preview__body">
+        <div className="work-preview__media">
+          <ImagePlaceholder id={project.image} alt={view.alt} />
+        </div>
+        <div className="work-preview__copy">
+          <Text variant="h3" as="h2" color="secondary" id={titleId}>
+            {view.title}
+          </Text>
+          <Text variant="sub" color="primary">
+            {view.outcome}
+          </Text>
+          <div className="work-preview__block">
+            <Text variant="emphasis" as="h3" color="secondary">
+              {recentWork.needed}
+            </Text>
+            <Text variant="sub" color="primary">
+              {view.needed}
+            </Text>
+          </div>
+          <div className="work-preview__block">
+            <Text variant="emphasis" as="h3" color="secondary">
+              {recentWork.delivered}
+            </Text>
+            <ul className="feature-list">
+              {view.delivered.map((item) => (
+                <li key={item}>
+                  <SystemIcon size="sm">
+                    <Check />
+                  </SystemIcon>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="work-preview__cta">
+            <Button href={FORM_HREF} data-preview-close>
+              {ctaLines.afterTestimonials.link}
+            </Button>
+            {project.link ? <Link href={project.link.href}>{project.link.label}</Link> : null}
+          </div>
+        </div>
+      </div>
+    </dialog>
+  )
+}
+
 export function RecentWork() {
   return (
     <section id="work" className="section" aria-labelledby="work-heading">
       <div className="container">
         <SectionIntro id="work-heading" heading={recentWork.heading} />
         <ul className="grid-3">
-          {projects.map((project) => {
-            const title = project.title.trim()
-            const service = project.service.trim()
-            const outcome = project.outcome.trim()
-            const complete = title && service && outcome && images[project.image].alt.trim()
-            return (
-              <li key={project.image} data-incomplete-project={complete ? undefined : project.image}>
-                <Surface tone={project.tone}>
-                  <div className="project">
-                    <ImagePlaceholder id={project.image} />
-                    <Text variant="h3" color="secondary">{title || recentWork.preview.title}</Text>
-                    <Badge size="md">{service || recentWork.preview.service}</Badge>
-                    <Text variant="sub">{outcome || recentWork.preview.outcome}</Text>
-                  </div>
-                </Surface>
-              </li>
-            )
-          })}
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
         </ul>
       </div>
+      {projects.map((project) => (
+        <ProjectPreview key={project.id} project={project} />
+      ))}
     </section>
   )
 }
