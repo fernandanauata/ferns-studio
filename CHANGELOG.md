@@ -79,6 +79,29 @@ decision, not per file or token.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
 
+## 2026-11-13, temporary handoff consolidated and removed
+
+**Why.** `docs/FREELANCE_LANDING_HANDOFF.md` was a temporary exploration
+file, never meant to be a second source of truth. All seven audit
+decisions are made.
+
+**What changed.** `docs/handoff.md` gained the section "Temporary handoff
+audit: outcomes", a table of every proposal with its outcome and where it
+is recorded. Section 8's note about the file is updated. The file was
+never in git. It was moved to the macOS Trash instead of being deleted
+for good, because the copy in Downloads no longer existed and this was
+the only one.
+
+**Checked.** Every approved decision appears in `docs/handoff.md`: the
+project preview dialog (one image, medium length), the testimonial
+carousel, the lavender token, the heading, the card colours, client work
+only, the mini About, and the deferred Astro idea. `docs/` no longer
+holds the temporary file, and it is in `~/.Trash`.
+
+**Left out on purpose.** The temporary file's code sketches, its Framer
+component plan and its phase list, none of which apply to this Astro
+page; and the proposals marked "Not adopted" in the table.
+
 ## 2026-11-13, keep the mini About section with its dialog
 
 **Why.** Fernanda reviewed the prototype and decided to keep the section

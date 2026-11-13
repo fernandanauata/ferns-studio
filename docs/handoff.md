@@ -312,6 +312,38 @@ displayed size, as listed in `IMAGES.md`.
 File names follow the slot naming in `IMAGES.md` (place, then subject,
 lowercase with hyphens).
 
+## Temporary handoff audit (2026-11-12 and 2026-11-13): outcomes
+
+`docs/FREELANCE_LANDING_HANDOFF.md` was a temporary exploration file. It
+assumed a Framer page built from Nest Atlas components; this page is
+Astro. It was audited against the build, Fernanda decided its main
+proposals one by one, and the file was removed from the repo on
+2026-11-13 (moved to the macOS Trash, since no other copy existed). This table
+is the record. Details and checks are in the changelog entries of those
+two days. "Not adopted" rows were recommended against in the audit and
+not taken further; they were not each put to Fernanda as a separate
+question, so any of them can be reopened.
+
+| Its ID | Proposal | Outcome | Where it is recorded |
+|---|---|---|---|
+| SERV-001 | Restore a warmer colour rhythm (sage, cream, blush, sky, lavender) | Adapted. Three tones per card row from existing surfaces; lavender as this page's own token on the testimonial card. Section backgrounds unchanged | Section 3, "Card colours" and "Lavender" |
+| SERV-002 | Keep the hero headline; new supporting copy; "See my work" as second button | Headline kept, as before. New lede not adopted: longer copy breaks the hero fold rule. Second button stays "See plans" (Q5) | Section 3 |
+| SERV-003 | Service cards: keep three colourful cards, add an "Explore" action | Cards kept. Action not adopted: services cards have no links by an earlier decision | Section 3, "Services row" |
+| SERV-004 | Recent work cards open a preview dialog | Approved after a prototype: one image, medium text length. Replaces C12. Not on the live page until real projects are in | "Project preview dialog" under Current next steps |
+| SERV-005 | Category filters on Recent work | Not adopted: three cards | This table |
+| (5.3) | Label work as client or concept | Decided: client work only, no label | Section 3 |
+| SERV-006 | Mini About with a "More about me" dialog | Approved after a prototype, with the dialog. Needs a portrait and approved wording before it goes live | Section 3, "Mini About" |
+| SERV-007 | Keep the four step process | Kept, as before | Section 2 |
+| SERV-008 | Pricing: hide inclusions behind a disclosure | Not adopted: the lists are short and comparison matters. "Request this plan" preselect already existed | This table |
+| SERV-009 | Testimonials as a split layout with a lavender quote card | Approved and built: split carousel, heading "Good work. Happy clients." | Section 3, "Testimonials layout" and "Testimonials wording" |
+| SERV-010 | FAQ: a shorter list through ScrollAccordion | Not adopted: the 12 questions cover its topics, and ScrollAccordion is a scroll pinned media component | This table |
+| SERV-011 | Contact: short form with prefill and a reassurance line | Form and prefill already existed (V3). Extra reassurance line not adopted: the lede says it | Section 3, V3 |
+| SERV-012 | Shared ClosingCTA block | Not adopted: it would sit beside the form; the two text lines stay | This table |
+| SERV-013 | Keep the forest green footer and the product bridge | Kept, as before | Section 2 |
+| SERV-014 | Accessibility and QA of new interactions | Done in the preview for the carousel and both prototypes. A real phone and a screen reader are still open | Changelog, open items |
+| (6, 7) | Reuse or extend ProjectCard, KindWordsCarousel, ClosingCTA, ScrollAccordion, DesignProcess, Navigation | Not reused: all import `framer`. The carousel follows KindWordsCarousel's structure and uses the IconButton atom. No new Nest Atlas component | Section 3, "Testimonials layout" |
+| (cover) | Build the page in Framer, or move the portfolio to Astro | Deferred as a future exploration | Section 8 |
+
 ## 1. Identifiers
 
 - Repo: `/Users/fernandanauata/Developer/neighborhood-landing`, branch
@@ -695,6 +727,6 @@ full migration needs separate approval.
 **Reported dates to verify in SiteGround billing before any related
 decision:** domain expires 2026-12-16, hosting renews 2027-03-08.
 
-**Related, also on hold.** The audit of the temporary
-`docs/FREELANCE_LANDING_HANDOFF.md` ended with its decisions parked. That
-file is untouched and untracked.
+**Related.** The temporary `docs/FREELANCE_LANDING_HANDOFF.md` was
+audited, decided and removed from the repo on 2026-11-13. Its outcomes are in the
+section "Temporary handoff audit" above.
