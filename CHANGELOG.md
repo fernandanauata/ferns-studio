@@ -79,6 +79,42 @@ decision, not per file or token.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
 
+## 2026-11-13, About photo: three decoration directions to compare
+
+**Why.** Fernanda likes the mini About as it is and wants the photo area a
+little more playful, without changing the section. She asked for specific
+ideas and a prototype to compare before choosing.
+
+**What changed.** Prototype only, at `/prototype/about` in `npm run dev`.
+The page now shows today's section and then three directions, each with
+two or three pieces on the corners and edges of the photo so the middle
+stays clear:
+
+- A. Floating icons: the `icon-logos` and `icon-websites` illustrations at
+  opposite corners.
+- B. Tags and a sparkle: "16+ years of design" and "Based in Vancouver, BC"
+  (both restate the hero proof line) and one sparkle in the accent colour.
+- C. Layered card and the parrotlet: a lavender card tilted behind the
+  photo, and the hero bird perched on the top edge.
+
+Each piece arrives once when the photo comes on screen, then drifts slowly
+up and down by `space.2`. CSS only, plus one IntersectionObserver; no
+library. Nothing moves with reduced motion. Files:
+`src/components/prototype/AboutPreview.tsx`,
+`src/components/prototype/workPreviewCSS.ts`,
+`src/pages/prototype/[name].astro`. The live page and Nest Atlas are
+unchanged.
+
+**Not done on purpose.** Scroll linked parallax. The page's motion rule is
+"no scroll linked motion and no parallax" (`src/scripts/pageMotion.ts`), so
+the drift is time based. It can be reopened if Fernanda wants it.
+
+**Checked.** At 1440px and 320px: every piece stays inside the screen (4px
+to 316px at 320px wide), no sideways scroll, the text and the "More about
+me" button are not covered, and the decorations are hidden from screen
+readers and cannot be clicked. `npm run typecheck` passes. Not checked:
+the pieces against a real portrait, since none is in the project yet.
+
 ## 2026-11-13, Recent work cards open the project preview dialog
 
 **Why.** Fernanda asked to move the approved dialog onto the page and to
