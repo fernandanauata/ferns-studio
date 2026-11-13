@@ -76,6 +76,17 @@ decision, not per file or token.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
 
+## 2026-11-13, Recent work is client work only
+
+**Why.** The temporary handoff suggested a "client" or "concept" label so
+practice pieces could sit beside real projects. Fernanda will show real
+client work only.
+
+**What changed.** Docs only: the decision is in `docs/handoff.md`. No
+status field or label is added to `src/data/projects.ts`.
+
+**Checked.** `src/data/projects.ts` has no status field today.
+
 ## 2026-11-13, three tones per card row
 
 **Why.** Fernanda wants the Services page warmer and more colourful than

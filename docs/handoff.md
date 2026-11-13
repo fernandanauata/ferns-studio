@@ -408,6 +408,9 @@ Each one is in CHANGELOG.md with its reasons and checks.
   2026-11-12, when Fernanda approved light edits: the featured quote
   reads "Fernanda is the perfect Freelancer", and David's and
   Tamilchelvan's quotes start sentences with capitals.
+- Recent work shows real client work only (Fernanda, 2026-11-13). No
+  concept or personal pieces, so projects get no "client or concept"
+  label or status field.
 - Card colours (Fernanda, 2026-11-13): every row of three cards uses
   three different tones from the existing Nest Atlas surfaces. Services
   sage, cream, sky. Recent work cream, sage, sky. Plans cream, sage,
