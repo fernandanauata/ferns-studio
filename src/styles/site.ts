@@ -406,13 +406,14 @@ const faq = `
   padding: var(--space-4) var(--space-6);
   border-radius: var(--radius-container);
   color: var(--color-text-secondary);
-  font-family: var(--fonts-body);
-  font-size: var(--typography-subheading-size);
-  line-height: var(--typography-subheading-line);
   cursor: pointer;
   list-style: none;
 }
 .faq summary::-webkit-details-marker { display: none; }
+@media (hover: hover) {
+  .faq summary:hover { background-color: var(--color-brand-primary-100); }
+}
+.faq summary:active { background-color: var(--color-brand-primary-200); }
 .faq summary:focus { outline: none; }
 .faq summary:focus-visible { outline: var(--outline-focus-ring); outline-offset: var(--outline-focus-offset); }
 /* The chevron turns when open. With Motion (pageMotion.ts) it turns on the

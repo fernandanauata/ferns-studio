@@ -49,7 +49,7 @@ add("Body text, alternate sections", "text.primary", c.text.primary, "background
 add("Headings, page", "text.secondary", c.text.secondary, "background.default", c.background.default)
 add("Headings, alternate sections", "text.secondary", c.text.secondary, "background.subtle", c.background.subtle)
 add("Headings, tint sections", "text.secondary", c.text.secondary, "brand.primary[100]", p[100])
-add("Body text, tint sections", "text.onTint", c.text.onTint, "brand.primary[100]", p[100])
+add("Body text, process and product", "text.primary", c.text.primary, "brand.primary[100]", p[100])
 add("Image placeholder label (12px)", "text.onTint", c.text.onTint, "brand.primary[100]", p[100])
 for (const [name, bg] of Object.entries(surfaces)) {
   add("Card body text", "text.primary", c.text.primary, name, bg)
@@ -100,7 +100,10 @@ add("Error text", "semantic.error.strong", c.semantic.error.strong, "background.
 add("Send failed message", "semantic.error.strong", c.semantic.error.strong, "semantic.error.soft", c.semantic.error.soft)
 add("Message sent box", "text.secondary", c.text.secondary, "semantic.success.soft", c.semantic.success.soft)
 add("Message sent check mark", "semantic.success.strong", c.semantic.success.strong, "semantic.success.soft", c.semantic.success.soft, "ui")
-add("FAQ question and answer", "text.secondary", c.text.secondary, "background.default", c.background.default)
+add("FAQ question", "text.secondary", c.text.secondary, "background.default", c.background.default)
+add("FAQ question, hover", "text.secondary", c.text.secondary, "brand.primary[100]", p[100])
+add("FAQ question, pressed", "text.secondary", c.text.secondary, "brand.primary[200]", p[200])
+add("FAQ answer", "text.primary", c.text.primary, "background.default", c.background.default)
 
 // Non text UI, 3:1
 add("Input, select, textarea border", "border.control", c.border.control, "background.subtle", c.background.subtle, "ui")
@@ -130,6 +133,8 @@ add("Step number, tint section", "brand.primary[700]", p[700], "brand.primary[10
 add("Step line (decorative), tint", "border.strong", c.border.strong, "brand.primary[100]", p[100], "ui")
 for (const [name, bg] of Object.entries(surfaces)) add("Check icons", "brand.primary[700]", p[700], name, bg, "ui")
 add("FAQ chevron", "text.secondary", c.text.secondary, "background.default", c.background.default, "ui")
+add("FAQ chevron, hover", "text.secondary", c.text.secondary, "brand.primary[100]", p[100], "ui")
+add("FAQ chevron, pressed", "text.secondary", c.text.secondary, "brand.primary[200]", p[200], "ui")
 
 const min = { text: 4.5, large: 3, ui: 3 }
 

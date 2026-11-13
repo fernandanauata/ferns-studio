@@ -242,7 +242,7 @@ export function ProductTeams() {
           <Text variant="h2" color="secondary" id="product-heading">
             {productTeams.heading}
           </Text>
-          <p className="lede">{productTeams.body}</p>
+          <Text variant="subheading" color="primary">{productTeams.body}</Text>
           <p className="visually-hidden" id="product-skills">
             {productTeams.skillsLabel}
           </p>
@@ -270,7 +270,7 @@ export function HowItWorks() {
     <section id="how-it-works" className="section section--tint" aria-labelledby="steps-heading">
       <div className="container">
         <SectionIntro id="steps-heading" heading={steps.heading}>
-          <p className="lede">{steps.intro}</p>
+          <Text variant="subheading" color="primary">{steps.intro}</Text>
         </SectionIntro>
         <ol className="steps">
           {steps.items.map((step, index) => (
@@ -280,7 +280,7 @@ export function HowItWorks() {
               <Text variant="h3" color="secondary">
                 {step.title}
               </Text>
-              <Text variant="sub">{step.body}</Text>
+              <Text variant="sub" color="primary">{step.body}</Text>
               {/* The thin line to the next step (desktop only, CSS). Drawn
                   in by Motion when the steps come on screen. */}
               {index < steps.items.length - 1 ? (
@@ -400,7 +400,7 @@ export function Questions() {
           {questions.items.map((item) => (
             <details key={item.q}>
               <summary>
-                <span>{item.q}</span>
+                <Text variant="emphasisLarge" as="span">{item.q}</Text>
                 <SystemIcon size="md">
                   <ChevronDown />
                 </SystemIcon>
