@@ -19,10 +19,9 @@ decision, not per file or token.
   scrim colour token for the backdrop. The prototype is at
   `/prototype/work-dialog` in `npm run dev`. The live page still has the
   static cards.
-- **Mini About prototype to review.** Run `npm run dev` and open
-  `/prototype/about`. Decide: keep the section or not, with or without
-  the "More about me" dialog, and the wording. It needs a real portrait
-  of you before it can go on the page.
+- **Mini About: kept with its dialog (2026-11-13).** It goes on the page
+  after Recent work once you provide a portrait and approve the wording.
+  The draft is at `/prototype/about` in `npm run dev`.
 - **Testimonial carousel: checks left for you.** A real phone swipe, a
   screen reader, and the smooth slide with the preview on screen.
 - **Design system copy is behind.** `npm run check:sync` fails since
@@ -79,6 +78,18 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-13, keep the mini About section with its dialog
+
+**Why.** Fernanda reviewed the prototype and decided to keep the section
+and the "More about me" dialog.
+
+**What changed.** Docs only. `docs/handoff.md` records the decision and
+what is needed before it moves to the live page: a real portrait, her
+approved wording, and the same dialog work as the project preview. The
+open item above is updated. The live page is unchanged.
+
+**Checked.** Read the handoff note against the prototype files it names.
 
 ## 2026-11-13, prototype a mini About section
 

@@ -408,12 +408,17 @@ Each one is in CHANGELOG.md with its reasons and checks.
   2026-11-12, when Fernanda approved light edits: the featured quote
   reads "Fernanda is the perfect Freelancer", and David's and
   Tamilchelvan's quotes start sentences with capitals.
-- Mini About: prototype awaiting review (2026-11-13). A short section
-  (placeholder photo on blush, heading, two sentences, "More about me")
-  and a brief dialog, at `/prototype/about` in `npm run dev` only, in
-  `src/components/prototype/AboutPreview.tsx`. The copy is a draft that
-  only restates facts already on the page. Nothing is on the live page.
-  It needs Fernanda's decision, a real portrait and approved wording.
+- Mini About: approved with its dialog, not on the live page yet
+  (Fernanda, 2026-11-13). A short section after Recent work (photo on
+  blush, heading, two sentences, "More about me") and a brief dialog, the
+  same dialog as the project preview. The prototype is at
+  `/prototype/about` in `npm run dev` only, in
+  `src/components/prototype/AboutPreview.tsx`. Before it moves to the
+  live page it needs a real portrait of Fernanda (a new image slot) and
+  her approved wording; the prototype copy is a draft that only restates
+  facts already on the page. It moves together with the project preview
+  dialog, so both share one dialog, the scrim token decision and the same
+  phone and screen reader checks.
 - Recent work shows real client work only (Fernanda, 2026-11-13). No
   concept or personal pieces, so projects get no "client or concept"
   label or status field.
