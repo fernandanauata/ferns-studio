@@ -2,7 +2,7 @@
 // browser, so the token fixes have to apply here too, before Tokens.tsx.
 import "../data/tokenOverrides.ts"
 import * as React from "react"
-import { Check } from "lucide-react"
+import { ArrowUpRight, Check, X } from "lucide-react"
 import { FormField } from "../design-system/Components/Molecules/FormField.tsx"
 import { Button } from "../design-system/Components/Atoms/Button.tsx"
 import { Link } from "../design-system/Components/Atoms/Link.tsx"
@@ -10,9 +10,8 @@ import { Surface } from "../design-system/Components/Atoms/Surface.tsx"
 import { SystemIcon } from "../design-system/Components/Atoms/SystemIcon.tsx"
 import { Text } from "../design-system/Components/Atoms/Text.tsx"
 import { theme } from "../design-system/DesignSystem/Tokens.tsx"
-import { RadioCards } from "./RadioCards.tsx"
 import { TextareaField } from "./Textarea.tsx"
-import { contact, form, needOptions, site, type NeedOption } from "../data/content.ts"
+import { contact, form, plans, site } from "../data/content.ts"
 import { bindButton, calmSpring, enter, exit, lift, markMotionReady, motionOK, seconds, softSpring } from "../scripts/motionKit.ts"
 
 // The contact form: the only island on the page (client:visible).
@@ -25,9 +24,13 @@ import { bindButton, calmSpring, enter, exit, lift, markMotionReady, motionOK, s
 // failure message. Without one it never claims to send: it shows the
 // composed message with a "Copy message" button and an email link.
 //
+// Three fields: name, email and message, all required. Nothing else is
+// asked at first contact (docs/handoff.md, "Client onboarding: two stages").
+//
 // "Request this plan" buttons set window.__selectedPlan and fire a
-// "plan-selected" event (inline script in index.astro); the form preselects
-// that option, also when it hydrates after the click.
+// "plan-selected" event (inline script in index.astro); the form shows that
+// plan as a removable line above the message and includes it in what is
+// sent, also when it hydrates after the click. It is not a field.
 
 declare global {
   interface Window {
@@ -37,29 +40,29 @@ declare global {
 
 type Values = {
   name: string
-  business: string
   email: string
-  need: NeedOption | ""
   message: string
+  /** Set by a "Request this plan" button, never typed. */
+  plan: string
 }
-type FieldKey = "name" | "email" | "need"
-const FIELD_KEYS = ["name", "email", "need"] as const
+type FieldKey = "name" | "email" | "message"
+const FIELD_KEYS = ["name", "email", "message"] as const
 type Errors = Partial<Record<FieldKey, string>>
 type Status = "idle" | "sending" | "sent" | "failed" | "ready"
 
-const FIELD_IDS: Record<keyof Values | "failed", string> = {
+const FIELD_IDS: Record<FieldKey | "failed", string> = {
   name: "contact-name",
-  business: "contact-business",
   email: "contact-email",
-  need: "contact-need",
   message: "contact-message",
   failed: "contact-failed",
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function isNeed(value: unknown): value is NeedOption {
-  return typeof value === "string" && (needOptions as readonly string[]).includes(value)
+const PLAN_TOPICS = plans.items.map((plan) => plan.need)
+
+function isPlan(value: unknown): value is string {
+  return typeof value === "string" && PLAN_TOPICS.includes(value)
 }
 
 function validate(values: Values): Errors {
@@ -68,7 +71,7 @@ function validate(values: Values): Errors {
   const email = values.email.trim()
   if (!email) errors.email = form.email.errorEmpty
   else if (!EMAIL_PATTERN.test(email)) errors.email = form.email.errorInvalid
-  if (!values.need) errors.need = form.need.error
+  if (!values.message.trim()) errors.message = form.message.error
   return errors
 }
 
@@ -77,11 +80,10 @@ function compose(values: Values): string {
     "Hello Fernanda,",
     "",
     `${form.name.label}: ${values.name.trim()}`,
-    `${form.business.label}: ${values.business.trim() || "Not given"}`,
     `${form.email.label}: ${values.email.trim()}`,
-    `${form.need.summaryLabel}: ${values.need}`,
+    ...(values.plan ? [`${form.plan.label}: ${values.plan}`] : []),
     "",
-    values.message.trim() || "No message added.",
+    values.message.trim(),
   ]
   return lines.join("\n")
 }
@@ -147,7 +149,7 @@ export interface ContactFormProps {
 
 export default function ContactForm(props: ContactFormProps) {
   const endpoint = props.endpoint?.trim() || undefined
-  const [values, setValues] = React.useState<Values>({ name: "", business: "", email: "", need: "", message: "" })
+  const [values, setValues] = React.useState<Values>({ name: "", email: "", message: "", plan: "" })
   const [errors, setErrors] = React.useState<Errors>({})
   const [submitted, setSubmitted] = React.useState(false)
   const [status, setStatus] = React.useState<Status>("idle")
@@ -165,13 +167,10 @@ export default function ContactForm(props: ContactFormProps) {
   const shownErrors = React.useRef<Errors>({})
   const failed = usePresence<HTMLDivElement>(status === "failed")
 
-  // Preselect a plan chosen before or after hydration.
+  // Note a plan chosen before or after hydration.
   React.useEffect(() => {
     const apply = (value: unknown) => {
-      if (!isNeed(value)) return
-      setValues((v) => ({ ...v, need: value }))
-      // A plan picked after a failed submit answers the question: drop its error.
-      setErrors(({ need: _fixed, ...rest }) => rest)
+      if (isPlan(value)) setValues((v) => ({ ...v, plan: value }))
     }
     apply(window.__selectedPlan)
     const onSelect = (event: Event) => apply((event as CustomEvent<string>).detail)
@@ -220,10 +219,10 @@ export default function ContactForm(props: ContactFormProps) {
     document.querySelectorAll("#contact-form .ds-button").forEach(bindButton)
   }, [status])
 
-  const update = (key: keyof Values) => (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+  const update = (key: FieldKey) => (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     set(key, event.target.value)
 
-  const set = (key: keyof Values, value: string) => {
+  const set = (key: FieldKey, value: string) => {
     const next = { ...values, [key]: value } as Values
     setValues(next)
     if (status === "failed") setStatus("idle")
@@ -265,8 +264,7 @@ export default function ContactForm(props: ContactFormProps) {
     setErrors(found)
     const firstInvalid = FIELD_KEYS.find((key) => found[key])
     if (firstInvalid) {
-      // The radio group has no focusable box of its own: focus its first card.
-      document.getElementById(firstInvalid === "need" ? `${FIELD_IDS.need}-1` : FIELD_IDS[firstInvalid])?.focus()
+      document.getElementById(FIELD_IDS[firstInvalid])?.focus()
       return
     }
 
@@ -283,10 +281,9 @@ export default function ContactForm(props: ContactFormProps) {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name: values.name.trim(),
-          business: values.business.trim(),
           email: values.email.trim(),
-          need: values.need,
           message: values.message.trim(),
+          plan: values.plan,
           _subject: form.subject,
         }),
       })
@@ -357,7 +354,7 @@ export default function ContactForm(props: ContactFormProps) {
             label={form.readyFieldLabel}
             value={text}
             readOnly
-            rows={9}
+            rows={8}
             id="contact-ready"
           />
           <div className="button-row">
@@ -418,34 +415,38 @@ export default function ContactForm(props: ContactFormProps) {
           error={errors.email}
           announceError={submitted && Boolean(errors.email) && !errors.name}
         />
-        <RadioCards
-          name="need"
-          idPrefix={FIELD_IDS.need}
-          legend={form.need.label}
-          helper={form.need.helper}
-          options={needOptions}
-          value={values.need}
-          onChange={(value) => set("need", value)}
-          required
-          error={errors.need}
-          announceError={submitted && Boolean(errors.need) && !errors.name && !errors.email}
-        />
-        <FormField
-          id={FIELD_IDS.business}
-          name="business"
-          label={`${form.business.label} ${form.optional}`}
-          placeholder={form.business.placeholder}
-          autoComplete="organization"
-          value={values.business}
-          onChange={update("business")}
-        />
+        {values.plan ? (
+          <p className="form-plan">
+            <span>
+              {form.plan.label}: <strong>{values.plan}</strong>
+            </span>
+            <button
+              type="button"
+              className="form-plan__remove"
+              aria-label={`${form.plan.remove}: ${values.plan}`}
+              onClick={() => {
+                window.__selectedPlan = undefined
+                setValues((v) => ({ ...v, plan: "" }))
+                document.getElementById(FIELD_IDS.message)?.focus()
+              }}
+            >
+              <SystemIcon size="sm">
+                <X />
+              </SystemIcon>
+            </button>
+          </p>
+        ) : null}
         <TextareaField
           id={FIELD_IDS.message}
           name="message"
-          label={`${form.message.label} ${form.optional}`}
+          label={form.message.label}
           placeholder={form.message.placeholder}
+          helper={form.message.helper}
+          required
           value={values.message}
           onChange={update("message")}
+          error={errors.message}
+          announceError={submitted && Boolean(errors.message) && !errors.name && !errors.email}
         />
         <div className="visually-hidden" aria-hidden="true">
           <label htmlFor="contact-website">{form.honeypot}</label>
@@ -459,6 +460,7 @@ export default function ContactForm(props: ContactFormProps) {
             fullWidth="always"
             loading={status === "sending"}
             aria-describedby={status === "failed" ? FIELD_IDS.failed : undefined}
+            icon={<ArrowUpRight />}
           >
             {form.submit}
           </Button>

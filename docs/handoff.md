@@ -17,12 +17,15 @@ for each phase's status.
 
 **Next work session (planned for 2026-11-10)**
 
-1. Finish the three Recent work cards. In [projects.ts](../src/data/projects.ts),
-   add each project or client name, category and one sentence about the
-   outcome or transformation. Replace the sample artwork and add
-   descriptive alt text in [images.ts](../src/data/images.ts). The cards
-   stay static until the approved preview dialog moves to the live page
-   (see "Project preview dialog" below); that adds two fields per project.
+1. Finish the three Recent work projects. In [projects.ts](../src/data/projects.ts),
+   fill in each short title, category, one outcome sentence, what was
+   needed, the delivered items and, where there is one, a link. The file
+   has the length guide. Replace the sample artwork and add descriptive
+   alt text in [images.ts](../src/data/images.ts). Until then the cards
+   and their dialogs show labelled sample text.
+1a. Choose the About photo direction (A, B, C or none) at
+   `/prototype/about`, then provide the portrait and approve the wording
+   so the section can move to the page.
 2. Choose the reply time to publish and update `contact.replyTime` in
    [contact-copy.ts](../src/data/contact-copy.ts).
 3. Review the finished copy and images in the local preview. Run
@@ -67,25 +70,43 @@ Add its link to [section 1](#1-identifiers) when ready.
 
 See the [changelog](../CHANGELOG.md) for the decisions and verification.
 
-**Project preview dialog: approved, not on the live page yet
-(2026-11-12).** Fernanda reviewed the prototype and decided to keep the
-interaction, with one image per project. This replaces the Scope v2
-decision that Recent work cards never open anything (C12). The prototype
-is at `/prototype/work-dialog` in `npm run dev` only, in
-`src/pages/prototype/` and `src/components/prototype/`. The live page
-keeps the static cards until the real projects are in. Before it moves to
-the live page:
+**Refinements of 2026-11-13 (Fernanda's request, in three steps).**
 
-- Text length is decided (2026-11-12): the medium example. Per project:
-  one outcome sentence, about two sentences on what was needed, and about
-  four delivered items.
-- Each project needs, on top of today's fields: what was needed, and a
-  short list of what was delivered. `src/data/projects.ts` and the
-  incomplete project check gain those fields then.
-- A scrim colour for the backdrop needs a token decision. The prototype
-  mixes `background.inverse` with `effects.opacity.subtle`.
-- The new colour pairs go into `scripts/check-contrast.mjs`, and the
-  dialog gets a real phone and a screen reader check.
+- **Recent work: live.** The cards open the project preview dialog on the
+  page. Decided: every dialog ends with the button to the form, plus a
+  quieter link when the project has a real destination; the backdrop keeps
+  the mix of existing tokens (`background.inverse` at
+  `effects.opacity.subtle`), no new token. One image per project; more
+  images can be revisited once real projects are in. Still open: a real
+  phone and a screen reader check of the dialog.
+- **About photo: three directions to choose from.** Prototype only, at
+  `/prototype/about`: A floating service icons, B two tags and a sparkle,
+  C a lavender card behind the photo with the parrotlet. The section's
+  structure and copy are unchanged. The choice, the portrait and the
+  wording are Fernanda's before it goes live. Scroll linked parallax was
+  left out because of the page's motion rule; the drift is time based.
+- **Contact form: three required fields.** Name, email, message. The
+  service picker and the business name are gone. "Request this plan" adds
+  a removable "Asking about" line above the message. The section heading
+  stays "Tell me about your business."; the lede is new. Without an
+  endpoint the form still shows "Your message is ready" and never claims a
+  send.
+
+### Client onboarding: two stages
+
+Progressive disclosure: ask only what each stage needs.
+
+1. **Initial contact (on the page).** Name, email and a short message.
+   The aim is to start a conversation and see whether Fernanda can help.
+   Do not add fields to this form.
+2. **Project discovery (future, not built).** After reading the inquiry,
+   Fernanda sends a longer questionnaire to prepare the first
+   conversation. Planned topics: business background, project goals,
+   desired deliverables, audience and customers, timeline, budget
+   expectations, existing brand assets and references. The fields removed
+   from the page form (listed under "Fields removed from the contact
+   form") belong here. Where it lives (a form tool, a document, a page) is
+   undecided and nothing is scheduled.
 
 ## Earlier plan and remaining items (2026-11-09)
 
@@ -282,9 +303,16 @@ Removed in V3 (2026-11-09):
 - Old choice names, if you want them as finer options: Logo; Website;
   Logo and website; Print; Not sure.
 
-On the form now: Name (required), Email (required), What do you need
-help with? (required), Business name (optional), Short message
-(optional).
+Removed on 2026-11-13, when the form became the three field first
+contact:
+
+- **"What do you need help with?"**, was required, one choice of:
+  Website; Logo and branding; Website and branding; Print and marketing;
+  Not sure yet.
+- **Business name**, was optional.
+
+On the form now: Name, Email and Message, all required. A plan chosen
+with "Request this plan" travels as an "Asking about" line, not a field.
 
 ### Illustration asset list
 
@@ -329,7 +357,7 @@ question, so any of them can be reopened.
 | SERV-001 | Restore a warmer colour rhythm (sage, cream, blush, sky, lavender) | Adapted. Three tones per card row from existing surfaces; lavender as this page's own token on the testimonial card. Section backgrounds unchanged | Section 3, "Card colours" and "Lavender" |
 | SERV-002 | Keep the hero headline; new supporting copy; "See my work" as second button | Headline kept, as before. New lede not adopted: longer copy breaks the hero fold rule. Second button stays "See plans" (Q5) | Section 3 |
 | SERV-003 | Service cards: keep three colourful cards, add an "Explore" action | Cards kept. Action not adopted: services cards have no links by an earlier decision | Section 3, "Services row" |
-| SERV-004 | Recent work cards open a preview dialog | Approved after a prototype: one image, medium text length. Replaces C12. Not on the live page until real projects are in | "Project preview dialog" under Current next steps |
+| SERV-004 | Recent work cards open a preview dialog | Approved after a prototype: one image, medium text length. Replaces C12. On the live page since 2026-11-13, with labelled sample content until real projects are in | "Project preview dialog" under Current next steps |
 | SERV-005 | Category filters on Recent work | Not adopted: three cards | This table |
 | (5.3) | Label work as client or concept | Decided: client work only, no label | Section 3 |
 | SERV-006 | Mini About with a "More about me" dialog | Approved after a prototype, with the dialog. Needs a portrait and approved wording before it goes live | Section 3, "Mini About" |
@@ -441,7 +469,8 @@ Each one is in CHANGELOG.md with its reasons and checks.
   reads "Fernanda is the perfect Freelancer", and David's and
   Tamilchelvan's quotes start sentences with capitals.
 - Mini About: approved with its dialog, not on the live page yet
-  (Fernanda, 2026-11-13). A short section after Recent work (photo on
+  (Fernanda, 2026-11-13). Three photo decoration directions were added
+  to the prototype the same day for her to choose from. A short section after Recent work (photo on
   blush, heading, two sentences, "More about me") and a brief dialog, the
   same dialog as the project preview. The prototype is at
   `/prototype/about` in `npm run dev` only, in
@@ -532,11 +561,10 @@ Each one is in CHANGELOG.md with its reasons and checks.
   blush. The phase 2 services row check passed with it; phase 2 is
   closed.
 
-- V3 (2026-11-09): the contact form is name, email and need (required),
-  business name and short message (optional); budget removed. Each
-  plan's `need` in `src/data/plans.ts` must equal one of `needOptions`
-  in `src/data/contact-copy.ts`
-  or "Request this plan" stops preselecting. Naming still differs across
+- V3 (2026-11-09), replaced on 2026-11-13: the contact form is name,
+  email and message, all required. Each plan's `need` in
+  `src/data/plans.ts` is the text of the "Asking about" line that
+  "Request this plan" adds to the form; `needOptions` no longer exists. Naming still differs across
   sections (service "Logos and branding", plan "Logo and brand", form
   "Logo and branding"); Fernanda has not asked to align them.
 - Testing note: the contact form island hydrates only once the Browser

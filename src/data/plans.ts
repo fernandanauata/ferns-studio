@@ -1,6 +1,5 @@
 // Edit plan names, starting prices, timing and included services here.
 
-import type { NeedOption } from "./contact-copy.ts"
 
 // Starting prices in CAD, Fernanda's own (2026-11-09). Each price is set
 // once, as a number in plans.items (startingPrice), and every place on the
@@ -31,7 +30,8 @@ export const plans: {
     included: string[]
     /** Estimated length, such as "2 to 3 weeks". The card and the "How long" answer read it. */
     turnaround: string
-    need: NeedOption
+    /** What "Request this plan" tells the contact form: the line "Asking about: Website". */
+    need: string
     tone: "sage" | "cream" | "blush"
   }[]
 } = {

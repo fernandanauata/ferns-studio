@@ -2,24 +2,21 @@
 
 import { site } from "./site-copy.ts"
 
-// Radio cards for "What do you need" in the contact form. A plan's need must
-// match one of these values exactly, so "Request this plan" can preselect it.
-export const needOptions = ["Website", "Logo and branding", "Website and branding", "Print and marketing", "Not sure yet"] as const
-
-export type NeedOption = (typeof needOptions)[number]
-
 export const contact = {
   heading: "Tell me about your business.",
-  lede: "Have a project in mind, or just an idea? Tell me a little about it and I'll get back to you.",
+  lede: "Tell me a little about your business or your idea. You don't need to have everything figured out yet.",
   // When I reply. Shown under the lede and in the form's ready and sent states.
   replyTime: "TODO(Fernanda): reply time",
   emailIntro: "Or email me at",
   formHeading: "Send me a message",
 }
 
+// The first contact is three fields: name, email and a message. Anything
+// more (business background, goals, budget, timeline) belongs to the
+// discovery questionnaire sent after the first reply. See docs/handoff.md,
+// "Client onboarding: two stages".
 export const form = {
-  name: { label: "Name", placeholder: "Alex Chen", error: "Enter your name, so I know who to reply to." },
-  business: { label: "Business name", placeholder: "Main Street Bakery" },
+  name: { label: "Name", placeholder: "Alex Chen", error: "Enter your name, so I know what to call you." },
   email: {
     label: "Email",
     placeholder: "name@example.com",
@@ -27,19 +24,15 @@ export const form = {
     errorEmpty: "Enter your email address, like name@example.com.",
     errorInvalid: "Enter an email address, like name@example.com.",
   },
-  need: {
-    label: "What do you need help with?",
-    // The line in the composed message: "Needs help with: Website".
-    summaryLabel: "Needs help with",
-    helper: "Pick the closest one. We can change it later.",
-    error: "Pick what you need help with. If you're unsure, pick Not sure yet.",
-  },
   message: {
-    label: "Short message",
-    placeholder: "I run a small bakery and need a simple website with our menu and hours.",
+    label: "Message",
+    placeholder: "Tell me about your business, your idea, or what you'd like help with...",
+    helper: "A few lines is enough.",
+    error: "Add a line or two about what you have in mind, so I know how to help.",
   },
-  // Shown after the label of fields that can stay empty.
-  optional: "(optional)",
+  // "Request this plan" adds this line above the message. The visitor can
+  // remove it. In the composed message it reads "Asking about: Website".
+  plan: { label: "Asking about", remove: "Remove" },
   honeypot: "Leave this field empty",
   submit: "Send message",
   sending: "Sending message",

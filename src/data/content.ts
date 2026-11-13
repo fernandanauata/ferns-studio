@@ -3,4 +3,4 @@ export { FORM_HREF, ctaLines, footer, header, hero, mainAction, nav, site, stick
 export { productTeams, recentWork, services, steps, testimonialsCopy } from "./section-copy.ts"
 export { formatPrice, plans } from "./plans.ts"
 export { questions } from "./questions.ts"
-export { contact, form, needOptions, type NeedOption } from "./contact-copy.ts"
+export { contact, form } from "./contact-copy.ts"

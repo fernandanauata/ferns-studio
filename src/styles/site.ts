@@ -458,6 +458,36 @@ const faq = `
 
 const form = `
 .form-submit { display: grid; gap: var(--space-4); }
+/* The plan a visitor asked about: a quiet line with a remove button, not a field. */
+.form-plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+  border-radius: var(--radius-control);
+  background-color: var(--color-brand-primary-100);
+  color: var(--color-text-secondary);
+}
+.form-plan__remove {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-touch-target);
+  height: var(--size-touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.form-plan__remove:focus { outline: none; }
+.form-plan__remove:focus-visible { outline: var(--outline-focus-ring); outline-offset: calc(-1 * var(--border-width-strong)); }
+@media (hover: hover) {
+  .form-plan__remove:hover { background-color: var(--color-brand-primary-200); }
+}
 /* Full width, at least 48px tall (touch target plus space-1). */
 .form-submit .ds-button { min-height: calc(var(--size-touch-target) + var(--space-1)); }
 `
@@ -640,7 +670,7 @@ dialog.work-preview::backdrop {
 // page is static and every state change is instant.
 //
 // 1. Interactive states: buttons and plan cards on hover and press, the
-//    accordion opening and closing, radio card checks (RadioCards.tsx), the
+//    accordion opening and closing, the
 //    form's sent, ready and failed panels, the sticky bar.
 // 2. Decoration: the hero picture fades and rises once on load.
 //

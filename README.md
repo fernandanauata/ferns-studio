@@ -73,10 +73,11 @@ shift. Keep `alt` true to the final image; decorative images keep `alt: ""`.
 Which files to make, at what size and format, and where each one goes:
 [IMAGES.md](IMAGES.md). `og-image` needs `SITE_URL` for its absolute URL.
 
-Recent work: fill in the title, category, and one outcome sentence per
-project in `src/data/projects.ts`. Replace the sample images and add
-descriptive alt text in `src/data/images.ts`. The preview shows neutral
-labels for empty fields. The production build flags any incomplete cards.
+Recent work: fill in the title, category, one outcome sentence, what was
+needed and the delivered items per project in `src/data/projects.ts`.
+Replace the sample images and add descriptive alt text in
+`src/data/images.ts`. The preview shows labelled sample text for empty
+fields. The production build flags any incomplete project.
 
 The contact reply time still has `TODO(Fernanda)` copy in
 `src/data/contact-copy.ts`.
@@ -122,7 +123,6 @@ other than `~/Developer/Portfolio-framer`.
 
 | Component | Why it is local | What it would need in the system |
 |---|---|---|
-| `src/components/RadioCards.tsx` (`RadioCards`) | The design system has no radio or choice control. | Native radios in a fieldset with a legend (arrow keys, one tab stop), each input covering its card. TextInput's border, radius and fill; checked edge border.strong; focus ring outline.focusRing. Would become a RadioGroup molecule. |
 | `src/components/Textarea.tsx` (`Textarea`, `TextareaField`) | FormField handles one line of text only. Textarea is in `docs/deferred-atoms.json`; this page is the consumer its trigger asks for. | Same styling as TextInput, `resize: vertical`, `colorScheme: light`. |
 | `src/components/DarkLink.tsx` | Link has no on dark style; its primary[700] text and sage focus ring fail on inverseBrand. | An `isOnDark` prop on Link: text.onDark and outline.focusRingOnDark, like Button. |
 | `src/components/ImagePlaceholder.tsx` | Page specific. | Stays local. |

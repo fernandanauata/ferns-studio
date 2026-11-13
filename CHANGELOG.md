@@ -6,22 +6,31 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **Next session (planned for 2026-11-10).** Finish all three Recent work
-  cards in [projects.ts](src/data/projects.ts), replace the sample artwork
-  and add alt text in [images.ts](src/data/images.ts), and set the reply
-  time in [contact-copy.ts](src/data/contact-copy.ts). Run the production
-  build after the content is ready. See the
+- **Content you owe.** Fill in the three projects in
+  [projects.ts](src/data/projects.ts): short title, category, one outcome
+  sentence, what was needed, the delivered items and an optional link.
+  Replace the sample artwork and add alt text in
+  [images.ts](src/data/images.ts), and set the reply time in
+  [contact-copy.ts](src/data/contact-copy.ts). Run the production build
+  after the content is ready. See the
   [handoff](docs/handoff.md#current-next-steps).
-- **Project preview dialog: kept, one image (2026-11-12).** It moves to
-  the live page once the real projects are in. Text length is the medium
-  example: per project, one outcome sentence, about two sentences on what
-  was needed, and about four delivered items. Still yours to decide: a
-  scrim colour token for the backdrop. The prototype is at
-  `/prototype/work-dialog` in `npm run dev`. The live page still has the
-  static cards.
+- **Review the three refinements of 2026-11-13** in `npm run dev`: the
+  Recent work cards and their dialog, the shorter contact form, and the
+  About photo directions at `/prototype/about`.
+- **Choose an About photo direction.** A floating icons, B tags and a
+  sparkle, C layered card and the parrotlet, or none. Say too if you want
+  scroll linked parallax; it was left out because the page's motion rule
+  excludes it.
+- **Discovery questionnaire (future).** Not built. Its topics and the
+  fields removed from the page form are in the
+  [handoff](docs/handoff.md#client-onboarding-two-stages).
+- **Project preview dialog: on the page (2026-11-13).** With sample
+  content until the real projects are in. Checks left for you: a real
+  phone and a screen reader.
 - **Mini About: kept with its dialog (2026-11-13).** It goes on the page
   after Recent work once you provide a portrait and approve the wording.
-  The draft is at `/prototype/about` in `npm run dev`.
+  The draft, with the three photo directions, is at `/prototype/about` in
+  `npm run dev`.
 - **Testimonial carousel: checks left for you.** A real phone swipe, a
   screen reader, and the smooth slide with the preview on screen.
 - **Design system copy is behind.** `npm run check:sync` fails since
@@ -78,6 +87,49 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-13, contact form reduced to a three field first contact
+
+**Why.** Fernanda wants starting a conversation to be effortless for
+owners who do not know yet what they need. The detail moves to a discovery
+questionnaire she sends after the first reply (progressive disclosure).
+
+**Decided by Fernanda.** "Request this plan" keeps its plan as a note in
+the message, not a field. The section heading stays "Tell me about your
+business.", which matches the main button; "Have an interesting problem to
+solve?" was not adopted because it reads as product team language.
+
+**What changed.**
+
+- Fields: Name, Email and Message, all required. The service picker and
+  the business name are removed (`src/components/ContactForm.tsx`).
+  `src/components/RadioCards.tsx` and its contrast pairs are removed with
+  them.
+- "Request this plan" now adds a removable line above the message,
+  "Asking about: Website and branding", included in the composed message
+  and in what is posted. `needOptions` is gone; a plan's `need` in
+  `src/data/plans.ts` is that line's text.
+- Copy (`src/data/contact-copy.ts`): lede "Tell me a little about your
+  business or your idea. You don't need to have everything figured out
+  yet." Fernanda's draft said "what you're working on"; "your business or
+  your idea" is closer to how a shop owner would put it. Message
+  placeholder as she wrote it, with a helper "A few lines is enough." and
+  its own error line. The button stays "Send message" with an arrow drawn
+  as an icon, so it is not read aloud.
+- The no backend state is unchanged: "Your message is ready", with copy
+  and email options, and it says nothing was sent.
+- Docs: `docs/handoff.md` gains "Client onboarding: two stages" and the
+  removed fields list; `docs/editing-copy.md` and `README.md` follow.
+
+**Checked.** In the local preview at 375px: an empty submit shows three
+inline errors tied to their fields and moves focus to Name; a wrong email
+gets the format message; a valid submit shows "Your message is ready" with
+focus on its heading and the composed text, including the plan line; no
+sideways scroll. `npm run typecheck`, `check:tokens`, `check:springs` and
+`check:contrast` pass (the plan note is 15.46:1). Not exercised: the
+sending, sent and failed states, which need an endpoint; their code is
+unchanged. `npm run check` as a whole still stops at `check:sync` (see the
+open items).
 
 ## 2026-11-13, About photo: three decoration directions to compare
 

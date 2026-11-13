@@ -9,7 +9,7 @@ the current wording or the name in the middle column.
 | Services, How it works, product design, and the Recent work and Testimonials headings | `services`, `steps`, `productTeams`, `recentWork`, `testimonialsCopy` | [section-copy.ts](../src/data/section-copy.ts) |
 | Plan names, starting prices, timelines and what's included | `plans.items` | [plans.ts](../src/data/plans.ts) |
 | FAQ heading, questions and answers | `questions.items` | [questions.ts](../src/data/questions.ts) |
-| Contact intro and reply time, form labels, errors and messages | `contact`, `form`, `needOptions` | [contact-copy.ts](../src/data/contact-copy.ts) |
+| Contact intro and reply time, form labels, errors and messages | `contact`, `form` | [contact-copy.ts](../src/data/contact-copy.ts) |
 | The three Recent work cards | `projects` | [projects.ts](../src/data/projects.ts) |
 | Client names, project types and original quotes | `testimonials` | [testimonials.ts](../src/data/testimonials.ts) |
 | Image filenames and alt text | Find the slot ID, such as `project-1` | [images.ts](../src/data/images.ts) |
@@ -25,10 +25,12 @@ the current wording or the name in the middle column.
   number for `startingPrice`, such as `2400`. The page formats it as
   $2,400 CAD. Edit the quoted `turnaround` text for timing. The FAQ
   picks up both changes automatically. If you rename a plan, check
-  `bestValue`. If you rename a contact option, update the matching
-  plan's `need` so its button still picks the right option.
+  `bestValue`. A plan's `need` is the text the contact form shows after
+  "Asking about" when someone clicks "Request this plan".
 - **Finish a Recent work card.** In `projects.ts`, fill in `title`,
-  `service` and `outcome`. Keep the outcome to one sentence. Replace the
+  `service`, `outcome`, `needed` and `delivered`, and add a `link` if the
+  project has a real destination. Keep the title to one line (up to 22
+  characters) and the outcome to one sentence (up to 110). Replace the
   sample image for the matching slot and fill in its alt text in
   `images.ts`. See the [image guide](../IMAGES.md) for filenames and
   export sizes.
