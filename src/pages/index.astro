@@ -191,11 +191,31 @@ const jsonLd = {
         var quoteNext = quotes.querySelector("[data-testimonials-next]")
         var quoteCount = quotes.querySelector("[data-testimonials-count]")
         var quoteTotal = quoteTrack.children.length
+        // Where slide i starts inside the track, measured, so rounding of
+        // the slide width never adds up across slides.
+        var quoteLeft = function (i) {
+          return quoteTrack.children[i].getBoundingClientRect().left - quoteTrack.getBoundingClientRect().left + quoteTrack.scrollLeft
+        }
         var quoteIndex = function () {
-          return Math.max(0, Math.min(quoteTotal - 1, Math.round(quoteTrack.scrollLeft / quoteTrack.clientWidth)))
+          var best = 0
+          for (var i = 1; i < quoteTotal; i++) {
+            if (Math.abs(quoteLeft(i) - quoteTrack.scrollLeft) < Math.abs(quoteLeft(best) - quoteTrack.scrollLeft)) best = i
+          }
+          return best
+        }
+        // The slide a button press is heading for. Kept while the track is
+        // still moving, so quick presses each count as one step.
+        var quoteTarget = null
+        var quoteSettle = 0
+        var quoteSettleSoon = function () {
+          clearTimeout(quoteSettle)
+          quoteSettle = setTimeout(function () {
+            quoteTarget = null
+            quoteUpdate()
+          }, 150)
         }
         var quoteUpdate = function () {
-          var i = quoteIndex()
+          var i = quoteTarget === null ? quoteIndex() : quoteTarget
           var atStart = i === 0
           var atEnd = i === quoteTotal - 1
           // A button about to be disabled hands focus to the other one, so
@@ -210,8 +230,12 @@ const jsonLd = {
         // Smooth or instant comes from CSS scroll-behavior, which is smooth
         // only when reduced motion is off.
         var quoteGo = function (step) {
-          var i = Math.max(0, Math.min(quoteTotal - 1, quoteIndex() + step))
-          quoteTrack.scrollTo({ left: i * quoteTrack.clientWidth })
+          var from = quoteTarget === null ? quoteIndex() : quoteTarget
+          quoteTarget = Math.max(0, Math.min(quoteTotal - 1, from + step))
+          quoteTrack.scrollTo({ left: quoteLeft(quoteTarget) })
+          quoteUpdate()
+          // Also when no scroll follows, such as a press at either end.
+          quoteSettleSoon()
         }
         quotePrev.addEventListener("click", function () { quoteGo(-1) })
         quoteNext.addEventListener("click", function () { quoteGo(1) })
@@ -220,7 +244,12 @@ const jsonLd = {
           event.preventDefault()
           quoteGo(event.key === "ArrowRight" ? 1 : -1)
         })
-        quoteTrack.addEventListener("scroll", quoteUpdate, { passive: true })
+        // Once scrolling has stopped, the position on screen is the truth
+        // again (it also covers swipes and scrolling by hand).
+        quoteTrack.addEventListener("scroll", function () {
+          quoteSettleSoon()
+          if (quoteTarget === null) quoteUpdate()
+        }, { passive: true })
         window.addEventListener("resize", quoteUpdate)
         quotes.querySelector("[data-testimonials-controls]").hidden = false
         quotes.setAttribute("data-ready", "")

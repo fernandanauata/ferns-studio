@@ -19,12 +19,11 @@ decision, not per file or token.
   scrim colour token for the backdrop. The prototype is at
   `/prototype/work-dialog` in `npm run dev`. The live page still has the
   static cards.
-- **Testimonial carousel: finish testing and pick the wording.** Built on
-  the page on 2026-11-12 but not fully tested: the buttons, counter, arrow
-  keys, phone layout and reduced motion still need a pass in the preview.
-  The heading stays "What my clients say." and the intro is empty until
-  you choose from options. There are 8 reviews in
-  `src/data/testimonials.ts`, not 9.
+- **Testimonial carousel: pick the wording.** The carousel is on the page
+  and tested in the preview. The heading stays "What my clients say." and
+  the intro is empty until you choose from the options offered on
+  2026-11-13. Still to check by hand: a real phone swipe, a screen reader,
+  and the smooth slide with the preview on screen.
 - **Design system copy is behind.** `npm run check:sync` fails since
   Portfolio-framer changed `Components/Atoms/Button.tsx` and
   `DesignSystem/Tokens.tsx` after the copy here. Decide when to recopy
@@ -79,6 +78,30 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-13, testimonial carousel: fixes from testing
+
+**Why.** The first test run stalled part way through the reviews, and on
+phones two reviews touched while one slid in.
+
+**What changed.** In `src/pages/index.astro` the script now measures where
+each review starts, remembers the review a button press is heading for so
+quick presses each count as one step, and settles on the review on screen
+once scrolling stops. `src/styles/site.ts` adds a gap between reviews.
+`docs/handoff.md` records the layout, the lavender token and the open
+wording.
+
+**Checked.** In the preview at 1024, 768 and 375px: next goes 1 to 8 with
+the counter and the review on screen in step, the next button disables at
+8 and focus moves to previous, quick presses each count, the left and
+right arrow keys move one review, scrolling by hand updates the counter,
+the layout stacks below 1024px with no sideways scroll, buttons are 44px,
+and no console errors. The smooth slide is set only inside
+`prefers-reduced-motion: no-preference`. `typecheck`, `check:tokens`,
+`check:contrast` and `check:springs` pass; `check:sync` fails as before on
+Button and Tokens only. `npm run build:preview` passes. Not checked: a
+real phone, a screen reader, and the smooth slide itself, because the
+preview pane was in the background and did not animate reliably.
 
 ## 2026-11-12, testimonials as a split carousel on lavender
 

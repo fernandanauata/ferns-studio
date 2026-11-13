@@ -391,6 +391,8 @@ const cards = `
 }
 .testimonials__track {
   display: flex;
+  /* Room between reviews, so two never touch while one slides in. */
+  gap: var(--space-8);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;

@@ -408,6 +408,22 @@ Each one is in CHANGELOG.md with its reasons and checks.
   2026-11-12, when Fernanda approved light edits: the featured quote
   reads "Fernanda is the perfect Freelancer", and David's and
   Tamilchelvan's quotes start sentences with capitals.
+- Testimonials layout (2026-11-12, tested 2026-11-13): a split layout,
+  heading on the left and one review at a time in a rounded lavender card
+  on the right, with previous and next buttons and a counter. All 8
+  reviews are in the HTML. It follows the structure of Nest Atlas
+  KindWordsCarousel and uses the IconButton atom, but is built here, with
+  no Framer imports, so it can be promoted into Nest Atlas later. This
+  replaces the grid with one featured card.
+- Lavender is this page's own surface token, `surfaces.lavender` in
+  `src/data/serviceTokens.ts` (2026-11-12). Fernanda's reason: the
+  portfolio and the Design Services page are two products on one design
+  system, and this page may be warmer. Nest Atlas tokens are unchanged.
+  On lavender use text.secondary or text.primary only; text.muted,
+  text.onTint and sage text fail contrast. This is not a token override:
+  `src/data/tokenOverrides.ts` stays empty.
+- Testimonials wording: the heading stays "What my clients say." and
+  `testimonialsCopy.intro` is empty until Fernanda picks from options.
 - Hero proof line stays "16+ years of design experience. Based in
   Vancouver, BC." Fernanda chose it over three short client quotes
   (phase 3, session 1).
