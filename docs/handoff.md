@@ -76,8 +76,9 @@ is at `/prototype/work-dialog` in `npm run dev` only, in
 keeps the static cards until the real projects are in. Before it moves to
 the live page:
 
-- Fernanda decides how much text each project gets (short, medium or long
-  example in the prototype).
+- Text length is decided (2026-11-12): the medium example. Per project:
+  one outcome sentence, about two sentences on what was needed, and about
+  four delivered items.
 - Each project needs, on top of today's fields: what was needed, and a
   short list of what was delivered. `src/data/projects.ts` and the
   incomplete project check gain those fields then.

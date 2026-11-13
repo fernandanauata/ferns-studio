@@ -13,11 +13,12 @@ decision, not per file or token.
   build after the content is ready. See the
   [handoff](docs/handoff.md#current-next-steps).
 - **Project preview dialog: kept, one image (2026-11-12).** It moves to
-  the live page once the real projects are in. Still yours to decide: how
-  much text each project gets (the short, medium or long example at
-  `/prototype/work-dialog` in `npm run dev`), and a scrim colour token for
-  the backdrop. Each project will also need "what was needed" and a short
-  "what I delivered" list. The live page still has the static cards.
+  the live page once the real projects are in. Text length is the medium
+  example: per project, one outcome sentence, about two sentences on what
+  was needed, and about four delivered items. Still yours to decide: a
+  scrim colour token for the backdrop. The prototype is at
+  `/prototype/work-dialog` in `npm run dev`. The live page still has the
+  static cards.
 - **Design system copy is behind.** `npm run check:sync` fails since
   Portfolio-framer changed `Components/Atoms/Button.tsx` and
   `DesignSystem/Tokens.tsx` after the copy here. Decide when to recopy
@@ -72,6 +73,18 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-12, preview dialog text length: medium
+
+**Why.** Fernanda chose the medium example from the prototype. It fits a
+phone with little scrolling.
+
+**What changed.** Docs only. `docs/handoff.md` and the open item above
+record the length each real project is written to: one outcome sentence,
+about two sentences on what was needed, about four delivered items.
+
+**Checked.** Compared the wording with placeholder project 2 in
+`src/components/prototype/placeholderProjects.ts`.
 
 ## 2026-11-12, keep the project preview dialog
 
