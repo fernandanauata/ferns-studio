@@ -114,9 +114,6 @@ add("Focus ring on dark", "text.onDark", c.text.onDark, "background.inverseBrand
 for (const [name, bg] of Object.entries({ "background.default": c.background.default, "background.subtle": c.background.subtle, "brand.primary[100]": p[100], ...surfaces })) {
   add("Secondary button border", "border.strong", c.border.strong, name, bg, "ui")
 }
-for (const [name, bg] of Object.entries(surfaces)) add("Work card \"See the project\" label", "brand.primary[700]", p[700], name, bg)
-for (const [name, bg] of Object.entries(surfaces)) add("Work card label, hover", "brand.primary[900]", p[900], name, bg)
-add("Work card focus ring", "tone.focus (primary[700])", focusSage, "background.default", c.background.default, "ui")
 for (const [name, bg] of Object.entries(surfaces)) add("Most chosen plan border (flag on)", "border.strong", c.border.strong, name, bg, "ui")
 for (const [name, bg] of Object.entries({ "background.default": c.background.default, "background.subtle": c.background.subtle, "brand.primary[100]": p[100] }))
   add("Call to action line link", "brand.primary[700]", p[700], name, bg)

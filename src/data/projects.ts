@@ -1,48 +1,40 @@
-// Projects for the "Recent work" section. Every text field stays
-// "TODO(Fernanda): ..." until it is written; npm run build fails while any
-// TODO(Fernanda) remains. Every card is a link with a visible "See the
-// project" label. url is "#" until the real address is set.
+// Projects for "Recent work". Fill in the real title, category, and outcome
+// before launch, and replace the sample artwork and add its alt text in
+// images.ts. The preview labels empty fields. The production build checks
+// for incomplete project markers rendered by the section.
 
 import type { ImageId } from "./images.ts"
 
 export interface Project {
   title: string
-  /** The service, shown as a Badge, such as Logo, Website or Print. */
+  /** The category shown as a badge, such as Websites, Branding, or Print. */
   service: string
-  problem: string
-  delivered: string
+  /** One sentence about the business outcome or visual transformation. */
+  outcome: string
   image: ImageId
   tone: "sage" | "cream"
-  /** Where the card links: the live project or a case study. "#" for now. */
-  url: string
 }
 
 export const projects: Project[] = [
   {
-    title: "TODO(Fernanda): ...",
-    service: "TODO(Fernanda): ...",
-    problem: "TODO(Fernanda): ...",
-    delivered: "TODO(Fernanda): ...",
+    title: "",
+    service: "",
+    outcome: "",
     image: "project-1",
     tone: "cream",
-    url: "#",
   },
   {
-    title: "TODO(Fernanda): ...",
-    service: "TODO(Fernanda): ...",
-    problem: "TODO(Fernanda): ...",
-    delivered: "TODO(Fernanda): ...",
+    title: "",
+    service: "",
+    outcome: "",
     image: "project-2",
     tone: "sage",
-    url: "#",
   },
   {
-    title: "TODO(Fernanda): ...",
-    service: "TODO(Fernanda): ...",
-    problem: "TODO(Fernanda): ...",
-    delivered: "TODO(Fernanda): ...",
+    title: "",
+    service: "",
+    outcome: "",
     image: "project-3",
     tone: "cream",
-    url: "#",
   },
 ]

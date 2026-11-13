@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowRight, Check, ChevronDown } from "lucide-react"
+import { Check, ChevronDown, Menu } from "lucide-react"
 import { Badge } from "../../design-system/Components/Atoms/Badge.tsx"
 import { Button } from "../../design-system/Components/Atoms/Button.tsx"
 import { Eyebrow } from "../../design-system/Components/Atoms/Eyebrow.tsx"
@@ -30,6 +30,7 @@ import {
   testimonialsCopy,
 } from "../../data/content.ts"
 import { testimonials } from "../../data/testimonials.ts"
+import { images } from "../../data/images.ts"
 import { projects } from "../../data/projects.ts"
 
 // Page sections. Every one renders to static HTML at build time; none of
@@ -181,50 +182,27 @@ export function Services() {
   )
 }
 
-// Each card is one link to the project, named by its title and the visible
-// "See the project" label. Nothing inside the card is interactive.
 export function RecentWork() {
   return (
     <section id="work" className="section" aria-labelledby="work-heading">
       <div className="container">
-        <SectionIntro id="work-heading" heading={recentWork.heading}>
-          <p className="lede">{recentWork.intro}</p>
-        </SectionIntro>
+        <SectionIntro id="work-heading" heading={recentWork.heading} />
         <ul className="grid-3">
-          {projects.map((project, index) => {
-            const titleId = `project-${index + 1}-title`
-            const linkId = `project-${index + 1}-link`
+          {projects.map((project) => {
+            const title = project.title.trim()
+            const service = project.service.trim()
+            const outcome = project.outcome.trim()
+            const complete = title && service && outcome && images[project.image].alt.trim()
             return (
-              <li key={project.image}>
-                <a className="project-card" href={project.url} aria-labelledby={`${titleId} ${linkId}`}>
-                  <Surface tone={project.tone}>
-                    <div className="project">
-                      <ImagePlaceholder id={project.image} />
-                      <Text variant="h3" color="secondary" id={titleId}>
-                        {project.title}
-                      </Text>
-                      <div className="project__badges">
-                        <Badge size="md">{project.service}</Badge>
-                      </div>
-                      <dl className="project__facts">
-                        <div>
-                          <dt>{recentWork.problemLabel}</dt>
-                          <dd>{project.problem}</dd>
-                        </div>
-                        <div>
-                          <dt>{recentWork.deliveredLabel}</dt>
-                          <dd>{project.delivered}</dd>
-                        </div>
-                      </dl>
-                      <span className="project__link" id={linkId}>
-                        {recentWork.link}
-                        <SystemIcon size="sm">
-                          <ArrowRight />
-                        </SystemIcon>
-                      </span>
-                    </div>
-                  </Surface>
-                </a>
+              <li key={project.image} data-incomplete-project={complete ? undefined : project.image}>
+                <Surface tone={project.tone}>
+                  <div className="project">
+                    <ImagePlaceholder id={project.image} />
+                    <Text variant="h3" color="secondary">{title || recentWork.preview.title}</Text>
+                    <Badge size="md">{service || recentWork.preview.service}</Badge>
+                    <Text variant="sub">{outcome || recentWork.preview.outcome}</Text>
+                  </div>
+                </Surface>
               </li>
             )
           })}

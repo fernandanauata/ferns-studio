@@ -1,7 +1,8 @@
 // Fails the production build while the built HTML still has placeholder
 // content: the "Placeholder" badge, "$XXX" or "$X,XXX" prices, or any image
 // slot whose src is null (data-empty-slot, or the empty-image-slot meta for
-// og-image and favicon), and any "TODO(Fernanda)" copy still to write.
+// og-image and favicon), incomplete project details, and any
+// "TODO(Fernanda)" copy still to write.
 // Set ALLOW_PLACEHOLDERS=1 to report without failing.
 // Checks dist/ by default; scripts/build.mjs passes its temporary folder.
 //   node scripts/check-placeholders.mjs [folder]
@@ -27,6 +28,7 @@ const checks = [
   ["$XXX price", /\$XXX/g],
   ["$X,XXX price", /\$X,XXX/g],
   ["TODO(Fernanda) copy", /TODO\(Fernanda\)[^<"]*/g],
+  ["incomplete project details", /data-incomplete-project="([^"]+)"/g],
   ["empty image slot", /data-empty-slot="([^"]+)"/g],
   ["empty image slot", /name="empty-image-slot" content="([^"]+)"/g],
 ]

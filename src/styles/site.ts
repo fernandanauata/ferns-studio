@@ -338,33 +338,7 @@ const cards = `
 .plans__extras, .services__note { margin-top: var(--space-6); }
 .plans__note { margin-top: var(--space-4); }
 
-/* Work cards: the whole card is one link. */
-.project-card {
-  display: grid;
-  height: 100%;
-  border-radius: var(--radius-container);
-  color: inherit;
-  text-decoration: none;
-}
-.project-card > .ds-surface { height: 100%; }
-.project-card:focus { outline: none; }
-.project-card:focus-visible { outline: var(--outline-focus-ring); outline-offset: var(--outline-focus-offset); }
-.project__link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--size-touch-target);
-  color: var(--color-brand-primary-700);
-  text-decoration: underline;
-  text-decoration-thickness: var(--border-width-hairline);
-  text-underline-offset: var(--text-decoration-offset);
-}
-.project-card:hover .project__link { color: var(--color-brand-primary-900); text-decoration-thickness: var(--border-width-strong); }
-.project { display: grid; gap: var(--semantic-spacing-stack-default); height: 100%; grid-template-rows: auto auto auto 1fr auto; align-content: start; }
-.project__badges { display: flex; flex-wrap: wrap; gap: var(--semantic-spacing-inline-sm); }
-.project__facts { display: grid; gap: var(--space-3); margin: 0; align-content: start; }
-.project__facts dt { font-weight: var(--typography-emphasis-weight); color: var(--color-text-secondary); }
-.project__facts dd { margin: 0; }
+.project { display: grid; gap: var(--semantic-spacing-stack-default); justify-items: start; align-content: start; }
 
 .quote { margin: 0; display: grid; gap: var(--space-4); height: 100%; grid-template-rows: 1fr auto; }
 .quote blockquote { margin: 0; color: var(--color-text-secondary); font-size: var(--typography-subheading-size); line-height: var(--typography-subheading-line); }
@@ -483,7 +457,7 @@ const dark = `
 // inside prefers-reduced-motion: no-preference: with reduced motion the
 // page is static and every state change is instant.
 //
-// 1. Interactive states: buttons and work cards on hover and press, the
+// 1. Interactive states: buttons and plan cards on hover and press, the
 //    accordion opening and closing, radio card checks (RadioCards.tsx), the
 //    form's sent, ready and failed panels, the sticky bar.
 // 2. Decoration: the hero picture fades and rises once on load.
@@ -500,19 +474,14 @@ const motion = `
   from { opacity: 0; transform: translateY(var(--space-2)); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Buttons, work cards and plan cards: hover and press come from Motion
+  /* Buttons and plan cards: hover and press come from Motion
      (pageMotion.ts, motionKit.ts) once it has loaded and set data-motion on
      <html>. Until then, and if it never loads, these CSS rules give the
      same feedback: buttons lift a little on hover and the Button's own
-     pressed scale applies; work cards rise on hover and press in on tap. */
+     pressed scale applies. */
   @media (hover: hover) {
     :root:not([data-motion]) .ds-button:not(:disabled):not([aria-busy="true"]):hover:not(:active) { transform: scale(var(--effects-scale-active)); }
   }
-  :root:not([data-motion]) .project-card { transition: ${transitionOf(["transform"])}; }
-  @media (hover: hover) {
-    :root:not([data-motion]) .project-card:hover:not(:active) { transform: translateY(calc(-1 * var(--space-1))); }
-  }
-  :root:not([data-motion]) .project-card:active { transform: scale(var(--effects-scale-pressed)); }
   /* With Motion in charge, the Button's own pressed transform stands down
      so the two never stack (Motion animates the separate scale property). */
   [data-motion] .ds-button:not(:disabled):not([aria-busy="true"]):active { transform: none; }

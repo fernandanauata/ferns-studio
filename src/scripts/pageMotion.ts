@@ -34,15 +34,6 @@ function interactive() {
     if (!button.closest("astro-island")) bindButton(button)
   })
 
-  // Recent work: each card is one link. Rise on hover, press in on tap.
-  document.querySelectorAll<HTMLElement>(".project-card").forEach((card) => {
-    bindFeedback(card, {
-      rest: { translate: "0 0", scale: 1 },
-      hover: { translate: lift("--space-1"), scale: 1 },
-      press: { translate: "0 0", scale: pressedScale() },
-    })
-  })
-
   // Plans: the card rises on hover. The card is not a link, so only its
   // button presses it in (press is never put on the card itself, which would
   // make it a tab stop).
