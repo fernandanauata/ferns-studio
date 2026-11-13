@@ -92,9 +92,9 @@ See the [changelog](../CHANGELOG.md) for the decisions and verification.
   on it. The header has no About link: it fits six links on one row.
 - **About photo: one file, cropped by width (2026-11-13).**
   `public/images/about-portrait.webp`, 800 × 1000, converted from
-  `image-sources/about-portrait.png`. 16:9 up to 425px, 4:3 from 426 to
-  767px, the whole 4:5 portrait from 768px, where it sits beside the
-  text. Fernanda proposed 4:3 for all of 426 to 1023px; from 768px the
+  `image-sources/about-portrait.png`. 4:3 below 768px, the whole 4:5
+  portrait from 768px, where it sits beside the text. Fernanda compared
+  16:9 and 4:3 on small phones and chose 4:3. Fernanda proposed 4:3 for all of 426 to 1023px; from 768px the
   photo column is only 174 to 242px wide, so 4:3 there would be a
   thumbnail and 4:5 was kept. `object-position: 54% 6%` anchors the crop
   on her face. Below 1024px the two tags sit across the card's top and

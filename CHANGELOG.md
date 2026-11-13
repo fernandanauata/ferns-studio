@@ -24,10 +24,8 @@ decision, not per file or token.
   phone and a screen reader.
 - **About: on the page, waiting for your wording.** The portrait is in.
   Edit `about` in [section-copy.ts](src/data/section-copy.ts) within its
-  length guide and set `draft` to `false`. Say if you prefer 4:3 over
-  16:9 on small phones (55px taller, shows your shoulders), or if you
-  want scroll linked parallax; it was left out because the page's motion
-  rule excludes it.
+  length guide and set `draft` to `false`. Say if you want scroll linked
+  parallax; it was left out because the page's motion rule excludes it.
 - **Testimonial carousel: checks left for you.** A real phone swipe, a
   screen reader, and the smooth slide with the preview on screen.
 - **Design system copy is behind.** `npm run check:sync` fails since
@@ -84,6 +82,21 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-13, About photo is 4:3 on small phones
+
+**Why.** Fernanda compared the 16:9 and 4:3 crops at 320px and chose 4:3:
+it shows her shoulders, for 45 to 55px more height.
+
+**What changed.** `.about__photo` in `src/styles/site.ts` is 4:3 at every
+width below 768px, and 4:5 from 768px as before. The 426px breakpoint,
+which only existed for 16:9, is removed. `IMAGES.md` and `docs/handoff.md`
+follow. The image, the tags and the motion are unchanged.
+
+**Checked.** In the local preview at 425, 390, 375 and 320px: photo 290 ×
+218 (238 × 179 at 320px), 17px or more above the forehead line and 64px
+or more under the chin, no tag on the face, no sideways scroll.
+`npm run typecheck` and `check:tokens` pass.
 
 ## 2026-11-13, About portrait added and cropped by screen width
 

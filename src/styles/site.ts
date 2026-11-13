@@ -16,9 +16,6 @@ const belowTablet = below(breakpoints.tablet)
 // row only from layout.maxWidth.wide (1280px). From 768 to 1279px the links
 // sit behind a Menu button instead, so the header stays one row.
 const wide = atLeast(parseInt(theme.layout.maxWidth.wide, 10))
-// The About photo changes shape above small phones (Fernanda, 2026-11-13:
-// 425px and below is "small mobile"). No breakpoint token sits there.
-const aboveSmallPhone = "(min-width: 426px)"
 
 const base = `
 *, *::before, *::after { box-sizing: border-box; }
@@ -674,15 +671,12 @@ const aboutSection = `
 .about { display: grid; gap: var(--space-8); align-items: center; }
 .about__figure { position: relative; max-width: calc(var(--layout-max-width-text) / 2); }
 /* The photo: one file, cropped by screen width so it never fills a phone
-   screen. Small phones 16:9, larger phones and narrow tablets 4:3, and the
-   whole 4:5 portrait once it sits beside the text (768px and up). The crop
-   is anchored on the face, which is right of centre and in the top third
-   of the photograph. */
-.about__photo { position: relative; aspect-ratio: 16 / 9; }
+   screen. 4:3 while the section is stacked (below 768px), and the whole
+   4:5 portrait once it sits beside the text. Fernanda chose 4:3 over 16:9
+   for small phones (2026-11-13). The crop is anchored on the face, which
+   is right of centre and in the top third of the photograph. */
+.about__photo { position: relative; aspect-ratio: 4 / 3; }
 .about__photo img { position: absolute; inset: 0; object-fit: cover; object-position: 54% 6%; }
-@media ${aboveSmallPhone} {
-  .about__photo { aspect-ratio: 4 / 3; }
-}
 .about__copy { display: grid; gap: var(--semantic-spacing-stack-default); align-content: start; max-width: var(--layout-max-width-text); }
 /* Phones: a small portrait, so the text is on the first screen. */
 .about-dialog__photo { max-width: var(--space-32); }
