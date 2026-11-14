@@ -29,7 +29,7 @@ Environment variables (copy `.env.example` to `.env`):
 | Variable | What it does |
 |---|---|
 | `SITE_URL` | Canonical address, such as `https://example.ca`. Turns on the canonical tag, absolute Open Graph URLs, the sitemap and the sitemap line in robots.txt. |
-| `PUBLIC_FORM_ENDPOINT` | Where the contact form posts JSON (`name`, `business`, `email`, `need`, `message`, `_subject`). Any service that accepts a JSON POST and answers 2xx on success works. Empty: the form shows "Your message is ready" with a copy button and never says it was sent. |
+| `PUBLIC_FORM_ENDPOINT` | Where the contact form posts JSON (`name`, `email`, `message`, `plan`, `_subject`). Any service that accepts a JSON POST and answers 2xx on success works. Empty: the form shows "Your message is ready" with a copy button and never says it was sent. |
 | `PUBLIC_BOOKING_URL` | The booking page for a free chat, a full `https` address. Set: the header, hero and phone bar buttons say "Book a free chat" and open it. Empty: they keep "Tell me about your business" and go to the form. The lines after Testimonials and Questions always go to the form. |
 
 Design decisions, open items and how each change was checked: [CHANGELOG.md](CHANGELOG.md).

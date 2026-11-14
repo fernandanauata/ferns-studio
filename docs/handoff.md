@@ -15,7 +15,26 @@ for each phase's status.
 
 ## Current next steps
 
-**Next work session (planned for 2026-11-10)**
+**State of the repo (checked 2026-11-14)**
+
+- Everything is committed on `main`; the working tree is clean. The last
+  change to the page itself is commit `4953aa0`, "About: photo is 4:3 on small phones".
+- The repo has no remote. It exists only in this folder on Fernanda's
+  Mac, so a new chat or tool has to open this folder.
+- `npm run check` stops at `check:sync`:
+  `src/design-system/Components/Atoms/Button.tsx` and
+  `DesignSystem/Tokens.tsx` are behind Portfolio-framer. This is known and
+  waits on Fernanda's decision to recopy them (see
+  [SYNC.md](../src/design-system/SYNC.md)); do not edit those files here.
+  Until then run the other four on their own: `npm run typecheck`,
+  `check:tokens`, `check:contrast` and `check:springs`. All four pass.
+- `npm run build` fails on purpose until the content below is in: the
+  About copy is flagged `draft`, the reply time is a placeholder and the
+  three projects are sample content. `npm run build:preview` builds and
+  only reports them.
+- Preview: `npm run dev`, port 4321.
+
+**Next work session**
 
 1. Finish the three Recent work projects. In [projects.ts](../src/data/projects.ts),
    fill in each short title, category, one outcome sentence, what was
@@ -375,7 +394,7 @@ question, so any of them can be reopened.
 | SERV-004 | Recent work cards open a preview dialog | Approved after a prototype: one image, medium text length. Replaces C12. On the live page since 2026-11-13, with labelled sample content until real projects are in | "Project preview dialog" under Current next steps |
 | SERV-005 | Category filters on Recent work | Not adopted: three cards | This table |
 | (5.3) | Label work as client or concept | Decided: client work only, no label | Section 3 |
-| SERV-006 | Mini About with a "More about me" dialog | Approved after a prototype, with the dialog. On the live page since 2026-11-13; the portrait and final wording are still owed | Section 3, "Mini About" |
+| SERV-006 | Mini About with a "More about me" dialog | Approved after a prototype, with the dialog. On the live page since 2026-11-13; the portrait is in, the final wording is still owed | Section 3, "Mini About" |
 | SERV-007 | Keep the four step process | Kept, as before | Section 2 |
 | SERV-008 | Pricing: hide inclusions behind a disclosure | Not adopted: the lists are short and comparison matters. "Request this plan" preselect already existed | This table |
 | SERV-009 | Testimonials as a split layout with a lavender quote card | Approved and built: split carousel, heading "Good work. Happy clients." | Section 3, "Testimonials layout" and "Testimonials wording" |
@@ -434,18 +453,18 @@ in section 5.
 | 1 | `SiteHeader` (with `StickyCta` on phones) | white | Keep | The one call to action at every scroll depth |
 | 2 | `Hero` | gradient | Keep | Says who it is for and where; first call to action |
 | 3 | `Services` (`#services`) | light grey | Keep, app card cut | "What I offer": Websites, Logos and branding, Print and marketing. The app card repeated Product teams |
+| 4 | `RecentWork` (`#work`, three project cards) | white | **Back on the page** (2026-11-09), with sample content until Fernanda gives the project facts. Each card opens the project preview dialog (2026-11-13) | "Past clients trust me": real examples. The fields owed are listed in `src/data/projects.ts` and under Current next steps |
 | 4a | `About` (`#about`, added 2026-11-13) | light grey | Added | "That reaching out is easy": a real person, right after the work. Sits between white and pale sage |
-| 4 | `RecentWork` (`#work`, three project cards) | white | **Back on the page** (2026-11-09), with placeholder copy until Fernanda gives the project facts | "Past clients trust me": real examples. Needs titles, service, problem, what was delivered, links and image alt text |
 | 5 | `HowItWorks` (`#how-it-works`, steps) | pale sage | Keep | "How it works" |
 | 6 | `Plans` (`#plans`) | light grey | Keep | "What it costs" |
 | 7 | `Testimonials` (`#testimonials`) | white | Keep | "Past clients trust me", right after the prices |
 | 8 | `Questions` (`#questions`, FAQ) | light grey | Keep | Cards span the content container. Answer text uses the shared reading width. Handles objections before the form |
 | 9 | `ProductTeams` (secondary path) | pale sage | Keep, moved from after Recent work to before Contact | The secondary path; no longer splits the main sell |
-| 10 | `ContactIntro` and the contact form (`ContactForm.tsx`, `RadioCards.tsx`) | dark | Keep | Where the goal is met |
+| 10 | `ContactIntro` and the contact form (`ContactForm.tsx`; three fields since 2026-11-13, the radio cards are gone) | dark | Keep | Where the goal is met |
 | 11 | `SiteFooter` | dark | Keep | Portfolio link backs up the secondary path |
 
 No two neighbouring sections share a background (Services grey, Recent
-work white, How it works pale sage).
+work white, About grey, How it works pale sage).
 
 - Copy and data are mapped in the [editing guide](editing-copy.md).
   `src/data/tokenOverrides.ts` is empty on purpose.
@@ -465,6 +484,8 @@ Each one is in CHANGELOG.md with its reasons and checks.
   (2026-11-07, "Call to action wording and placement").
 - Radio card form, with App or product design as the sixth card
   (2026-11-07 "Form and radio cards"; second round "Sixth radio card").
+  **Superseded:** the form has had no radio cards since 2026-11-13; see
+  the V3 bullet at the end of this section.
 - Header stays on one row with an icon-only hamburger below 1280px.
   The header CTA appears from 768px, to the left of the hamburger.
   Phones use the sticky bottom CTA. The menu keeps its accessible name.
@@ -553,12 +574,14 @@ Each one is in CHANGELOG.md with its reasons and checks.
     This replaces "One call to action" once V1 lands; where and how is
     open (Q1 to Q4).
   - Recent work cards are static. The preview uses sample images while
-    the real project content is prepared for launch.
+    the real project content is prepared for launch. **Superseded
+    2026-11-13:** the cards open the project preview dialog.
   - Services cards get three different backgrounds from existing tokens
     (V2). "Sage, cream, cream" ends then.
   - The contact form asks for name, email and what you need (required),
     business name and a short message (optional). "App or product
-    design" leaves the form.
+    design" leaves the form. **Superseded 2026-11-13:** name, email and
+    message only.
   - No token overrides, no token value changes, no one off style rules.
     What cannot be fixed with the design system is listed for Fernanda.
   - The form keeps "Your message is ready"; the form service stays
@@ -604,7 +627,8 @@ Each one is in CHANGELOG.md with its reasons and checks.
   `npm run check:contrast` fails and no existing token fixes it, list it
   for Fernanda with the measured value and 1 or 2 options.
 - Run `npm run check` before every commit. Commit directly to `main`,
-  one commit per change, no branches.
+  one commit per change, no branches. While `check:sync` is behind (see
+  "State of the repo" at the top), run the other four checks instead.
 - Respect reduced motion.
 
 ## 5. Phases
@@ -664,8 +688,9 @@ and [Cloudflare pricing](https://developers.cloudflare.com/pages/functions/prici
 
 1. Confirm the Google account that will own the Sheet and Script, the
    notification inbox and the site host. Create a private staging Sheet
-   with columns for timestamp, submission ID, name, business, email,
-   service requested, message and notification status.
+   with columns for timestamp, submission ID, name, email, message,
+   plan asked about and notification status. (The form sends `name`,
+   `email`, `message`, `plan` and `_subject` since 2026-11-13.)
 2. Keep the existing form fields and JSON request. Set
    `PUBLIC_FORM_ENDPOINT` to the same-origin route, for example
    `/api/contact`. Add a submission ID that stays the same when the visitor

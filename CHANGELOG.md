@@ -15,7 +15,8 @@ decision, not per file or token.
   after the content is ready. See the
   [handoff](docs/handoff.md#current-next-steps).
 - **Review the three refinements of 2026-11-13** in `npm run dev`: the
-  Recent work cards and their dialog, and the shorter contact form.
+  Recent work cards and their dialog, the About section, and the shorter
+  contact form.
 - **Discovery questionnaire (future).** Not built. Its topics and the
   fields removed from the page form are in the
   [handoff](docs/handoff.md#client-onboarding-two-stages).
@@ -82,6 +83,38 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-14, Handoff checked for a move to another chat or model
+
+**Why.** Fernanda asked whether the changelog and handoff are current
+enough to continue the project in a new chat or with another AI model.
+
+**What was found.** Both files were updated in the last commit and the
+working tree was clean, so nothing was missing from the record. Eight
+statements in the docs no longer matched the code.
+
+**What changed.** No page code.
+
+- `docs/handoff.md`: a new "State of the repo" block at the top of
+  Current next steps (last commit, no remote, `npm run check` stops at
+  `check:sync` and which checks to run meanwhile, why `npm run build`
+  fails on purpose). The "planned for 2026-11-10" date is removed. In the
+  section table, About now sits after Recent work, as on the page, and
+  the removed `RadioCards.tsx` is no longer named. Three older decisions
+  in section 3 are marked superseded (radio card form, static Recent work
+  cards, the five field form). The audit table says the About portrait is
+  in. The backend plan's Sheet columns match the fields the form sends.
+- `README.md`: `PUBLIC_FORM_ENDPOINT` lists the fields the form sends
+  now: `name`, `email`, `message`, `plan`, `_subject`.
+- Open items above: the review item names the About section too.
+
+**Checked.** Section order read from `src/pages/index.astro`; the posted
+fields from `src/components/ContactForm.tsx`; `RadioCards` and
+`needOptions` appear nowhere in `src`. `npm run typecheck`,
+`check:tokens`, `check:contrast` and `check:springs` pass; `check:sync`
+reports the two files behind, as listed in the open items. Not changed:
+`AGENTS.md`, which carries the same two instructions as `CLAUDE.md` for
+tools that read that file.
 
 ## 2026-11-13, About photo is 4:3 on small phones
 
