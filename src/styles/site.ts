@@ -224,27 +224,29 @@ const hero = `
 }
 .hero__copy .lede { max-width: var(--layout-max-width-text); }
 .hero__copy .button-row, .product__copy .button-row { justify-self: stretch; }
-.hero__art { position: relative; isolation: isolate; padding-top: var(--space-10); }
+.hero__art { position: relative; isolation: isolate; padding-block: var(--space-10) var(--space-3); }
 .hero__hill {
   position: absolute;
-  inset: 30% 0 0 0;
+  inset: 24% 2% 0;
   z-index: var(--z-index-deep);
-  background-color: var(--color-brand-primary-200);
-  border-radius: var(--radius-full) var(--radius-full) 0 0;
+  background: linear-gradient(145deg, var(--color-background-default), var(--color-brand-primary-200) 75%);
+  border-radius: 50% 50% var(--radius-outer) var(--radius-outer) / 72% 72% var(--radius-outer) var(--radius-outer);
 }
 .hero__figure { position: relative; isolation: isolate; width: 70%; margin-inline: auto; }
 .img-slot.hero__evergreen {
   position: absolute;
   z-index: var(--z-index-deep);
-  inset-inline-start: -12%;
-  bottom: 26%;
-  width: min(28%, var(--space-32));
+  inset-inline-start: -9%;
+  bottom: 18%;
+  width: min(24%, var(--space-32));
+  rotate: -5deg;
+  transform-origin: center bottom;
 }
 .hero__evergreen .img-slot__label { display: none; }
-.img-slot.hero__bird { position: absolute; top: calc(-1 * var(--space-8)); right: -12%; width: 36%; }
+.img-slot.hero__bird { position: absolute; bottom: 77%; inset-inline-end: 3.25%; width: 17.5%; }
 @media ${tablet} {
   .hero__grid { grid-template-columns: 2fr 1fr; }
-  .hero__figure { width: 80%; }
+  .hero__figure { width: 76%; }
 }
 `
 
@@ -296,6 +298,20 @@ const cards = `
 }
 
 .product { display: grid; gap: var(--semantic-spacing-fluid-content-block); align-items: center; }
+.product__art {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: var(--layout-max-width-text);
+  justify-self: center;
+  padding: var(--space-5);
+}
+.product__figure { position: relative; aspect-ratio: 4 / 3; }
+.product__figure .img-slot { position: absolute; overflow-wrap: anywhere; }
+.product__figure .product__browser { inset: 0 auto auto 8%; width: 84%; }
+.product__browser .img-slot__label { align-self: start; }
+.product__figure .product__shapes { bottom: 0; inset-inline-start: 0; width: 34%; }
+.product__figure .product__cursor { bottom: 2%; inset-inline-end: 0; width: 24%; }
 .product__copy { display: grid; gap: var(--space-6); justify-items: start; }
 .skill-chip-list { display: flex; flex-wrap: wrap; gap: var(--semantic-spacing-inline-sm); list-style: none; }
 .skill-chip-list > li { min-width: 0; }
@@ -702,9 +718,13 @@ const aboutSection = `
 }
 .about-deco--sparkle { top: calc(-1 * var(--space-4)); left: var(--space-6); color: var(--color-brand-accent-default); }
 
-@keyframes about-drift {
+@keyframes figure-drift {
   from { translate: 0 0; }
   to { translate: 0 calc(-1 * var(--space-2)); }
+}
+@keyframes cursor-drift {
+  from { translate: 0 0; }
+  to { translate: 0 calc(-1 * var(--space-1)); }
 }
 @keyframes about-arrive {
   from { opacity: 0; scale: 0.9; }
@@ -716,8 +736,17 @@ const aboutSection = `
   [data-about-figure][data-in] .about-deco {
     animation:
       about-arrive var(--motion-duration-deliberate) var(--motion-easing-gentle) backwards,
-      about-drift calc(var(--motion-duration-loop) * 5) var(--motion-easing-ease-in-out) var(--motion-duration-deliberate) infinite alternate;
+      figure-drift calc(var(--motion-duration-loop) * 5) var(--motion-easing-ease-in-out) var(--motion-duration-deliberate) infinite alternate;
   }
+  [data-drift-figure][data-in] .art-drift {
+    animation: figure-drift calc(var(--motion-duration-loop) * 5) var(--motion-easing-ease-in-out) infinite alternate;
+  }
+  [data-drift-figure][data-in] .product__cursor {
+    animation-name: cursor-drift;
+    animation-duration: calc(var(--motion-duration-loop) * 3);
+  }
+  [data-drift-figure][data-in] .art-drift--early { animation-delay: calc(-1 * var(--motion-duration-loop) * 2); }
+  [data-drift-figure][data-in] .art-drift--late { animation-delay: calc(-1 * var(--motion-duration-loop) * 4); }
   [data-about-figure][data-in] .about-deco--late { animation-delay: var(--motion-duration-normal), calc(var(--motion-duration-loop) * 2); }
   [data-about-figure][data-in] .about-deco--sparkle { animation-delay: var(--motion-duration-slow), calc(var(--motion-duration-loop) * 3); }
 }
@@ -738,8 +767,9 @@ const aboutSection = `
 `
 
 // Motion. Only transform and opacity animate, every effect is under 400ms
-// (theme.motion durations: smooth 160ms, normal 200ms, slow 350ms), nothing
-// loops, nothing flashes, nothing is tied to the scroll position, and the
+// (theme.motion durations: smooth 160ms, normal 200ms, slow 350ms)
+// apart from the decorative figure drift above. Nothing flashes or tracks
+// the scroll position, and the
 // headline and call to action are never hidden or delayed. Everything sits
 // inside prefers-reduced-motion: no-preference: with reduced motion the
 // page is static and every state change is instant.

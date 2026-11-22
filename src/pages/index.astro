@@ -286,21 +286,20 @@ const jsonLd = {
     </script>
     <script is:inline set:html={previewDialogScript}></script>
     <script is:inline>
-      // About photo decorations: mark the figure once it is on screen, so
-      // its pieces arrive then (CSS in site.ts). Not scroll linked. Without
-      // this script, or with reduced motion, the pieces simply show.
+      // Start the About decorations and illustration drift when each
+      // figure reaches the viewport. CSS handles reduced motion.
       if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-        var aboutSeen = new IntersectionObserver(function (entries) {
+        var figureSeen = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (!entry.isIntersecting) return
             entry.target.removeAttribute("data-waiting")
             entry.target.setAttribute("data-in", "")
-            aboutSeen.unobserve(entry.target)
+            figureSeen.unobserve(entry.target)
           })
         }, { threshold: 0.4 })
-        document.querySelectorAll("[data-about-figure]").forEach(function (figure) {
-          figure.setAttribute("data-waiting", "")
-          aboutSeen.observe(figure)
+        document.querySelectorAll("[data-about-figure], [data-drift-figure]").forEach(function (figure) {
+          if (figure.hasAttribute("data-about-figure")) figure.setAttribute("data-waiting", "")
+          figureSeen.observe(figure)
         })
       }
     </script>

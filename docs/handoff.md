@@ -439,7 +439,8 @@ question, so any of them can be reopened.
   Text sub body, then one line of body text under the cards. The row is
   final here since V2 (2026-11-09). Figma phase 8 runs after batch 5.
 - Image slots: the table in [IMAGES.md](../IMAGES.md), such as `hero-shop`,
-  `icon-websites`, `project-1` to `project-3`, `product-teams`.
+  `icon-websites`, `project-1` to `project-3`, `product-browser`,
+  `product-cursor`, and `product-shapes`.
 - Form endpoint: env var `PUBLIC_FORM_ENDPOINT` (unset, see Deferred).
 
 ## 2. What already exists

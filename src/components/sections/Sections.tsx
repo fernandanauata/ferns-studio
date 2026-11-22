@@ -113,10 +113,10 @@ export function Hero() {
         </div>
         <div className="hero__art">
           <div className="hero__hill" aria-hidden="true" />
-          <div className="hero__figure">
-            <ImagePlaceholder id="hero-evergreen" className="hero__evergreen" loading="eager" />
-            <ImagePlaceholder id="hero-shop" loading="eager" priority />
-            <ImagePlaceholder id="hero-parrotlet" className="hero__bird" loading="eager" />
+          <div className="hero__figure" data-drift-figure>
+            <ImagePlaceholder id="hero-evergreen" className="hero__evergreen art-drift art-drift--late" loading="eager" />
+            <ImagePlaceholder id="hero-shop" className="art-drift" loading="eager" priority />
+            <ImagePlaceholder id="hero-parrotlet" className="hero__bird art-drift art-drift--early" loading="eager" />
           </div>
         </div>
       </div>
@@ -432,7 +432,13 @@ export function ProductTeams() {
             </Button>
           </div>
         </div>
-        <ImagePlaceholder id="product-teams" />
+        <div className="product__art" data-drift-figure>
+          <div className="product__figure">
+            <ImagePlaceholder id="product-browser" className="product__browser art-drift" />
+            <ImagePlaceholder id="product-shapes" className="product__shapes" />
+            <ImagePlaceholder id="product-cursor" className="product__cursor art-drift art-drift--early" />
+          </div>
+        </div>
       </div>
     </section>
   )

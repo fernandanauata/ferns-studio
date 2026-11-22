@@ -6,6 +6,11 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
+- **Illustration motion and composition.** Review the hero and Product teams
+  artwork in the local preview, including the adjusted bird size near the
+  storefront roofline. Include both in the remaining real-phone
+  and Reduce Motion checks.
+
 - **Content you owe.** Fill in the three projects in
   [projects.ts](src/data/projects.ts): short title, category, one outcome
   sentence, what was needed, the delivered items and an optional link.
@@ -83,6 +88,115 @@ decision, not per file or token.
   later, set the `favicon` slot's `src` to `"/favicon.svg"`.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
+
+## 2026-11-14, Product artwork directly on sage
+
+**Decision and why.** Remove the near-white backdrop so the three
+illustration layers sit directly on the existing sage section.
+
+**What changed.** Removed the backdrop pseudo-element in
+`src/styles/site.ts`. It used `background.default` (`#FAFBFA`).
+
+**Checked.** Verified the composition in the narrow browser preview.
+The token check and preview build passed.
+
+## 2026-11-14, Green cursor for Product teams
+
+**Decision and why.** Use Fernanda's updated green cursor in the layered
+product illustration.
+
+**What changed.** Replaced `public/images/product-cursor.webp` with a
+240 × 240 transparent WebP from the updated PNG in `image-sources/`.
+The export is 4,480 bytes, down from 40,900 bytes.
+
+**Checked.** Verified the dimensions, alpha channel, and green cursor in
+the browser. The preview build passed.
+
+## 2026-11-14, Final layered artwork for Product teams
+
+**Decision and why.** Use Fernanda's three supplied PNGs as transparent
+WebPs to reduce download size while keeping the separate animation layers.
+
+**What changed.** Exported `product-browser.webp`, `product-cursor.webp`,
+and `product-shapes.webp` into `public/images/` at their original slot
+dimensions. Connected all three in `src/data/images.ts`. The original PNGs
+are in `image-sources/`.
+
+**Checked.** Verified the dimensions, alpha channels and browser rendering.
+The three WebPs total 38,938 bytes, down from 739,827 bytes. The preview
+build passed and reports no empty Product teams slots.
+
+## 2026-11-14, Three artwork layers for Product teams
+
+**Decision and why.** Split the composition into a sage browser with its
+backing, a muted plum cursor, and a still group of shapes with a lavender
+pill. Give the cursor a shorter, smaller drift than the browser.
+
+**What changed.** Added three sized placeholders in `src/data/images.ts`
+and placed them in `src/components/sections/Sections.tsx`. Set their
+positions and motion in `src/styles/site.ts` and updated the slot list
+in `docs/handoff.md`.
+
+**Checked.** Verified all three labels and their positions in the browser.
+Preview build, type, token, contrast and spring checks passed. The
+production content guard reports all three empty slots. The full check
+still stops at the known design-system sync mismatch.
+
+## 2026-11-14, Parrotlet scaled up by 25%
+
+**Decision and why.** Increase the bird by 25% at Fernanda's request
+while keeping its perch near the upper-right roofline.
+
+**What changed.** In `src/styles/site.ts`, widened the bird from 14% to
+17.5% of the hero figure and anchored it from the bottom so the extra
+height extends upward around the same perch.
+
+**Checked.** Reviewed the narrow browser preview.
+`npm run check:tokens` and `git diff --check` passed.
+
+## 2026-11-14, Smaller parrotlet closer to the storefront
+
+**Decision and why.** Halve the bird's size and bring it closer to the
+roofline so it reads as part of the storefront composition.
+
+**What changed.** In `src/styles/site.ts`, reduced the bird's width from
+28% to 14% of the hero figure and shifted it down and inward.
+
+**Checked.** Verified the placement in the desktop preview.
+`npm run check:tokens` and `git diff --check` passed. Phone review remains open.
+
+## 2026-11-14, Tighter storefront composition
+
+**Decision and why.** Keep the storefront and laptop as the focal point.
+Bring a smaller parrotlet closer to the roof and angle the evergreen
+slightly to frame the storefront while preserving space for separate drift.
+
+**What changed.** In `src/styles/site.ts`, adjusted the size and placement
+of the bird and tree, rotated the tree five degrees, and added a soft
+gradient to the arch using existing colours.
+
+**Checked.** Reviewed the hero in the desktop preview. The preview build
+and type, token, contrast and spring checks passed. The full check still
+stops at the known design-system sync mismatch. Phone review remains open.
+
+## 2026-11-14, Portrait-style drift for the hero and Product teams
+
+**Decision and why.** Reuse the portrait tags' slow vertical drift to
+give the existing illustrations the same motion. Offset the shop, bird
+and evergreen so they move at different points in the cycle. Float the
+Product teams illustration as one piece.
+
+**What changed.** In `src/styles/site.ts`, softened the hero arch,
+adjusted the bird and evergreen around the shop, and inset the product
+illustration over a rounded light backing. In
+`src/components/sections/Sections.tsx` and `src/pages/index.astro`, wired
+both figures into the existing viewport observer. The CSS motion rule
+honours Reduce Motion.
+
+**Checked.** Reviewed both compositions in the desktop preview and
+confirmed that the product illustration activates on entering view.
+Preview build, type, token, contrast and spring checks passed. The full
+check still stops at the known design-system sync mismatch.
 
 ## 2026-11-14, Handoff checked for a move to another chat or model
 
