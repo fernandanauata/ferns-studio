@@ -89,6 +89,18 @@ decision, not per file or token.
 - **Original PNGs.** Moved to `image-sources/` at the project root (not in
   git, not on the site). Keep or delete as you like.
 
+## 2026-11-22, Cursor source PNG kept only in image-sources
+
+**Decision and why.** Keep source PNGs in `image-sources/` only, so the
+project root has no stray artwork.
+
+**What changed.** Removed `product-cursor.png` from the project root. It was
+never in git, and an identical copy is already in
+`image-sources/product-cursor.png`.
+
+**Checked.** Both files had the same SHA-1 checksum before the root copy was
+removed. `git status` shows no untracked files.
+
 ## 2026-11-14, Product artwork directly on sage
 
 **Decision and why.** Remove the near-white backdrop so the three
