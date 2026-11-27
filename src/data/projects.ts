@@ -13,7 +13,8 @@
 //
 // Length guide, so the cards stay the same height without padding:
 //   title     one line on the card: up to 22 characters
-//   service   one or two words: Websites, Branding, Print
+//   services  one to three categories, the main one first: Websites,
+//             Branding, Print (one row of badges on a phone card)
 //   outcome   one medium sentence: 60 to 110 characters
 //   needed    about two sentences
 //   delivered about four short items
@@ -28,8 +29,9 @@ export interface Project {
   id: string
   /** A short display title, not the full project name. */
   title: string
-  /** The category shown as a badge, such as Websites, Branding, or Print. */
-  service: string
+  /** The categories shown as badges, the main one first: Websites,
+   *  Branding, Print. One to three (Fernanda, 2026-11-26). */
+  services: string[]
   /** One sentence about what the project delivered or changed. */
   outcome: string
   /** Dialog: what the client or project needed. About two sentences. */
@@ -46,7 +48,7 @@ export const projects: Project[] = [
   {
     id: "led-therapy",
     title: "LED Light Therapy",
-    service: "Websites",
+    services: ["Websites", "Branding", "Print"],
     outcome:
       "A website and marketing materials that make light therapy approachable and easy to understand.",
     needed:
@@ -63,7 +65,7 @@ export const projects: Project[] = [
   {
     id: "fourburgers",
     title: "FourBurgers & FourCafé",
-    service: "Print",
+    services: ["Print", "Branding"],
     outcome:
       "A playful food brand carried across packaging, menus and a full food truck wrap.",
     needed:
@@ -80,7 +82,7 @@ export const projects: Project[] = [
   {
     id: "greenscene",
     title: "GreenScene Agritek",
-    service: "Branding",
+    services: ["Branding", "Websites", "Print"],
     outcome:
       "One brand across website, print and social, making sustainable agricultural technology easy to explain.",
     needed:
@@ -97,7 +99,7 @@ export const projects: Project[] = [
   {
     id: "big-win",
     title: "The Big Win",
-    service: "Websites",
+    services: ["Websites"],
     outcome:
       "A Lunar New Year giveaway campaign with a bilingual landing page for desktop and mobile.",
     needed:
@@ -114,7 +116,7 @@ export const projects: Project[] = [
   {
     id: "cardero",
     title: "Cardero Clothing",
-    service: "Branding",
+    services: ["Branding", "Print"],
     outcome:
       "A refined clothing identity that works across apparel, labels, packaging and retail.",
     needed:
@@ -131,7 +133,7 @@ export const projects: Project[] = [
   {
     id: "fraser-valley",
     title: "Fraser Valley Poultry",
-    service: "Websites",
+    services: ["Websites", "Branding", "Print"],
     outcome:
       "A Chinese language website and adapted brand helping a local food producer reach new audiences.",
     needed:
@@ -148,7 +150,7 @@ export const projects: Project[] = [
   {
     id: "inthink",
     title: "InThink Group",
-    service: "Branding",
+    services: ["Branding"],
     outcome:
       "A flexible identity that links one central brand to its sub brands and merchandise.",
     needed:

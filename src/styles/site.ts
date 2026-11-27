@@ -714,6 +714,16 @@ dialog.work-preview::backdrop {
 .project--card { grid-template-rows: auto auto auto 1fr auto; height: 100%; }
 .project--card .img-slot { width: 100%; }
 .work-card__cue { align-self: end; font-weight: var(--typography-emphasis-weight); }
+/* A project's categories (one to three badges, 2026-11-26): one row on a
+   phone card, wrapping only if a longer category is ever added. */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--semantic-spacing-inline-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .work-card .img-slot img { transition: transform var(--motion-duration-normal) var(--motion-easing-ease-out); }
   .work-card:hover .img-slot img { transform: scale(var(--effects-scale-active)); }

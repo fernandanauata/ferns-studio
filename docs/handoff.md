@@ -74,8 +74,9 @@ Add its link to [section 1](#1-identifiers) when ready.
 - **Recent work: seven real projects in a carousel**, replacing the three
   card grid. Order: LED Light Therapy, FourBurgers & FourCafé, GreenScene
   Agritek, The Big Win, Cardero Clothing, Fraser Valley Poultry, InThink
-  Group (strongest three first, one of each service). One category per
-  card. Copy from the Notion Project Library, trimmed to the length guide
+  Group (strongest three first, one of each service). One to three
+  categories per card (Websites, Branding, Print; main one first;
+  2026-11-26). Copy from the Notion Project Library, trimmed to the length guide
   and without hyphens. Covers are 800 × 600 WebP from
   `image-sources/DONE/<project>/Cover.png`. Rights and agency credits for
   Fraser Valley Specialty Poultry and The Big Win (In Suits Marketing)

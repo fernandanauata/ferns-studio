@@ -15,6 +15,9 @@ decision, not per file or token.
   graphics) still shows "Lorem ipsum dolor sit amet" in the jumping horse
   post: send a fixed export to add it back, or say to keep it out.
   InThink 01 is out as a near copy of the cover; say if you want it in.
+- **Dialog top bar on phones.** With three tags, the tags and the Close
+  button wrap to two rows at 375px (88px tall). Say if you want the tags
+  moved under the dialog's title on phones instead.
 - **Carousel and gallery checks left for you.** A real phone swipe, a
   screen reader (the carousel, and the gallery's thumbnails and "2 of 5"
   announcement), and Reduce Motion (the slide is instant with it on; not
@@ -58,6 +61,36 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-11-26, Recent work: projects can have more than one category
+
+**Decision.** Fernanda asked for some projects to carry more than one
+tag, and approved this list (same three categories, main one first):
+LED Light Therapy: Websites, Branding, Print. FourBurgers & FourCafé:
+Print, Branding. GreenScene Agritek: Branding, Websites, Print. The Big
+Win: Websites. Cardero Clothing: Branding, Print. Fraser Valley Poultry:
+Websites, Branding, Print. InThink Group: Branding. This replaces "one
+category per card" from earlier on 2026-11-26.
+
+**Why.** Most projects delivered across more than one service, and a
+single badge hid that.
+
+**What changed.** [projects.ts](src/data/projects.ts): `service` is now
+`services`, a list of one to three. [Sections.tsx](src/components/sections/Sections.tsx):
+`ProjectTags` shows them as a list of badges on the card and in the
+dialog's top bar; a project needs at least one to count as complete.
+[section-copy.ts](src/data/section-copy.ts): the sample category is a
+list. [site.ts](src/styles/site.ts): `.project-tags`.
+
+**How it was checked.** Dev preview: at 375, 768, 1024 and 1440 every
+card keeps its tags on one row, inside the card, and all cards stay the
+same height (491, 573, 518 and 586px). At 1440 the card height is
+unchanged, so the controls and cards still sit above the fold. In the
+dialog the tags sit on one row from 768px up; at 375 the three tags and
+the Close button need two rows, so the top bar grows to 88px (nothing is
+cut off; listed as an open item). `npm run typecheck`, `check:tokens`,
+`check:contrast` and `check:springs` pass; `build:preview` reports only
+the About draft.
 
 ## 2026-11-26, Recent work carousel: no scrolling past the last card
 

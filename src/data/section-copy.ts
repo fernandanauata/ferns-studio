@@ -57,7 +57,7 @@ export const recentWork = {
   sampleBadge: "Sample content",
   sample: {
     title: "Sample project",
-    service: "Sample category",
+    services: ["Sample category"],
     outcome: "Sample outcome. One medium sentence on what the project delivered or changed.",
     needed:
       "Sample text. Two sentences on what the client or project needed. This is about the length the real text should be.",

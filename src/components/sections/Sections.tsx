@@ -196,14 +196,14 @@ export function Services() {
 function projectView(project: Project) {
   const sample = recentWork.sample
   const title = project.title.trim()
-  const service = project.service.trim()
+  const services = project.services.map((item) => item.trim()).filter(Boolean)
   const outcome = project.outcome.trim()
   const needed = project.needed.trim()
   const delivered = project.delivered.map((item) => item.trim()).filter(Boolean)
   const alt = images[project.image].alt.trim()
   const gallery = galleries[project.id] ?? []
   const galleryComplete = gallery.length > 0 && gallery.every((entry) => entry.alt.trim() && entry.title.trim())
-  const complete = Boolean(title && service && outcome && needed && delivered.length && alt && galleryComplete)
+  const complete = Boolean(title && services.length && outcome && needed && delivered.length && alt && galleryComplete)
   const tooLong = [
     title.length > projectLimits.title ? "title" : "",
     outcome.length > projectLimits.outcome ? "outcome" : "",
@@ -213,12 +213,26 @@ function projectView(project: Project) {
     complete,
     tooLong,
     title: title || sample.title,
-    service: service || sample.service,
+    services: services.length ? services : sample.services,
     outcome: outcome || sample.outcome,
     needed: needed || sample.needed,
     delivered: delivered.length ? delivered : sample.delivered,
     alt: alt || sample.imageAlt,
   }
+}
+
+// A project's categories as a short list of badges, the main one first.
+// A list, so screen readers hear them as separate items.
+function ProjectTags({ services }: { services: string[] }) {
+  return (
+    <ul className="project-tags">
+      {services.map((item) => (
+        <li key={item}>
+          <Badge size="md">{item}</Badge>
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 function ProjectCard({ project, label }: { project: Project; label: string }) {
@@ -244,7 +258,7 @@ function ProjectCard({ project, label }: { project: Project; label: string }) {
               {view.title}
             </button>
           </Text>
-          <Badge size="md">{view.service}</Badge>
+          <ProjectTags services={view.services} />
           <Text variant="sub">{view.outcome}</Text>
           <span className="work-card__cue" aria-hidden="true">
             {recentWork.cue}
@@ -334,7 +348,7 @@ function ProjectPreview({ project }: { project: Project }) {
     <dialog className="work-preview" id={view.id} aria-labelledby={titleId} data-preview>
       <div className="work-preview__top">
         <div className="work-preview__badges">
-          <Badge size="md">{view.service}</Badge>
+          <ProjectTags services={view.services} />
           {view.complete ? null : (
             <Badge size="md" tone="brand">
               {recentWork.sampleBadge}
