@@ -322,9 +322,9 @@ function ProjectPreview({ project }: { project: Project }) {
 // Recent work: a carousel of project cards, the current one on the content
 // edge with the next ones peeking in (styles: .work-carousel). Native
 // scroll snap gives swipe on touch; the inline script in index.astro adds
-// the arrow buttons, arrow keys, the counter and "tap a side card to bring
-// it to the centre". Only the centre card opens its dialog. Without the
-// script the cards still scroll and every card opens its dialog.
+// the arrow buttons, arrow keys and the counter. Every card opens its dialog
+// right away, without moving the track. Without the script the cards still
+// scroll and open.
 export function RecentWork() {
   const total = projects.length
   const count = (n: number) => recentWork.count.replace("{n}", String(n)).replace("{total}", String(total))

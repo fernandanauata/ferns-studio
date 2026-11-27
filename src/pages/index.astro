@@ -259,10 +259,9 @@ const jsonLd = {
         quoteUpdate()
       }
       // Recent work carousel: arrow buttons, arrow keys and the counter for
-      // the scroll snap track. A tap on a side card brings it to the
-      // centre instead of opening its dialog; only the centre card's button
-      // is in the tab order and opens the dialog. Without this script the
-      // cards still swipe and every card opens its dialog.
+      // the scroll snap track. Every card's button is in the tab order and
+      // opens its dialog on the spot (previewDialog.ts); a click never moves
+      // the track. Without this script the cards still swipe.
       var work = document.querySelector("[data-work]")
       if (work) {
         var workTrack = work.querySelector("[data-work-track]")
@@ -290,7 +289,6 @@ const jsonLd = {
         }
         var workTarget = null
         var workSettle = 0
-        var workCurrent = -1
         var workSettleSoon = function () {
           clearTimeout(workSettle)
           workSettle = setTimeout(function () {
@@ -308,16 +306,6 @@ const jsonLd = {
           workNext.disabled = atEnd
           var text = workCount.getAttribute("data-template").replace("{n}", i + 1).replace("{total}", workTotal)
           if (workCount.textContent !== text) workCount.textContent = text
-          if (i === workCurrent) return
-          // Keyboard focus on a card's button follows the card to the centre.
-          var focusedCard = document.activeElement && document.activeElement.closest ? document.activeElement.closest("[data-work-slide]") : null
-          workCurrent = i
-          workSlides.forEach(function (slide, n) {
-            var current = n === i
-            slide.toggleAttribute("data-current", current)
-            slide.querySelector("[data-preview-open]").tabIndex = current ? 0 : -1
-          })
-          if (focusedCard && workTrack.contains(focusedCard)) workSlides[i].querySelector("[data-preview-open]").focus({ preventScroll: true })
         }
         // Smooth or instant comes from CSS scroll-behavior, which is smooth
         // only when reduced motion is off.
@@ -337,15 +325,6 @@ const jsonLd = {
           event.preventDefault()
           workGo(event.key === "ArrowRight" ? 1 : -1)
         })
-        // Capture phase, so a side card's click never reaches the dialog
-        // opener (previewDialog.ts listens on the document).
-        workTrack.addEventListener("click", function (event) {
-          var slide = event.target instanceof Element ? event.target.closest("[data-work-slide]") : null
-          if (!slide || slide.hasAttribute("data-current")) return
-          event.preventDefault()
-          event.stopPropagation()
-          workGoTo(workSlides.indexOf(slide))
-        }, true)
         workTrack.addEventListener("scroll", function () {
           workSettleSoon()
           if (workTarget === null) workUpdate()

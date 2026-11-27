@@ -711,8 +711,6 @@ dialog.work-preview::backdrop {
 [data-ready] > .work-carousel__track::-webkit-scrollbar { display: none; }
 .work-carousel__track:focus { outline: none; }
 .work-carousel__track:focus-visible { outline: var(--outline-focus-ring); outline-offset: calc(-1 * var(--space-1)); }
-/* A side card is a button that brings it to the current spot (script). */
-[data-ready] .work-card:not([data-current]) .work-card__trigger { cursor: pointer; }
 /* Controls: previous, the counter, next, together on the content edge. */
 .work-carousel__controls { display: flex; align-items: center; gap: var(--space-3); }
 .work-carousel__controls[hidden] { display: none; }

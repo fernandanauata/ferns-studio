@@ -27,12 +27,13 @@ export const previewDialogScript = `
     else if (target instanceof HTMLDialogElement && target.matches("[data-preview]")) target.close()
   })
   // Focus goes back to whatever opened the dialog, unless the visitor left
-  // through a link to another part of the page.
+  // through a link to another part of the page. preventScroll: a card that
+  // is half off screen in the Recent work carousel stays where it was.
   document.querySelectorAll("[data-preview]").forEach(function (dialog) {
     dialog.addEventListener("close", function () {
       var active = document.activeElement
       var followedLink = active instanceof HTMLAnchorElement && dialog.contains(active)
-      if (opener && !followedLink) opener.focus()
+      if (opener && !followedLink) opener.focus({ preventScroll: true })
       opener = null
     })
   })

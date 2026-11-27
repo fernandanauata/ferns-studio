@@ -52,6 +52,29 @@ decision, not per file or token.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
 
+## 2026-11-26, Recent work: every card opens its dialog right away
+
+**Decision.** Fernanda asked that a click on any card open its project
+dialog at once, without moving the carousel. The "tap a side card to bring
+it to the current spot" behaviour is gone and every card's button is back
+in the tab order. Arrows, arrow keys, swipe and the counter are unchanged.
+
+**Why.** A side card that moved instead of opening read as broken, and
+keyboard users could only reach one card at a time.
+
+**What changed.** [index.astro](src/pages/index.astro): the capture phase
+click handler, the tab order switching and the focus following code are
+removed from the carousel script. [previewDialog.ts](src/scripts/previewDialog.ts):
+focus goes back to the opener with `preventScroll`, so closing the dialog of
+a half visible card does not scroll the track. [site.ts](src/styles/site.ts):
+the side card pointer rule is removed. Comment updated in
+[Sections.tsx](src/components/sections/Sections.tsx).
+
+**How it was checked.** In the dev preview at 1024px, a real click on the
+half visible third card opened "GreenScene Agritek" with the track still at
+scroll 0; Escape closed it, focus returned to that card's button and the
+track stayed at 0. All seven buttons have tab index 0.
+
 ## 2026-11-27, Recent work carousel aligned with the content column
 
 **Decision.** Fernanda asked to fix the desktop carousel: a large empty gap
