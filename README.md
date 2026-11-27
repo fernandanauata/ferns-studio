@@ -151,7 +151,7 @@ Nothing on the page or here promises search rankings.
 - [ ] Run `npm run check` and confirm `npm run build` passes with the final content.
 - [ ] Choose hosting and deploy to staging. The page lives at fernandanauata.com/design-services. Set `SITE_URL` to the final canonical address for production and redirect other domains to it.
 - [ ] Build and configure the [contact form backend](docs/handoff.md#contact-form-backend-plan), set `PUBLIC_FORM_ENDPOINT`, and verify that a test inquiry creates one Sheet row and sends one email.
-- [ ] Test on iPhone Safari and Android. Check the hamburger menu, plan buttons, form, FAQ and the Recent work carousel (swipe, tap a side card, open the dialog). Check Reduce Motion, including switching it during an animation.
+- [ ] Test on iPhone Safari and Android. Check the hamburger menu, plan buttons, form, FAQ and the Recent work carousel (swipe, open a dialog from any card, the thumbnail gallery). Check Reduce Motion, including switching it during an animation.
 - [ ] Google Business Profile created or updated, with the page as its website.
 - [ ] Google Search Console set up for the domain, sitemap submitted.
 - [ ] Privacy friendly analytics added, if wanted (ask before adding a script). Only then does a UTM tagged QR link, such as `?utm_source=poster&utm_medium=qr`, count scans.

@@ -18,8 +18,9 @@ for each phase's status.
 **State of the repo (checked 2026-11-26)**
 
 - Everything is committed on `main`; the working tree is clean. The last
-  change to the page itself is the 2026-11-27 commit "Recent work:
-  carousel aligned with the content column, controls grouped".
+  change to the page itself is the 2026-11-26 commit "Recent work:
+  project dialogs show every image in a thumbnail gallery" (three commits
+  that day: cards open their dialog at once, carousel option A, gallery).
 - The repo has no remote. It exists only in this folder on Fernanda's
   Mac, so a new chat or tool has to open this folder.
 - `npm run check` stops at `check:sync`: on 2026-11-26 it reported
@@ -80,13 +81,31 @@ Add its link to [section 1](#1-identifiers) when ready.
   Fraser Valley Specialty Poultry and The Big Win (In Suits Marketing)
   are confirmed.
 - **Carousel: flat at launch.** Swipe, arrow buttons, arrow keys, "1 of 7",
-  no autoplay. At every width the current card sits on the content edge,
-  in line with the heading, and the cards after it run to the window edge:
-  phones one card at 80% with the next peeking in, tablet one and a half,
-  desktop two and a half (at most 30rem each). The controls sit together
-  on the content edge: previous, counter, next (aligned 2026-11-27). Tapping a side card brings it to the current spot; only the
-  current card opens its dialog. The 3D tilt and scale was estimated at
+  no autoplay. Option A (chosen 2026-11-26 over looping and contained):
+  the track starts one page gutter from the window's left edge and runs to
+  the right edge: phones one card at 80% with the next peeking in, tablet
+  one and a half, desktop 30rem cards (about 2.75 at 1440). On screens
+  wider than the content column the first card starts left of the heading;
+  accepted. The controls (previous, counter, next) sit in the heading's
+  row on the right from 768px up, above the fold at 1440 x 900, and under
+  the cards on phones; in the markup they come before the cards. Every
+  card's button is in the tab order and a click opens its dialog without
+  moving the track (2026-11-26; the "tap a side card to bring it to the
+  current spot" behaviour is gone). The 3D tilt and scale was estimated at
   60 to 80% more work and is planned after launch.
+- **Project dialog gallery (2026-11-26).** Each dialog shows the cover
+  and the numbered images from `image-sources/DONE/<project>/` as a large
+  4:3 image with "2 of 5" and a title under it, and a row of thumbnail
+  buttons (`aria-current` on the shown one, arrow keys move between them,
+  instant swap). The list, titles and alt text live in
+  [gallery.ts](../src/data/gallery.ts); `node --import
+  ./scripts/ts-loader-register.mjs scripts/export-gallery.mjs` writes the
+  1200 × 900 WebPs and 320 × 240 thumbnails to `public/images/work/`
+  (30 images, 6 to 98 KB). The script sets the image addresses only when a
+  dialog opens. Left out: The Big Win 01 and FourBurgers 02 (same files as
+  their covers), InThink 01 (the cover logo again), GreenScene 04 (has
+  "Lorem ipsum" text in one post, waiting on a fixed export). Alt text is
+  a draft for Fernanda's review.
 - **Hero headline:** "Small studio. Thoughtful design. And I'm right in
   your neighbourhood." (option B, blending the Notion V2 line with the
   first person voice). Fold rule still passes: main button ends at 535 of
@@ -130,8 +149,9 @@ See the [changelog](../CHANGELOG.md) for the decisions and verification.
   page. Decided: every dialog ends with the button to the form, plus a
   quieter link when the project has a real destination; the backdrop keeps
   the mix of existing tokens (`background.inverse` at
-  `effects.opacity.subtle`), no new token. One image per project; more
-  images can be revisited once real projects are in. Still open: a real
+  `effects.opacity.subtle`), no new token. Every project image shows in a
+  thumbnail gallery (2026-11-26, see "Project dialog gallery" above).
+  Still open: a real
   phone and a screen reader check of the dialog.
 - **About: live, after Recent work.** Fernanda approved moving it on
   2026-11-13. A photo on a blush card beside a heading, two sentences and

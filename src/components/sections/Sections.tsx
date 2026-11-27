@@ -9,6 +9,7 @@ import { Surface } from "../../design-system/Components/Atoms/Surface.tsx"
 import { SystemIcon } from "../../design-system/Components/Atoms/SystemIcon.tsx"
 import { Text } from "../../design-system/Components/Atoms/Text.tsx"
 import { ImagePlaceholder } from "../ImagePlaceholder.tsx"
+import { galleries, galleryImage, galleryPaths, galleryThumb } from "../../data/gallery.ts"
 import { Chip } from "../Chip.tsx"
 import { DarkLink } from "../DarkLink.tsx"
 import {
@@ -200,7 +201,9 @@ function projectView(project: Project) {
   const needed = project.needed.trim()
   const delivered = project.delivered.map((item) => item.trim()).filter(Boolean)
   const alt = images[project.image].alt.trim()
-  const complete = Boolean(title && service && outcome && needed && delivered.length && alt)
+  const gallery = galleries[project.id] ?? []
+  const galleryComplete = gallery.length > 0 && gallery.every((entry) => entry.alt.trim() && entry.title.trim())
+  const complete = Boolean(title && service && outcome && needed && delivered.length && alt && galleryComplete)
   const tooLong = [
     title.length > projectLimits.title ? "title" : "",
     outcome.length > projectLimits.outcome ? "outcome" : "",
@@ -255,6 +258,75 @@ function ProjectCard({ project, label }: { project: Project; label: string }) {
   )
 }
 
+// The dialog's images: one large image with its counter and title, and a
+// row of thumbnail buttons that swap it (script: galleryScript in
+// src/scripts/previewDialog.ts). The swap is instant, so reduced motion
+// needs nothing extra. The large image only loads when the dialog opens
+// (the script copies data-open-src to src: Chrome fetches lazy images in a
+// closed dialog once it is near the screen); the others load when picked. Without a
+// gallery entry the cover from images.ts shows on its own.
+function ProjectGallery({ project, alt }: { project: Project; alt: string }) {
+  const entries = galleries[project.id] ?? []
+  if (!entries.length) return <ImagePlaceholder id={project.image} alt={alt} />
+  const total = entries.length
+  const count = (n: number) => recentWork.count.replace("{n}", String(n)).replace("{total}", String(total))
+  const first = entries[0]
+  return (
+    <div className="work-gallery" data-gallery>
+      <figure className="work-gallery__figure">
+        <div className="img-slot img-slot--img work-gallery__frame">
+          <img
+            data-open-src={galleryPaths(project.id, 0).src}
+            alt={first.alt}
+            width={galleryImage.width}
+            height={galleryImage.height}
+            loading="lazy"
+            decoding="async"
+            data-gallery-main
+          />
+        </div>
+        {total > 1 ? (
+          <figcaption className="work-gallery__caption" aria-live="polite" data-gallery-caption>
+            <span className="work-gallery__count" data-gallery-count>
+              {count(1)}
+            </span>{" "}
+            {/* The space keeps "1 of 5 Overview" apart for screen readers. */}
+            <span data-gallery-title>{first.title}</span>
+          </figcaption>
+        ) : null}
+      </figure>
+      {total > 1 ? (
+        <ul className="work-gallery__thumbs" aria-label={recentWork.galleryLabel}>
+          {entries.map((entry, n) => (
+            <li key={entry.source}>
+              <button
+                type="button"
+                className="work-gallery__thumb"
+                aria-label={entry.title}
+                aria-current={n === 0 ? "true" : undefined}
+                data-gallery-thumb={n}
+                data-src={galleryPaths(project.id, n).src}
+                data-alt={entry.alt}
+                data-title={entry.title}
+                data-count={count(n + 1)}
+              >
+                <img
+                  data-open-src={galleryPaths(project.id, n).thumb}
+                  alt=""
+                  width={galleryThumb.width}
+                  height={galleryThumb.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  )
+}
+
 function ProjectPreview({ project }: { project: Project }) {
   const view = projectView(project)
   const titleId = `${view.id}-title`
@@ -275,7 +347,7 @@ function ProjectPreview({ project }: { project: Project }) {
       </div>
       <div className="work-preview__body">
         <div className="work-preview__media">
-          <ImagePlaceholder id={project.image} alt={view.alt} />
+          <ProjectGallery project={project} alt={view.alt} />
         </div>
         <div className="work-preview__copy">
           <Text variant="h3" as="h2" color="secondary" id={titleId}>

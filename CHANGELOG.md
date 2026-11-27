@@ -6,12 +6,19 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **Review the 2026-11-26 changes in `npm run dev`:** the Recent work
-  carousel with the seven projects (aligned with the content column on
-  2026-11-27), the alt text in [images.ts](src/data/images.ts), the hero
-  headline and the Services copy.
-- **Carousel checks left for you.** A real phone swipe, a screen reader,
-  and Reduce Motion (the slide is instant with it on; not emulated here).
+- **Review the alt text and titles of the dialog images** in
+  [gallery.ts](src/data/gallery.ts) (drafts, 2026-11-26), and the earlier
+  2026-11-26 changes in `npm run dev`: the carousel (option A, controls in
+  the heading row), the seven projects, the hero headline and Services
+  copy.
+- **Dialog images left out, waiting on you.** GreenScene 04 (social media
+  graphics) still shows "Lorem ipsum dolor sit amet" in the jumping horse
+  post: send a fixed export to add it back, or say to keep it out.
+  InThink 01 is out as a near copy of the cover; say if you want it in.
+- **Carousel and gallery checks left for you.** A real phone swipe, a
+  screen reader (the carousel, and the gallery's thumbnails and "2 of 5"
+  announcement), and Reduce Motion (the slide is instant with it on; not
+  emulated here).
 - **About: waiting for your wording.** The only thing that still stops
   `npm run build`. Edit `about` in [section-copy.ts](src/data/section-copy.ts)
   within its length guide and set `draft` to `false`. Say if you want
@@ -51,6 +58,62 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-11-26, Recent work: every project image in a thumbnail gallery
+
+**Decision.** Fernanda asked for each project dialog to show all of the
+project's images, and chose the main image with thumbnails (over a stacked
+scroll and a small slider). The cover comes first, then the numbered
+images. Left out, as proposed: The Big Win 01 and FourBurgers 02 (the same
+files as their covers) and InThink 01 (the cover logo again with a label).
+Also left out until it is fixed: GreenScene 04, where one social post
+still reads "Lorem ipsum dolor sit amet". Alt text is the draft shown to
+Fernanda, unchanged.
+
+**Why.** One image undersold projects with five deliverables. Thumbnails
+keep the dialog short, so the button to the form stays close on phones,
+and the swap is instant, so reduced motion needs nothing extra.
+
+**What changed.**
+- [gallery.ts](src/data/gallery.ts) (new): per project, each image's source
+  file, short title and alt text; the cover reuses its alt text from
+  images.ts.
+- [export-gallery.mjs](scripts/export-gallery.mjs) (new): writes
+  `public/images/work/<project>-<n>.webp` at 1200 × 900 and `-thumb.webp`
+  at 320 × 240, refuses sources that are not 4:3, and keeps each file under
+  150 KB (quality 82; 30 images, 6 to 98 KB, thumbnails 1 to 13 KB, 1.3 MB
+  in all).
+- [Sections.tsx](src/components/sections/Sections.tsx): `ProjectGallery`
+  in the dialog: the large image (intrinsic size, `object-fit: contain`,
+  so no stretching), a caption "2 of 5" plus the title as a polite live
+  region, and a list of thumbnail buttons named by title with
+  `aria-current` on the shown one. A project is only complete when every
+  gallery image has a title and alt text.
+- [previewDialog.ts](src/scripts/previewDialog.ts): a thumbnail swaps the
+  image, alt text, counter and title; left and right arrows move between
+  thumbnails; closing resets to the first image. The image addresses are
+  set only when a dialog opens, because Chrome fetched the lazy images in
+  closed dialogs (all covers and thumbnails, about 0.5 MB) once the
+  section neared the screen.
+- [site.ts](src/styles/site.ts): `.work-gallery` styles; the shown
+  thumbnail has a strong `brand.primary.700` border, others a hairline.
+- [section-copy.ts](src/data/section-copy.ts): `galleryLabel` "Project
+  images". [handoff](docs/handoff.md) and the README checklist updated.
+
+**How it was checked.** Dev preview: on a fresh load with the page
+scrolled to the end, no gallery file loads; opening Cardero loads its
+1200px image and five thumbnails only. FourBurgers: a click on thumbnail 3
+shows `fourburgers-3.webp`, "3 of 5 Burger menu brochure" and moves
+`aria-current`; the right arrow goes to 4 and stops at the last; closing
+resets to 1; the carousel stays at scroll 0 throughout. Sizes, dialog
+open: 1440 x 900 image 523 x 392, thumbnails 98 x 74, the whole dialog
+fits (639px tall, no inner scroll); 1024 x 768 460 x 345, fits; 768 x 1024
+326 x 244, thumbnails 59 x 44; 375 x 812 343 x 257, thumbnails 62 x 47,
+the sheet scrolls to the button. No sideways scroll in the dialog at any
+width. Screenshots at 1440 and 375. `npm run typecheck`, `check:tokens`,
+`check:contrast` and `check:springs` pass; `npm run build:preview` builds
+and reports only the About draft. `check:sync` not run (known, see the
+handoff).
 
 ## 2026-11-26, Recent work carousel: option A, content on the left from the start
 

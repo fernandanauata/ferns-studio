@@ -632,6 +632,49 @@ dialog.work-preview::backdrop {
   padding: var(--layout-gutter-mobile);
 }
 .work-preview__media { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+/* Dialog gallery (2026-11-26): the large image at 4:3 with the whole
+   composition shown (object-fit: contain from .img-slot--img), a counter
+   and title under it, then one row of up to five thumbnails. */
+.work-gallery { display: grid; gap: var(--space-3); min-width: 0; }
+.work-gallery__figure { display: grid; gap: var(--space-2); margin: 0; }
+.work-gallery__frame { aspect-ratio: 4 / 3; border-radius: var(--radius-container); }
+.work-gallery__caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--typography-body-s-size);
+  line-height: var(--typography-body-s-line);
+  color: var(--color-text-secondary);
+}
+.work-gallery__count { font-variant-numeric: tabular-nums; }
+.work-gallery__thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work-gallery__thumb {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: var(--border-width-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-small);
+  background: none;
+  cursor: pointer;
+}
+.work-gallery__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.work-gallery__thumb:hover { border-color: var(--color-border-strong); }
+/* The shown image: a strong border, not colour alone (the thick frame is
+   the cue). */
+.work-gallery__thumb[aria-current="true"] {
+  border: var(--border-width-strong) solid var(--color-brand-primary-700);
+}
+.work-gallery__thumb:focus-visible { outline: var(--outline-focus-ring); outline-offset: var(--outline-focus-offset); }
 .work-preview__copy { display: grid; gap: var(--semantic-spacing-stack-default); align-content: start; min-width: 0; }
 .work-preview__copy p, .work-preview__copy h2, .work-preview__copy h3 { margin: 0; }
 .work-preview__block { display: grid; gap: var(--space-2); }

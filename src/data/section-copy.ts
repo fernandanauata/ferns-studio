@@ -47,6 +47,9 @@ export const recentWork = {
   count: "{n} of {total}",
   // Dialog labels.
   close: "Close",
+  // Dialog gallery: the screen reader name of the thumbnail row. Under the
+  // image, the counter uses `count` ("2 of 5") next to the image's title.
+  galleryLabel: "Project images",
   needed: "What was needed",
   delivered: "What I delivered",
   // Shown while a project in projects.ts is not filled in. Not real work:
