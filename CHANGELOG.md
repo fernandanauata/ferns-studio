@@ -52,6 +52,37 @@ decision, not per file or token.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
 
+## 2026-11-26, Recent work carousel: option A, content on the left from the start
+
+**Decision.** Fernanda chose option A of three (A: track starts near the
+window edge; B: looping with the previous card peeking in on the left; C:
+contained in the content column). The track now starts one page gutter
+from the window's left edge at every width, and the controls move into the
+heading's row from 768px up.
+
+**Why.** At 1440 the first card left a 172px empty strip between the window
+edge and the first card. A fills it without cloned slides (B) and keeps the
+strongest projects in the first view. Also, with the heading at the top of
+the screen the controls ended at 960px, below a 900px fold; in the heading
+row they sit at 113 to 157px. Accepted trade off: on screens wider than
+the content column the first card starts left of the heading, not in line
+with it.
+
+**What changed.** [site.ts](src/styles/site.ts): `--work-edge` is the page
+gutter, `.work-carousel` uses grid areas (phones: heading, cards, controls;
+768px up: controls share the heading row on the right, centred on the
+heading line, only the buttons take clicks). [Sections.tsx](src/components/sections/Sections.tsx):
+the heading moved inside `.work-carousel`, and the controls now come before
+the cards in reading order.
+
+**How it was checked.** Dev preview, measured: 1440 x 900, first card at
+64px, about 2.75 cards, controls 113 to 157px centred on the heading (112
+to 157px), cards end at 816px; arrows step 2, 3, 4, back to 3 with real
+clicks; the last card reaches the 64px spot. 1024: first card at 64px, in
+line with the heading. 768: 1.5 cards from 32px. 375: 80% card from 16px
+with the next one peeking, controls below the cards. No horizontal page
+scroll at any width.
+
 ## 2026-11-26, Recent work: every card opens its dialog right away
 
 **Decision.** Fernanda asked that a click on any card open its project

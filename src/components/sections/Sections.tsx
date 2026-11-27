@@ -330,23 +330,14 @@ export function RecentWork() {
   const count = (n: number) => recentWork.count.replace("{n}", String(n)).replace("{total}", String(total))
   return (
     <section id="work" className="section" aria-labelledby="work-heading">
-      <div className="container">
-        <SectionIntro id="work-heading" heading={recentWork.heading} />
-      </div>
+      {/* The controls come before the cards in reading order. From 768px up
+          they share the heading's row, on the right; on phones they sit
+          under the cards (grid areas in .work-carousel, site.ts). */}
       <div className="work-carousel" data-work>
-        <ul
-          className="work-carousel__track"
-          role="region"
-          aria-roledescription="carousel"
-          aria-label={recentWork.carouselLabel}
-          tabIndex={0}
-          data-work-track
-        >
-          {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} label={count(index + 1)} />
-          ))}
-        </ul>
-        <div className="container">
+        <div className="container work-carousel__head">
+          <SectionIntro id="work-heading" heading={recentWork.heading} />
+        </div>
+        <div className="container work-carousel__nav">
           <div className="work-carousel__controls" data-work-controls hidden>
             <IconButton variant="onPage" label={recentWork.previous} data-work-prev disabled>
               <ChevronLeft />
@@ -359,6 +350,18 @@ export function RecentWork() {
             </IconButton>
           </div>
         </div>
+        <ul
+          className="work-carousel__track"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={recentWork.carouselLabel}
+          tabIndex={0}
+          data-work-track
+        >
+          {projects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} label={count(index + 1)} />
+          ))}
+        </ul>
       </div>
       {projects.map((project) => (
         <ProjectPreview key={project.id} project={project} />

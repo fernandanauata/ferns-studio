@@ -677,21 +677,33 @@ dialog.work-preview::backdrop {
 }
 .work-preview__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
 
-/* Recent work carousel (Fernanda, 2026-11-26; aligned 2026-11-27): flat.
-   The current card sits on the left edge of the page's content column
-   (--work-edge, the same edge as the heading and the .container), and the
-   cards after it run on to the window's edge, where the last visible one is
-   cut so it reads as a carousel:
+/* Recent work carousel (Fernanda, 2026-11-26; option A 2026-11-26): flat.
+   The track starts one page gutter from the window's left edge, so there is
+   content on the left from the start, and runs on to the right edge, where
+   the last visible card is cut so it reads as a carousel:
      phones   one card at 80% of the width, the next one peeking in
      tablet   one and a half cards
-     desktop  two and a half cards, at most 30rem each
-   The track runs the full page width. Widths come from the carousel's own
-   width (cqw). The end padding lets the last card reach the edge too.
-   No 3D: planned after launch. */
-.work-carousel { container-type: inline-size; display: grid; gap: var(--space-4); }
+     desktop  as many 30rem cards as fit, the last one cut (about 2.75 at
+              1440px)
+   On wide screens the first card starts left of the heading, not in line
+   with it (accepted with option A). The heading and controls stay on the
+   content column. Widths come from the carousel's own width (cqw). The end
+   padding lets the last card reach the same spot. No 3D: planned after
+   launch.
+   Grid areas: phones heading, cards, controls. From 768px up the controls
+   share the heading's row on the right, which keeps them above the fold
+   at 1440 x 900. In the markup they come before the cards. */
+.work-carousel {
+  container-type: inline-size;
+  display: grid;
+  grid-template-areas: "head" "track" "nav";
+}
+.work-carousel__head { grid-area: head; }
+.work-carousel__nav { grid-area: nav; margin-top: var(--space-4); }
 .work-carousel__track {
+  grid-area: track;
   --work-gutter: var(--layout-gutter-mobile);
-  --work-edge: calc((100cqw - min(100cqw - 2 * var(--work-gutter), var(--layout-max-width-content))) / 2);
+  --work-edge: var(--work-gutter);
   --work-gap: var(--space-4);
   --work-card-w: 80cqw;
   display: flex;
@@ -723,6 +735,19 @@ dialog.work-preview::backdrop {
   font-variant-numeric: tabular-nums;
 }
 @media ${tablet} {
+  .work-carousel { grid-template-areas: "head" "track"; }
+  /* Same row as the heading; the heading's bottom margin is matched so the
+     controls centre on the heading line. Only the buttons take clicks. */
+  .work-carousel__nav {
+    grid-area: head;
+    margin-top: 0;
+    padding-bottom: var(--semantic-spacing-fluid-section-compact);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    pointer-events: none;
+  }
+  .work-carousel__controls { pointer-events: auto; }
   .work-carousel__track {
     --work-gutter: var(--layout-gutter-tablet);
     --work-gap: var(--space-6);
@@ -733,6 +758,8 @@ dialog.work-preview::backdrop {
   .work-carousel__track {
     --work-gutter: var(--layout-gutter-desktop);
     --work-card-w: min(30rem, calc((100cqw - var(--work-edge) - 2 * var(--work-gap)) / 2.5));
+    /* .container's own gutter grows on wide screens; the track keeps the
+       page gutter so the first card starts near the window edge. */
   }
 }
 @media (prefers-reduced-motion: no-preference) {
