@@ -59,6 +59,31 @@ decision, not per file or token.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
 
+## 2026-11-26, Recent work carousel: no scrolling past the last card
+
+**Decision.** Fernanda found that "next" kept going after the last card
+was on screen, until the last card sat at the left with a large empty area
+on the right. The track now ends one page gutter after the last card, and
+"next" turns off there. A bug fix, no options needed.
+
+**Why.** The end padding was sized so the last card could reach the left
+stop. With option A on wide screens that left most of the track empty.
+
+**What changed.** [site.ts](src/styles/site.ts): the track's end padding
+is the page gutter. [index.astro](src/pages/index.astro): every stop is
+clamped to the end of the track (`workPos`); the cards that share the end
+stop count as the last card, so the counter reads "7 of 7" there and
+"next" turns off; "previous" from the end skips to the first stop that
+moves the track. At 1440 that means 5 of 7, then 7 of 7.
+
+**How it was checked.** Dev preview, stepping with the buttons and the
+arrow key, and scrolling straight to the end (no snap back):
+1440: 1, 2, 3, 4, 5, 7 of 7, the last card ending at 1361 of a 1425px
+track (one 64px gutter), arrow right at the end does nothing, back down to
+1 of 7. 1024: the same, ending at 945. 768: ends at 721. 375: every card
+1 to 7, the last ending 16px from the right edge with card 6 peeking in.
+No horizontal page scroll. `npm run typecheck` passes.
+
 ## 2026-11-26, Recent work: every project image in a thumbnail gallery
 
 **Decision.** Fernanda asked for each project dialog to show all of the

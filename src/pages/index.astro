@@ -280,10 +280,18 @@ const jsonLd = {
           if (getComputedStyle(workSlides[i]).scrollSnapAlign.indexOf("center") !== -1) return left + box.width / 2 - workTrack.clientWidth / 2
           return left - (parseFloat(getComputedStyle(workTrack).scrollPaddingInlineStart) || 0)
         }
+        // The track ends when the last card reaches the right edge, so the
+        // last few cards share one stop: the end of the track. workPos is
+        // where slide i actually lands.
+        var workPos = function (i) {
+          return Math.max(0, Math.min(workLeft(i), workTrack.scrollWidth - workTrack.clientWidth))
+        }
+        // The nearest stop; at the end that is the last card ("7 of 7"),
+        // since it is fully on screen and nothing follows it.
         var workIndex = function () {
           var best = 0
           for (var i = 1; i < workTotal; i++) {
-            if (Math.abs(workLeft(i) - workTrack.scrollLeft) < Math.abs(workLeft(best) - workTrack.scrollLeft)) best = i
+            if (Math.abs(workPos(i) - workTrack.scrollLeft) <= Math.abs(workPos(best) - workTrack.scrollLeft)) best = i
           }
           return best
         }
@@ -311,12 +319,19 @@ const jsonLd = {
         // only when reduced motion is off.
         var workGoTo = function (index) {
           workTarget = Math.max(0, Math.min(workTotal - 1, index))
-          workTrack.scrollTo({ left: workLeft(workTarget) })
+          workTrack.scrollTo({ left: workPos(workTarget) })
           workUpdate()
           workSettleSoon()
         }
+        // Step to the next stop that actually moves the track: from the end,
+        // previous skips the cards that share the end stop.
         var workGo = function (step) {
-          workGoTo((workTarget === null ? workIndex() : workTarget) + step)
+          var from = workTarget === null ? workIndex() : workTarget
+          var i = from + step
+          while (i > 0 && i < workTotal - 1 && Math.abs(workPos(i) - workPos(from)) < 1) i += step
+          // Landing on the end stop counts as the last card.
+          while (step > 0 && i < workTotal - 1 && Math.abs(workPos(i + 1) - workPos(i)) < 1) i++
+          workGoTo(i)
         }
         workPrev.addEventListener("click", function () { workGo(-1) })
         workNext.addEventListener("click", function () { workGo(1) })

@@ -88,7 +88,9 @@ Add its link to [section 1](#1-identifiers) when ready.
   wider than the content column the first card starts left of the heading;
   accepted. The controls (previous, counter, next) sit in the heading's
   row on the right from 768px up, above the fold at 1440 x 900, and under
-  the cards on phones; in the markup they come before the cards. Every
+  the cards on phones; in the markup they come before the cards. The track
+  ends one gutter after the last card; "next" turns off there and the
+  counter reads "7 of 7" (fixed 2026-11-26). Every
   card's button is in the tab order and a click opens its dialog without
   moving the track (2026-11-26; the "tap a side card to bring it to the
   current spot" behaviour is gone). The 3D tilt and scale was estimated at

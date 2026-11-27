@@ -730,9 +730,10 @@ dialog.work-preview::backdrop {
               1440px)
    On wide screens the first card starts left of the heading, not in line
    with it (accepted with option A). The heading and controls stay on the
-   content column. Widths come from the carousel's own width (cqw). The end
-   padding lets the last card reach the same spot. No 3D: planned after
-   launch.
+   content column. Widths come from the carousel's own width (cqw). The
+   track ends one gutter after the last card, so it never scrolls into
+   empty space; the script treats that end as the last card's stop. No 3D:
+   planned after launch.
    Grid areas: phones heading, cards, controls. From 768px up the controls
    share the heading's row on the right, which keeps them above the fold
    at 1440 x 900. In the markup they come before the cards. */
@@ -752,7 +753,7 @@ dialog.work-preview::backdrop {
   display: flex;
   gap: var(--work-gap);
   margin: 0;
-  padding: var(--space-2) calc(100cqw - var(--work-card-w) - var(--work-edge)) var(--space-2) var(--work-edge);
+  padding: var(--space-2) var(--work-edge);
   scroll-padding-inline-start: var(--work-edge);
   list-style: none;
   overflow-x: auto;
