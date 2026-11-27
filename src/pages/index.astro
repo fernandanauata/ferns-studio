@@ -259,7 +259,7 @@ const jsonLd = {
         quoteUpdate()
       }
       // Recent work carousel: arrow buttons, arrow keys and the counter for
-      // the centred scroll snap track. A tap on a side card brings it to the
+      // the scroll snap track. A tap on a side card brings it to the
       // centre instead of opening its dialog; only the centre card's button
       // is in the tab order and opens the dialog. Without this script the
       // cards still swipe and every card opens its dialog.
@@ -271,9 +271,9 @@ const jsonLd = {
         var workCount = work.querySelector("[data-work-count]")
         var workSlides = Array.prototype.slice.call(workTrack.querySelectorAll("[data-work-slide]"))
         var workTotal = workSlides.length
-        // The scroll position that puts slide i in place, measured: at the
-        // left gutter on phones, in the centre from tablet up (CSS
-        // scroll-snap-align says which).
+        // The scroll position that puts slide i in place, measured: on the
+        // content edge (CSS scroll-padding), or in the centre if CSS ever
+        // snaps to the centre (scroll-snap-align says which).
         var workLeft = function (i) {
           var box = workSlides[i].getBoundingClientRect()
           var trackBox = workTrack.getBoundingClientRect()

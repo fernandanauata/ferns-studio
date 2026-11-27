@@ -319,7 +319,8 @@ function ProjectPreview({ project }: { project: Project }) {
   )
 }
 
-// Recent work: a carousel of project cards, one centred at a time. Native
+// Recent work: a carousel of project cards, the current one on the content
+// edge with the next ones peeking in (styles: .work-carousel). Native
 // scroll snap gives swipe on touch; the inline script in index.astro adds
 // the arrow buttons, arrow keys, the counter and "tap a side card to bring
 // it to the centre". Only the centre card opens its dialog. Without the
@@ -347,12 +348,12 @@ export function RecentWork() {
         </ul>
         <div className="container">
           <div className="work-carousel__controls" data-work-controls hidden>
-            <p className="work-carousel__count" aria-live="polite" data-work-count data-template={recentWork.count}>
-              {count(1)}
-            </p>
             <IconButton variant="onPage" label={recentWork.previous} data-work-prev disabled>
               <ChevronLeft />
             </IconButton>
+            <p className="work-carousel__count" aria-live="polite" data-work-count data-template={recentWork.count}>
+              {count(1)}
+            </p>
             <IconButton variant="onPage" label={recentWork.next} data-work-next>
               <ChevronRight />
             </IconButton>

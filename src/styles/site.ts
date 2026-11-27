@@ -677,20 +677,25 @@ dialog.work-preview::backdrop {
 }
 .work-preview__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
 
-/* Recent work carousel (Fernanda, 2026-11-26): flat, one card centred, the
-   cards either side peeking in so it is clear there are more. The track
-   runs the full page width. Card width and the track's side padding both
-   come from the carousel's own width (cqw), so the first and last cards
-   can sit in the centre too. No 3D: planned after launch. */
+/* Recent work carousel (Fernanda, 2026-11-26; aligned 2026-11-27): flat.
+   The current card sits on the left edge of the page's content column
+   (--work-edge, the same edge as the heading and the .container), and the
+   cards after it run on to the window's edge, where the last visible one is
+   cut so it reads as a carousel:
+     phones   one card at 80% of the width, the next one peeking in
+     tablet   one and a half cards
+     desktop  two and a half cards, at most 30rem each
+   The track runs the full page width. Widths come from the carousel's own
+   width (cqw). The end padding lets the last card reach the edge too.
+   No 3D: planned after launch. */
 .work-carousel { container-type: inline-size; display: grid; gap: var(--space-4); }
-/* Phones: the current card sits at the left gutter so the next one peeks in
-   on the right. From tablet up it sits in the centre with a card either
-   side. The script reads scroll-snap-align, so both stay in step. */
 .work-carousel__track {
+  --work-gutter: var(--layout-gutter-mobile);
+  --work-edge: calc((100cqw - min(100cqw - 2 * var(--work-gutter), var(--layout-max-width-content))) / 2);
+  --work-gap: var(--space-4);
   --work-card-w: 80cqw;
-  --work-edge: var(--layout-gutter-mobile);
   display: flex;
-  gap: var(--space-4);
+  gap: var(--work-gap);
   margin: 0;
   padding: var(--space-2) calc(100cqw - var(--work-card-w) - var(--work-edge)) var(--space-2) var(--work-edge);
   scroll-padding-inline-start: var(--work-edge);
@@ -706,22 +711,31 @@ dialog.work-preview::backdrop {
 [data-ready] > .work-carousel__track::-webkit-scrollbar { display: none; }
 .work-carousel__track:focus { outline: none; }
 .work-carousel__track:focus-visible { outline: var(--outline-focus-ring); outline-offset: calc(-1 * var(--space-1)); }
-/* A side card is a button that brings it to the centre (script). */
+/* A side card is a button that brings it to the current spot (script). */
 [data-ready] .work-card:not([data-current]) .work-card__trigger { cursor: pointer; }
+/* Controls: previous, the counter, next, together on the content edge. */
 .work-carousel__controls { display: flex; align-items: center; gap: var(--space-3); }
 .work-carousel__controls[hidden] { display: none; }
-.work-carousel__count { margin: 0 auto 0 0; font-size: var(--typography-body-s-size); line-height: var(--typography-body-s-line); }
+.work-carousel__count {
+  margin: 0;
+  min-width: 4.5em;
+  text-align: center;
+  font-size: var(--typography-body-s-size);
+  line-height: var(--typography-body-s-line);
+  font-variant-numeric: tabular-nums;
+}
 @media ${tablet} {
   .work-carousel__track {
-    --work-card-w: 48cqw;
-    gap: var(--space-6);
-    padding-inline: calc((100cqw - var(--work-card-w)) / 2);
-    scroll-padding-inline-start: 0;
+    --work-gutter: var(--layout-gutter-tablet);
+    --work-gap: var(--space-6);
+    --work-card-w: calc((100cqw - var(--work-edge) - var(--work-gap)) / 1.5);
   }
-  .work-carousel__track > .work-card { scroll-snap-align: center; }
 }
 @media ${desktop} {
-  .work-carousel__track { --work-card-w: min(28rem, 34cqw); }
+  .work-carousel__track {
+    --work-gutter: var(--layout-gutter-desktop);
+    --work-card-w: min(30rem, calc((100cqw - var(--work-edge) - 2 * var(--work-gap)) / 2.5));
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .work-carousel__track { scroll-behavior: smooth; }

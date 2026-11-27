@@ -7,12 +7,9 @@ decision, not per file or token.
 ## Open items for Fernanda
 
 - **Review the 2026-11-26 changes in `npm run dev`:** the Recent work
-  carousel with the seven projects, the alt text in
-  [images.ts](src/data/images.ts), the hero headline and the Services
-  copy. On a wide screen the centre card and both side cards are almost
-  fully visible until the first step, so it reads close to a row of three;
-  the counter and arrows carry the "more" cue. Say if you want the side
-  cards cut off more.
+  carousel with the seven projects (aligned with the content column on
+  2026-11-27), the alt text in [images.ts](src/data/images.ts), the hero
+  headline and the Services copy.
 - **Carousel checks left for you.** A real phone swipe, a screen reader,
   and Reduce Motion (the slide is instant with it on; not emulated here).
 - **About: waiting for your wording.** The only thing that still stops
@@ -54,6 +51,46 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-11-27, Recent work carousel aligned with the content column
+
+**Decision.** Fernanda asked to fix the desktop carousel: a large empty gap
+on the left, the counter and arrows at opposite edges, and side cards
+that made it read as a row of columns. The current card now sits on the
+content edge at every width, in line with the "Recent work" heading, with
+the following cards running to the window edge and the last visible one
+cut about halfway. Previous, the counter and next sit together on the
+same edge.
+
+**Why.** Centring the first card left half a card of empty space on its
+left, and at 1440px the three visible cards were almost whole, so it
+looked like a grid. Aligning with the content column matches every other
+section, and a card cut at the window edge is the clearest carousel cue.
+Phones already worked this way.
+
+**What changed.** `.work-carousel` in `src/styles/site.ts`: one start
+aligned layout. `--work-edge` is the content column's left edge, computed
+like `.container` (gutter 16, 32 or 64px, max 1080px); it sets the track's
+start padding and scroll padding. Card width: 80% on phones (unchanged),
+one and a half cards from 768px, two and a half cards from 1024px at most
+30rem. The end padding lets the last card reach the edge. The counter sits
+between the arrows, centred in a fixed width with tabular figures so the
+buttons never shift. `RecentWork` in `src/components/sections/Sections.tsx`
+reorders the controls; comments in `src/pages/index.astro` updated (the
+scroll math already read the snap alignment and scroll padding, so it is
+unchanged). Handoff decision updated.
+
+**How it was checked.** In `npm run dev`, first card left edge against the
+heading's: 173 and 173 at 1440px, 64 and 64 at 1024, 32 and 32 at 768, 16
+and 16 at 375. Visible share of cards 1 to 3: 100, 100, 54% at 1440 and
+1024; 100, 53% at 768; phones keep the 300px card with the next one from
+332px. Controls start on the same edge at every width. At 1440 × 900 the
+section from its top to the arrows is 867px. After Next, after a side
+card tap and at the last card, the current card settles back on the edge;
+at 768 a side card tap moves it and a second tap opens its dialog. All
+cards the same height, no horizontal page overflow. `npm run typecheck`,
+`check:tokens`, `check:contrast` and `check:springs` pass. Not checked: a
+real phone, a screen reader, Reduce Motion.
 
 ## 2026-11-26, Real projects in a flat carousel; hero, services and reply time
 

@@ -18,8 +18,8 @@ for each phase's status.
 **State of the repo (checked 2026-11-26)**
 
 - Everything is committed on `main`; the working tree is clean. The last
-  change to the page itself is the 2026-11-26 commit "Recent work:
-  seven real projects in a carousel; hero, services and reply time copy".
+  change to the page itself is the 2026-11-27 commit "Recent work:
+  carousel aligned with the content column, controls grouped".
 - The repo has no remote. It exists only in this folder on Fernanda's
   Mac, so a new chat or tool has to open this folder.
 - `npm run check` stops at `check:sync`: on 2026-11-26 it reported
@@ -80,9 +80,11 @@ Add its link to [section 1](#1-identifiers) when ready.
   Fraser Valley Specialty Poultry and The Big Win (In Suits Marketing)
   are confirmed.
 - **Carousel: flat at launch.** Swipe, arrow buttons, arrow keys, "1 of 7",
-  no autoplay. Phones: the current card at the left gutter with the next
-  one peeking in. From 768px: the current card centred with one either
-  side. Tapping a side card brings it to the current spot; only the
+  no autoplay. At every width the current card sits on the content edge,
+  in line with the heading, and the cards after it run to the window edge:
+  phones one card at 80% with the next peeking in, tablet one and a half,
+  desktop two and a half (at most 30rem each). The controls sit together
+  on the content edge: previous, counter, next (aligned 2026-11-27). Tapping a side card brings it to the current spot; only the
   current card opens its dialog. The 3D tilt and scale was estimated at
   60 to 80% more work and is planned after launch.
 - **Hero headline:** "Small studio. Thoughtful design. And I'm right in
