@@ -27,7 +27,14 @@ decision, not per file or token.
   reported `Components/Atoms/TextInput.tsx`, `DesignSystem/TokenPrimitives.ts`
   and `DesignSystem/Tokens.tsx` behind Portfolio-framer. Decide when to
   recopy them, following [SYNC.md](src/design-system/SYNC.md).
-  `npm run check` stops at this step until then.
+  `npm run check` stops at this step until then. The typography tokens
+  (fonts, type roles, letter spacing) are identical in both repos
+  (compared 2026-11-26), so recopying changes no type. It would change
+  the Link underline colour.
+- **Two values with no token.** The 30rem desktop card width in the
+  carousel and the `4.5em` minimum width of its "1 of 7" counter
+  ([site.ts](src/styles/site.ts)) have no design system token. Keep them,
+  or ask for a page token or a Portfolio-framer token.
 - **Launch prep.** Set up staging and the final address,
   fernandanauata.com/design-services, and connect the form using the
   [contact form backend plan](docs/handoff.md#contact-form-backend-plan)
@@ -49,6 +56,48 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-11-26, Typography follows the tokens everywhere
+
+**Decision.** Fernanda asked for a typography audit against the tokens,
+then approved every recommended fix, and set a standing rule: never hard
+code typography, colour, padding or any value that has a token.
+
+**Why.** Four text styles mixed roles or used a raw value, and the
+Recent work section scaled its headings against the carousel, not the
+window, so they did not match the other sections between about 530 and
+800px.
+
+**What changed.** All in [site.ts](src/styles/site.ts):
+- About tags ("16+ years of design", "Based in Vancouver, BC"):
+  `typography.bodyS` in full (14px, weight 400; was weight 500).
+- Testimonial quote mark: `typography.h1` in full (weight 300, line
+  height 1.2; was weight 400 and a raw line height of 1). Its box stays
+  `space-8` tall, so nothing around it moves.
+- Header name: `typography.h4` in full (16px on phones, 18px from about
+  720px; it mixed subheading size and line with h4 weight).
+- "Step" labels: the whole `typography.eyebrow` role and
+  `letterSpacing.eyebrow` (was the deprecated `eyebrowWide` alias, same
+  0.08em).
+- Gallery thumbnails: `size.touchTarget` instead of a raw 44px.
+- Recent work: the carousel is no longer a size container. Card widths
+  use the track's width in percent with the same formulas, so cards are
+  unchanged, and the heading and card titles now scale like every other
+  section.
+The hero H1 stays as decided on 2026-11-07 (h2 size times 1.5, weight
+500).
+
+**How it was checked.** A script in the dev preview matched every visible
+text element's size, weight, line height and font against the token
+roles at 375, 768, 1024 and 1440px: everything matches a role except
+the decided hero H1. Card widths and positions are identical before and
+after (300, 464.66, 358.8 and 480px). At 768px "Recent work" is now
+30.72px like the other h2s (was 30.12px) and card titles 23.04px (was
+22.59px). The carousel still runs 1 to 7 of 7 with next turning off and
+16px after the last card at 375px. Screenshots at 375. No console
+errors. Portfolio-framer's latest `Tokens.tsx` has the same typography
+section as this copy. `npm run typecheck`, `check:tokens`,
+`check:contrast` (output identical to before) and `check:springs` pass.
 
 ## 2026-11-26, Project dialog: tags under the title on phones; images settled
 

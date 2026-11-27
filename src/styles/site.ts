@@ -128,10 +128,10 @@ const header = `
   padding-block: var(--space-2);
 }
 .site-header__name {
-  font-family: var(--fonts-display);
-  font-size: var(--typography-subheading-size);
+  font-family: var(--typography-h4-font);
+  font-size: var(--typography-h4-size);
   font-weight: var(--typography-h4-weight);
-  line-height: var(--typography-subheading-line);
+  line-height: var(--typography-h4-line);
   color: var(--color-text-secondary);
   white-space: nowrap;
 }
@@ -335,7 +335,7 @@ const cards = `
 
 .steps { display: grid; gap: var(--space-8); list-style: none; }
 .step { display: grid; gap: var(--space-3); align-content: start; }
-.step__number { font-size: var(--typography-eyebrow-size); font-weight: var(--typography-eyebrow-weight); letter-spacing: var(--letter-spacing-eyebrow-wide); text-transform: uppercase; color: var(--color-brand-primary-700); }
+.step__number { font-family: var(--typography-eyebrow-font); font-size: var(--typography-eyebrow-size); font-weight: var(--typography-eyebrow-weight); line-height: var(--typography-eyebrow-line); letter-spacing: var(--letter-spacing-eyebrow); text-transform: uppercase; color: var(--color-brand-primary-700); }
 @media ${tablet} { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .step__line { display: none; }
 @media ${desktop} {
@@ -401,9 +401,10 @@ const cards = `
 .testimonials__mark {
   height: var(--space-8);
   color: var(--color-text-secondary);
-  font-family: var(--fonts-display);
+  font-family: var(--typography-h1-font);
   font-size: var(--typography-h1-size);
-  line-height: 1;
+  font-weight: var(--typography-h1-weight);
+  line-height: var(--typography-h1-line);
 }
 .testimonials__track {
   display: flex;
@@ -658,7 +659,7 @@ dialog.work-preview::backdrop {
 .work-gallery__thumb {
   display: block;
   width: 100%;
-  min-height: 44px;
+  min-height: var(--size-touch-target);
   padding: 0;
   overflow: hidden;
   aspect-ratio: 4 / 3;
@@ -747,7 +748,10 @@ dialog.work-preview::backdrop {
               1440px)
    On wide screens the first card starts left of the heading, not in line
    with it (accepted with option A). The heading and controls stay on the
-   content column. Widths come from the carousel's own width (cqw). The
+   content column. Widths come from the carousel's width: 100% is the
+   track's inner width, so 100% plus both edges is the whole carousel. The
+   carousel is not a size container (2026-11-26), so its heading and card
+   titles scale against the window like every other section. The
    track ends one gutter after the last card, so it never scrolls into
    empty space; the script treats that end as the last card's stop. No 3D:
    planned after launch.
@@ -755,7 +759,6 @@ dialog.work-preview::backdrop {
    share the heading's row on the right, which keeps them above the fold
    at 1440 x 900. In the markup they come before the cards. */
 .work-carousel {
-  container-type: inline-size;
   display: grid;
   grid-template-areas: "head" "track" "nav";
 }
@@ -766,7 +769,7 @@ dialog.work-preview::backdrop {
   --work-gutter: var(--layout-gutter-mobile);
   --work-edge: var(--work-gutter);
   --work-gap: var(--space-4);
-  --work-card-w: 80cqw;
+  --work-card-w: calc(0.8 * (100% + 2 * var(--work-edge)));
   display: flex;
   gap: var(--work-gap);
   margin: 0;
@@ -812,13 +815,13 @@ dialog.work-preview::backdrop {
   .work-carousel__track {
     --work-gutter: var(--layout-gutter-tablet);
     --work-gap: var(--space-6);
-    --work-card-w: calc((100cqw - var(--work-edge) - var(--work-gap)) / 1.5);
+    --work-card-w: calc((100% + var(--work-edge) - var(--work-gap)) / 1.5);
   }
 }
 @media ${desktop} {
   .work-carousel__track {
     --work-gutter: var(--layout-gutter-desktop);
-    --work-card-w: min(30rem, calc((100cqw - var(--work-edge) - 2 * var(--work-gap)) / 2.5));
+    --work-card-w: min(30rem, calc((100% + var(--work-edge) - 2 * var(--work-gap)) / 2.5));
     /* .container's own gutter grows on wide screens; the track keeps the
        page gutter so the first card starts near the window edge. */
   }
@@ -863,7 +866,7 @@ const aboutSection = `
   box-shadow: var(--elevation-modal);
   font-size: var(--typography-body-s-size);
   line-height: var(--typography-body-s-line);
-  font-weight: var(--typography-emphasis-weight);
+  font-weight: var(--typography-body-s-weight);
   white-space: nowrap;
 }
 .about-deco--sparkle { top: calc(-1 * var(--space-4)); left: var(--space-6); color: var(--color-brand-accent-default); }
