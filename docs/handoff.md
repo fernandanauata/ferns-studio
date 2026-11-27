@@ -15,51 +15,45 @@ for each phase's status.
 
 ## Current next steps
 
-**State of the repo (checked 2026-11-14)**
+**State of the repo (checked 2026-11-26)**
 
 - Everything is committed on `main`; the working tree is clean. The last
-  change to the page itself is commit `4953aa0`, "About: photo is 4:3 on small phones".
+  change to the page itself is the 2026-11-26 commit "Recent work:
+  seven real projects in a carousel; hero, services and reply time copy".
 - The repo has no remote. It exists only in this folder on Fernanda's
   Mac, so a new chat or tool has to open this folder.
-- `npm run check` stops at `check:sync`:
-  `src/design-system/Components/Atoms/Button.tsx` and
-  `DesignSystem/Tokens.tsx` are behind Portfolio-framer. This is known and
+- `npm run check` stops at `check:sync`: on 2026-11-26 it reported
+  `Components/Atoms/TextInput.tsx`, `DesignSystem/TokenPrimitives.ts` and
+  `DesignSystem/Tokens.tsx` in `src/design-system` behind Portfolio-framer
+  (earlier also `Button.tsx`). This is known and
   waits on Fernanda's decision to recopy them (see
   [SYNC.md](../src/design-system/SYNC.md)); do not edit those files here.
   Until then run the other four on their own: `npm run typecheck`,
   `check:tokens`, `check:contrast` and `check:springs`. All four pass.
-- `npm run build` fails on purpose until the content below is in: the
-  About copy is flagged `draft`, the reply time is a placeholder and the
-  three projects are sample content. `npm run build:preview` builds and
-  only reports them.
+- `npm run build` fails on purpose until the About copy is final: it is
+  flagged `draft`. That is the only placeholder left (2026-11-26).
+  `npm run build:preview` builds and only reports it.
 - Preview: `npm run dev`, port 4321.
 
 **Next work session**
 
-1. Finish the three Recent work projects. In [projects.ts](../src/data/projects.ts),
-   fill in each short title, category, one outcome sentence, what was
-   needed, the delivered items and, where there is one, a link. The file
-   has the length guide. Replace the sample artwork and add descriptive
-   alt text in [images.ts](../src/data/images.ts). Until then the cards
-   and their dialogs show labelled sample text.
-1a. Finish the About section, on the page since 2026-11-13. The portrait
+1. Review the Recent work carousel and the seven projects (done
+   2026-11-26, see "Decisions of 2026-11-26" below), including the alt
+   text in [images.ts](../src/data/images.ts).
+2. Finish the About section, on the page since 2026-11-13. The portrait
    is in. Finalize `about` in
    [section-copy.ts](../src/data/section-copy.ts), within the length guide
    written there, and set `draft` to `false`.
-2. Choose the reply time to publish and update `contact.replyTime` in
-   [contact-copy.ts](../src/data/contact-copy.ts).
-3. Review the finished copy and images in the local preview. Run
-   `npm run check` and `npm run build` once both content items are filled
-   in. The production build flags the reply-time placeholder and incomplete
-   project cards. See the [copy editing guide](editing-copy.md).
+3. Run `npm run check` and `npm run build` once About is final. See the
+   [copy editing guide](editing-copy.md).
 
 **Before launch**
 
 Build and test the [contact form backend](#contact-form-backend-plan)
 using a private Google Sheet and email alerts within free quotas.
 Follow the [launch checklist](../README.md#launch-checklist) for staging
-and the final domain, receiving a test form submission, checking the
-booking buttons, and testing on iPhone Safari and Android. Include
+and the final domain, receiving a test form submission, and testing on
+iPhone Safari and Android. Include
 switching Reduce Motion during an animation. The checklist also covers
 Google Business Profile, Search Console and mobile Lighthouse.
 
@@ -69,6 +63,44 @@ Fill in the 5 hour and weekly usage meters for phases 1 and 2 and
 phase 3 sessions 1 to 4 in [section 5](#5-phases). The Figma phase 8
 services-row frame can be made after the Figma file moves out of Drafts.
 Add its link to [section 1](#1-identifiers) when ready.
+
+**Decisions of 2026-11-26 (Fernanda)**
+
+- **Booking: email only.** Fernanda sets up calls with clients herself.
+  There is no booking link and none is owed; the launch item is dropped.
+  `PUBLIC_BOOKING_URL` stays in the code, unset, so the buttons keep "Tell
+  me about your business" and go to the form. Supersedes Q1.
+- **Recent work: seven real projects in a carousel**, replacing the three
+  card grid. Order: LED Light Therapy, FourBurgers & FourCafé, GreenScene
+  Agritek, The Big Win, Cardero Clothing, Fraser Valley Poultry, InThink
+  Group (strongest three first, one of each service). One category per
+  card. Copy from the Notion Project Library, trimmed to the length guide
+  and without hyphens. Covers are 800 × 600 WebP from
+  `image-sources/DONE/<project>/Cover.png`. Rights and agency credits for
+  Fraser Valley Specialty Poultry and The Big Win (In Suits Marketing)
+  are confirmed.
+- **Carousel: flat at launch.** Swipe, arrow buttons, arrow keys, "1 of 7",
+  no autoplay. Phones: the current card at the left gutter with the next
+  one peeking in. From 768px: the current card centred with one either
+  side. Tapping a side card brings it to the current spot; only the
+  current card opens its dialog. The 3D tilt and scale was estimated at
+  60 to 80% more work and is planned after launch.
+- **Hero headline:** "Small studio. Thoughtful design. And I'm right in
+  your neighbourhood." (option B, blending the Notion V2 line with the
+  first person voice). Fold rule still passes: main button ends at 535 of
+  667 and 560 of 568.
+- **Services:** the card copy combines the current plain wording with the
+  Notion V2 deliverables (landing pages, redesigns, guidelines, menus,
+  packaging, signs, social posts). Illustrations stay the current size.
+- **Pricing:** prices, button wording and structure stay as they are. The
+  Notion pricing explorations are not adopted.
+- **Reply time:** "I'll reply as soon as I can." No timeframe.
+- **Address:** the page will live at fernandanauata.com/design-services.
+- **Domain renewal:** the custom domain was reported to expire on
+  2026-12-16. Fernanda handles the renewal in early December.
+- **After launch:** the V2 continuous line neighbourhood footer (full
+  width, separate from the portfolio footer), more projects in the
+  carousel from the Notion candidates, and the 3D carousel effect.
 
 **What is in the current build**
 
@@ -168,7 +200,7 @@ come from section 5.
 | 4 | Phase 4: all delivered art is in, alt text approved (2026-11-09); the favicon is the 32px PNG by Fernanda's choice. **The layout shift check is skipped for now and folds into V5 and V6** (Scope v2) | Part of V5 and V6 | No | Nothing |
 | 5 | Figma phase 8: services row frame, then add its link to section 1. The row is final since V2 (sage, cream, sky) | Not in the phase table | **Yes: Figma file moved out of Drafts** | Move the Figma file into a team project |
 | 6 | **V5 layout is in.** Recent work has three static cards. Before launch, add the real projects and their images | See V5 | Project copy and final artwork before launch | See Q9 and Q11 |
-| 7 | Deferred until launch (section 6): form service, booking link (Scope v2, Q1), hosting and staging, launch checklist, real device testing, optional springs move | Not in the phase table | **Yes: Google account, notification inbox, domain and host**. Device testing needs Fernanda's phones | See the contact form backend plan below |
+| 7 | Deferred until launch (section 6): form service, hosting and staging, launch checklist, real device testing, optional springs move | Not in the phase table | **Yes: Google account, notification inbox, domain and host**. Device testing needs Fernanda's phones | See the contact form backend plan below |
 
 Fernanda kept this order on 2026-11-08. The current next steps above
 reflect the work completed since then.
@@ -189,7 +221,7 @@ means it is in the input list further down.
 |---|---|---|---|---|
 | C1 | Page goal (section 5) | Get owners to send a message about a website or logo | First: book a free 30 minute consultation. Second: send a simple inquiry | Settled. Proposed new goal below |
 | C2 | One call to action (section 3, 2026-11-07) | One wording everywhere, "Tell me about your business", always to the form: header, hero, phone sticky bar, the lines after Testimonials and Questions | Main button "Book a free 30-minute chat" to a booking page; the form becomes the second path | Settled (Q2, Q3): wording stays until the link exists; then header, hero and phone bar become "Book a free chat", the two text lines keep the form |
-| C3 | Booking link | None exists. Every main button goes to the form | Button must open real scheduling if a link is set; no fake calendar, no broken link | Q2 settled: button stays as is until the link exists. The link is still owed (Q1) |
+| C3 | Booking link | None exists. Every main button goes to the form | Button must open real scheduling if a link is set; no fake calendar, no broken link | Q2 settled: button stays as is until the link exists. The link is still owed (Q1). Superseded 2026-11-26: email only, no link is owed |
 | C4 | "No dashes of any kind in page copy" (section 4) | Hyphens are banned too | "Book a free 30-minute chat" has a hyphen; the scope only bans em dashes. Scope headings also say "Four-Step", "non-judgmental" | Settled (Q4): "Book a free chat", "30 minute" without a hyphen. The no dashes rule stands |
 | C5 | Button rule in `src/data/content.ts` | Buttons are one to three words | The new button is five words | Settled (Q4): three words, the rule stands. Still must fit the one row header from 768 to 1279px and the phone sticky bar; checked in V1 |
 | C6 | Hero lede (approved, eighth round) | "Websites and logos for small businesses, made to help customers find you." | New lede about guidance from first idea to launch | Settled. Wording proposed in V1 |
@@ -257,6 +289,7 @@ Answered for V1 (Fernanda, 2026-11-09). V1 can start:
 
 - **Q1. Booking link.** None yet. Still owed; nothing on the page may
   point at a calendar until it exists. It moves to the launch list.
+  **Superseded 2026-11-26:** email only, no booking link is owed.
 - **Q2. Main button until the link exists.** Keep "Tell me about your
   business", going to the form. Wording and target switch together when
   the link arrives.
@@ -669,11 +702,19 @@ Pick these up once the final content is ready. Track verification in
 the [launch checklist](../README.md#launch-checklist).
 
 - Build and configure the [contact form backend](#contact-form-backend-plan)
-- Booking link for the main button (Scope v2, Q1). Not provided yet
 - Hosting and staging
 - The launch checklist in [README.md](../README.md#launch-checklist)
 - Real device testing (iPhone Safari, Android, Reduce Motion)
 - Optional: moving the springs into Portfolio-framer motion tokens
+- Renew the custom domain before 2026-12-16 (Fernanda, early December)
+
+After launch (planned, not scheduled):
+
+- V2 footer: a full width continuous line neighbourhood illustration with
+  more navigation, separate from the portfolio footer
+- More projects in the Recent work carousel, from the Notion Project
+  Library candidates
+- 3D tilt and scale for the carousel's side cards on desktop
 
 ### Contact form backend plan
 

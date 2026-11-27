@@ -6,7 +6,7 @@ export const contact = {
   heading: "Tell me about your business.",
   lede: "Tell me a little about your business or your idea. You don't need to have everything figured out yet.",
   // When I reply. Shown under the lede and in the form's ready and sent states.
-  replyTime: "TODO(Fernanda): reply time",
+  replyTime: "I'll reply as soon as I can.",
   emailIntro: "Or email me at",
   formHeading: "Send me a message",
 }

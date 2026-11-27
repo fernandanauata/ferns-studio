@@ -30,7 +30,7 @@ Environment variables (copy `.env.example` to `.env`):
 |---|---|
 | `SITE_URL` | Canonical address, such as `https://example.ca`. Turns on the canonical tag, absolute Open Graph URLs, the sitemap and the sitemap line in robots.txt. |
 | `PUBLIC_FORM_ENDPOINT` | Where the contact form posts JSON (`name`, `email`, `message`, `plan`, `_subject`). Any service that accepts a JSON POST and answers 2xx on success works. Empty: the form shows "Your message is ready" with a copy button and never says it was sent. |
-| `PUBLIC_BOOKING_URL` | The booking page for a free chat, a full `https` address. Set: the header, hero and phone bar buttons say "Book a free chat" and open it. Empty: they keep "Tell me about your business" and go to the form. The lines after Testimonials and Questions always go to the form. |
+| `PUBLIC_BOOKING_URL` | Not used: the page is email only (Fernanda, 2026-11-26); leave it empty. If ever set to a booking page, a full `https` address: the header, hero and phone bar buttons say "Book a free chat" and open it. Empty: they keep "Tell me about your business" and go to the form. The lines after Testimonials and Questions always go to the form. |
 
 Design decisions, open items and how each change was checked: [CHANGELOG.md](CHANGELOG.md).
 
@@ -145,14 +145,13 @@ Nothing on the page or here promises search rankings.
 ## Launch checklist
 
 - [x] Replace illustration placeholders in the hero and footer using the export specs in [IMAGES.md](IMAGES.md).
-- [ ] Finish the three Recent work cards with project names, categories, one-sentence outcomes, and final images with alt text. See the [copy editing guide](docs/editing-copy.md#common-edits).
+- [x] Recent work: seven real projects in the carousel with final images and alt text (2026-11-26).
 - [ ] Finish the About section: finalize the wording in `about` in [section-copy.ts](src/data/section-copy.ts) and set `draft` to `false`. The portrait is in.
-- [ ] Set the contact reply time in [contact-copy.ts](src/data/contact-copy.ts).
+- [x] Set the contact reply time in [contact-copy.ts](src/data/contact-copy.ts) (2026-11-26).
 - [ ] Run `npm run check` and confirm `npm run build` passes with the final content.
-- [ ] Choose hosting and deploy to staging. Set `SITE_URL` to the final canonical address for production and redirect other domains to it.
+- [ ] Choose hosting and deploy to staging. The page lives at fernandanauata.com/design-services. Set `SITE_URL` to the final canonical address for production and redirect other domains to it.
 - [ ] Build and configure the [contact form backend](docs/handoff.md#contact-form-backend-plan), set `PUBLIC_FORM_ENDPOINT`, and verify that a test inquiry creates one Sheet row and sends one email.
-- [ ] Set `PUBLIC_BOOKING_URL` and check that the header, hero and phone bar buttons open the booking page.
-- [ ] Test on iPhone Safari and Android. Check the hamburger menu, plan buttons, form and FAQ. Check Reduce Motion, including switching it during an animation.
+- [ ] Test on iPhone Safari and Android. Check the hamburger menu, plan buttons, form, FAQ and the Recent work carousel (swipe, tap a side card, open the dialog). Check Reduce Motion, including switching it during an animation.
 - [ ] Google Business Profile created or updated, with the page as its website.
 - [ ] Google Search Console set up for the domain, sitemap submitted.
 - [ ] Privacy friendly analytics added, if wanted (ask before adding a script). Only then does a UTM tagged QR link, such as `?utm_source=poster&utm_medium=qr`, count scans.

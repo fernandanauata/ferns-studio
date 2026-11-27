@@ -6,45 +6,45 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
+- **Review the 2026-11-26 changes in `npm run dev`:** the Recent work
+  carousel with the seven projects, the alt text in
+  [images.ts](src/data/images.ts), the hero headline and the Services
+  copy. On a wide screen the centre card and both side cards are almost
+  fully visible until the first step, so it reads close to a row of three;
+  the counter and arrows carry the "more" cue. Say if you want the side
+  cards cut off more.
+- **Carousel checks left for you.** A real phone swipe, a screen reader,
+  and Reduce Motion (the slide is instant with it on; not emulated here).
+- **About: waiting for your wording.** The only thing that still stops
+  `npm run build`. Edit `about` in [section-copy.ts](src/data/section-copy.ts)
+  within its length guide and set `draft` to `false`. Say if you want
+  scroll linked parallax; it was left out because the page's motion rule
+  excludes it.
 - **Illustration motion and composition.** Review the hero and Product teams
   artwork in the local preview, including the adjusted bird size near the
   storefront roofline. Include both in the remaining real-phone
   and Reduce Motion checks.
-
-- **Content you owe.** Fill in the three projects in
-  [projects.ts](src/data/projects.ts): short title, category, one outcome
-  sentence, what was needed, the delivered items and an optional link.
-  Replace the sample artwork and add alt text in
-  [images.ts](src/data/images.ts), and set the reply time in
-  [contact-copy.ts](src/data/contact-copy.ts). Run the production build
-  after the content is ready. See the
-  [handoff](docs/handoff.md#current-next-steps).
-- **Review the three refinements of 2026-11-13** in `npm run dev`: the
-  Recent work cards and their dialog, the About section, and the shorter
-  contact form.
+- **Project preview dialog and testimonial carousel: checks left for
+  you.** A real phone and a screen reader.
+- **Domain renewal.** The custom domain was reported to expire on
+  2026-12-16; you plan to renew it in early December.
+- **Design system copy is behind.** On 2026-11-26 `npm run check:sync`
+  reported `Components/Atoms/TextInput.tsx`, `DesignSystem/TokenPrimitives.ts`
+  and `DesignSystem/Tokens.tsx` behind Portfolio-framer. Decide when to
+  recopy them, following [SYNC.md](src/design-system/SYNC.md).
+  `npm run check` stops at this step until then.
+- **Launch prep.** Set up staging and the final address,
+  fernandanauata.com/design-services, and connect the form using the
+  [contact form backend plan](docs/handoff.md#contact-form-backend-plan)
+  and test delivery. No booking link: the page is email only. The
+  [launch checklist](README.md#launch-checklist) tracks these and the
+  remaining device and motion checks.
+- **After launch (planned).** The V2 continuous line neighbourhood footer,
+  more projects in the carousel, and the 3D side card effect. Listed in the
+  [handoff](docs/handoff.md#6-deferred-until-launch).
 - **Discovery questionnaire (future).** Not built. Its topics and the
   fields removed from the page form are in the
   [handoff](docs/handoff.md#client-onboarding-two-stages).
-- **Project preview dialog: on the page (2026-11-13).** With sample
-  content until the real projects are in. Checks left for you: a real
-  phone and a screen reader.
-- **About: on the page, waiting for your wording.** The portrait is in.
-  Edit `about` in [section-copy.ts](src/data/section-copy.ts) within its
-  length guide and set `draft` to `false`. Say if you want scroll linked
-  parallax; it was left out because the page's motion rule excludes it.
-- **Testimonial carousel: checks left for you.** A real phone swipe, a
-  screen reader, and the smooth slide with the preview on screen.
-- **Design system copy is behind.** `npm run check:sync` fails since
-  Portfolio-framer changed `Components/Atoms/Button.tsx` and
-  `DesignSystem/Tokens.tsx` after the copy here. Decide when to recopy
-  them, following [SYNC.md](src/design-system/SYNC.md). `npm run check`
-  stops at this step until then.
-- **Launch prep.** Set up staging and the final domain, connect the form
-  using the [contact form backend plan](docs/handoff.md#contact-form-backend-plan)
-  and test delivery, and set the booking URL. The header, hero and phone
-  bar buttons go to the form until a booking URL is set. The
-  [launch checklist](README.md#launch-checklist) tracks these and the
-  remaining device and motion checks.
 - **Earlier plan carryovers.** Fill in the phase 1 and 2 usage meters and
   phase 3 sessions 1 to 4 in the [handoff](docs/handoff.md#5-phases).
   Move the Figma file out of Drafts so the phase 8 services-row frame
@@ -54,40 +54,78 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
-- **Colour pairs to avoid in new sections.** These pairs are not on the page
-  today and are below 4.5:1 for normal text. Use them only for large text
-  (24px and up), or pick another pair. `npm run check:contrast` lists them
-  with ratios in its second group.
-  - `text.muted` (#6E6E6E) on sage, cream, blush, sky, stone,
-    `brand.primary[200]`, `semantic.error.soft`, `semantic.info.soft`
-  - `text.onTint` (#57745B) on sage, cream, blush, sky, stone,
-    `brand.primary[200]`, `semantic.error.soft`
-  - `semantic.error.strong` (#A94F4F) on sage, blush, sky, stone,
-    `brand.primary[200]`
-  - `semantic.info.strong` (#4C6F8F) on sage, blush, sky, stone,
-    `brand.primary[200]`
-  - `semantic.success.strong` (#427859) on sage, cream, blush, sky, stone,
-    `brand.primary[200]`, `semantic.error.soft`
-  - `semantic.warning.strong` (#896829) on sage, cream, blush, sky, stone,
-    `brand.primary[200]`, `semantic.error.soft`
 
-  Sage, cream, blush, sky and stone are the `surfaces.light` tones.
-- **Form service.** Google Sheets and Apps Script are planned. Until
-  `PUBLIC_FORM_ENDPOINT` is set, the form offers "Your message is ready"
-  with a copy button.
-- **"Best value" badge.** On for Website and brand. To move it, set
-  `plans.bestValue` in `src/data/plans.ts` to another plan's name, or
-  `null` to turn it off. The build stops if the name matches no plan.
-- **Spring settings for Portfolio-framer.** The two springs live in
-  `src/scripts/springs.ts` (no bounce for text, 0.15 bounce for shapes, both
-  on `motion.duration.normal`). They are candidates for motion tokens in the
-  design system if you want them there; nothing in `src/design-system` was
-  changed.
-- **Favicon is a 32px PNG.** Your choice (2026-11-09). It can look soft
-  on sharp screens and large shortcuts. If you export `public/favicon.svg`
-  later, set the `favicon` slot's `src` to `"/favicon.svg"`.
-- **Original PNGs.** Moved to `image-sources/` at the project root (not in
-  git, not on the site). Keep or delete as you like.
+## 2026-11-26, Real projects in a flat carousel; hero, services and reply time
+
+**Decision.** Fernanda approved, in this session: seven real projects in
+Recent work, shown in a carousel instead of the three card grid, flat at
+launch; hero headline option B; Services copy that combines the current
+wording with the Notion V2 deliverables; "I'll reply as soon as I can.";
+email only, no booking link; pricing unchanged. Full list in the
+[handoff](docs/handoff.md), "Decisions of 2026-11-26".
+
+**Why.** The three sample cards were the main launch blocker, and the
+Notion Project Library had seven projects ready with images in
+`image-sources/DONE`. A carousel keeps working as more projects are added.
+The 3D side cards were estimated at 60 to 80% more work than a flat
+carousel with a peek (a second, step based layout for desktop, because the
+motion rule bans scroll linked motion, plus Safari and focus testing), so
+they move to after launch. The headline keeps the first person voice while
+reading as a small studio.
+
+**What changed.**
+
+- Images: seven covers converted from `image-sources/DONE/<project>/Cover.png`
+  (1400 × 1050) to 800 × 600 WebP at quality 85, 4 to 50 KB each, in
+  `public/images/project-*.webp`. The sample `project-1` to `project-3`
+  files are removed. Slots and alt text in `src/data/images.ts`; the
+  `IMAGES.md` table updated. The dialog can show the image up to 685px
+  wide, so on sharp tablet screens it is slightly soft; a 1200 × 900
+  export would fix that if wanted.
+- Projects: `src/data/projects.ts` has the seven projects in this order:
+  LED Light Therapy (Websites), FourBurgers & FourCafé (Print), GreenScene
+  Agritek (Branding), The Big Win (Websites), Cardero Clothing (Branding),
+  Fraser Valley Poultry (Websites), InThink Group (Branding). Card text
+  from the Notion Project Library, trimmed to 22 and 110 characters.
+  Hyphens removed for the no dashes rule: "Chinese speaking", "Chinese
+  language", "Sub brand", "customer facing". Notion's "Modal
+  introduction" is not used; the dialog has no place for it.
+- Carousel: `RecentWork` in `src/components/sections/Sections.tsx`, styles
+  `.work-carousel` in `src/styles/site.ts`, script in `src/pages/index.astro`
+  next to the testimonial one, labels in `recentWork` in
+  `src/data/section-copy.ts`. Scroll snap track the full page width.
+  Phones: card 80% wide at the left gutter, the next one peeks in by about
+  40px. From 768px: centred, 48% wide; from 1024px: 28rem or 34% wide.
+  Arrow buttons ("Previous project", "Next project"), arrow keys on the
+  track or a card, and a polite live counter "1 of 7". Only the current
+  card's button is in the tab order and opens the dialog; a click on a
+  side card brings it to the current spot. Smooth scrolling only with
+  reduced motion off. Without the script the cards still swipe and open.
+- Hero: "Small studio. Thoughtful design. And I'm right in your
+  neighbourhood." in `src/data/site-copy.ts`.
+- Services: the three card bodies in `src/data/section-copy.ts` now name
+  landing pages and redesigns, simple guidelines, and menus, packaging,
+  signs and social posts. Illustrations unchanged.
+- Contact: `replyTime` is "I'll reply as soon as I can." in
+  `src/data/contact-copy.ts`.
+- Booking: the launch item is dropped from `README.md` and the handoff;
+  `PUBLIC_BOOKING_URL` stays in the code, unset, documented as not used.
+- Handoff: decisions, the domain renewal note and the after launch list
+  (V2 footer, more projects, 3D effect).
+
+**How it was checked.** In `npm run dev` at 375, 768, 1024 and 1440px:
+first card in place, all seven cards the same height, no horizontal page
+overflow; Next twice gives "3 of 7"; tapping a side card moves it without
+opening a dialog; a real ArrowLeft press steps back and focus follows to
+the new card's button; the current card opens its dialog and focus
+returns to it on close; at the last card Next is disabled and focus moves
+to Previous. At 1440 × 900 the section from heading to arrows is 843px
+tall. Hero fold rule: main button ends at 535 of 667 (375px) and 560 of
+568 (320px), both above the fold. Services cards stay level at 768px.
+`npm run typecheck`, `check:tokens`, `check:contrast` (all 123 pairs pass)
+and `check:springs` pass. `npm run build` stops only on the About draft.
+`check:sync` fails on design system files changed in Portfolio-framer, not
+in this change. Not checked: a real phone, a screen reader, Reduce Motion.
 
 ## 2026-11-22, Cursor source PNG kept only in image-sources
 

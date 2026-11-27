@@ -218,11 +218,15 @@ function projectView(project: Project) {
   }
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, label }: { project: Project; label: string }) {
   const view = projectView(project)
   return (
     <li
       className="work-card"
+      role="group"
+      aria-roledescription="slide"
+      aria-label={label}
+      data-work-slide
       data-incomplete-project={view.complete ? undefined : project.image}
       data-project-too-long={view.tooLong.length ? `${project.image} ${view.tooLong.join(" and ")}` : undefined}
     >
@@ -315,16 +319,45 @@ function ProjectPreview({ project }: { project: Project }) {
   )
 }
 
+// Recent work: a carousel of project cards, one centred at a time. Native
+// scroll snap gives swipe on touch; the inline script in index.astro adds
+// the arrow buttons, arrow keys, the counter and "tap a side card to bring
+// it to the centre". Only the centre card opens its dialog. Without the
+// script the cards still scroll and every card opens its dialog.
 export function RecentWork() {
+  const total = projects.length
+  const count = (n: number) => recentWork.count.replace("{n}", String(n)).replace("{total}", String(total))
   return (
     <section id="work" className="section" aria-labelledby="work-heading">
       <div className="container">
         <SectionIntro id="work-heading" heading={recentWork.heading} />
-        <ul className="grid-3">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+      </div>
+      <div className="work-carousel" data-work>
+        <ul
+          className="work-carousel__track"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={recentWork.carouselLabel}
+          tabIndex={0}
+          data-work-track
+        >
+          {projects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} label={count(index + 1)} />
           ))}
         </ul>
+        <div className="container">
+          <div className="work-carousel__controls" data-work-controls hidden>
+            <p className="work-carousel__count" aria-live="polite" data-work-count data-template={recentWork.count}>
+              {count(1)}
+            </p>
+            <IconButton variant="onPage" label={recentWork.previous} data-work-prev disabled>
+              <ChevronLeft />
+            </IconButton>
+            <IconButton variant="onPage" label={recentWork.next} data-work-next>
+              <ChevronRight />
+            </IconButton>
+          </div>
+        </div>
       </div>
       {projects.map((project) => (
         <ProjectPreview key={project.id} project={project} />

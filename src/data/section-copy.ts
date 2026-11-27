@@ -16,19 +16,19 @@ export const services: {
   items: [
     {
       title: "Websites",
-      body: "A clear website your customers find easy to use, on any phone. It shows what you do and how to reach you.",
+      body: "A new website, landing page or redesign that is easy to use on any phone, set up so customers can find you and reach you.",
       image: "icon-websites",
       tone: "sage",
     },
     {
       title: "Logos and branding",
-      body: "A logo, colours and fonts that make your business look professional and easy to recognize, on your sign, your cards and online.",
+      body: "A logo, colours and fonts that make your business easy to recognize, with simple guidelines so it looks the same everywhere.",
       image: "icon-logos",
       tone: "cream",
     },
     {
       title: "Print and marketing",
-      body: "Flyers, brochures, business cards and other printed pieces that match your logo and website, so everything looks like one business.",
+      body: "Menus, flyers, brochures, business cards, packaging, signs and social posts that match your logo, so it all looks like one business.",
       image: "icon-print",
       tone: "sky",
     },
@@ -39,6 +39,12 @@ export const recentWork = {
   heading: "Recent work",
   // The words under each card that say it opens more.
   cue: "View project",
+  // Carousel: names for screen readers, the arrow buttons and the counter.
+  carouselLabel: "Recent projects",
+  previous: "Previous project",
+  next: "Next project",
+  /** {n} and {total} are filled in: "1 of 7". */
+  count: "{n} of {total}",
   // Dialog labels.
   close: "Close",
   needed: "What was needed",

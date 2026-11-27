@@ -676,6 +676,56 @@ dialog.work-preview::backdrop {
   .work-card:hover .img-slot img { transform: scale(var(--effects-scale-active)); }
 }
 .work-preview__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
+
+/* Recent work carousel (Fernanda, 2026-11-26): flat, one card centred, the
+   cards either side peeking in so it is clear there are more. The track
+   runs the full page width. Card width and the track's side padding both
+   come from the carousel's own width (cqw), so the first and last cards
+   can sit in the centre too. No 3D: planned after launch. */
+.work-carousel { container-type: inline-size; display: grid; gap: var(--space-4); }
+/* Phones: the current card sits at the left gutter so the next one peeks in
+   on the right. From tablet up it sits in the centre with a card either
+   side. The script reads scroll-snap-align, so both stay in step. */
+.work-carousel__track {
+  --work-card-w: 80cqw;
+  --work-edge: var(--layout-gutter-mobile);
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-2) calc(100cqw - var(--work-card-w) - var(--work-edge)) var(--space-2) var(--work-edge);
+  scroll-padding-inline-start: var(--work-edge);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+.work-carousel__track > .work-card { flex: 0 0 var(--work-card-w); min-width: 0; display: grid; scroll-snap-align: start; scroll-snap-stop: always; }
+.work-carousel__track > .work-card > .ds-surface { height: 100%; }
+/* The scrollbar goes only once the buttons are there to replace it. */
+[data-ready] > .work-carousel__track { scrollbar-width: none; }
+[data-ready] > .work-carousel__track::-webkit-scrollbar { display: none; }
+.work-carousel__track:focus { outline: none; }
+.work-carousel__track:focus-visible { outline: var(--outline-focus-ring); outline-offset: calc(-1 * var(--space-1)); }
+/* A side card is a button that brings it to the centre (script). */
+[data-ready] .work-card:not([data-current]) .work-card__trigger { cursor: pointer; }
+.work-carousel__controls { display: flex; align-items: center; gap: var(--space-3); }
+.work-carousel__controls[hidden] { display: none; }
+.work-carousel__count { margin: 0 auto 0 0; font-size: var(--typography-body-s-size); line-height: var(--typography-body-s-line); }
+@media ${tablet} {
+  .work-carousel__track {
+    --work-card-w: 48cqw;
+    gap: var(--space-6);
+    padding-inline: calc((100cqw - var(--work-card-w)) / 2);
+    scroll-padding-inline-start: 0;
+  }
+  .work-carousel__track > .work-card { scroll-snap-align: center; }
+}
+@media ${desktop} {
+  .work-carousel__track { --work-card-w: min(28rem, 34cqw); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .work-carousel__track { scroll-behavior: smooth; }
+}
 `
 
 // About: a photo beside a short intro, with two tags and a sparkle on the

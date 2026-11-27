@@ -29,7 +29,7 @@ const formCta = "Tell me about your business"
 export const FORM_HREF = "#contact-form"
 
 // The booking page for a free chat, from PUBLIC_BOOKING_URL (an https
-// address). Not set yet: Fernanda has no booking page. While it is empty
+// address). Not used: the page is email only (Fernanda, 2026-11-26). While it is empty
 // nothing on the page mentions or links to booking.
 const bookingUrl = (() => {
   const value = (import.meta.env?.PUBLIC_BOOKING_URL ?? "").trim()
@@ -54,7 +54,7 @@ export const header = {
 
 export const hero = {
   eyebrow: "Vancouver designer",
-  heading: "Need a website or a logo? I'm a designer right in your neighbourhood.",
+  heading: "Small studio. Thoughtful design. And I'm right in your neighbourhood.",
   lede: "Custom websites and branding for Vancouver small businesses. I'll guide you from first idea to launch, without the agency hassle.",
   primaryCta: mainCta,
   secondaryCta: "See plans",

@@ -258,6 +258,103 @@ const jsonLd = {
         quotes.setAttribute("data-ready", "")
         quoteUpdate()
       }
+      // Recent work carousel: arrow buttons, arrow keys and the counter for
+      // the centred scroll snap track. A tap on a side card brings it to the
+      // centre instead of opening its dialog; only the centre card's button
+      // is in the tab order and opens the dialog. Without this script the
+      // cards still swipe and every card opens its dialog.
+      var work = document.querySelector("[data-work]")
+      if (work) {
+        var workTrack = work.querySelector("[data-work-track]")
+        var workPrev = work.querySelector("[data-work-prev]")
+        var workNext = work.querySelector("[data-work-next]")
+        var workCount = work.querySelector("[data-work-count]")
+        var workSlides = Array.prototype.slice.call(workTrack.querySelectorAll("[data-work-slide]"))
+        var workTotal = workSlides.length
+        // The scroll position that puts slide i in place, measured: at the
+        // left gutter on phones, in the centre from tablet up (CSS
+        // scroll-snap-align says which).
+        var workLeft = function (i) {
+          var box = workSlides[i].getBoundingClientRect()
+          var trackBox = workTrack.getBoundingClientRect()
+          var left = box.left - trackBox.left + workTrack.scrollLeft
+          if (getComputedStyle(workSlides[i]).scrollSnapAlign.indexOf("center") !== -1) return left + box.width / 2 - workTrack.clientWidth / 2
+          return left - (parseFloat(getComputedStyle(workTrack).scrollPaddingInlineStart) || 0)
+        }
+        var workIndex = function () {
+          var best = 0
+          for (var i = 1; i < workTotal; i++) {
+            if (Math.abs(workLeft(i) - workTrack.scrollLeft) < Math.abs(workLeft(best) - workTrack.scrollLeft)) best = i
+          }
+          return best
+        }
+        var workTarget = null
+        var workSettle = 0
+        var workCurrent = -1
+        var workSettleSoon = function () {
+          clearTimeout(workSettle)
+          workSettle = setTimeout(function () {
+            workTarget = null
+            workUpdate()
+          }, 150)
+        }
+        var workUpdate = function () {
+          var i = workTarget === null ? workIndex() : workTarget
+          var atStart = i === 0
+          var atEnd = i === workTotal - 1
+          if (atStart && document.activeElement === workPrev) workNext.focus()
+          if (atEnd && document.activeElement === workNext) workPrev.focus()
+          workPrev.disabled = atStart
+          workNext.disabled = atEnd
+          var text = workCount.getAttribute("data-template").replace("{n}", i + 1).replace("{total}", workTotal)
+          if (workCount.textContent !== text) workCount.textContent = text
+          if (i === workCurrent) return
+          // Keyboard focus on a card's button follows the card to the centre.
+          var focusedCard = document.activeElement && document.activeElement.closest ? document.activeElement.closest("[data-work-slide]") : null
+          workCurrent = i
+          workSlides.forEach(function (slide, n) {
+            var current = n === i
+            slide.toggleAttribute("data-current", current)
+            slide.querySelector("[data-preview-open]").tabIndex = current ? 0 : -1
+          })
+          if (focusedCard && workTrack.contains(focusedCard)) workSlides[i].querySelector("[data-preview-open]").focus({ preventScroll: true })
+        }
+        // Smooth or instant comes from CSS scroll-behavior, which is smooth
+        // only when reduced motion is off.
+        var workGoTo = function (index) {
+          workTarget = Math.max(0, Math.min(workTotal - 1, index))
+          workTrack.scrollTo({ left: workLeft(workTarget) })
+          workUpdate()
+          workSettleSoon()
+        }
+        var workGo = function (step) {
+          workGoTo((workTarget === null ? workIndex() : workTarget) + step)
+        }
+        workPrev.addEventListener("click", function () { workGo(-1) })
+        workNext.addEventListener("click", function () { workGo(1) })
+        workTrack.addEventListener("keydown", function (event) {
+          if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return
+          event.preventDefault()
+          workGo(event.key === "ArrowRight" ? 1 : -1)
+        })
+        // Capture phase, so a side card's click never reaches the dialog
+        // opener (previewDialog.ts listens on the document).
+        workTrack.addEventListener("click", function (event) {
+          var slide = event.target instanceof Element ? event.target.closest("[data-work-slide]") : null
+          if (!slide || slide.hasAttribute("data-current")) return
+          event.preventDefault()
+          event.stopPropagation()
+          workGoTo(workSlides.indexOf(slide))
+        }, true)
+        workTrack.addEventListener("scroll", function () {
+          workSettleSoon()
+          if (workTarget === null) workUpdate()
+        }, { passive: true })
+        window.addEventListener("resize", workUpdate)
+        work.querySelector("[data-work-controls]").hidden = false
+        work.setAttribute("data-ready", "")
+        workUpdate()
+      }
       if ("IntersectionObserver" in window) {
         // Phones: hide the sticky "Tell me about your business" bar while the
         // form is on screen, and while the hero's own button is on screen (so

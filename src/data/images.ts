@@ -31,26 +31,58 @@ const slots = [
   { id: "step-2", src: "/images/step-2.webp", alt: "", width: 192, height: 192 },
   { id: "step-3", src: "/images/step-3.webp", alt: "", width: 192, height: 192 },
   { id: "step-4", src: "/images/step-4.webp", alt: "", width: 192, height: 192 },
+  // Recent work covers, converted from image-sources/DONE/<project>/Cover.png
+  // (1400 × 1050) to 800 × 600 WebP at quality 85, 4 to 50 KB each
+  // (Fernanda, 2026-11-26). The card shows them decoratively; the dialog
+  // uses this alt text.
   {
-    id: "project-1",
-    src: "/images/project-1.webp",
-    alt: "",
-    width: 640,
-    height: 480,
+    id: "project-led-therapy",
+    src: "/images/project-led-therapy.webp",
+    alt: "Responsive LED Quantum Light Therapy website on a desktop monitor, tablet and phone, with a navy banner reading #BringTheBalanceBack.",
+    width: 800,
+    height: 600,
   },
   {
-    id: "project-2",
-    src: "/images/project-2.webp",
-    alt: "",
-    width: 640,
-    height: 480,
+    id: "project-fourburgers",
+    src: "/images/project-fourburgers.webp",
+    alt: "Yellow FourBurgers takeaway box beside a burger on patterned wrapping paper, a cup of juice and potato wedges.",
+    width: 800,
+    height: 600,
   },
   {
-    id: "project-3",
-    src: "/images/project-3.webp",
-    alt: "",
-    width: 640,
-    height: 480,
+    id: "project-greenscene",
+    src: "/images/project-greenscene.webp",
+    alt: "GreenScene logo above racehorses and jockeys galloping on a green turf track.",
+    width: 800,
+    height: 600,
+  },
+  {
+    id: "project-big-win",
+    src: "/images/project-big-win.webp",
+    alt: "The Big Win Lunar New Year giveaway page on a desktop monitor and phone, in red and gold, offering a chance to win an iPad Air.",
+    width: 800,
+    height: 600,
+  },
+  {
+    id: "project-cardero",
+    src: "/images/project-cardero.webp",
+    alt: "Cardero Clothing logo in gold on navy: a C inside a diamond above the wordmark.",
+    width: 800,
+    height: 600,
+  },
+  {
+    id: "project-fraser-valley",
+    src: "/images/project-fraser-valley.webp",
+    alt: "Fraser Valley Specialty Poultry logo: a hand drawn barn and silo above a red ribbon banner.",
+    width: 800,
+    height: 600,
+  },
+  {
+    id: "project-inthink",
+    src: "/images/project-inthink.webp",
+    alt: "InThink Group wordmark in light grey on dark navy, with geometric cut letterforms.",
+    width: 800,
+    height: 600,
   },
   // Fernanda's portrait for the About section and its dialog. Converted
   // from image-sources/about-portrait.png (800 × 1000, WebP quality 90).
