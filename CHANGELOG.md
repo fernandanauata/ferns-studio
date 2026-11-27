@@ -31,6 +31,13 @@ decision, not per file or token.
   (fonts, type roles, letter spacing) are identical in both repos
   (compared 2026-11-26), so recopying changes no type. It would change
   the Link underline colour.
+- **Type table gap in Portfolio-framer.** The published Nest Atlas Type
+  table lists H1 to H4, Sub, Body S, Body XS, Label, Eyebrow and Mono
+  label, but `Tokens.tsx` also has button, overline, stat, caption,
+  monoValue, initials, emphasis, emphasisLarge, subheading and cardTitle.
+  The Button component uses `button` (18px, 300), so this page keeps it.
+  In Portfolio-framer, add the roles components use to the Type table or
+  mark them "component only", and decide on the rest.
 - **Two values with no token.** The 30rem desktop card width in the
   carousel and the `4.5em` minimum width of its "1 of 7" counter
   ([site.ts](src/styles/site.ts)) have no design system token. Keep them,
@@ -56,6 +63,47 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-11-26, Only the published Type table roles; no bold
+
+**Decision.** Fernanda asked why text looked bold when her design system
+has no bold, and decided the page uses only the roles in the published
+Nest Atlas Type table: H1 to H4, Sub, Body S, Body XS, Label, Eyebrow and
+Mono label. Never emphasis, emphasisLarge, subheading or cardTitle. The
+eyebrows stay as they are. The design system Button keeps its own
+`button` role. This replaces the 2026-11-07 hero H1 (h2 size times 1.5
+at weight 500).
+
+**Why.** The heavier text came from Tokens.tsx roles at 500 and 600 that
+the Type table does not show, and the form confirmation used a browser
+bold of 700. Intro text, call to action lines and quotes are running
+text, so they take Sub, not a heading role. The placeholder name takes
+Body S so it stays one step above the Body XS label under it.
+
+**What changed.**
+- Hero H1: `typography.h1` as Text sets it (34px on phones, 64px from
+  about 1067px, weight 300). [site.ts](src/styles/site.ts) only keeps
+  balanced wrapping.
+- Emphasis to Sub: "What was needed" and "What I delivered" in the
+  project dialogs, "View project" on the cards, testimonial client names.
+- FAQ questions: H4 (16 to 18px, Inter Display 300).
+- Subheading to Sub: the intro paragraphs, call to action lines,
+  testimonial quotes outside the carousel, and the Product teams and
+  Steps intros.
+- Placeholder project name: Body S.
+- Form plan line: the chosen plan keeps the line's weight (400).
+Files: [site.ts](src/styles/site.ts),
+[Sections.tsx](src/components/sections/Sections.tsx). Open item added for
+the Type table gap in Portfolio-framer.
+
+**How it was checked.** A script matched every visible text element
+against the Type table roles plus `button` at 320, 375, 768, 1024 and
+1440px: every element matches, and nothing is above weight 400 except
+the eyebrows. The plan line's emphasised plan computes to 400. The H1 and
+main button stay above the fold (button bottom 471 of 667 at 375x667,
+512 of 568 at 320x568, 626 of 900 at 1440x900). `npm run typecheck`,
+`check:tokens`, `check:contrast` (output identical to before) and
+`check:springs` pass.
 
 ## 2026-11-26, Typography follows the tokens everywhere
 

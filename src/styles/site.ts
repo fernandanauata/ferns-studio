@@ -85,7 +85,7 @@ p { margin: 0; }
 .section--tint { background-color: var(--color-brand-primary-100); color: var(--color-text-onTint); }
 .section--dark { background-color: var(--color-background-inverseBrand); color: var(--color-text-onDark); }
 .section__intro { display: grid; gap: var(--semantic-spacing-stack-default); max-width: var(--layout-max-width-text); margin-bottom: var(--semantic-spacing-fluid-section-compact); }
-.lede { font-size: var(--typography-subheading-size); line-height: var(--typography-subheading-line); }
+.lede { font-size: var(--typography-sub-size); line-height: var(--typography-sub-line); }
 .small { font-size: var(--typography-body-s-size); line-height: var(--typography-body-s-line); }
 
 .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--semantic-spacing-inline-md); }
@@ -100,7 +100,7 @@ p { margin: 0; }
   align-items: center;
   min-height: var(--size-touch-target);
 }
-.cta-line { font-size: var(--typography-subheading-size); line-height: var(--typography-subheading-line); }
+.cta-line { font-size: var(--typography-sub-size); line-height: var(--typography-sub-line); }
 .section__cta { margin-top: var(--space-8); }
 
 /* Phones: full width buttons may wrap to two lines instead of overflowing
@@ -211,17 +211,10 @@ const hero = `
 }
 .hero__grid { display: grid; gap: var(--semantic-spacing-fluid-hero-gap); align-items: center; }
 .hero__copy { display: grid; gap: var(--space-6); justify-items: start; }
-/* The page's one H1: 1.5 times the section heading size (typography.h2,
-   which resolves against the viewport like the section headings do, since
-   no ancestor is a size container), one weight step heavier (emphasis,
-   500, against the headings' 300). Text sets its size inline, hence
-   !important. Balanced wrapping keeps a single word off the last line. */
-#hero-heading {
-  font-size: calc(var(--typography-h2-size) * 1.5) !important;
-  font-weight: var(--typography-emphasis-weight) !important;
-  line-height: var(--typography-h1-line) !important;
-  text-wrap: balance;
-}
+/* The page's one H1 uses typography.h1 as set by Text (Nest Atlas Type
+   table, 2026-11-26). Balanced wrapping keeps a single word off the last
+   line. */
+#hero-heading { text-wrap: balance; }
 .hero__copy .lede { max-width: var(--layout-max-width-text); }
 .hero__copy .button-row, .product__copy .button-row { justify-self: stretch; }
 .hero__art { position: relative; isolation: isolate; padding-block: var(--space-10) var(--space-3); }
@@ -267,7 +260,7 @@ const imageSlot = `
   text-align: center;
 }
 .img-slot__label { display: grid; gap: var(--space-1); }
-.img-slot__name { font-weight: var(--typography-card-title-weight); }
+.img-slot__name { font-size: var(--typography-body-s-size); font-weight: var(--typography-body-s-weight); line-height: var(--typography-body-s-line); }
 .img-slot--img { padding: 0; border: 0; background: none; }
 .img-slot--img img { width: 100%; height: 100%; object-fit: contain; }
 .icon-slot { width: var(--space-24); }
@@ -378,9 +371,9 @@ const cards = `
 .project { display: grid; gap: var(--semantic-spacing-stack-default); justify-items: start; align-content: start; }
 
 .quote { margin: 0; display: grid; gap: var(--space-4); height: 100%; grid-template-rows: 1fr auto; }
-.quote blockquote { margin: 0; color: var(--color-text-secondary); font-size: var(--typography-subheading-size); line-height: var(--typography-subheading-line); }
+.quote blockquote { margin: 0; color: var(--color-text-secondary); font-size: var(--typography-sub-size); line-height: var(--typography-sub-line); }
 .quote figcaption { display: grid; gap: var(--space-2); }
-.quote__name { font-weight: var(--typography-emphasis-weight); color: var(--color-text-secondary); }
+.quote__name { font-weight: var(--typography-sub-weight); color: var(--color-text-secondary); }
 .quote__project { font-size: var(--typography-body-s-size); line-height: var(--typography-body-s-line); }
 
 /* Testimonials: heading beside one review at a time in a lavender card
@@ -487,6 +480,8 @@ const form = `
   background-color: var(--color-brand-primary-100);
   color: var(--color-text-secondary);
 }
+/* The chosen plan keeps the line's weight: the Type table has no bold. */
+.form-plan strong { font-weight: inherit; }
 .form-plan__remove {
   flex: none;
   display: inline-grid;
@@ -721,7 +716,7 @@ dialog.work-preview::backdrop {
 .work-card > .ds-surface { display: grid; }
 .project--card { grid-template-rows: auto auto auto 1fr auto; height: 100%; }
 .project--card .img-slot { width: 100%; }
-.work-card__cue { align-self: end; font-weight: var(--typography-emphasis-weight); }
+.work-card__cue { align-self: end; font-weight: var(--typography-sub-weight); }
 /* A project's categories (one to three badges, 2026-11-26): one row on a
    phone card, wrapping only if a longer category is ever added. */
 .project-tags {

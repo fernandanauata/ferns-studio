@@ -380,7 +380,7 @@ function ProjectPreview({ project }: { project: Project }) {
             {view.outcome}
           </Text>
           <div className="work-preview__block">
-            <Text variant="emphasis" as="h3" color="secondary">
+            <Text variant="sub" as="h3" color="secondary">
               {recentWork.needed}
             </Text>
             <Text variant="sub" color="primary">
@@ -388,7 +388,7 @@ function ProjectPreview({ project }: { project: Project }) {
             </Text>
           </div>
           <div className="work-preview__block">
-            <Text variant="emphasis" as="h3" color="secondary">
+            <Text variant="sub" as="h3" color="secondary">
               {recentWork.delivered}
             </Text>
             <ul className="feature-list">
@@ -547,7 +547,7 @@ export function ProductTeams() {
           <Text variant="h2" color="secondary" id="product-heading">
             {productTeams.heading}
           </Text>
-          <Text variant="subheading" color="primary">{productTeams.body}</Text>
+          <Text variant="sub" color="primary">{productTeams.body}</Text>
           <p className="visually-hidden" id="product-skills">
             {productTeams.skillsLabel}
           </p>
@@ -581,7 +581,7 @@ export function HowItWorks() {
     <section id="how-it-works" className="section section--tint" aria-labelledby="steps-heading">
       <div className="container">
         <SectionIntro id="steps-heading" heading={steps.heading}>
-          <Text variant="subheading" color="primary">{steps.intro}</Text>
+          <Text variant="sub" color="primary">{steps.intro}</Text>
         </SectionIntro>
         <ol className="steps">
           {steps.items.map((step, index) => (
@@ -753,7 +753,7 @@ export function Questions() {
           {questions.items.map((item) => (
             <details key={item.q}>
               <summary>
-                <Text variant="emphasisLarge" as="span">{item.q}</Text>
+                <Text variant="h4" as="span">{item.q}</Text>
                 <SystemIcon size="md">
                   <ChevronDown />
                 </SystemIcon>
