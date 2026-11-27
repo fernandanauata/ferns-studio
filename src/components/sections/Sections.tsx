@@ -348,7 +348,13 @@ function ProjectPreview({ project }: { project: Project }) {
     <dialog className="work-preview" id={view.id} aria-labelledby={titleId} data-preview>
       <div className="work-preview__top">
         <div className="work-preview__badges">
-          <ProjectTags services={view.services} />
+          {/* Tablet and up: the tags sit in the top bar. Phones: under the
+              title (below), so the bar keeps one row (Fernanda, 2026-11-26).
+              Only one copy is displayed at a time, so screen readers hear
+              the tags once. */}
+          <div className="work-preview__tags work-preview__tags--bar">
+            <ProjectTags services={view.services} />
+          </div>
           {view.complete ? null : (
             <Badge size="md" tone="brand">
               {recentWork.sampleBadge}
@@ -367,6 +373,9 @@ function ProjectPreview({ project }: { project: Project }) {
           <Text variant="h3" as="h2" color="secondary" id={titleId}>
             {view.title}
           </Text>
+          <div className="work-preview__tags work-preview__tags--title">
+            <ProjectTags services={view.services} />
+          </div>
           <Text variant="sub" color="primary">
             {view.outcome}
           </Text>

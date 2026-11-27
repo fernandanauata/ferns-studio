@@ -10,13 +10,14 @@
 //
 // title: a short name, shown under the image and read out on its thumbnail.
 // alt:   what the image shows. The cover's comes from images.ts.
+// Titles and alt text approved by Fernanda on 2026-11-26.
 // No dashes of any kind in either.
 //
 // Left out on purpose:
 //   The Big Win 01 and FourBurgers 02 are the same files as their covers.
 //   InThink 01 is the cover logo again with a label.
-//   GreenScene 04 (social media graphics) still has "Lorem ipsum" text in
-//   one post; add it back once the export is fixed.
+//   GreenScene 04 (social media graphics) has "Lorem ipsum" text in one
+//   post. Fernanda decided to leave it out (2026-11-26).
 
 import { images, type ImageId } from "./images.ts"
 

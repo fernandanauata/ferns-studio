@@ -6,18 +6,6 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **Review the alt text and titles of the dialog images** in
-  [gallery.ts](src/data/gallery.ts) (drafts, 2026-11-26), and the earlier
-  2026-11-26 changes in `npm run dev`: the carousel (option A, controls in
-  the heading row), the seven projects, the hero headline and Services
-  copy.
-- **Dialog images left out, waiting on you.** GreenScene 04 (social media
-  graphics) still shows "Lorem ipsum dolor sit amet" in the jumping horse
-  post: send a fixed export to add it back, or say to keep it out.
-  InThink 01 is out as a near copy of the cover; say if you want it in.
-- **Dialog top bar on phones.** With three tags, the tags and the Close
-  button wrap to two rows at 375px (88px tall). Say if you want the tags
-  moved under the dialog's title on phones instead.
 - **Carousel and gallery checks left for you.** A real phone swipe, a
   screen reader (the carousel, and the gallery's thumbnails and "2 of 5"
   announcement), and Reduce Motion (the slide is instant with it on; not
@@ -61,6 +49,30 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-11-26, Project dialog: tags under the title on phones; images settled
+
+**Decision.** Fernanda chose to move the dialog's tags under the project
+title on phones, so the top bar keeps one row. She approved the gallery
+alt text and titles as drafted, and decided that GreenScene 04 (the post
+with "Lorem ipsum" text) and InThink 01 stay out of the dialogs for good.
+
+**Why.** With three tags, the tags and the Close button wrapped to two
+rows at 375px (an 88px top bar).
+
+**What changed.** [Sections.tsx](src/components/sections/Sections.tsx):
+the dialog renders the tags twice, in the top bar and right under the
+title; [site.ts](src/styles/site.ts) displays only one of them (the top
+bar from 768px up, under the title on phones), so screen readers hear the
+tags once. [gallery.ts](src/data/gallery.ts) comments record the approval
+and the two left out images. Three open items removed. Handoff updated.
+
+**How it was checked.** Dev preview, LED Light Therapy dialog: at 375 the
+top bar is one row (76px: the 51px Close button and padding), the tags
+show 16px under the title on one row, and the top bar copy is hidden. At
+768, 1024 and 1440 the tags show in the top bar on one row (84px) and the
+copy under the title is hidden. Screenshot at 375. `npm run typecheck`,
+`check:tokens`, `check:contrast` and `check:springs` pass.
 
 ## 2026-11-26, Recent work: projects can have more than one category
 

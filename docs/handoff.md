@@ -107,8 +107,9 @@ Add its link to [section 1](#1-identifiers) when ready.
   (30 images, 6 to 98 KB). The script sets the image addresses only when a
   dialog opens. Left out: The Big Win 01 and FourBurgers 02 (same files as
   their covers), InThink 01 (the cover logo again), GreenScene 04 (has
-  "Lorem ipsum" text in one post, waiting on a fixed export). Alt text is
-  a draft for Fernanda's review.
+  "Lorem ipsum" text in one post); both decided by Fernanda, 2026-11-26.
+  Alt text and titles approved by Fernanda (2026-11-26). In the dialog the
+  tags sit in the top bar from 768px up and under the title on phones.
 - **Hero headline:** "Small studio. Thoughtful design. And I'm right in
   your neighbourhood." (option B, blending the Notion V2 line with the
   first person voice). Fold rule still passes: main button ends at 535 of

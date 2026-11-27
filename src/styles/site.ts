@@ -698,6 +698,13 @@ dialog.work-preview::backdrop {
     padding: var(--semantic-spacing-inset-card);
   }
 }
+/* Project tags in the dialog: in the top bar from 768px up, under the
+   title on phones (one copy displayed at a time). */
+.work-preview__tags--title { display: none; }
+@media ${belowTablet} {
+  .work-preview__tags--bar { display: none; }
+  .work-preview__tags--title { display: block; }
+}
 @media ${belowTablet} {
   /* Phones: the call to action fills the sheet width. */
   .work-preview__cta .ds-button { width: 100%; }
