@@ -758,7 +758,8 @@ dialog.work-preview::backdrop {
   grid-template-areas: "head" "track" "nav";
 }
 .work-carousel__head { grid-area: head; }
-.work-carousel__nav { grid-area: nav; margin-top: var(--space-4); }
+/* Phones: the controls sit centred under the cards. */
+.work-carousel__nav { grid-area: nav; margin-top: var(--space-4); display: flex; justify-content: center; }
 .work-carousel__track {
   grid-area: track;
   --work-gutter: var(--layout-gutter-mobile);

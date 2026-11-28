@@ -64,6 +64,32 @@ decision, not per file or token.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
 
+## 2026-11-27, Phones: "More about me" full width; carousel controls centred
+
+**Decision.** From Fernanda's first review on her own phone: the About
+section's "More about me" button fills the width on phones like the page's
+other main buttons, and the Recent work controls (previous, "1 of 7",
+next) sit centred under the cards instead of on the left.
+
+**Why.** Seen on her iPhone: the button sat at its own width, out of step
+with the full width hero buttons, and the controls left aligned under a
+centred looking card read as off balance.
+
+**What changed.**
+- [Sections.tsx](src/components/sections/Sections.tsx): the About button
+  uses the Button's own `fullWidth="mobile"` instead of `"never"`. Tablet
+  and desktop keep its natural width.
+- [site.ts](src/styles/site.ts): `.work-carousel__nav` is a centred flex
+  row below 768px. From 768px up the existing rule still puts the controls
+  on the right of the heading row.
+
+**How it was checked.** In the browser at 375 × 812 the button measures the
+full content width (343px between 16px gutters) and the controls have 84px
+on each side. At 1280 × 900 the button keeps its natural width (193px) and
+the controls stay flush right in the heading row. `npm run typecheck` and
+`check:tokens` pass. Phones on the same Wi-Fi can review the dev server
+with `npm run dev -- --host` at the Mac's network address, port 4321.
+
 ## 2026-11-26, Only the published Type table roles; no bold
 
 **Decision.** Fernanda asked why text looked bold when her design system

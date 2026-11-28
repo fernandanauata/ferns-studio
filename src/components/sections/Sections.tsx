@@ -493,7 +493,7 @@ export function About() {
           </Text>
           <p className="lede">{about.intro}</p>
           <div>
-            <Button variant="secondary" fullWidth="never" aria-haspopup="dialog" data-preview-open="preview-about">
+            <Button variant="secondary" fullWidth="mobile" aria-haspopup="dialog" data-preview-open="preview-about">
               {about.more}
             </Button>
           </div>
