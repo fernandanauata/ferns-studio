@@ -30,8 +30,10 @@ decision, not per file or token.
   you.** A real phone and a screen reader.
 - **Domain renewal.** The custom domain was reported to expire on
   2026-12-16; you plan to renew it in early December.
-- **GitHub: create the private repo and push `main`.** Waiting for your
-  go. Push `main` only; the two `handoff-phase-0*` branches stay local.
+- **GitHub settings to turn on.** In
+  [the repo's settings](https://github.com/fernandanauata/ferns-studio/settings):
+  Dependabot alerts (free). Secret scanning, push protection and branch
+  protection on `main` may need a paid plan on a private repo.
 - **Pre-push review: items set aside ("not now", 2026-11-27).** Rewriting
   history so the 129 existing commits stop showing ferhcard@gmail.com (only
   matters if the repo ever turns public); moving internal notes out of
@@ -82,6 +84,23 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-11-27, The repo is on GitHub, private, `main` only
+
+**Decision.** Fernanda gave the go to create a private GitHub repo and
+push `main`. The two `handoff-phase-0*` branches stay local.
+
+**Why.** A backup off her Mac and a place for future work, without
+making anything public.
+
+**What changed.** New private repo
+[fernandanauata/ferns-studio](https://github.com/fernandanauata/ferns-studio),
+default branch `main`. Local `main` tracks `origin/main`. No files
+changed except this entry.
+
+**How it was checked.** `gh repo view` reports `PRIVATE` with default
+branch `main`. `git ls-remote origin` lists only `refs/heads/main`, at
+the same commit as local `main` (238c99f, 111 commits).
 
 ## 2026-11-27, Pre-push security review and hardening before GitHub
 
