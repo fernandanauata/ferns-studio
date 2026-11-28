@@ -71,6 +71,23 @@ decision, not per file or token.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
 
+## 2026-11-27, Ferns Studio recorded in Notion Memory
+
+**Decision.** At Fernanda's request, the studio name is saved where her
+other projects and agents can find it: her Notion Memory.
+
+**Why.** So every project, not only this repo, knows the business is
+called Ferns Studio.
+
+**What changed.** Nothing in this repo except this entry. In Notion: a new
+Work memory "Ferns Studio" (the name, what the studio offers, when to use
+the studio name and when her own, what still carries her own name, where
+this page's repo lives), and a "Current work" line on her "About
+Fernanda" page linking to it.
+
+**How it was checked.** The memory page was fetched back after saving and
+reads as written.
+
 ## 2026-11-27, The project is called Ferns Studio
 
 **Decision.** Fernanda named the project Ferns Studio, both on the page
