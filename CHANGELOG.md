@@ -6,6 +6,13 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
+- **Ferns Studio: the rest of the name.** The email
+  (contact@fernandanauata.com), the portfolio link, the share image
+  (`og-image.jpg`) and the favicon still carry your own name or no name.
+  Say if any should change, for example a fernsstudio domain or a
+  wordmark in the header instead of plain text. The folder on your Mac is
+  still `neighborhood-landing`; renaming it is safe but needs a new chat
+  opened in the renamed folder.
 - **Carousel and gallery checks left for you.** A real phone swipe, a
   screen reader (the carousel, and the gallery's thumbnails and "2 of 5"
   announcement), and Reduce Motion (the slide is instant with it on; not
@@ -63,6 +70,31 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-11-27, The project is called Ferns Studio
+
+**Decision.** Fernanda named the project Ferns Studio, both on the page
+and inside the repo. The tab title reads "Web & Logo Designer in Vancouver
+| Ferns Studio". Her own name stays in the About copy, the contact email,
+the portfolio link and the search data as the studio's founder.
+
+**Why.** A studio name for the business, chosen by Fernanda.
+
+**What changed.**
+- [site-copy.ts](src/data/site-copy.ts): `site.name` is "Ferns Studio"
+  (header, `og:site_name`, search data), `site.title` ends in "Ferns
+  Studio", the footer line reads "Ferns Studio · Vancouver, BC". New
+  `site.owner` holds "Fernanda Nauata".
+- [index.astro](src/pages/index.astro): the ProfessionalService search
+  data adds `founder`, a Person named from `site.owner`, so searches for
+  her name still find the page.
+- [README.md](README.md) title, and the package name in
+  [package.json](package.json) and `package-lock.json`, are
+  `ferns-studio`. The folder keeps its name (see open items).
+
+**How it was checked.** In the browser the tab title, the header, the
+footer line, `og:site_name` and the search data's `founder` all read as
+above, and the header still fits on one row. `npm run typecheck` passes.
 
 ## 2026-11-27, Phones: "More about me" full width; carousel controls centred
 

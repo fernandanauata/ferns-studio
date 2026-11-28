@@ -467,6 +467,8 @@ question, so any of them can be reopened.
 
 ## 1. Identifiers
 
+- Project name: Ferns Studio (2026-11-27; package `ferns-studio`). The
+  folder keeps its old name.
 - Repo: `/Users/fernandanauata/Developer/neighborhood-landing`, branch
   `main`. Astro with static output, React only for the design system atoms.
 - Commands: `npm run dev`, `npm run build` (fails on placeholders),

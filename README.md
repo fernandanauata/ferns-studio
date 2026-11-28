@@ -1,6 +1,6 @@
-# Neighbourhood landing page
+# Ferns Studio
 
-One page for Fernanda Nauata's freelance web and logo design, for small
+One page for Ferns Studio, Fernanda Nauata's freelance web and logo design, for small
 businesses across Greater Vancouver and the Fraser Valley. People arrive
 from a QR code on a poster, mostly on phones.
 

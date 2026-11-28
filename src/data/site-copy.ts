@@ -5,12 +5,13 @@ const [greaterVancouver, fraserValley] = serviceAreas
 export const serviceRegion = `${greaterVancouver} and the ${fraserValley}`
 
 export const site = {
-  name: "Fernanda Nauata",
+  name: "Ferns Studio",
+  owner: "Fernanda Nauata",
   email: "contact@fernandanauata.com",
   portfolioUrl: "https://fernandanauata.com/",
   locality: "Vancouver, BC",
   serviceAreas,
-  title: "Web & Logo Designer in Vancouver | Fernanda Nauata",
+  title: "Web & Logo Designer in Vancouver | Ferns Studio",
   description: `Websites, branding and print for small businesses across ${serviceRegion}. Based in Vancouver, BC.`,
 }
 
@@ -72,6 +73,6 @@ export const ctaLines = {
 }
 
 export const footer = {
-  line: "Fernanda Nauata · Vancouver, BC",
+  line: "Ferns Studio · Vancouver, BC",
   portfolio: "My portfolio",
 }
