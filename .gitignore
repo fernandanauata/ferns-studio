@@ -9,3 +9,33 @@ lighthouse/
 .DS_Store
 screenshots/
 image-sources/
+
+# Keys and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+credentials*.json
+service-account*.json
+*-service-account.json
+.npmrc
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS files
+Thumbs.db

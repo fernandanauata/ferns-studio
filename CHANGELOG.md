@@ -30,9 +30,21 @@ decision, not per file or token.
   you.** A real phone and a screen reader.
 - **Domain renewal.** The custom domain was reported to expire on
   2026-12-16; you plan to renew it in early December.
-- **Design system copy is behind.** On 2026-11-26 `npm run check:sync`
-  reported `Components/Atoms/TextInput.tsx`, `DesignSystem/TokenPrimitives.ts`
-  and `DesignSystem/Tokens.tsx` behind Portfolio-framer. Decide when to
+- **GitHub: create the private repo and push `main`.** Waiting for your
+  go. Push `main` only; the two `handoff-phase-0*` branches stay local.
+- **Pre-push review: items set aside ("not now", 2026-11-27).** Rewriting
+  history so the 129 existing commits stop showing ferhcard@gmail.com (only
+  matters if the repo ever turns public); moving internal notes out of
+  `docs/handoff.md`, `CHANGELOG.md` and `README.md` before any public use;
+  `npm update` (patch updates for astro, its integrations, motion and
+  lucide-react). Before the form backend goes live: a short privacy notice
+  on the form, plus validation and rate limiting on the server. Confirm
+  consent for testimonial first names and rights for the 5 projects
+  without a recorded rights note.
+- **Design system copy is behind.** On 2026-11-27 `npm run check:sync`
+  reported six files behind Portfolio-framer: `Button.tsx`,
+  `IconButton.tsx`, `Link.tsx`, `TextInput.tsx`, `TokenPrimitives.ts` and
+  `Tokens.tsx` (three on 2026-11-26). Decide when to
   recopy them, following [SYNC.md](src/design-system/SYNC.md).
   `npm run check` stops at this step until then. The typography tokens
   (fonts, type roles, letter spacing) are identical in both repos
@@ -70,6 +82,41 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-11-27, Pre-push security review and hardening before GitHub
+
+**Decision.** Before the first push to a private GitHub repo, Fernanda
+asked for a security review, then approved four fixes: scan with
+gitleaks, widen `.gitignore`, use her GitHub noreply email for future
+commits in this repo, and let `check:sync` run without the
+Portfolio-framer folder. She set aside the history rewrite, the doc
+cleanup and `npm update` for now. Only `main` will be pushed.
+
+**Why.** Secrets or personal data that reach GitHub can't be fully taken
+back, and anyone cloning the repo should be able to run the checks.
+
+**What changed.**
+- `.gitignore`: adds key and certificate files (`*.pem`, `*.key`, `*.p12`,
+  `*.pfx`, `*.crt`), credential and service account JSON, `.npmrc`, logs,
+  local databases (`*.sqlite`, `*.sqlite3`, `*.db`), editor folders
+  (`.vscode/`, `.idea/`, swap files) and `Thumbs.db`.
+- [scripts/check-sync.mjs](scripts/check-sync.mjs): when the source repo
+  folder is missing it prints one line and checks only the SYNC.md
+  hashes, instead of warning once per file.
+- Git config for this repo only (`.git/config`, not tracked): `user.email`
+  is the GitHub noreply address. Existing commits are unchanged, and the
+  global git email is unchanged.
+- No other file changed. Review findings: no secrets in the files or the
+  history, no tracked junk files, 0 npm audit vulnerabilities, all
+  packages are the real ones from registry.npmjs.org.
+
+**How it was checked.** gitleaks 8.30.1 found no leaks in the history
+(all refs, 112 commits with file changes; the other 17 have none) or in
+the folder. `git ls-files -ci --exclude-standard` lists no tracked file
+matching the new ignore patterns. `check:sync` with
+`DS_SOURCE=/nonexistent` passes on the 16 SYNC.md hashes. With the real
+folder it still reports six files behind, as expected.
+`git config --local user.email` shows the noreply address.
 
 ## 2026-11-27, Ferns Studio recorded in Notion Memory
 

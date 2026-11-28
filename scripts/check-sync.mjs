@@ -9,6 +9,10 @@ import { join } from "node:path"
 
 const root = new URL("..", import.meta.url).pathname
 const source = process.env.DS_SOURCE || join(process.env.HOME || "", "Developer/Portfolio-framer")
+// Without the source repo (any other machine or clone), only the SYNC.md
+// hashes are checked and the source comparison is skipped.
+const hasSource = existsSync(source)
+if (!hasSource) console.log(`check:sync: source repo not found at ${source}; checking SYNC.md hashes only.`)
 const sync = readFileSync(join(root, "src/design-system/SYNC.md"), "utf8")
 const sha = (path) => createHash("sha256").update(readFileSync(path)).digest("hex")
 
@@ -31,6 +35,7 @@ for (const [, local, src, , recorded] of rows) {
     console.error(`edited    ${local} (no longer matches the copy recorded in SYNC.md; copied files are never edited)`)
     problems++
   }
+  if (!hasSource) continue
   const srcPath = join(source, src)
   if (!existsSync(srcPath)) {
     console.warn(`no source ${src} (source repo not found at ${source}, or the file moved)`)
@@ -42,4 +47,4 @@ for (const [, local, src, , recorded] of rows) {
   }
 }
 if (problems) process.exit(1)
-console.log(`check:sync passed. ${rows.length} files match SYNC.md and the source repo.`)
+console.log(`check:sync passed. ${rows.length} files match SYNC.md${hasSource ? " and the source repo" : ""}.`)
