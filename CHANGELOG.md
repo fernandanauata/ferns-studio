@@ -89,6 +89,24 @@ decision, not per file or token.
 
 Removed `public/images/product-teams.webp` and its row in `IMAGES.md` because the page uses separate illustrations. `npm run build:preview` passed. Typecheck, tokens, contrast, and springs passed individually. The sync check was skipped because the local Portfolio-framer checkout is on `portfolio-refresh`.
 
+## 2026-11-28, Design HQ reflects the Ferns Studio name and launch status
+
+**Decision.** Record Ferns Studio as the business name in Design HQ and
+keep Fernanda Nauata as the founder and portfolio identity.
+
+**Why.** Fernanda chose a distinct name for her independent design business.
+The Notion brief and launch tasks needed to reflect the decisions now in
+the build.
+
+**What changed.** Updated the Notion hub, landing page brief, decision log,
+build changelog, release gates, and gallery references. Recorded the private
+GitHub repo and current verification. Updated release task statuses for project
+integration, reply wording, and email-only contact. Reopened staging and
+publishing in Master Tasks. This entry records the changes in the repository.
+
+**How it was checked.** Fetched the edited Notion pages and confirmed
+the naming decision, build revision, release notes, and historical labels.
+
 ## 2026-11-27, The repo is on GitHub, private, `main` only
 
 **Decision.** Fernanda gave the go to create a private GitHub repo and
