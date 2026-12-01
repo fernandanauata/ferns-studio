@@ -6,6 +6,10 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
+- **Switch build command to `npm run build`.** Update the Cloudflare Workers
+  build command before launch, once the About copy is approved.
+- **Decide `robots.txt` for the test URL.** Choose the crawler policy for the
+  Cloudflare Workers test deployment.
 - **Ferns Studio: the rest of the name.** The email
   (contact@fernandanauata.com), the portfolio link, the share image
   (`og-image.jpg`) and the favicon still carry your own name or no name.
@@ -84,6 +88,22 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-12-01, Cloudflare Workers test deploy
+
+**Decision.** Deploy the [Cloudflare Workers test site](https://ferns-studio.ferns-studio.workers.dev)
+automatically on pushes to `main`.
+
+**Why.** The About copy awaits approval, so the test site uses
+`npm run build:preview`. Switch to `npm run build` before launch.
+
+**What changed.** Recorded the test deployment in [the handoff](docs/handoff.md#current-next-steps)
+and added the build switch and `robots.txt` decision to the open items here.
+The deploy command is `npx wrangler deploy --assets=./dist --name=ferns-studio --compatibility-date=2026-12-01`.
+`PUBLIC_FORM_ENDPOINT` is intentionally unset.
+
+**How it was checked.** Compared both files with the supplied deployment settings
+and ran `git diff --check`.
 
 ## 2026-12-01, Removed the unused Product teams illustration
 

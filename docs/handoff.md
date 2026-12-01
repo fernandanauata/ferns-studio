@@ -21,8 +21,7 @@ for each phase's status.
   change to the page itself is the 2026-11-26 commit "Recent work:
   project dialogs show every image in a thumbnail gallery" (three commits
   that day: cards open their dialog at once, carousel option A, gallery).
-- The repo has no remote. It exists only in this folder on Fernanda's
-  Mac, so a new chat or tool has to open this folder.
+- The private GitHub repository is `fernandanauata/ferns-studio`.
 - `npm run check` stops at `check:sync`: on 2026-11-26 it reported
   `Components/Atoms/TextInput.tsx`, `DesignSystem/TokenPrimitives.ts` and
   `DesignSystem/Tokens.tsx` in `src/design-system` behind Portfolio-framer
@@ -35,6 +34,16 @@ for each phase's status.
   flagged `draft`. That is the only placeholder left (2026-11-26).
   `npm run build:preview` builds and only reports it.
 - Preview: `npm run dev`, port 4321.
+
+**Cloudflare Workers test deploy (2026-12-01)**
+
+- Test URL [ferns-studio.ferns-studio.workers.dev](https://ferns-studio.ferns-studio.workers.dev).
+  Pushes to `main` deploy automatically.
+- Build command `npm run build:preview` while the About copy awaits approval.
+  Switch to `npm run build` before launch.
+- Deploy command `npx wrangler deploy --assets=./dist --name=ferns-studio --compatibility-date=2026-12-01`.
+- `PUBLIC_FORM_ENDPOINT` is intentionally unset for the test deploy.
+- Decide on `robots.txt` for the test URL.
 
 **Next work session**
 
