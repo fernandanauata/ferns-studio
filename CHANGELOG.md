@@ -85,6 +85,10 @@ decision, not per file or token.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
 
+## 2026-12-01, Removed the unused Product teams illustration
+
+Removed `public/images/product-teams.webp` and its row in `IMAGES.md` because the page uses separate illustrations. `npm run build:preview` passed. Typecheck, tokens, contrast, and springs passed individually. The sync check was skipped because the local Portfolio-framer checkout is on `portfolio-refresh`.
+
 ## 2026-11-27, The repo is on GitHub, private, `main` only
 
 **Decision.** Fernanda gave the go to create a private GitHub repo and
