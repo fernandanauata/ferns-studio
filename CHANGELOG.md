@@ -122,6 +122,12 @@ decision, not per file or token.
   `npm run typecheck` and `npm run build`. The production placeholder
   check found no placeholders in the built HTML.
 
+- Updated the Website card description in `src/data/plans.ts` to explain
+  what customers can do on the site. Updated process steps 2 and 3 in
+  `src/data/section-copy.ts` to clarify how the first meeting works and
+  when clients see drafts and get revision rounds. Verified with `git diff --check`,
+  `npm run typecheck` and `npm run build`.
+
 ## 2026-12-01, Cloudflare Workers test deploy
 
 **Decision.** Deploy the [Cloudflare Workers test site](https://ferns-studio.ferns-studio.workers.dev)

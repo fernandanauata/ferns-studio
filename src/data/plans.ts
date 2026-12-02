@@ -63,7 +63,7 @@ export const plans: {
     {
       name: "Website",
       startingPrice: 2400,
-      bestFor: "A professional website that works for your business.",
+      bestFor: "A site that works on phones and tells customers what you do and how to reach you.",
       included: [
         "Up to 5 pages",
         "Custom visual design",

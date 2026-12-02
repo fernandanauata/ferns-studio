@@ -124,12 +124,12 @@ export const steps: {
     },
     {
       title: "We talk it through",
-      body: "We talk for about 30 minutes, free. I ask a few questions, suggest what you need, and send a clear quote.",
+      body: "We meet for about 30 minutes, free, in person or on a call. I ask a few questions about your business and send a clear quote.",
       image: "step-2",
     },
     {
-      title: "I design and build",
-      body: "You see it take shape and tell me what to change.",
+      title: "I get to work",
+      body: "I share drafts along the way, with revision rounds included in your quote.",
       image: "step-3",
     },
     {
