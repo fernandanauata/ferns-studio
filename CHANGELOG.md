@@ -7,7 +7,7 @@ decision, not per file or token.
 ## Open items for Fernanda
 
 - **Switch build command to `npm run build`.** Update the Cloudflare Workers
-  build command before launch, once the About copy is approved.
+  build command before launch.
 - **Decide `robots.txt` for the test URL.** Choose the crawler policy for the
   Cloudflare Workers test deployment.
 - **Ferns Studio: the rest of the name.** The email
@@ -21,11 +21,8 @@ decision, not per file or token.
   screen reader (the carousel, and the gallery's thumbnails and "2 of 5"
   announcement), and Reduce Motion (the slide is instant with it on; not
   emulated here).
-- **About: waiting for your wording.** The only thing that still stops
-  `npm run build`. Edit `about` in [section-copy.ts](src/data/section-copy.ts)
-  within its length guide and set `draft` to `false`. Say if you want
-  scroll linked parallax; it was left out because the page's motion rule
-  excludes it.
+- **About portrait motion.** Say if you want scroll linked parallax.
+  The page's motion rule currently excludes it.
 - **Illustration motion and composition.** Review the hero and Product teams
   artwork in the local preview, including the adjusted bird size near the
   storefront roofline. Include both in the remaining real-phone
@@ -88,6 +85,42 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-12-01, Landing page copy refresh
+
+- Fernanda supplied shorter landing page copy and clarified where clients
+  can meet, how they work with her, and what each package includes.
+- Updated the hero in `src/data/site-copy.ts`, Services, About, Process and
+  Testimonials in `src/data/section-copy.ts`, the quoted phrase in the
+  Cardero card in `src/data/projects.ts`, and package descriptions, buttons
+  and savings badge in `src/data/plans.ts`. Updated the location answer in
+  `src/data/questions.ts` from “small businesses” to “businesses”. The FAQ
+  has no question about working with businesses outside Vancouver.
+- In the follow-up, Fernanda restored the original About heading in
+  `src/data/section-copy.ts` and removed the bundle badge and featured
+  outline via `bestValue: null` in `src/data/plans.ts` so all cards use
+  their standard Surface border.
+- Removed the breakpoint rule in `src/styles/site.ts` that reserved
+  space above pricing card titles for empty badge rows. The title is
+  now the first visible grid item at every width, with the existing
+  stacked layout and featured badge styles preserved.
+- Updated the answer to “Where are you based?” in `src/data/questions.ts`
+  to say Fernanda meets clients in person across Greater Vancouver and
+  the Fraser Valley and works remotely with clients anywhere.
+- Removed the hero eyebrow at Fernanda's request. The data in
+  `src/data/site-copy.ts` omits the optional field, and the Hero in
+  `src/components/sections/Sections.tsx` renders it only when supplied,
+  so the heading is the first item in the grid. Confirmed in the preview
+  build that the eyebrow and its grid slot are gone.
+- Checked the copy diff, ran `npm run typecheck` and `npm run build:preview`
+  successfully, and checked the built page for the package buttons, badge,
+  Services location line, Cardero description, contact reply time and
+  removal of the Testimonials intro.
+- Finalized the About introduction and both dialog paragraphs in
+  `src/data/section-copy.ts` to describe Fernanda's role and experience.
+  Set `draft` to `false`. Verified with `git diff --check`,
+  `npm run typecheck` and `npm run build`. The production placeholder
+  check found no placeholders in the built HTML.
 
 ## 2026-12-01, Cloudflare Workers test deploy
 

@@ -61,7 +61,7 @@ export const questions = {
     },
     {
       q: "Where are you based?",
-      a: `I'm based in Vancouver, BC. I work with small businesses across ${serviceRegion} and have completed projects in both areas.`,
+      a: `I'm based in Vancouver, BC. I meet clients in person across ${serviceRegion}, and work remotely with clients anywhere.`,
     },
   ],
 }

@@ -53,13 +53,19 @@ export const header = {
   menu: "Menu",
 }
 
-export const hero = {
-  eyebrow: "Vancouver designer",
-  heading: "Small studio. Thoughtful design. And I'm right in your neighbourhood.",
-  lede: "Custom websites and branding for Vancouver small businesses. I'll guide you from first idea to launch, without the agency hassle.",
+export const hero: {
+  eyebrow?: string
+  heading: string
+  lede: string
+  primaryCta: string
+  secondaryCta: string
+  note: string
+} = {
+  heading: "Websites and brands, well designed.",
+  lede: "You work with me directly, from the first call to launch. Based in Vancouver, working with clients anywhere.",
   primaryCta: mainCta,
   secondaryCta: "See plans",
-  note: "16+ years of design experience. Based in Vancouver, BC.",
+  note: "16+ years designing for brands and games.",
 }
 
 // Phones only: a bar fixed to the bottom of the screen, hidden while the

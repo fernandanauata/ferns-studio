@@ -99,7 +99,7 @@ export function Hero() {
     <section className="hero" aria-labelledby="hero-heading">
       <div className="container hero__grid">
         <div className="hero__copy">
-          <Eyebrow>{hero.eyebrow}</Eyebrow>
+          {hero.eyebrow ? <Eyebrow>{hero.eyebrow}</Eyebrow> : null}
           <Text variant="h1" color="secondary" id="hero-heading">
             {hero.heading}
           </Text>

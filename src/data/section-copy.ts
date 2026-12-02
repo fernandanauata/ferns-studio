@@ -10,9 +10,9 @@ export const services: {
   note: string
   items: { title: string; body: string; image: ImageId; tone: "sage" | "cream" | "sky" }[]
 } = {
-  heading: "Design that helps your business get found and trusted.",
-  intro: `I work with small businesses across ${serviceRegion}.`,
-  note: "Need it all to feel connected? I can bring your website, branding and print together, and guide you through each decision.",
+  heading: "What I can help with",
+  intro: `Meet in person across ${serviceRegion}, or work together remotely from anywhere.`,
+  note: "Need more than one? I'll make your website, logo and print match.",
   items: [
     {
       title: "Websites",
@@ -77,17 +77,17 @@ export const recentWork = {
 // Set draft to false once the wording is approved. While it is true the
 // dialog shows a "Draft copy" badge and the production build stops.
 export const about = {
-  draft: true,
+  draft: false,
   draftBadge: "Draft copy",
   heading: "A real person behind the pixels.",
   intro:
-    "I'm Fernanda, a designer based in Vancouver, BC. When you work with me, you talk directly with the person designing your website or logo.",
+    "I'm Fernanda, and Ferns Studio is my design studio. I lead every project myself, so you always know who's working on yours.",
   more: "More about me",
   close: "Close",
   dialogTitle: "Hi, I'm Fernanda.",
   paragraphs: [
-    "I'm a designer based in Vancouver, BC, with 16+ years of design experience. That includes 8+ years of UX and UI work for games and software teams, including EA and ProtoPie.",
-    "I bring the same care to small businesses. You talk directly with me from the first conversation to launch, and I explain each step along the way.",
+    "I've been designing for 16+ years, starting in advertising agencies before moving into games and software. That includes 8+ years of UX and UI work at EA, The Coalition (Xbox) and ProtoPie.",
+    "Now I bring that experience to businesses that need a website, logo or print done properly. I explain each step as we go, so you're never guessing what happens next.",
   ],
   portfolio: "See my portfolio",
   // Decorative labels on the photo. They restate the hero proof line.
@@ -133,7 +133,7 @@ export const steps: {
       image: "step-3",
     },
     {
-      title: "You're ready to go",
+      title: "Launch",
       body: "Once you're happy, I launch your website or send your files, and show you how to use them.",
       image: "step-4",
     },
@@ -141,10 +141,10 @@ export const steps: {
 }
 
 export const testimonialsCopy = {
-  heading: "Good work. Happy clients.",
+  heading: "What clients say",
   // One short line under the heading (Fernanda, 2026-11-13). Leave empty
   // to show none.
-  intro: "A few words from people I've designed for.",
+  intro: "",
   // Names for screen readers and the counter under the quote.
   carouselLabel: "Client testimonials",
   previous: "Previous testimonial",

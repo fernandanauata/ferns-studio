@@ -353,11 +353,7 @@ const cards = `
 
 .plan { display: grid; gap: var(--semantic-spacing-stack-default); height: 100%; grid-template-rows: auto auto auto auto 1fr auto auto; }
 .plan__badges { display: flex; flex-wrap: wrap; gap: var(--semantic-spacing-inline-sm); }
-/* Only the best value card has a badge. Stacked, the other cards drop the
-   empty row; side by side, the row keeps one md badge of height (bodyS line
-   plus its spacing[1] padding) so the plan names line up. */
 .plan__badges:empty { display: none; }
-@media ${tablet} { .plan__badges:empty { display: flex; min-height: calc(var(--typography-body-s-size) * var(--typography-body-s-line) + 2 * var(--space-1)); } }
 /* Surface sets its own border inline, so the stronger edge is an outline
    drawn exactly over it. */
 .plan-card--recommended > .ds-surface { outline: var(--border-width-hairline) solid var(--color-border-strong); outline-offset: calc(-1 * var(--border-width-hairline)); }

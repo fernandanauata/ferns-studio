@@ -37,9 +37,9 @@ export const plans: {
 } = {
   heading: "Pick a starting point. I'll adjust it to fit your business.",
   sub: "These are starting prices. Your quote depends on what you need.",
-  bestValueBadge: "Best value",
-  bestValue: "Website and brand",
-  cta: "Request this plan",
+  bestValueBadge: "Save $250",
+  bestValue: null,
+  cta: "Ask about this package",
   /** Before each plan's turnaround on its card: "Takes about 2 to 3 weeks". */
   turnaroundLead: "Takes about",
   extras: "Your quote shows what's included before we begin. Flyers, brochures and extra pages are priced separately.",
@@ -48,7 +48,7 @@ export const plans: {
     {
       name: "Logo and brand",
       startingPrice: 950,
-      bestFor: "A recognizable identity for your business.",
+      bestFor: "A logo, colours and fonts you can use on everything.",
       included: [
         "2 initial logo concepts",
         "Primary and secondary logo variations",
@@ -79,7 +79,7 @@ export const plans: {
     {
       name: "Website and brand",
       startingPrice: 3100,
-      bestFor: "Everything you need to launch with a consistent look and feel.",
+      bestFor: "Your logo, brand and website, designed together.",
       included: ["Everything in Logo and brand", "The 5 page website, with your brand applied consistently"],
       turnaround: "4 to 6 weeks",
       need: "Website and branding",

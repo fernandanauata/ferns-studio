@@ -118,7 +118,7 @@ export const projects: Project[] = [
     title: "Cardero Clothing",
     services: ["Branding", "Print"],
     outcome:
-      "A refined clothing identity that works across apparel, labels, packaging and retail.",
+      "A clothing identity that works across apparel, labels, packaging and retail.",
     needed:
       "Cardero Clothing needed a recognizable brand identity that communicated sophistication and quality. The identity needed to remain consistent across clothing, packaging and different brand applications.",
     delivered: [
