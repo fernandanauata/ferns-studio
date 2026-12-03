@@ -9,7 +9,7 @@ function listInWords(parts: string[]): string {
 }
 
 export const questions = {
-  heading: "Questions.",
+  heading: "Common questions",
   items: [
     {
       q: "Do I need to know anything about design or websites?",

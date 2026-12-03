@@ -8,6 +8,8 @@ import { Link } from "../../design-system/Components/Atoms/Link.tsx"
 import { Surface } from "../../design-system/Components/Atoms/Surface.tsx"
 import { SystemIcon } from "../../design-system/Components/Atoms/SystemIcon.tsx"
 import { Text } from "../../design-system/Components/Atoms/Text.tsx"
+import { below, breakpoints, theme } from "../../design-system/DesignSystem/Tokens.tsx"
+import { QuoteMark } from "../../design-system/DesignSystem/QuoteMark.tsx"
 import { ImagePlaceholder } from "../ImagePlaceholder.tsx"
 import { galleries, galleryImage, galleryPaths, galleryThumb } from "../../data/gallery.ts"
 import { Chip } from "../Chip.tsx"
@@ -56,7 +58,15 @@ function NavList() {
   )
 }
 
-export function SiteHeader() {
+function StudioLogo({ src }: { src?: string }) {
+  return (
+    <a className="studio-logo" href="#top" aria-label={site.name} data-empty-slot={src ? undefined : "ferns-studio-logo"}>
+      {src ? <img src={src} alt="" /> : <span aria-hidden="true">{site.name}</span>}
+    </a>
+  )
+}
+
+export function SiteHeader({ logo }: { logo?: string }) {
   return (
     <>
       <a className="skip-link" href="#main">
@@ -64,7 +74,7 @@ export function SiteHeader() {
       </a>
       <header className="site-header">
         <div className="container site-header__inner">
-          <span className="site-header__name">{site.name}</span>
+          <StudioLogo src={logo} />
           {/* 1280px and up: the links in the row. */}
           <nav className="site-header__nav" aria-label="Page sections">
             <NavList />
@@ -94,7 +104,21 @@ export function SiteHeader() {
   )
 }
 
-export function Hero() {
+const { gutter, maxWidth } = theme.layout
+const heroArtMax = `calc(${theme.spacing[64]} + ${theme.spacing[32]})`
+const heroColumnWidth = (columnFraction: string) =>
+  `min(${heroArtMax}, calc((min(100vw - 2 * ${gutter.desktop}, ${maxWidth.content}) - ${theme.spacing[8]}) * ${columnFraction}))`
+const heroSizes = [
+  `${below(breakpoints.tablet)} min(${heroArtMax}, 100vw - 2 * ${gutter.mobile})`,
+  `${below(breakpoints.desktop)} ${heroArtMax}`,
+  `${below(parseInt(maxWidth.wide, 10))} ${heroColumnWidth("2 / 5")}`,
+  heroColumnWidth("1 / 3"),
+].join(", ")
+const heroSrcset = (format: "avif" | "webp") => [384, 768]
+  .map((width) => `/images/hero-studio-v2-${width}.${format} ${width}w`).join(", ")
+const heroAlt = "3D illustration of a small shop and a laptop with a matching awning, and a parrot."
+
+export function Hero({ hasArtwork }: { hasArtwork: boolean }) {
   return (
     <section className="hero" aria-labelledby="hero-heading">
       <div className="container hero__grid">
@@ -115,9 +139,24 @@ export function Hero() {
         <div className="hero__art">
           <div className="hero__hill" aria-hidden="true" />
           <div className="hero__figure" data-drift-figure>
-            <ImagePlaceholder id="hero-evergreen" className="hero__evergreen art-drift art-drift--late" loading="eager" />
-            <ImagePlaceholder id="hero-shop" className="art-drift" loading="eager" priority />
-            <ImagePlaceholder id="hero-parrotlet" className="hero__bird art-drift art-drift--early" loading="eager" />
+            {hasArtwork ? (
+              <picture className="hero__picture art-drift">
+                <source type="image/avif" srcSet={heroSrcset("avif")} sizes={heroSizes} />
+                <img
+                  src="/images/hero-studio-v2-384.webp"
+                  srcSet={heroSrcset("webp")}
+                  sizes={heroSizes}
+                  width={384}
+                  height={338}
+                  alt={heroAlt}
+                  loading="eager"
+                  decoding="async"
+                  {...{ fetchpriority: "high" }}
+                />
+              </picture>
+            ) : (
+              <div className="img-slot hero__placeholder" role="img" aria-label={heroAlt} data-empty-slot="hero-studio" />
+            )}
           </div>
         </div>
       </div>
@@ -554,7 +593,7 @@ export function ProductTeams() {
           <ul className="skill-chip-list" role="list" aria-labelledby="product-skills">
             {productTeams.skills.map((skill) => (
               <li key={skill}>
-                <Chip label={skill} />
+                <Chip label={skill} variant="filled" />
               </li>
             ))}
           </ul>
@@ -691,9 +730,7 @@ export function Testimonials() {
           <CtaLine {...ctaLines.afterTestimonials} />
         </div>
         <div className="testimonials__card" data-testimonials>
-          <span className="testimonials__mark" aria-hidden="true">
-            “
-          </span>
+          <QuoteMark />
           <div
             className="testimonials__track"
             role="region"
@@ -787,16 +824,50 @@ export function ContactIntro() {
   )
 }
 
-export function SiteFooter() {
+type BirdPhoto = {
+  src: string
+  width: number
+  height: number
+  webp?: string
+  avif?: string
+}
+
+export function SiteFooter({ logo, birdPhoto }: { logo?: string; birdPhoto: BirdPhoto | null }) {
+  const year = new Date().getFullYear()
+  const birdsAlt = "My birds Jonny and Jiraiya."
+  const birdSizes = `(max-width: ${parseInt(theme.spacing[64]) + 2 * parseInt(gutter.mobile)}px) calc(100vw - 2 * ${gutter.mobile}), ${theme.spacing[64]}`
+
   return (
     <footer className="site-footer">
       <div className="container site-footer__inner">
-        <div className="site-footer__identity">
-          <ImagePlaceholder id="footer-mountains" className="site-footer__illustration" />
-          <p>{footer.line}</p>
+        <div className="site-footer__row">
+          <StudioLogo src={logo} />
+          <p className="site-footer__location">{site.locality}</p>
+          <DarkLink href={`mailto:${site.email}`}>{site.email}</DarkLink>
+          <DarkLink href={site.portfolioUrl}>{footer.portfolio}</DarkLink>
         </div>
-        <DarkLink href={`mailto:${site.email}`}>{site.email}</DarkLink>
-        <DarkLink href={site.portfolioUrl}>{footer.portfolio}</DarkLink>
+        <div className="site-footer__credit">
+          <p>{footer.copyrightMark} <span data-footer-year>{year}</span> {site.name}</p>
+          <p>
+            {footer.creditIntro}{" "}
+            <button type="button" className="site-footer__birds" aria-controls="birds-popover" aria-expanded="false" {...{ popovertarget: "birds-popover" }} data-birds-trigger>
+              {footer.birds}
+            </button>.
+          </p>
+        </div>
+        <div id="birds-popover" className="site-footer__popover" {...{ popover: "auto" }} data-birds-popover>
+          {birdPhoto ? (
+            <picture>
+              {birdPhoto.avif && <source type="image/avif" srcSet={birdPhoto.avif} sizes={birdSizes} />}
+              {birdPhoto.webp && <source type="image/webp" srcSet={birdPhoto.webp} sizes={birdSizes} />}
+              <img src={birdPhoto.src} width={birdPhoto.width} height={birdPhoto.height} alt={birdsAlt} loading="lazy" decoding="async" />
+            </picture>
+          ) : (
+            <div className="img-slot site-footer__birds-placeholder" role="img" aria-label={birdsAlt} data-empty-slot="jonny-jiraiya">
+              <span aria-hidden="true">Jonny and Jiraiya</span>
+            </div>
+          )}
+        </div>
       </div>
     </footer>
   )

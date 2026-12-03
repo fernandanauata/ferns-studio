@@ -21,7 +21,8 @@ for each phase's status.
   change to the page itself is the 2026-11-26 commit "Recent work:
   project dialogs show every image in a thumbnail gallery" (three commits
   that day: cards open their dialog at once, carousel option A, gallery).
-- The private GitHub repository is `fernandanauata/ferns-studio`.
+- The GitHub repository is `fernandanauata/ferns-studio`. GitHub reports it
+  is public as of 2026-12-03.
 - `npm run check` stops at `check:sync`: on 2026-11-26 it reported
   `Components/Atoms/TextInput.tsx`, `DesignSystem/TokenPrimitives.ts` and
   `DesignSystem/Tokens.tsx` in `src/design-system` behind Portfolio-framer
@@ -476,10 +477,9 @@ question, so any of them can be reopened.
 
 ## 1. Identifiers
 
-- Project name: Ferns Studio (2026-11-27; package `ferns-studio`). The
-  folder keeps its old name.
-- Repo: `/Users/fernandanauata/Developer/neighborhood-landing`, branch
-  `main`. Astro with static output, React only for the design system atoms.
+- Project name: Ferns Studio (2026-11-27; package `ferns-studio`).
+- [Repository root](../), branch `main`. Astro with static output, React only
+  for the design system atoms.
 - Commands: `npm run dev`, `npm run build` (fails on placeholders),
   `npm run build:preview` (reports placeholders only), `npm run check`.
 - Design system: a copy of Portfolio-framer lives in `src/design-system`.

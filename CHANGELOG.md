@@ -6,6 +6,13 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
+- **Landing page artwork.** Add the studio logo at
+  `public/brand/ferns-studio-logo.svg` and the bird photo at
+  `public/images/jonny-jiraiya.jpg`. The preview uses placeholders for
+  both.
+- **Portfolio quote mark.** Approve any rollout to the portfolio's Home
+  Testimonials separately. The new shared SVG is available in Portfolio-framer.
+
 - **Switch build command to `npm run build`.** Update the Cloudflare Workers
   build command before launch.
 - **Decide `robots.txt` for the test URL.** Choose the crawler policy for the
@@ -13,8 +20,7 @@ decision, not per file or token.
 - **Ferns Studio: the rest of the name.** The email
   (contact@fernandanauata.com), the portfolio link, the share image
   (`og-image.jpg`) and the favicon still carry your own name or no name.
-  Say if any should change, for example a fernsstudio domain or a
-  wordmark in the header instead of plain text. The folder on your Mac is
+  Say if any should change, for example a fernsstudio domain. The folder on your Mac is
   still `neighborhood-landing`; renaming it is safe but needs a new chat
   opened in the renamed folder.
 - **Carousel and gallery checks left for you.** A real phone swipe, a
@@ -23,10 +29,9 @@ decision, not per file or token.
   emulated here).
 - **About portrait motion.** Say if you want scroll linked parallax.
   The page's motion rule currently excludes it.
-- **Illustration motion and composition.** Review the hero and Product teams
-  artwork in the local preview, including the adjusted bird size near the
-  storefront roofline. Include both in the remaining real-phone
-  and Reduce Motion checks.
+- **Illustration motion and composition.** Review the new hero and Product
+  teams artwork in the local preview. Include both in the remaining
+  real-phone and Reduce Motion checks.
 - **Project preview dialog and testimonial carousel: checks left for
   you.** A real phone and a screen reader.
 - **Domain renewal.** The custom domain was reported to expire on
@@ -36,18 +41,18 @@ decision, not per file or token.
   Dependabot alerts (free). Secret scanning, push protection and branch
   protection on `main` may need a paid plan on a private repo.
 - **Pre-push review: items set aside ("not now", 2026-11-27).** Rewriting
-  history so the 129 existing commits stop showing ferhcard@gmail.com (only
-  matters if the repo ever turns public); moving internal notes out of
+  history to remove the existing personal commit email now that the repo
+  is public. Also set aside: moving internal notes out of
   `docs/handoff.md`, `CHANGELOG.md` and `README.md` before any public use;
   `npm update` (patch updates for astro, its integrations, motion and
   lucide-react). Before the form backend goes live: a short privacy notice
   on the form, plus validation and rate limiting on the server. Confirm
   consent for testimonial first names and rights for the 5 projects
   without a recorded rights note.
-- **Design system copy is behind.** On 2026-11-27 `npm run check:sync`
+- **Design system copy is behind.** On 2026-12-03 `npm run check:sync`
   reported six files behind Portfolio-framer: `Button.tsx`,
   `IconButton.tsx`, `Link.tsx`, `TextInput.tsx`, `TokenPrimitives.ts` and
-  `Tokens.tsx` (three on 2026-11-26). Decide when to
+  `Tokens.tsx`. Decide when to
   recopy them, following [SYNC.md](src/design-system/SYNC.md).
   `npm run check` stops at this step until then. The typography tokens
   (fonts, type roles, letter spacing) are identical in both repos
@@ -85,6 +90,134 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-12-03, Public repository review before push
+
+- GitHub reports the repository is public. Replaced the absolute checkout
+  path in `docs/handoff.md` with a relative link. Added the source hero
+  PNGs to `.gitignore` so the repository receives the optimized assets.
+- Checked Git history and the commit's staged files with Gitleaks.
+  Checked the ignored environment and credential paths. The contact form
+  uses a public client endpoint when configured. Backend credentials and
+  abuse controls belong on the server.
+- Rebuilt the preview and verified it contains the four v2 exports.
+  Both source PNGs and the v1 exports are excluded from the build.
+
+## 2026-12-03, V1 hero excluded from the build
+
+- Confirmed the approved v2 is the only hero artwork in the build.
+  The nine v1 exports are out of `public/images`, and `scripts/build.mjs`
+  strips the v1 source PNG from the output. The source stays in the repo.
+- Rebuilt the preview and verified that `dist/images` contains exactly
+  the four v2 hero exports and neither source PNG.
+
+## 2026-12-03, V2 hero approved
+
+- Fernanda approved the v2 hero. Moved the nine superseded v1 exports
+  out of `public/images` and kept both source PNGs. Checked the preview
+  build for all four v2 variants and confirmed the v1 exports are absent.
+
+## 2026-12-03, V2 hero artwork and spacing
+
+- Used the new source because its taller composition fits both the stacked
+  and side by side layouts. Trimmed to 1001 × 882 with 16px of clear
+  padding on each edge. Exported `hero-studio-v2-384` and
+  `hero-studio-v2-768` as WebP and AVIF, at 384 × 338 and 768 × 676.
+  The original v1 exports remain. The build excludes both source PNGs.
+- In `src/components/sections/Sections.tsx`, `src/pages/index.astro` and
+  `src/styles/site.ts`, used the artwork's intrinsic aspect ratio,
+  updated its alt text and used existing tokens for the slot cap and
+  spacing. The artwork stacks below the copy until 1024px. The side by
+  side gap is 32px and the copy gets more width from 1280px.
+  `scripts/build.mjs` keeps the v2 source out of the build.
+- Checked Chrome from 320 to 1920px through the breakpoint boundaries.
+  Slots at 375, 767 and 1440px measured 343 × 302, 384 × 338 and
+  349 × 307. Checked 1× and 2× requests, alpha, eager loading,
+  typecheck, preview build and both dev URLs.
+
+## 2026-12-03, Single responsive hero illustration
+
+- Replaced the three hero illustrations with the supplied composite in
+  `Sections.tsx` and `site.ts`. Kept the 3:4 slot, existing position,
+  breakpoint widths and motion. The alpha crop is 1748 × 1025, including
+  a 16px margin on each side. The trimmed artwork is about 1.71:1.
+- Exported 260, 520 and 1040px WebP, AVIF and PNG variants under
+  `public/images/hero-studio-*`. The picture reserves space, requests the
+  correct size by viewport and loads eagerly with high fetch priority.
+  `scripts/build.mjs` excludes the supplied source PNG from the build.
+- Measured the slot in Chrome from 320 to 1440px. The desktop maximum is
+  about 258px, and the largest single-column slot is 515px. The 520px
+  desktop WebP is 20,074 bytes. Verified responsive selection and source
+  exclusion in the preview build.
+
+## 2026-12-03, Studio logo and footer credit
+
+- `Sections.tsx`, `site.ts`, `site-copy.ts` and `index.astro` share a
+  studio-logo slot between header and footer and link both to the top.
+  The footer aligns its identity, location and links to the content
+  grid and stacks them on smaller screens.
+- Kept the generated copyright year and put the new credit on its own
+  line. Its bird photo opens in a popover through mouse hover, keyboard
+  focus or touch. The popover uses native dismissal and adds no motion
+  or layout shift.
+- The build uses `scripts/landing-photo.mjs` and Sharp to size the photo
+  for the 256px popover at 1× and 2× with WebP and AVIF, plus a JPEG
+  fallback. Sharp is recorded in `package.json` and `package-lock.json`.
+  The preview still uses a placeholder. Checked export dimensions with
+  a fixture, passed the production build with temporary assets, and
+  checked the grid and popover in Chrome.
+
+## 2026-12-03, Landing section labels and name placeholder
+
+- Applied the five requested labels in `section-copy.ts`, `plans.ts`,
+  `questions.ts` and `site-copy.ts`. Updated the name placeholder in
+  `contact-copy.ts`. Checked the rendered copy in Chrome.
+
+## 2026-12-03, Filled product skill chips
+
+- Brought the filled variant of Portfolio-framer's Chip into the existing
+  Astro port in `Chip.tsx` and `site.ts`. Kept the source's medium pill
+  typography, shape and spacing. The product section in `Sections.tsx`
+  requests the filled variant.
+- `scripts/check-contrast.mjs` measures foreground `text.onDark`
+  on `background.inverseBrand` at 11.44:1, passing WCAG AA.
+
+## 2026-12-03, Shared testimonial quote mark
+
+- Added the existing Lucide quote SVG as a token-sized opening quote mark
+  in Portfolio-framer's `DesignSystem/QuoteMark.tsx`. Copied that module
+  into Ferns Studio, recorded its hash in `src/design-system/SYNC.md`,
+  and used it in the testimonial card in `Sections.tsx` and `site.ts`.
+- Checked the decorative SVG in Chrome. The other decorative mark is in
+  Portfolio-framer's `Components/Sections/Home/Testimonials.tsx`.
+
+## 2026-12-03, Active section navigation
+
+- Followed Portfolio-framer's SectionNav offset and active section logic
+  in `landingInteractions.ts` and `site.ts`. The header measures its
+  sticky height, keeps the clicked section clear of the bar and marks
+  the current destination with `aria-current="location"` during scroll.
+  Loaded the behavior in `index.astro`.
+- Checked click, touch, active styling and anchor offsets in Chrome.
+  Preview build, type, token, contrast and spring checks passed.
+  The sync check still reports six pre-existing copied files behind.
+
+## 2026-12-01, Footer layout and copyright
+
+- Kept the divider in the shared 1080px content container and removed the
+  extra 40px above it so the contact section's standard spacing sets the gap.
+  In `src/styles/site.ts` and `src/components/sections/Sections.tsx`, grouped
+  the studio identity and links at opposite ends of a vertically centered
+  row from tablet up, and stacked the groups at the left on mobile.
+- Reduced the mountain mark from 120px to the existing 26px size token and
+  its gap from 16px to 8px. Added a left-aligned 11px caption with the
+  existing light sage token, which has 7.48:1 contrast on the dark green
+  footer. The standard muted token has 2.24:1 contrast there.
+- Added the copyright wording to `src/data/site-copy.ts`. The year comes
+  from the date at build time and refreshes on page load in
+  `src/pages/index.astro` so the static deployment can roll over.
+- `git diff --check`, `npm run typecheck` and `npm run build` passed.
+  The built HTML contains the two rows, the 2026 credit and the year update.
 
 ## 2026-12-01, Landing page copy refresh
 

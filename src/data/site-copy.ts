@@ -19,7 +19,7 @@ export const nav = [
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
   { label: "How it works", href: "#how-it-works" },
-  { label: "Plans", href: "#plans" },
+  { label: "Prices", href: "#plans" },
   { label: "Testimonials", href: "#testimonials" },
   { label: "Questions", href: "#questions" },
 ]
@@ -79,6 +79,8 @@ export const ctaLines = {
 }
 
 export const footer = {
-  line: "Ferns Studio · Vancouver, BC",
   portfolio: "My portfolio",
+  copyrightMark: "©",
+  creditIntro: "Designed and built by me, with help from",
+  birds: "two little birds",
 }

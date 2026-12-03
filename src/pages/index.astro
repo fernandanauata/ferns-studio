@@ -3,6 +3,7 @@
 import "../data/tokenOverrides.ts"
 import { existsSync } from "node:fs"
 import { join } from "node:path"
+import { readBirdPhoto } from "../../scripts/landing-photo.mjs"
 import "@fontsource/inter/latin-300.css"
 import "@fontsource/inter/latin-400.css"
 import "@fontsource/inter/latin-500.css"
@@ -58,6 +59,16 @@ const favicon = images["favicon"]
 // file. Checked at build time; the build runs from the project root.
 const favicon32 = existsSync(join(process.cwd(), "public/favicon-32.png")) ? "/favicon-32.png" : undefined
 const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT?.trim() || undefined
+const logoPath = "/brand/ferns-studio-logo.svg"
+const logo = existsSync(join(process.cwd(), "public", logoPath)) ? logoPath : undefined
+const hasHeroArtwork = existsSync(join(process.cwd(), "public/images/hero-studio-v2-384.webp"))
+const optimizedBirdPhoto = await readBirdPhoto(process.cwd())
+const birdPhoto = optimizedBirdPhoto && {
+  ...optimizedBirdPhoto,
+  // Dev serves the supplied JPG. The build creates the optimized variants.
+  webp: import.meta.env.DEV ? undefined : optimizedBirdPhoto.webp,
+  avif: import.meta.env.DEV ? undefined : optimizedBirdPhoto.avif,
+}
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -117,11 +128,11 @@ const jsonLd = {
     <style is:inline set:html={displayFaces + rootCSS + siteCSS}></style>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>
   </head>
-  <body>
-    <SiteHeader />
+  <body id="top">
+    <SiteHeader logo={logo} />
     <StickyCta />
     <main id="main" tabindex="-1">
-      <Hero />
+      <Hero hasArtwork={hasHeroArtwork} />
       <Services />
       <RecentWork />
       <About />
@@ -139,8 +150,14 @@ const jsonLd = {
         </div>
       </section>
     </main>
-    <SiteFooter />
+    <SiteFooter logo={logo} birdPhoto={birdPhoto} />
+    <script>
+      import "../scripts/landingInteractions.ts"
+    </script>
     <script is:inline>
+      var footerYear = document.querySelector("[data-footer-year]")
+      if (footerYear) footerYear.textContent = String(new Date().getFullYear())
+
       // The contact form never submits natively. Before the island hydrates
       // a native submit would reload the page with the visitor's details;
       // after it hydrates, React handles the submit. Either way the browser

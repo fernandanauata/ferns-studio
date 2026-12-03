@@ -35,7 +35,7 @@ export const plans: {
     tone: "sage" | "cream" | "blush"
   }[]
 } = {
-  heading: "Pick a starting point. I'll adjust it to fit your business.",
+  heading: "Packages and prices",
   sub: "These are starting prices. Your quote depends on what you need.",
   bestValueBadge: "Save $250",
   bestValue: null,

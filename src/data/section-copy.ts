@@ -79,7 +79,7 @@ export const recentWork = {
 export const about = {
   draft: false,
   draftBadge: "Draft copy",
-  heading: "A real person behind the pixels.",
+  heading: "About me",
   intro:
     "I'm Fernanda, and Ferns Studio is my design studio. I lead every project myself, so you always know who's working on yours.",
   more: "More about me",
@@ -114,7 +114,7 @@ export const steps: {
   intro: string
   items: { title: string; body: string; image: ImageId }[]
 } = {
-  heading: "Four steps, no design skills needed.",
+  heading: "How it works",
   intro: "Tell me what you do. I'll handle the rest and explain each step.",
   items: [
     {

@@ -25,6 +25,7 @@ added on 2026-11-12 from commit `051634b` (the testimonial carousel arrows).
 | `src/design-system/Components/Atoms/Text.tsx` | `Components/Atoms/Text.tsx` | 2026-11-06 | `f52c0883e1a33444e5b1415189de46a4ab9de44ec97da39605a08cd6359d9cff` |
 | `src/design-system/Components/Atoms/TextInput.tsx` | `Components/Atoms/TextInput.tsx` | 2026-11-06 | `754125cd366047147a81f1357858452ea465d5937d3bc538afc9dc04d623631a` |
 | `src/design-system/Components/Molecules/FormField.tsx` | `Components/Molecules/FormField.tsx` | 2026-11-06 | `08227aaf2c10ee14a87a3f9939bd1d496d31b783d6758d90fa34dac553ee56aa` |
+| `src/design-system/DesignSystem/QuoteMark.tsx` | `DesignSystem/QuoteMark.tsx` | 2026-12-03 | `c0e1313e2bc9b9113fae02a2514087f5b45e9fbcfb92d8636967ddf9d77745` |
 | `src/design-system/DesignSystem/TokenPrimitives.ts` | `DesignSystem/TokenPrimitives.ts` | 2026-11-06 | `3895ee2b71d5f8f936b11fff958b2f2cf3d74a3531d8a3945e3793b541d0d303` |
 | `src/design-system/DesignSystem/Tokens.tsx` | `DesignSystem/Tokens.tsx` | 2026-11-07 | `ee7656681c60b201c11a66f285b219d592b1681854d8da8cdc4adad817777579` |
 

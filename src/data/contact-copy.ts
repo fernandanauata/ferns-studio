@@ -16,7 +16,7 @@ export const contact = {
 // discovery questionnaire sent after the first reply. See docs/handoff.md,
 // "Client onboarding: two stages".
 export const form = {
-  name: { label: "Name", placeholder: "Alex Chen", error: "Enter your name, so I know what to call you." },
+  name: { label: "Name", placeholder: "First name Last name", error: "Enter your name, so I know what to call you." },
   email: {
     label: "Email",
     placeholder: "name@example.com",

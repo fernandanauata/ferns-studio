@@ -6,6 +6,7 @@
 import { spawnSync } from "node:child_process"
 import { existsSync, renameSync, rmSync } from "node:fs"
 import { join } from "node:path"
+import { exportBirdPhoto } from "./landing-photo.mjs"
 
 const root = new URL("..", import.meta.url).pathname
 const dist = join(root, "dist")
@@ -30,9 +31,18 @@ remove(tmp)
 const built = run(astro, ["build", "--outDir", tmp])
 if (built !== 0) fail("astro build failed. dist/ was not written.", built)
 
-// public/ is copied as is. Its notes for people (README.md, and .gitkeep,
-// which keeps empty folders in git) are not part of the site.
-for (const file of ["images/README.md", "images/.gitkeep"]) remove(join(tmp, file))
+// Astro copies public/ as is. Strip source artwork and repository notes from
+// the output before the preview or production build can be published.
+for (const file of ["images/README.md", "images/.gitkeep", "images/hero-studio-source.png", "images/hero-studio-source-v2.png"]) {
+  remove(join(tmp, file))
+}
+
+try {
+  await exportBirdPhoto(root, tmp)
+} catch (error) {
+  console.error(error)
+  fail("could not optimize the bird photo. dist/ was not written.", 1)
+}
 
 const checked = run(process.execPath, [join(root, "scripts/check-placeholders.mjs"), tmp])
 if (checked !== 0) fail("placeholders remain. dist/ was not written.", checked)

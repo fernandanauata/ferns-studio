@@ -9,6 +9,7 @@ lighthouse/
 .DS_Store
 screenshots/
 image-sources/
+/public/images/hero-studio-source*.png
 
 # Keys and credentials
 *.pem
