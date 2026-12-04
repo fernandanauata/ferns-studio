@@ -15,7 +15,7 @@ Webmaster Tools ownership are verified. Google received the sitemap
 submission and home page indexing request.
 The approved package price layout is live and verified. The privacy page,
 footer link and form notice are built and committed locally; the push
-awaits Fernanda's approval: [Phase B](#phase-b-privacy-page-and-form-notice-built-awaiting-push).
+awaits Fernanda's approval: [Phase B](#phase-b-privacy-page-and-form-notice).
 
 ### Phase A checklist
 
@@ -132,7 +132,9 @@ of the page. The shared component now treats the text as intentional.
 * No marketing emails. No selling or sharing of data. Processors: Google
   (Sheets, Gmail) and Cloudflare (hosting, Turnstile, Email Routing).
 
-### Phase B: privacy page and form notice (built, awaiting push)
+### Phase B: privacy page and form notice
+
+**Status: built, awaiting push.**
 
 Planned and built 2026-12-04, committed on `main` and not pushed. The page
 copy lives in [privacy-copy.ts](../src/data/privacy-copy.ts) (the draft

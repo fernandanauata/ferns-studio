@@ -18,7 +18,7 @@ decision, not per file or token.
   2026; if the push goes out on another day, change `lastUpdated` in
   `src/data/privacy-copy.ts` first. After the push: production checks and
   a Search Console URL inspection for `/privacy`. The lawyer questions in
-  the [Phase B plan](docs/handoff.md#phase-b-privacy-page-and-form-notice-built-awaiting-push)
+  the [Phase B plan](docs/handoff.md#phase-b-privacy-page-and-form-notice)
   stay open, including the fact check of the Turnstile and Web Analytics
   sentences against Cloudflare's current documentation.
 * **Phase A follow up.** Confirm Workers test host use and create the
@@ -97,6 +97,21 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## December 4, 2026, Fixed name for the Phase B heading
+
+**Decision.** The handoff heading is now "Phase B: privacy page and form
+notice", with the status on its own line under it.
+
+**Why.** Renaming the heading for each status change broke the links to
+it. Three older entries here still pointed at the planning heading.
+
+**What changed.** [docs/handoff.md](docs/handoff.md#phase-b-privacy-page-and-form-notice)
+and every Phase B link in this file use the fixed heading link.
+
+**How it was checked.** `git grep` finds no links to the old heading
+links. A diff of the handoff against `223b597` (before Phase B) shows
+only the planned status edits removed, no other lines.
 
 ## December 4, 2026, Sparkle on the birds popover
 
@@ -195,7 +210,7 @@ Fernanda supplied the source, so it left the lawyer list.
 
 **What changed.** [docs/privacy-copy-draft.md](docs/privacy-copy-draft.md)
 now says "I'll reply within 30 days." The
-[handoff](docs/handoff.md#phase-b-privacy-page-and-form-notice-plan-awaiting-approval)
+[handoff](docs/handoff.md#phase-b-privacy-page-and-form-notice)
 records option B, the PIPA source, and the narrowed lawyer item (fees and
 client deletion requests only). No site code changed.
 
@@ -215,7 +230,7 @@ account that holds the Sheet, so the page can name it.
 
 **What changed.** New [docs/privacy-copy-draft.md](docs/privacy-copy-draft.md)
 with the full page text and review notes. The
-[handoff](docs/handoff.md#phase-b-privacy-page-and-form-notice-plan-awaiting-approval)
+[handoff](docs/handoff.md#phase-b-privacy-page-and-form-notice)
 records the answers, both form notice options and the email switch in the
 build list. No site code changed.
 
@@ -234,7 +249,7 @@ its own title, description, canonical and sitemap entry. No code yet.
 **Why.** PIPA applies to Studio Ferns as a BC business, and the form sends
 details to Google and Cloudflare, which may store them outside Canada.
 
-**What changed.** [docs/handoff.md](docs/handoff.md#phase-b-privacy-page-and-form-notice-plan-awaiting-approval)
+**What changed.** [docs/handoff.md](docs/handoff.md#phase-b-privacy-page-and-form-notice)
 records the confirmed facts, the page outline, questions for a lawyer, the
 files to touch, components and tokens to reuse, and the checks.
 
