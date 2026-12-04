@@ -60,7 +60,7 @@ function NavList() {
 
 function StudioLogo({ src }: { src?: string }) {
   return (
-    <a className="studio-logo" href="#top" aria-label={site.name} data-empty-slot={src ? undefined : "studio-ferns-logo"}>
+    <a className="studio-logo" href="#top" aria-label={site.name}>
       {src ? <img src={src} alt="" /> : <span aria-hidden="true">{site.name}</span>}
     </a>
   )
@@ -298,7 +298,10 @@ function ProjectCard({ project, label }: { project: Project; label: string }) {
             </button>
           </Text>
           <ProjectTags services={view.services} />
-          <Text variant="sub">{view.outcome}</Text>
+          <div className="work-card__description">
+            <Text variant="sub">{view.outcome}</Text>
+            {project.credit ? <Text variant="bodyS">{project.credit.card}</Text> : null}
+          </div>
           <span className="work-card__cue" aria-hidden="true">
             {recentWork.cue}
             <SystemIcon size="sm">
@@ -441,6 +444,7 @@ function ProjectPreview({ project }: { project: Project }) {
               ))}
             </ul>
           </div>
+          {project.credit ? <Text variant="bodyS">{project.credit.dialog}</Text> : null}
           <div className="work-preview__cta">
             <Button href={FORM_HREF} data-preview-close>
               {ctaLines.afterTestimonials.link}

@@ -6,20 +6,19 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-* **Interim wordmark and strict build.** Approve keeping the current Studio
-  Ferns text in both slots. After it passes the strict build, approve the
-  release and the switch from `npm run build:preview` to `npm run build`.
+* **Interim wordmark release.** The strict build passed. Approve the push
+  and the switch from `npm run build:preview` to `npm run build`.
+* **Final studio logo.** Replace text wordmark with final studio logo.
 * **Search and local listings.** Verify Search Console ownership now. Import
   into Bing Webmaster Tools after verification, subject to the sitemap hold.
   Submit sitemaps and request Google home page indexing after the strict
   production build passes and both wordmarks are verified live. Confirm
   eligibility for Google Business Profile and keep the home address private
   on Google and Bing. [Setup steps](docs/handoff.md#a4-google-search-console)
-* **Privacy.** Confirm that `hello@studioferns.ca` receives and can reply to mail
-  before adding the privacy page, footer link and form notice. Retention and
-  the privacy officer are confirmed. [Privacy decisions](docs/handoff.md#privacy-page-decisions)
-* **Phase A follow up.** Approve The Big Win credit wording, confirm Workers
-  test host use and create the Cloudflare Account Analytics Read token for
+* **Privacy.** The inbox, retention and privacy officer are confirmed. The
+  privacy page, footer link and form notice are next. [Privacy decisions](docs/handoff.md#privacy-page-decisions)
+* **Phase A follow up.** Confirm Workers test host use and create the
+  Cloudflare Account Analytics Read token for
   [reporting](docs/contact-form-setup.md#a3-analytics-counts).
 * **Apps Script.** The production deployment is labelled.
   Optionally archive unused deployments after confirming IDs and callers.
@@ -95,6 +94,54 @@ decision, not per file or token.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
 
+## December 4, 2026, Approved text wordmark
+
+**Decision.** Keep the existing Studio Ferns text in the header and footer
+until the final logo is ready. The text is valid for the strict build.
+
+**Why.** Both locations already identify the studio with the existing styles.
+
+**What changed.** [Sections.tsx](src/components/sections/Sections.tsx) treats
+the text output as intentional. The [handoff](docs/handoff.md#interim-wordmark-release)
+and [launch checklist](README.md#launch-checklist) track the approval needed
+for the release and the final art as a separate open item.
+
+**How it was checked.** The strict build passed its placeholder check. Chrome
+verified both links, their accessible names and their visible focus at 375,
+768 and 1440 pixels. The full check stopped at six existing design system
+sync differences.
+
+## December 4, 2026, Approved Big Win credits
+
+**Decision.** Use the approved card credit and describe the WordPress work
+in the dialog as building the giveaway page.
+
+**Why.** The copy credits Fernanda’s campaign work and keeps localization
+attributed separately.
+
+**What changed.** [projects.ts](src/data/projects.ts) stores both credits.
+[Sections.tsx](src/components/sections/Sections.tsx) renders them and
+[site.ts](src/styles/site.ts) sets the spacing for the card description.
+The [handoff](docs/handoff.md#the-big-win-approved-credits) records the wording.
+
+**How it was checked.** Chrome verified the exact card and dialog credits,
+and dialog dismissal and focus return, at 375, 768 and 1440 pixels.
+
+## December 4, 2026, Privacy inbox confirmed
+
+**Decision.** Schedule the privacy page, footer link and form notice for
+the next phase. Use `hello@studioferns.ca` as the privacy contact.
+
+**Why.** Fernanda confirmed that the address is receiving mail. Retention
+and the privacy officer are already confirmed.
+
+**What changed.** The [handoff](docs/handoff.md#privacy-page-decisions) and
+[launch checklist](README.md#launch-checklist) record that privacy work is
+unblocked.
+
+**How it was checked.** Fernanda tested delivery to her Gmail through
+Cloudflare Email Routing.
+
 ## December 4, 2026, Launch without the final studio logo
 
 **Decision.** Fernanda will launch before the final logo is ready. The
@@ -104,7 +151,7 @@ The implementation, build change and release each await approval.
 **Why.** Both live slots already display the studio name with existing styles.
 The current build counts those two elements as unfinished artwork.
 
-**What changed.** The [handoff](docs/handoff.md#interim-wordmark-proposal)
+**What changed.** The [handoff](docs/handoff.md#interim-wordmark-release)
 and [launch checklist](README.md#launch-checklist) record the new release
 sequence. Sitemap submission and indexing wait for the strict production
 build and the live wordmark checks.
@@ -139,7 +186,7 @@ the roles Fernanda confirmed. The card and dialog proposals await approval.
 **Why.** The campaign identity is the work being credited. Localization
 was handled separately by someone else.
 
-**What changed.** The [handoff](docs/handoff.md#the-big-win-credit-proposal)
+**What changed.** The [handoff](docs/handoff.md#the-big-win-approved-credits)
 records both proposals. Design HQ Project Library entry 05 records the
 confirmed agency and role.
 

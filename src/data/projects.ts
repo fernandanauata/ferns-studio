@@ -40,6 +40,8 @@ export interface Project {
   needed: string
   /** Dialog: what I designed or delivered. About four short items. */
   delivered: string[]
+  /** Optional attribution for the card and its dialog. */
+  credit?: { card: string; dialog: string }
   /** Dialog, optional: a real destination, such as the live website. */
   link?: { label: string; href: string }
   image: ImageId
@@ -114,6 +116,10 @@ export const projects: Project[] = [
     ],
     image: "project-big-win",
     tone: "cream",
+    credit: {
+      card: "Campaign identity and WordPress implementation for In Suits Marketing.",
+      dialog: "For In Suits Marketing, I created The Big Win campaign identity, led art direction, wrote the English copy, built the giveaway page in WordPress, and created marketing visuals and social media images. Localization was handled separately.",
+    },
   },
   {
     id: "cardero",

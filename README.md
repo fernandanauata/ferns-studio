@@ -154,28 +154,30 @@ See the [Phase A handoff](docs/handoff.md#phase-a-checklist) for account steps, 
 * [x] Cloudflare domain and DNS, Turnstile hostnames, production canonical, HTTPS redirects, robots file and sitemap. The test host serves `noindex`, Search for Agents is off and Git ignores local Worker variables.
 * [x] Contact form and spam protection. Production confirmed all three package prefills and the TEST inquiry package ID in column H. Fernanda confirmed the production TEST alert emails arrived.
 * [x] Cloudflare Web Analytics is live and the Analytics Engine write binding passed a live probe. A4 account instructions are in the handoff.
+* [x] Fernanda confirmed that Cloudflare Email Routing delivers mail for `hello@studioferns.ca` to her Gmail. The privacy page, footer link and form notice are unblocked and are the next phase. [Privacy decisions](docs/handoff.md#privacy-page-decisions)
 * [x] Updated the Design HQ hub card, Landing Page Brief, Release Gates, Master Tasks, Decision Log, build changelog and Project Library entries 04 and 05. [Design HQ update details](docs/handoff.md#design-hq-updates-for-fernanda)
 
 ### Implemented, awaiting verification
 
+* [ ] The local strict build passed. Verify the interim wordmark and The Big Win credits on production after the approved release.
 * [ ] Test iPhone Safari and Android. Check navigation, package buttons, form, FAQ, carousel swipe, project dialogs, gallery thumbnails, screen reader announcements and changing Reduce Motion during an animation.
 * [ ] Run mobile Lighthouse against production.
 * [ ] Verify the separate Sheet and shared secret if a staging form is set up.
 
 ### Requires my action
 
-* [ ] Approve keeping the current Studio Ferns text as the interim wordmark. Approval is also needed for the Workers Builds change and any further push.
+* [ ] Approve the Workers Builds change and push for the locally verified release.
+* [ ] Replace text wordmark with final studio logo.
 * [ ] Verify the Search Console Domain property and import it into Bing Webmaster Tools after verification, subject to the sitemap hold.
 * [ ] Confirm eligibility and verify the Google Business Profile for Studio Ferns with the home address hidden.
-* [ ] Confirm that `hello@studioferns.ca` receives and can reply to mail. Fernanda is the privacy officer. The [privacy decisions](docs/handoff.md#privacy-page-decisions) record the confirmed retention periods.
-* [ ] Approve The Big Win credit wording. Create the Cloudflare Account Analytics Read API token. Confirm Workers test host use and decide when to sync the six design system files.
+* [ ] Create the Cloudflare Account Analytics Read API token. Confirm Workers test host use and decide when to sync the six design system files.
 * [ ] Optionally archive unused Apps Script deployments after checking their IDs and callers. The production deployment is labelled.
 
 ### Blocked
 
-* [ ] After the interim wordmark is approved and implemented, confirm `npm run build` passes and verify the text in both locations. Switch Workers Builds from `npm run build:preview` to `npm run build` after approval. The full `npm run check` waits for the design system sync.
+* [ ] After approval, switch Workers Builds from `npm run build:preview` to `npm run build` and verify the production release. The full `npm run check` waits for the design system sync.
 * [ ] After the strict production build passes and both wordmarks are verified live, submit `https://studioferns.ca/sitemap-index.xml` to Google, submit it to Bing if missing and request Google indexing for `https://studioferns.ca/`.
 * [ ] Set up Bing Places after Google Business Profile verification and once the home address can be kept hidden through publication.
-* [ ] Add the privacy page, footer link and form notice after the hello inbox works. Update The Big Win credit once wording is approved. Verify stored Analytics Engine counts once the token is ready.
+* [ ] Verify stored Analytics Engine counts once the token is ready.
 
 Astro collects anonymous usage data by default; run `npx astro telemetry disable` to turn it off on this machine.

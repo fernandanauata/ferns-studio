@@ -9,9 +9,9 @@ file points to them instead of repeating them.
 
 **Status as of December 4, 2026.** A1, A2 and A3 are complete. The A2
 and A3 releases are live. A4 records the account steps and launch status.
-Fernanda approved launching without the final studio logo. The interim
-wordmark implementation and build switch await approval. Search Console
-ownership can be verified now.
+Fernanda approved the interim wordmark and The Big Win credits. Both
+are ready locally and the strict build passed. Changing Workers Builds
+and pushing await approval. Search Console ownership can be verified now.
 
 ### Phase A checklist
 
@@ -33,9 +33,14 @@ ownership can be verified now.
 * Cloudflare Web Analytics is live. A production probe verified the Analytics
   Engine write binding. A4 instructions are below. Commit `a49b946` was
   pushed to `main` with Fernanda’s approval.
+* Fernanda tested `hello@studioferns.ca` and confirmed that it routes to
+  her Gmail through Cloudflare Email Routing. The privacy page, footer
+  link and form notice are unblocked and are the next phase.
 
 #### Implemented, awaiting verification
 
+* The interim wordmark and The Big Win credits passed the local strict
+  build. Verify both on production after the approved release.
 * Run a mobile Lighthouse audit on production and finish the real device
   checks on iPhone Safari and Android. Check navigation, package buttons,
   form, FAQ, carousel swipe, project dialogs, gallery thumbnails, screen
@@ -44,12 +49,11 @@ ownership can be verified now.
 
 #### Requires my action
 
-* Review the interim wordmark and The Big Win credit proposals below.
-  Approval is needed for the code, Workers Builds changes and any further push.
+* Approve the Workers Builds change and push for the locally verified release.
+* Replace text wordmark with final studio logo. This is future artwork work.
 * Verify Search Console ownership. Import the verified site into Bing
   Webmaster Tools once the import can respect the sitemap hold. Confirm
   eligibility and verify the Google Business Profile with the address hidden.
-* Test that `hello@studioferns.ca` receives and can reply to mail.
 * Confirm whether you use the Workers test host for device testing.
   Decide when to sync the six
   design system files listed in the changelog.
@@ -61,30 +65,26 @@ ownership can be verified now.
 
 #### Blocked
 
-* The strict build waits for approval and implementation of the interim
-  wordmark. Sitemap submission and Google home page indexing wait for a
-  successful strict production build and verification of both wordmarks.
-  The full `npm run check` still stops at six design system sync differences.
+* Sitemap submission and Google home page indexing wait for a successful
+  strict production build and verification of both wordmarks. The full
+  `npm run check` still stops at six design system sync differences.
 * Bing Places waits for a verified Google Business Profile and confirmation
   that the address can stay hidden through publication.
-* The privacy page, footer link and form notice wait for the working hello
-  inbox. The Big Win credit update waits for approval. Reading Analytics
-  Engine counts waits for the reporting token.
+* Reading Analytics Engine counts waits for the reporting token.
 
-### Interim wordmark proposal
+### Interim wordmark release
 
 Production Chrome captures at 375, 768 and 1440 pixels showed the text
 “Studio Ferns” in both slots. The header uses the existing heading style
 and the footer uses white text on dark green. Both are links to the top
-of the page. The two elements are marked as placeholders in the HTML.
+of the page. The shared component now treats the text as intentional.
 
-1. After approval, keep the current text, styles and link behavior. Update
-   the shared `StudioLogo` component to accept its text output as an
-   intentional wordmark. Keep support for the final SVG when it is ready.
-   Leave the general placeholder check in place.
-2. Run the strict `npm run build` using the production build variables and
-   verify both wordmarks in the output at 375, 768 and 1440 pixels. Check
-   the link destination, accessible name and focus in both locations.
+1. The shared `StudioLogo` component uses the existing text, styles and
+   link behavior. Loading the final SVG remains supported, and the
+   general placeholder check still runs.
+2. The strict `npm run build` passed with the production canonical URL,
+   the contact endpoint and a Turnstile test site key. Chrome verified both
+   links, their accessible names and focus at 375, 768 and 1440 pixels.
 3. Ask before pushing or changing Workers Builds. After approval and a
    passing strict build, change **Settings → Build** from
    `npm run build:preview` to `npm run build`. Clear
@@ -99,10 +99,12 @@ of the page. The two elements are marked as placeholders in the HTML.
 * Client records are kept for 6 years from the end of the tax year they
   relate to.
 * Fernanda Nauata is the privacy officer for Studio Ferns. Use
-  `hello@studioferns.ca` as the privacy contact after it can receive and
-  reply to mail. Then add the privacy page, footer link and form notice.
+  `hello@studioferns.ca` as the privacy contact. Fernanda tested receipt
+  through Cloudflare Email Routing to Gmail.
+* The next phase will add the privacy page, footer link and form notice using
+  the verified inbox and confirmed retention rules.
 
-### The Big Win credit proposal
+### The Big Win approved credits
 
 Fernanda confirmed that branding refers to The Big Win campaign identity.
 Her role covered art direction, English copywriting, WordPress implementation,
@@ -112,11 +114,11 @@ handled localization. The agency was In Suits Marketing.
 **Card.** Campaign identity and WordPress implementation for In Suits Marketing.
 
 **Dialog.** For In Suits Marketing, I created The Big Win campaign identity,
-led art direction, wrote the English copy, implemented the site in WordPress,
+led art direction, wrote the English copy, built the giveaway page in WordPress,
 and created marketing visuals and social media images. Localization was handled
 separately.
 
-Both credits await Fernanda’s approval.
+Both approved credits are in the local build.
 
 ### A4 Google Search Console
 
@@ -430,7 +432,7 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 
 | Item | Evidence |
 |---|---|
-| The Big Win | The existing A1 record cites Notion Project Library entry 05 and the original `ISM-Poster-FVSP-BigWin.jpg`. The local campaign artwork and [projects.ts](../src/data/projects.ts) corroborate a Lunar New Year giveaway and campaign landing page. The FVSP project entry describes a separate Chinese language website and brand adaptation. Fernanda confirmed the campaign scope and her role. The proposed credit awaits approval. |
+| The Big Win | The existing A1 record cites Notion Project Library entry 05 and the original `ISM-Poster-FVSP-BigWin.jpg`. The local campaign artwork and [projects.ts](../src/data/projects.ts) corroborate a Lunar New Year giveaway and campaign landing page. The FVSP project entry describes a separate Chinese language website and brand adaptation. Fernanda confirmed the campaign scope and her role. The approved credits are in the local build. |
 | Fraser Valley Specialty Poultry | The cover logo gives the full name, as do Notion Project Library entry 04 (recorded in the earlier audit), the source artwork folder, the project body in both entries, the cover alt in [images.ts](../src/data/images.ts), and the website overview alt in [gallery.ts](../src/data/gallery.ts). The wrap alt uses `FVSP.ca`. The banner and Valentine's Day alts use “Fraser Valley logo”. The shorter “Fraser Valley Poultry” is the single source title in [projects.ts](../src/data/projects.ts), used for both the card and dialog heading in [Sections.tsx](../src/components/sections/Sections.tsx). Historical notes also repeat the old card title. |
 | Project image accessibility | Card images have empty alt because the title button names the project. Dialog gallery images have descriptive alt, and thumbnail buttons carry accessible labels. [Sections.tsx](../src/components/sections/Sections.tsx), [gallery.ts](../src/data/gallery.ts) |
 
@@ -514,8 +516,8 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 * Verify Search Console ownership now. Hold sitemap submission and
   indexing requests until the strict production build and both wordmarks
   are verified.
-* Privacy awaits a working `hello@studioferns.ca`. Follow the confirmed
-  [privacy decisions](#privacy-page-decisions), then add
+* Privacy is unblocked and is the next phase. Follow the confirmed
+  [privacy decisions](#privacy-page-decisions) and add
   `src/pages/privacy.astro`, a footer link in
   [Sections.tsx](../src/components/sections/Sections.tsx), and a short
   notice in [contact-copy.ts](../src/data/contact-copy.ts) and
@@ -531,9 +533,9 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 | D3 Poultry title | Card “FV Specialty Poultry”. Full name in the dialog and descriptive alt. |
 | D4 Analytics | Complete. Web Analytics and direct Worker event writes are live. Fernanda verified Sheet package attribution with a production TEST inquiry. See the [comparison](../CHANGELOG.md#analytics-comparison). |
 | D5 Metadata | Fernanda approved the title and description below on 2026-12-04. |
-| D6 Privacy | Retention and the privacy officer are confirmed. Verify that `hello@studioferns.ca` works. |
+| D6 Privacy | Retention, the privacy officer and receipt at `hello@studioferns.ca` are confirmed. Privacy is next. |
 | D7 Favicon | The ICO made from the existing artwork is live. |
-| The Big Win credit | Fernanda confirmed the role and agency. Card and dialog wording await approval. |
+| The Big Win credit | Fernanda approved both credits. The wording is implemented locally. |
 
 **Title before:** “Web & Logo Designer in Vancouver | Studio Ferns”
 
@@ -589,7 +591,7 @@ for each phase's status.
 - Test URL [ferns-studio.ferns-studio.workers.dev](https://ferns-studio.ferns-studio.workers.dev), still on.
   Pushes to `main` deploy automatically.
 - Workers Builds uses `npm run build:preview` with
-  `ALLOW_PLACEHOLDERS=1`. The [wordmark plan](#interim-wordmark-proposal)
+  `ALLOW_PLACEHOLDERS=1`. The [wordmark release](#interim-wordmark-release)
   records the approval and verification needed before changing the build.
 - Deploy command `npx wrangler deploy` (reads [wrangler.jsonc](../wrangler.jsonc)).
 - Build variables `PUBLIC_FORM_ENDPOINT` (`/api/contact`) and

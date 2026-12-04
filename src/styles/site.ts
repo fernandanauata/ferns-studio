@@ -776,6 +776,7 @@ dialog.work-preview::backdrop {
 .work-card > .ds-surface { display: grid; }
 .project--card { grid-template-rows: auto auto auto 1fr auto; height: 100%; }
 .project--card .img-slot { width: 100%; }
+.work-card__description { display: grid; align-content: start; gap: var(--space-2); }
 .work-card__cue { align-self: end; font-weight: var(--typography-sub-weight); }
 /* A project's categories (one to three badges, 2026-11-26): one row on a
    phone card, wrapping only if a longer category is ever added. */
