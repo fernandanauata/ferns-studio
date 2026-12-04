@@ -146,7 +146,11 @@ and awaits her review. The outline below is what the draft follows.
   The page names it as the safeguard.
 * "Last updated" is the date the page goes live.
 * The lawyer items stay open (below) and do not block the build.
-* The form notice wording is still to pick from the two options in B2.
+* The form notice is option B (2026-12-04).
+* Reply to access, correction and deletion requests within 30 days.
+  Source: BC PIPA section 29 (respond within 30 days), with section 31
+  allowing an extension of up to 30 more days. Fernanda supplied the
+  source; it is no longer a lawyer question.
 
 #### B1. Privacy page outline (`/privacy`)
 
@@ -184,8 +188,7 @@ short paragraphs, no tables.
    they relate to.
 8. **Seeing, correcting or deleting your details.** Email me and I'll tell
    you what I hold, fix anything that's wrong, or delete it, except records
-   I must keep by law. Say how soon you'll reply only after the lawyer check
-   below.
+   I must keep by law. I reply within 30 days (BC PIPA section 29).
 9. **Questions or concerns.** Email hello@studioferns.ca. If I can't
    resolve it, you can contact the Office of the Information and Privacy
    Commissioner for British Columbia (link to oipc.bc.ca).
@@ -198,8 +201,9 @@ short paragraphs, no tables.
   checkbox is needed. The plan assumes a notice and no checkbox.
 * Whether federal PIPEDA also applies because details cross borders to
   Google and Cloudflare, and whether the cross border wording is enough.
-* The reply deadline and any fee for access requests, and what to say if a
-  client asks for deletion during the 6 year period.
+* Any fee for access requests, and what to say if a client asks for
+  deletion during the 6 year period. (The 30 day reply is settled by
+  PIPA section 29; see the answers above.)
 * Whether the 6 year rule covers all client records or only financial
   ones, and whether contracts need a different period.
 * Whether the page needs to name breach handling or safeguards, and how.
@@ -213,7 +217,7 @@ site switches to `hello@studioferns.ca`; "Last updated" is the go live date.
 
 One line under the send button, inside `.form-submit` in
 `src/components/ContactForm.tsx`, shown in the editable state only (not
-the sent or ready panels). Fernanda picks one:
+the sent or ready panels). **Chosen: option B** (2026-12-04).
 
 * **Option A.** "I only use your details to reply to you.
   <link>How I handle your details</link>"

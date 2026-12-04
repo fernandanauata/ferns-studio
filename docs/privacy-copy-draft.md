@@ -78,8 +78,8 @@ tax year they relate to.
 
 You can ask me what details I hold about you, ask me to correct anything
 that's wrong, or ask me to delete them. Email me at
-[hello@studioferns.ca](mailto:hello@studioferns.ca) and I'll reply as soon
-as I can. If you're a client, I may need to keep some records for the 6
+[hello@studioferns.ca](mailto:hello@studioferns.ca) and I'll reply within
+30 days. If you're a client, I may need to keep some records for the 6
 years described above.
 
 ## Questions or concerns
@@ -100,8 +100,9 @@ If anything changes, I'll update this page and the date at the top.
 * About 520 words, roughly a two minute read.
 * "Outside Canada" does not name a country, because the confirmed facts
   do not say which countries.
-* No reply deadline is promised ("as soon as I can") until the lawyer
-  check on access request timing is done.
+* The 30 day reply follows BC PIPA section 29, as Fernanda directed
+  (2026-12-04). Section 31 allows an extension of up to 30 more days; the
+  page does not mention it.
 * "Two step verification" is written without a hyphen to keep the page
   free of dashes.
 * The page names the safeguard you confirmed (two step verification on

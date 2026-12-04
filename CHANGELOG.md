@@ -12,9 +12,9 @@ decision, not per file or token.
   missing. Confirm eligibility for Google Business Profile and keep the home
   address private on Google and Bing. [Setup steps](docs/handoff.md#a4-google-search-console)
 * **Privacy.** Review the [privacy page draft](docs/privacy-copy-draft.md)
-  and pick form notice option A or B in the
-  [Phase B plan](docs/handoff.md#phase-b-privacy-page-and-form-notice-plan-awaiting-approval).
-  The lawyer questions listed there stay open and do not block the build.
+  before the Phase B build. The lawyer questions in the
+  [Phase B plan](docs/handoff.md#phase-b-privacy-page-and-form-notice-plan-awaiting-approval)
+  stay open and do not block the build.
 * **Phase A follow up.** Confirm Workers test host use and create the
   Cloudflare Account Analytics Read token for
   [reporting](docs/contact-form-setup.md#a3-analytics-counts).
@@ -91,6 +91,25 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## December 4, 2026, Form notice option B and a 30 day reply
+
+**Decision.** Use form notice option B: "Read my privacy page to see how I
+store and delete your details." The privacy page promises a reply to
+access, correction and deletion requests within 30 days.
+
+**Why.** Option B does not repeat the email field helper. The 30 days
+follows BC PIPA section 29, with section 31 allowing up to 30 more days;
+Fernanda supplied the source, so it left the lawyer list.
+
+**What changed.** [docs/privacy-copy-draft.md](docs/privacy-copy-draft.md)
+now says "I'll reply within 30 days." The
+[handoff](docs/handoff.md#phase-b-privacy-page-and-form-notice-plan-awaiting-approval)
+records option B, the PIPA source, and the narrowed lawyer item (fees and
+client deletion requests only). No site code changed.
+
+**How it was checked.** The draft copy was searched again for hyphens, en
+dashes and em dashes: none outside link addresses.
 
 ## December 4, 2026, Privacy page text drafted and email switch decided
 
