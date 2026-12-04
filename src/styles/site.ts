@@ -899,7 +899,8 @@ dialog.work-preview::backdrop {
 // screen, and nothing moves with reduced motion. The footer's birds popover
 // reuses the sparkle: it plays the same arrival and drift each time the
 // popover opens (hover, keyboard focus or tap), because a closed popover
-// is display: none and the animation starts again on open. The slow drift has no
+// is display: none and the animation starts again on open. Its entrance is
+// its own, softer one (sparkle-grow and sparkle-fade), then the same drift. The slow drift has no
 // token of its own: it is a multiple of motion.duration.loop.
 const aboutSection = `
 .about { display: grid; gap: var(--space-8); align-items: center; }
@@ -947,12 +948,20 @@ const aboutSection = `
 @keyframes about-arrive {
   from { opacity: 0; scale: 0.9; }
 }
+/* The birds popover sparkle's entrance: softer than about-arrive. It grows
+   from 0.6 on the ease out curve while it fades in on ease in out, so it
+   is not fully visible in the first frames. */
+@keyframes sparkle-grow {
+  from { scale: 0.6; }
+}
+@keyframes sparkle-fade {
+  from { opacity: 0; }
+}
 @media (prefers-reduced-motion: no-preference) {
   /* Hidden until the figure is on screen, then each piece arrives once and
      keeps a slow drift. Without the script the pieces simply show. */
   [data-about-figure][data-waiting] .about-deco { opacity: 0; }
-  [data-about-figure][data-in] .about-deco,
-  .site-footer__popover:popover-open .about-deco {
+  [data-about-figure][data-in] .about-deco {
     animation:
       about-arrive var(--motion-duration-deliberate) var(--motion-easing-gentle) backwards,
       figure-drift calc(var(--motion-duration-loop) * 5) var(--motion-easing-ease-in-out) var(--motion-duration-deliberate) infinite alternate;
@@ -967,8 +976,16 @@ const aboutSection = `
   [data-drift-figure][data-in] .art-drift--early { animation-delay: calc(-1 * var(--motion-duration-loop) * 2); }
   [data-drift-figure][data-in] .art-drift--late { animation-delay: calc(-1 * var(--motion-duration-loop) * 4); }
   [data-about-figure][data-in] .about-deco--late { animation-delay: var(--motion-duration-normal), calc(var(--motion-duration-loop) * 2); }
-  [data-about-figure][data-in] .about-deco--sparkle,
-  .site-footer__popover:popover-open .about-deco--sparkle { animation-delay: var(--motion-duration-slow), calc(var(--motion-duration-loop) * 3); }
+  [data-about-figure][data-in] .about-deco--sparkle { animation-delay: var(--motion-duration-slow), calc(var(--motion-duration-loop) * 3); }
+  /* Birds popover: the softer entrance (600ms, deliberate plus fast) after
+     the About sparkle's delay, then the About drift. A closed popover is
+     display: none, so this plays again on every open. */
+  .site-footer__popover:popover-open .about-deco--sparkle {
+    animation:
+      sparkle-grow calc(var(--motion-duration-deliberate) + var(--motion-duration-fast)) var(--motion-easing-ease-out) var(--motion-duration-slow) backwards,
+      sparkle-fade calc(var(--motion-duration-deliberate) + var(--motion-duration-fast)) var(--motion-easing-ease-in-out) var(--motion-duration-slow) backwards,
+      figure-drift calc(var(--motion-duration-loop) * 5) var(--motion-easing-ease-in-out) calc(var(--motion-duration-loop) * 3) infinite alternate;
+  }
 }
 @media ${tablet} {
   .about { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: var(--space-12); }

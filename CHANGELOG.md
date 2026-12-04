@@ -89,6 +89,33 @@ decision, not per file or token.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
 
+## December 4, 2026, Softer entrance for the birds popover sparkle
+
+**Decision.** The popover sparkle fades in from 0 and grows from 0.6 to 1
+over 600ms, after the same 350ms delay, then keeps the slow drift. The
+About sparkle is unchanged. Reduced motion stays still.
+
+**Why.** Fernanda found the entrance too abrupt. On the old `gentle` curve
+the sparkle reached 83% opacity 150ms after it started (at 500ms after the
+popover opened).
+
+**What changed.** [site.ts](src/styles/site.ts): two new keyframes,
+`sparkle-grow` (scale from 0.6, `motion.easing.ease-out`) and
+`sparkle-fade` (opacity from 0, `motion.easing.ease-in-out`, so it is not
+mostly visible in the first frames), both `motion.duration.deliberate`
+plus `motion.duration.fast` (600ms, was 500ms) after
+`motion.duration.slow`. The drift is the About `figure-drift`. The popover
+no longer shares the About entrance rule.
+
+**How it was checked.** `check:tokens`, `check:contrast`, `check:springs`,
+typecheck and the strict build pass. Headless Chrome, animations paused
+and stepped every 33ms: at 500ms opacity is 0.24 and scale 0.83 (before
+0.83 and 0.98); at 700ms 0.86 and 0.96; settled by about 950ms (before
+about 850ms). With reduced motion the popover sparkle has no animation, at
+opacity 1 and full size. The About sparkle still runs `about-arrive`
+(350ms delay, 500ms). Side by side video, a 5 times slower GIF and both
+timing tables are in `screenshots/birds-sparkle-*` (not tracked).
+
 ## December 4, 2026, Privacy page says what Turnstile reads
 
 **Decision.** Add "To do this, Cloudflare looks at technical details from
