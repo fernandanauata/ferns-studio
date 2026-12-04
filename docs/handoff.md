@@ -241,13 +241,10 @@ short paragraphs, no tables.
 * Whether the page needs to name breach handling or safeguards, and how.
 * Done 2026-12-04, fact check of the Turnstile and Web Analytics
   sentences against Cloudflare's documentation: both are accurate (see the
-  CHANGELOG entry "Cloudflare fact check of the privacy page"). Still for
-  a lawyer: Cloudflare's Turnstile addendum says it processes the
-  visitor's IP address, TLS fingerprint and browser user agent, and is a
-  data controller of those signals when it uses them to improve its bot
-  detection. Is "I don't sell or share your details" still right, and
-  should the page say what Turnstile reads? A possible added sentence is
-  waiting for Fernanda's decision.
+  CHANGELOG entry "Cloudflare fact check of the privacy page"). Fernanda
+  approved adding "To do this, Cloudflare looks at technical details from
+  your browser, such as your IP address." and took the Turnstile question
+  off this list (2026-12-04).
 
 **Confirmed by Fernanda (2026-12-04):** 2 step verification is on; the
 site switches to `hello@studioferns.ca`; "Last updated" is the go live date.

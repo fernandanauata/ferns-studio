@@ -89,6 +89,26 @@ decision, not per file or token.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
 
+## December 4, 2026, Privacy page says what Turnstile reads
+
+**Decision.** Add "To do this, Cloudflare looks at technical details from
+your browser, such as your IP address." after the Turnstile sentence on
+`/privacy`. Fernanda approved it and took the question off the lawyer list.
+
+**Why.** Cloudflare's Turnstile privacy addendum says Turnstile reads the
+IP address, user agent and TLS fingerprint. The page now says so in plain
+words.
+
+**What changed.** [privacy-copy.ts](src/data/privacy-copy.ts), the third
+paragraph of "What I collect". `lastUpdated` stays `2026-12-04`, the
+planned release date; if the push goes out on a later day, it changes to
+that day first. The [handoff](docs/handoff.md#phase-b-privacy-page-and-form-notice)
+lawyer list no longer has the Turnstile question.
+
+**How it was checked.** The strict build passes, and `dist/privacy.html`
+has the new sentence and "December 4, 2026". The page text still has no
+dashes. Not pushed: waiting for Fernanda.
+
 ## December 4, 2026, Domain renewed and open items updated
 
 **Decision.** Record Fernanda's updates: the domain is renewed, the

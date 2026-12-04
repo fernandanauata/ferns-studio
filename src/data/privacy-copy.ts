@@ -38,7 +38,7 @@ export const privacy = {
         ],
         ["If you email me directly, I get whatever you include in your email."],
         [
-          "To keep out spam, Cloudflare Turnstile runs on the form to check that a person is sending it. Your IP address is also used for a moment to stop the form being sent too many times in a row. I don't store it.",
+          "To keep out spam, Cloudflare Turnstile runs on the form to check that a person is sending it. To do this, Cloudflare looks at technical details from your browser, such as your IP address. Your IP address is also used for a moment to stop the form being sent too many times in a row. I don't store it.",
         ],
       ],
     },
