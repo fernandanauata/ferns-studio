@@ -59,9 +59,9 @@ The Worker refuses every inquiry until `TURNSTILE_SECRET_KEY` is set, so do
 steps 1 to 3 before the change that adds it is deployed.
 
 1. In the Cloudflare dashboard, open **Turnstile → Add widget**. Name it
-   `Ferns Studio contact`, add the hostname
-   `ferns-studio.ferns-studio.workers.dev` (and the final domain at
-   launch), choose **Widget mode → Managed** and leave pre-clearance off.
+   `Ferns Studio contact`, add the hostnames
+   `ferns-studio.ferns-studio.workers.dev`, `studioferns.ca` and
+   `www.studioferns.ca`, choose **Widget mode → Managed** and leave pre-clearance off.
    Create it and keep the page open: it shows a **Site Key** and a
    **Secret Key**.
 2. Open **Workers & Pages → ferns-studio → Settings → Variables and

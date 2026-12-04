@@ -150,7 +150,7 @@ Nothing on the page or here promises search rankings.
 - [ ] Finish the About section: finalize the wording in `about` in [section-copy.ts](src/data/section-copy.ts) and set `draft` to `false`. The portrait is in.
 - [x] Set the contact reply time in [contact-copy.ts](src/data/contact-copy.ts) (2026-11-26).
 - [ ] Run `npm run check` and confirm `npm run build` passes with the final content.
-- [ ] Connect Studio Ferns' own domain (to buy; decided 2026-12-03, replacing fernandanauata.com/design-services) to the Cloudflare Worker, which already hosts the test site. Set `SITE_URL` to the final canonical address for production and redirect other domains to it.
+- [ ] Connect studioferns.ca (bought 2026-12-03, replacing fernandanauata.com/design-services) to the Cloudflare Worker: in `wrangler.jsonc` since 2026-12-03; add it to the Turnstile widget and set `SITE_URL=https://studioferns.ca` as a build variable. Set `SITE_URL` to the final canonical address for production and redirect other domains to it.
 - [x] Build and configure the [contact form backend](docs/handoff.md#contact-form-backend-plan) with spam protection, set `PUBLIC_FORM_ENDPOINT`, and verify that a test inquiry creates one Sheet row and sends one email (test site, 2026-12-03).
 - [ ] Contact form for launch: a separate Sheet and password, the final domain added to the Turnstile widget's hostnames, a short privacy notice on the form, and one test inquiry from the live address.
 - [ ] Test on iPhone Safari and Android. Check the hamburger menu, plan buttons, form, FAQ and the Recent work carousel (swipe, open a dialog from any card, the thumbnail gallery). Check Reduce Motion, including switching it during an animation.

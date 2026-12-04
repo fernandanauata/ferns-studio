@@ -36,9 +36,14 @@ for each phase's status.
   `npm run build:preview` builds and only reports it.
 - Preview: `npm run dev`, port 4321.
 
-**Cloudflare Workers test deploy (2026-12-01)**
+**Cloudflare Workers deploy (2026-12-01; own domain 2026-12-03)**
 
-- Test URL [ferns-studio.ferns-studio.workers.dev](https://ferns-studio.ferns-studio.workers.dev).
+- Public address [studioferns.ca](https://studioferns.ca), bought on
+  2026-12-03 with Cloudflare's nameservers. `wrangler.jsonc` attaches it
+  and `www.studioferns.ca` as custom domains; the Worker sends `www` to
+  the bare domain with a 301. Every request runs the Worker first
+  (`run_worker_first: true`) so that redirect can happen.
+- Test URL [ferns-studio.ferns-studio.workers.dev](https://ferns-studio.ferns-studio.workers.dev), still on.
   Pushes to `main` deploy automatically.
 - Build command `npm run build:preview` while the About copy awaits approval.
   Switch to `npm run build` before launch.
@@ -140,7 +145,7 @@ Add its link to [section 1](#1-identifiers) when ready.
 - **Pricing:** prices, button wording and structure stay as they are. The
   Notion pricing explorations are not adopted.
 - **Reply time:** "I'll reply as soon as I can." No timeframe.
-- **Address:** the page will live at fernandanauata.com/design-services. **Superseded 2026-12-03:** Studio Ferns gets its own domain, still to be bought.
+- **Address:** the page will live at fernandanauata.com/design-services. **Superseded 2026-12-03:** Studio Ferns has its own domain, studioferns.ca.
 - **Domain renewal:** the custom domain was reported to expire on
   2026-12-16. Fernanda handles the renewal in early December.
 - **After launch:** the V2 continuous line neighbourhood footer (full
@@ -487,7 +492,7 @@ question, so any of them can be reopened.
 
 ## 1. Identifiers
 
-- Project name: Studio Ferns (renamed from Ferns Studio on 2026-12-03, first chosen 2026-11-27). Internal names keep `ferns-studio`: the package, the repository, the Worker and its test address `ferns-studio.ferns-studio.workers.dev`, because renaming the Worker would change that address and drop its secrets. Own domain to come; `fernsstudio.com` and `studioferns.com` are taken.
+- Project name: Studio Ferns (renamed from Ferns Studio on 2026-12-03, first chosen 2026-11-27). Domain: studioferns.ca (2026-12-03). Internal names keep `ferns-studio`: the package, the repository, the Worker and its test address `ferns-studio.ferns-studio.workers.dev`, because renaming the Worker would change that address and drop its secrets.
 - [Repository root](../), branch `main`. Astro with static output, React only
   for the design system atoms.
 - Commands: `npm run dev`, `npm run build` (fails on placeholders),

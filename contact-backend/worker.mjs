@@ -53,6 +53,11 @@ async function passedTurnstile(token, ip, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+    // One address per site: www goes to the bare domain, path and query kept.
+    if (url.hostname.startsWith("www.")) {
+      url.hostname = url.hostname.slice(4)
+      return Response.redirect(url.toString(), 301)
+    }
     if (url.pathname !== "/api/contact") return env.ASSETS.fetch(request)
     if (request.method !== "POST") return result(405)
     if (request.headers.get("Origin") !== url.origin) return result(403)

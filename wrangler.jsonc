@@ -2,10 +2,20 @@
   "name": "ferns-studio",
   "main": "contact-backend/worker.mjs",
   "compatibility_date": "2026-12-01",
+  // studioferns.ca is the public address (bought 2026-12-03). Kept here,
+  // not only in the dashboard, so every deploy keeps it. The workers.dev
+  // test address stays on.
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "studioferns.ca", "custom_domain": true },
+    { "pattern": "www.studioferns.ca", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/contact"]
+    // Every request runs the Worker first, so www.studioferns.ca can be
+    // redirected; other requests are passed to the files unchanged.
+    "run_worker_first": true
   },
   "ratelimits": [
     {

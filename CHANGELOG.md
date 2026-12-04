@@ -6,10 +6,12 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **Studio Ferns domain.** Buy one (`studioferns.com` and
-  `fernsstudio.com` are taken; `studioferns.ca`, `.co`, `.net` and
-  `.design` had no DNS on 2026-12-03) and tell Claude the name, to connect
-  it to the Worker, add it to the Turnstile widget and set `SITE_URL`.
+- **studioferns.ca: two dashboard steps.** Add `studioferns.ca` and
+  `www.studioferns.ca` to the Turnstile widget's hostnames (Turnstile →
+  Ferns Studio contact → Hostname Management), or the form fails on the
+  new address. Add the build variable `SITE_URL` =
+  `https://studioferns.ca` so the canonical link, social image and
+  sitemap use it. Then send one pretend inquiry from studioferns.ca.
 - **Optional: redeploy Code.gs for the new name.** The alert email
   subject and the Sheet menu still say Ferns Studio until the renamed
   [Code.gs](contact-backend/Code.gs) is deployed as a new version.
@@ -99,6 +101,28 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-12-03, studioferns.ca connected
+
+- **Decision.** Serve the page at studioferns.ca, which Fernanda bought
+  with Cloudflare's nameservers, with `www.studioferns.ca` redirecting to
+  it. Keep the workers.dev test address.
+- **Why.** The business has its own name and domain now; one address per
+  site keeps links and search results together.
+- **What changed.** [wrangler.jsonc](wrangler.jsonc): both hostnames as
+  custom domains, `workers_dev: true`, and `run_worker_first: true` so
+  every request reaches the Worker. [worker.mjs](contact-backend/worker.mjs):
+  a `www.` host gets a 301 to the bare domain with path and query kept.
+  Notes: [handoff.md](docs/handoff.md), [README.md](README.md),
+  [contact-form-setup.md](docs/contact-form-setup.md); Notion brief and
+  Decision Log.
+- **How it was checked.** The registry lists studioferns.ca, created
+  2026-12-04 UTC, with Cloudflare nameservers. `wrangler deploy --dry-run`
+  reads the config. Under `wrangler dev`, the page, a PNG, a missing path
+  (404) and `/api/contact` behaved as before. Calling the Worker with
+  `https://www.studioferns.ca/?plan=Website` returned 301 to
+  `https://studioferns.ca/?plan=Website`; bare and workers.dev addresses
+  passed through. The live check follows the deploy.
 
 ## 2026-12-03, Business renamed to Studio Ferns
 
