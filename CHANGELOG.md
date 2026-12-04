@@ -6,24 +6,23 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-* **Final logo and strict build.** Supply `public/brand/studio-ferns-logo.svg`
-  and verify both production slots. Confirm `npm run build` passes, then
-  switch Workers Builds from `npm run build:preview` to `npm run build`.
+* **Interim wordmark and strict build.** Approve keeping the current Studio
+  Ferns text in both slots. After it passes the strict build, approve the
+  release and the switch from `npm run build:preview` to `npm run build`.
 * **Search and local listings.** Verify Search Console ownership now. Import
   into Bing Webmaster Tools after verification, subject to the sitemap hold.
-  Submit sitemaps and request Google home page indexing only after both logos
-  are verified on production. Confirm eligibility for Google Business Profile
-  and keep the home address private on Google and Bing. [Setup steps](docs/handoff.md#a4-google-search-console)
-* **Privacy.** Confirm that `hello@studioferns.ca` works and approve retention
-  for the Sheet and inbox. The proposal is 2 years for inquiries that do not
-  become clients and 6 years after the tax year for client records. The
-  privacy page and form notice depend on both decisions.
-* **Phase A follow up.** Supply The Big Win credit wording, confirm Workers
+  Submit sitemaps and request Google home page indexing after the strict
+  production build passes and both wordmarks are verified live. Confirm
+  eligibility for Google Business Profile and keep the home address private
+  on Google and Bing. [Setup steps](docs/handoff.md#a4-google-search-console)
+* **Privacy.** Confirm that `hello@studioferns.ca` receives and can reply to mail
+  before adding the privacy page, footer link and form notice. Retention and
+  the privacy officer are confirmed. [Privacy decisions](docs/handoff.md#privacy-page-decisions)
+* **Phase A follow up.** Approve The Big Win credit wording, confirm Workers
   test host use and create the Cloudflare Account Analytics Read token for
   [reporting](docs/contact-form-setup.md#a3-analytics-counts).
-* **Apps Script and Design HQ.** The production deployment is labelled.
+* **Apps Script.** The production deployment is labelled.
   Optionally archive unused deployments after confirming IDs and callers.
-  Apply the [Design HQ updates](docs/handoff.md#design-hq-updates-for-fernanda).
 - **Portfolio quote mark.** Approve any rollout to the portfolio's Home
   Testimonials separately. The new shared SVG is available in Portfolio-framer.
 
@@ -95,6 +94,57 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## December 4, 2026, Launch without the final studio logo
+
+**Decision.** Fernanda will launch before the final logo is ready. The
+proposal is to keep the current Studio Ferns text in the header and footer.
+The implementation, build change and release each await approval.
+
+**Why.** Both live slots already display the studio name with existing styles.
+The current build counts those two elements as unfinished artwork.
+
+**What changed.** The [handoff](docs/handoff.md#interim-wordmark-proposal)
+and [launch checklist](README.md#launch-checklist) record the new release
+sequence. Sitemap submission and indexing wait for the strict production
+build and the live wordmark checks.
+
+**How it was checked.** Captured the live header and footer in Chrome at
+375, 768 and 1440 pixels. Both elements read Studio Ferns, link to the top
+of the page and still carry the placeholder marker. The approved A4 commit
+`a49b946` was pushed to `main`.
+
+## December 4, 2026, Inquiry verification and privacy rules
+
+**Decision.** Keep inquiries that do not become client work for 2 years,
+then delete them. Keep client records for 6 years from the end of the
+tax year they relate to. Fernanda is the privacy officer.
+
+**Why.** The privacy page needs the approved retention periods and a working
+contact address for privacy requests.
+
+**What changed.** The [handoff](docs/handoff.md#privacy-page-decisions),
+[launch checklist](README.md#launch-checklist) and Design HQ record the
+privacy decision and treat the production TEST alerts as verified. The
+privacy page and form notice wait for the hello inbox.
+
+**How it was checked.** Fernanda confirmed the retention periods, ownership
+of the privacy role and receipt of the production TEST alert emails.
+
+## December 4, 2026, The Big Win credit scope
+
+**Decision.** Credit the work on The Big Win campaign identity and list
+the roles Fernanda confirmed. The card and dialog proposals await approval.
+
+**Why.** The campaign identity is the work being credited. Localization
+was handled separately by someone else.
+
+**What changed.** The [handoff](docs/handoff.md#the-big-win-credit-proposal)
+records both proposals. Design HQ Project Library entry 05 records the
+confirmed agency and role.
+
+**How it was checked.** Compared the credit proposals with Fernanda’s role
+list and with the current site card and dialog source.
 
 ## December 4, 2026, A4 account setup and launch status
 

@@ -152,30 +152,30 @@ See the [Phase A handoff](docs/handoff.md#phase-a-checklist) for account steps, 
 * [x] A1 audit. A2 search and social metadata, city level structured data, poultry titles and alt text, favicon and footer bird photo are live.
 * [x] Hero and footer illustrations, seven real projects with galleries and alt text, final About copy and contact reply wording.
 * [x] Cloudflare domain and DNS, Turnstile hostnames, production canonical, HTTPS redirects, robots file and sitemap. The test host serves `noindex`, Search for Agents is off and Git ignores local Worker variables.
-* [x] Contact form and spam protection. Test site confirmed a Sheet row and email. Production confirmed all three package prefills and the TEST inquiry package ID in column H.
+* [x] Contact form and spam protection. Production confirmed all three package prefills and the TEST inquiry package ID in column H. Fernanda confirmed the production TEST alert emails arrived.
 * [x] Cloudflare Web Analytics is live and the Analytics Engine write binding passed a live probe. A4 account instructions are in the handoff.
+* [x] Updated the Design HQ hub card, Landing Page Brief, Release Gates, Master Tasks, Decision Log, build changelog and Project Library entries 04 and 05. [Design HQ update details](docs/handoff.md#design-hq-updates-for-fernanda)
 
 ### Implemented, awaiting verification
 
 * [ ] Test iPhone Safari and Android. Check navigation, package buttons, form, FAQ, carousel swipe, project dialogs, gallery thumbnails, screen reader announcements and changing Reduce Motion during an animation.
 * [ ] Run mobile Lighthouse against production.
-* [ ] Confirm email delivery for the production TEST inquiry. Verify the separate Sheet and shared secret if a staging form is set up.
+* [ ] Verify the separate Sheet and shared secret if a staging form is set up.
 
 ### Requires my action
 
-* [ ] Supply the final studio logo SVG, approve its release and verify the header and footer artwork in production.
+* [ ] Approve keeping the current Studio Ferns text as the interim wordmark. Approval is also needed for the Workers Builds change and any further push.
 * [ ] Verify the Search Console Domain property and import it into Bing Webmaster Tools after verification, subject to the sitemap hold.
 * [ ] Confirm eligibility and verify the Google Business Profile for Studio Ferns with the home address hidden.
-* [ ] Confirm that `hello@studioferns.ca` receives and can reply to mail. Approve retention for the Sheet and inbox. Proposed periods are 2 years for inquiries that do not become clients and 6 years after the tax year for client records.
+* [ ] Confirm that `hello@studioferns.ca` receives and can reply to mail. Fernanda is the privacy officer. The [privacy decisions](docs/handoff.md#privacy-page-decisions) record the confirmed retention periods.
 * [ ] Approve The Big Win credit wording. Create the Cloudflare Account Analytics Read API token. Confirm Workers test host use and decide when to sync the six design system files.
 * [ ] Optionally archive unused Apps Script deployments after checking their IDs and callers. The production deployment is labelled.
-* [ ] Update the Design HQ hub card, Landing Page Brief, Release Gates, Master Tasks, Decision Log, build changelog and Project Library entries 04 and 05. [Design HQ update details](docs/handoff.md#design-hq-updates-for-fernanda)
 
 ### Blocked
 
-* [ ] After both production logos are verified, confirm `npm run build` passes and switch Workers Builds from `npm run build:preview` to `npm run build`. The full `npm run check` waits for the design system sync.
-* [ ] After both production logos are verified, submit `https://studioferns.ca/sitemap-index.xml` to Google, submit it to Bing if missing and request Google indexing for `https://studioferns.ca/`.
+* [ ] After the interim wordmark is approved and implemented, confirm `npm run build` passes and verify the text in both locations. Switch Workers Builds from `npm run build:preview` to `npm run build` after approval. The full `npm run check` waits for the design system sync.
+* [ ] After the strict production build passes and both wordmarks are verified live, submit `https://studioferns.ca/sitemap-index.xml` to Google, submit it to Bing if missing and request Google indexing for `https://studioferns.ca/`.
 * [ ] Set up Bing Places after Google Business Profile verification and once the home address can be kept hidden through publication.
-* [ ] Add the privacy page, footer link and form notice after the hello inbox works and retention is approved. Update The Big Win credit once wording is approved. Verify stored Analytics Engine counts once the token is ready.
+* [ ] Add the privacy page, footer link and form notice after the hello inbox works. Update The Big Win credit once wording is approved. Verify stored Analytics Engine counts once the token is ready.
 
 Astro collects anonymous usage data by default; run `npx astro telemetry disable` to turn it off on this machine.
