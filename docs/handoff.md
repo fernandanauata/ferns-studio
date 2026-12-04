@@ -790,7 +790,8 @@ across Greater Vancouver and the Fraser Valley. Based in Vancouver, BC.”
 websites and brands. You'll work with me from the first call to launch.”
 
 Pushing to GitHub triggers Cloudflare deployment. Obtain explicit approval
-before push, deployment or account changes.
+before push, deployment or account changes. Exception: docs only commits
+are pushed at the end of each session without asking (section 4, Rules).
 
 ## Read this first: Scope v2 approved (2026-11-09)
 
@@ -1494,6 +1495,15 @@ Each one is in CHANGELOG.md with its reasons and checks.
   one commit per change, no branches. While `check:sync` is behind (see
   "State of the repo" at the top), run the other four checks instead.
 - Respect reduced motion.
+- Pushing (Fernanda, 2026-12-04). At the end of each session, push
+  docs only commits to `main` without asking. Docs only means every file
+  in `git diff --name-only origin/main..main` is under `docs/` or a
+  Markdown file at the repo root (`CHANGELOG.md`, `README.md`, `IMAGES.md`,
+  `AGENTS.md`, `CLAUDE.md`). Ask before pushing anything else: `src/`,
+  `public/`, `scripts/`, `contact-backend/`, config and package files all
+  change or build the site. If an unpushed commit touches site code, ask
+  before pushing any of them, since a push sends them all. A docs only
+  push still makes Cloudflare rebuild and deploy, with the same site.
 
 ## 5. Phases
 

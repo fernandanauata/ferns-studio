@@ -95,6 +95,24 @@ decision, not per file or token.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
 
+## December 4, 2026, Push docs only commits at the end of each session
+
+**Decision.** At the end of each session, Claude pushes docs only commits
+to `main` without asking. Anything that changes site code still needs
+Fernanda's approval before it is pushed.
+
+**Why.** Records such as production checks were sitting unpushed and
+needed a separate approval each time. They don't change the site.
+
+**What changed.** A rule in the [handoff](docs/handoff.md#4-rules), section
+4, which says what counts as docs only (under `docs/` or a Markdown file
+at the repo root, checked with `git diff --name-only origin/main..main`).
+The older line "obtain explicit approval before push" now names this
+exception.
+
+**How it was checked.** `326ce4a` and this commit touch only `docs/handoff.md`
+and `CHANGELOG.md`, so both were pushed under the new rule.
+
 ## December 4, 2026, Phase B production verification
 
 **Decision.** Fernanda approved the `/privacy` search description and the
