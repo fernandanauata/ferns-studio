@@ -14,8 +14,9 @@ decision, not per file or token.
 * **Privacy, Phase B.** Live and verified on production. Request a Search
   Console URL inspection for `https://studioferns.ca/privacy`. The lawyer
   questions in the [Phase B plan](docs/handoff.md#phase-b-privacy-page-and-form-notice)
-  stay open, including the fact check of the Turnstile and Web Analytics
-  sentences against Cloudflare's current documentation. Reduce Motion, a
+  stay open. The Cloudflare fact check passed; decide whether to add one
+  sentence on what Turnstile reads (wording in the entry "Cloudflare fact
+  check of the privacy page"). Reduce Motion, a
   screen reader and a real phone are still to check on the popover
   sparkle.
 * **Phase A follow up.** Confirm Workers test host use and create the
@@ -94,6 +95,47 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## December 4, 2026, Cloudflare fact check of the privacy page
+
+**Decision.** The privacy page's Turnstile and Web Analytics sentences
+match Cloudflare's current documentation, so they stay as they are. One
+optional addition about Turnstile waits for Fernanda.
+
+**Why.** The Phase B plan listed this as a fact check before publishing.
+
+**What changed.** Docs only. The [handoff](docs/handoff.md#phase-b-privacy-page-and-form-notice)
+marks the fact check done and adds the Turnstile question to the lawyer
+list. No page copy changed.
+
+**How it was checked.** Read on 2026-12-04:
+* Turnstile: [docs](https://developers.cloudflare.com/turnstile/) (it
+  tells human visitors from automated traffic, without a CAPTCHA puzzle),
+  [widget modes](https://developers.cloudflare.com/turnstile/concepts/widget/)
+  (Managed mode may show a checkbox) and the
+  [Turnstile privacy addendum](https://www.cloudflare.com/turnstile-privacy-policy/)
+  (last updated June 18, 2025: it processes the IP address, TLS
+  fingerprint, User Agent and site key, only to detect bots; Cloudflare is
+  a processor for bot protection and a controller when improving its
+  detection; no advertising use stated, no retention period stated).
+  The page's sentence "Cloudflare Turnstile runs on the form to check
+  that a person is sending it" is accurate. Its pre clearance cookie is
+  an optional feature this site does not use.
+* Web Analytics: [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/)
+  says it uses no client side state, such as cookies or localStorage;
+  the [developer docs](https://developers.cloudflare.com/web-analytics/about/)
+  say it does not collect visitors' personal data and do not mention
+  cookies. The page's "It doesn't use cookies" is accurate.
+* The IP address sentence on the page matches
+  [worker.mjs](contact-backend/worker.mjs): the IP address is the rate
+  limit key and is passed to Turnstile's check (`remoteip`), and it is not
+  in the data sent to the Sheet.
+
+**Possible addition for Fernanda (not made).** After the Turnstile
+sentence: "To do this, Cloudflare looks at technical details from your
+browser, such as your IP address." Whether to add it, and whether "I
+don't share your details" needs a note on Cloudflare, is on the lawyer
+list.
 
 ## December 4, 2026, Push docs only commits at the end of each session
 

@@ -234,8 +234,15 @@ short paragraphs, no tables.
 * Whether the 6 year rule covers all client records or only financial
   ones, and whether contracts need a different period.
 * Whether the page needs to name breach handling or safeguards, and how.
-* That the Turnstile and Web Analytics descriptions match Cloudflare's
-  current documentation (a fact check before publishing, not legal advice).
+* Done 2026-12-04, fact check of the Turnstile and Web Analytics
+  sentences against Cloudflare's documentation: both are accurate (see the
+  CHANGELOG entry "Cloudflare fact check of the privacy page"). Still for
+  a lawyer: Cloudflare's Turnstile addendum says it processes the
+  visitor's IP address, TLS fingerprint and browser user agent, and is a
+  data controller of those signals when it uses them to improve its bot
+  detection. Is "I don't sell or share your details" still right, and
+  should the page say what Turnstile reads? A possible added sentence is
+  waiting for Fernanda's decision.
 
 **Confirmed by Fernanda (2026-12-04):** 2 step verification is on; the
 site switches to `hello@studioferns.ca`; "Last updated" is the go live date.
