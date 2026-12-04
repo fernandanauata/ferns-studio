@@ -6,12 +6,10 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **studioferns.ca: two dashboard steps.** Add `studioferns.ca` and
-  `www.studioferns.ca` to the Turnstile widget's hostnames (Turnstile →
-  Ferns Studio contact → Hostname Management), or the form fails on the
-  new address. Add the build variable `SITE_URL` =
-  `https://studioferns.ca` so the canonical link, social image and
-  sitemap use it. Then send one pretend inquiry from studioferns.ca.
+- **studioferns.ca: test once it loads.** The new domain can take hours
+  to resolve after registration. When it loads, send one pretend inquiry
+  from studioferns.ca and check that www.studioferns.ca goes to it. The
+  Turnstile hostnames and `SITE_URL` are set (2026-12-03).
 - **Optional: redeploy Code.gs for the new name.** The alert email
   subject and the Sheet menu still say Ferns Studio until the renamed
   [Code.gs](contact-backend/Code.gs) is deployed as a new version.
@@ -122,7 +120,10 @@ decision, not per file or token.
   (404) and `/api/contact` behaved as before. Calling the Worker with
   `https://www.studioferns.ca/?plan=Website` returned 301 to
   `https://studioferns.ca/?plan=Website`; bare and workers.dev addresses
-  passed through. The live check follows the deploy.
+  passed through. Fernanda then added both hostnames to the Turnstile
+  widget and the build variable `SITE_URL=https://studioferns.ca`; this
+  entry's follow-up commit triggers the build that uses it. The live check
+  waits on the new domain resolving.
 
 ## 2026-12-03, Business renamed to Studio Ferns
 
