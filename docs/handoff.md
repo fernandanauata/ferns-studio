@@ -9,9 +9,9 @@ file points to them instead of repeating them.
 
 **Status as of December 4, 2026.** A1, A2 and A3 are complete. The A2
 and A3 releases are live. A4 records the account steps and launch status.
-Fernanda approved the interim wordmark and The Big Win credits. Both
-are ready locally and the strict build passed. Changing Workers Builds
-and pushing await approval. Search Console ownership can be verified now.
+The strict Workers build deployed the interim wordmark and The Big Win
+credits. Both are verified on production. Search Console ownership can
+be verified now, and the sitemap and indexing hold is lifted.
 
 ### Phase A checklist
 
@@ -33,14 +33,15 @@ and pushing await approval. Search Console ownership can be verified now.
 * Cloudflare Web Analytics is live. A production probe verified the Analytics
   Engine write binding. A4 instructions are below. Commit `a49b946` was
   pushed to `main` with Fernanda’s approval.
+* Workers Builds deployed `07cb81f` using `npm run build` with zero
+  placeholders. Chrome verified both wordmarks and The Big Win card and
+  dialog credits on production. [Workers Builds result](https://github.com/fernandanauata/ferns-studio/runs/145371498840)
 * Fernanda tested `hello@studioferns.ca` and confirmed that it routes to
   her Gmail through Cloudflare Email Routing. The privacy page, footer
   link and form notice are unblocked and are the next phase.
 
 #### Implemented, awaiting verification
 
-* The interim wordmark and The Big Win credits passed the local strict
-  build. Verify both on production after the approved release.
 * Run a mobile Lighthouse audit on production and finish the real device
   checks on iPhone Safari and Android. Check navigation, package buttons,
   form, FAQ, carousel swipe, project dialogs, gallery thumbnails, screen
@@ -49,11 +50,11 @@ and pushing await approval. Search Console ownership can be verified now.
 
 #### Requires my action
 
-* Approve the Workers Builds change and push for the locally verified release.
 * Replace text wordmark with final studio logo. This is future artwork work.
-* Verify Search Console ownership. Import the verified site into Bing
-  Webmaster Tools once the import can respect the sitemap hold. Confirm
-  eligibility and verify the Google Business Profile with the address hidden.
+* Verify Search Console ownership, submit the sitemap index and request
+  home page indexing. Import the verified site into Bing Webmaster Tools
+  and submit the sitemap there if missing. Confirm eligibility and verify
+  the Google Business Profile with the address hidden.
 * Confirm whether you use the Workers test host for device testing.
   Decide when to sync the six
   design system files listed in the changelog.
@@ -65,9 +66,7 @@ and pushing await approval. Search Console ownership can be verified now.
 
 #### Blocked
 
-* Sitemap submission and Google home page indexing wait for a successful
-  strict production build and verification of both wordmarks. The full
-  `npm run check` still stops at six design system sync differences.
+* The full `npm run check` still stops at six design system sync differences.
 * Bing Places waits for a verified Google Business Profile and confirmation
   that the address can stay hidden through publication.
 * Reading Analytics Engine counts waits for the reporting token.
@@ -85,12 +84,15 @@ of the page. The shared component now treats the text as intentional.
 2. The strict `npm run build` passed with the production canonical URL,
    the contact endpoint and a Turnstile test site key. Chrome verified both
    links, their accessible names and focus at 375, 768 and 1440 pixels.
-3. Ask before pushing or changing Workers Builds. After approval and a
-   passing strict build, change **Settings → Build** from
-   `npm run build:preview` to `npm run build`. Clear
-   `ALLOW_PLACEHOLDERS` if configured separately. Confirm the approved
-   release succeeds and both wordmarks appear on production before lifting
-   the sitemap and indexing hold. [Workers Builds settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
+3. Fernanda changed Workers Builds to `npm run build`. The approved push
+   of `a819ab7` and `07cb81f` reached `main`. The Cloudflare build log
+   shows the strict command and a passing check with zero placeholders.
+   [Build log](https://dash.cloudflare.com/37295962b21bc6ab7bd20d5a13505d2b/workers/services/view/ferns-studio/production/builds/aca4cb95-f646-44e0-82be-417c1b2f84fd)
+4. Production Chrome verified the wordmarks, exact credits, dialog
+   dismissal and focus return at 375, 768 and 1440 pixels. There were
+   no uncaught page errors or console errors from Studio Ferns code.
+   The Cloudflare Turnstile frame emitted console entries at error level
+   with `NaN` and `{}` values at all three widths.
 
 ### Privacy page decisions
 
@@ -118,7 +120,7 @@ led art direction, wrote the English copy, built the giveaway page in WordPress,
 and created marketing visuals and social media images. Localization was handled
 separately.
 
-Both approved credits are in the local build.
+Both approved credits are verified on production.
 
 ### A4 Google Search Console
 
@@ -144,7 +146,7 @@ Both approved credits are in the local build.
    property and open **Settings → Ownership verification**. Confirm your
    account is shown as a verified owner. [Google ownership settings](https://support.google.com/webmasters/answer/9008080)
 
-**Blocked until the strict production build passes and both wordmarks are verified**
+**Sitemap and home page indexing steps**
 
 1. In the Domain property open **Sitemaps**. Paste the full URL
    `https://studioferns.ca/sitemap-index.xml` into **Add a new sitemap** and
@@ -165,11 +167,9 @@ Both approved credits are in the local build.
    the verified Google account, grant access, select the Studio Ferns site
    and choose **Import**. Bing verifies the imported site automatically.
    Check that it appears in the site selector. Bing can import sitemaps during
-   setup and on later checks. If Search Console already shows a submitted
-   sitemap for this domain, wait for the production wordmark check before importing.
+   setup and on later checks.
    [Microsoft site import guide](https://www.bing.com/webmasters/help/add-and-verify-site-12184f8b?action=learn&source=helpdocvnext&type=verificationtrouble)
-2. **Blocked until the strict production build passes and both wordmarks are verified.** Open
-   **Sitemaps** for Studio Ferns. If Bing imported or discovered the sitemap
+2. Open **Sitemaps** for Studio Ferns. If Bing imported or discovered the sitemap
    index, check its processing status. If it is missing, select **Submit
    sitemaps**, enter `https://studioferns.ca/sitemap-index.xml` and submit it.
    Check the result in the same report. [Microsoft Sitemaps guide](https://www.bing.com/webmasters/help/sitemaps-3b5cf6ed)
@@ -432,7 +432,7 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 
 | Item | Evidence |
 |---|---|
-| The Big Win | The existing A1 record cites Notion Project Library entry 05 and the original `ISM-Poster-FVSP-BigWin.jpg`. The local campaign artwork and [projects.ts](../src/data/projects.ts) corroborate a Lunar New Year giveaway and campaign landing page. The FVSP project entry describes a separate Chinese language website and brand adaptation. Fernanda confirmed the campaign scope and her role. The approved credits are in the local build. |
+| The Big Win | The existing A1 record cites Notion Project Library entry 05 and the original `ISM-Poster-FVSP-BigWin.jpg`. The local campaign artwork and [projects.ts](../src/data/projects.ts) corroborate a Lunar New Year giveaway and campaign landing page. The FVSP project entry describes a separate Chinese language website and brand adaptation. Fernanda confirmed the campaign scope and her role. The approved credits are live. |
 | Fraser Valley Specialty Poultry | The cover logo gives the full name, as do Notion Project Library entry 04 (recorded in the earlier audit), the source artwork folder, the project body in both entries, the cover alt in [images.ts](../src/data/images.ts), and the website overview alt in [gallery.ts](../src/data/gallery.ts). The wrap alt uses `FVSP.ca`. The banner and Valentine's Day alts use “Fraser Valley logo”. The shorter “Fraser Valley Poultry” is the single source title in [projects.ts](../src/data/projects.ts), used for both the card and dialog heading in [Sections.tsx](../src/components/sections/Sections.tsx). Historical notes also repeat the old card title. |
 | Project image accessibility | Card images have empty alt because the title button names the project. Dialog gallery images have descriptive alt, and thumbnail buttons carry accessible labels. [Sections.tsx](../src/components/sections/Sections.tsx), [gallery.ts](../src/data/gallery.ts) |
 
@@ -483,8 +483,8 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
   variants. Document staging credentials in [form setup](contact-form-setup.md)
   when staging is configured.
 * Fernanda can verify the Search Console domain property and handle the
-  Business Profile item in the launch checklist. Sitemap submission and
-  indexing requests wait for the strict production build and wordmark checks.
+  Business Profile item in the launch checklist. The production build and
+  wordmark checks passed, so sitemap submission and indexing can proceed.
 
 **Session A3. Package attribution and analytics (D4)**
 
@@ -511,11 +511,10 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
   Local Worker testing uses Turnstile test keys and a mocked Apps Script
   endpoint. Keep the production form out of analytics testing.
 
-**Deferred privacy and indexing**
+**Privacy and indexing next steps**
 
-* Verify Search Console ownership now. Hold sitemap submission and
-  indexing requests until the strict production build and both wordmarks
-  are verified.
+* Verify Search Console ownership, submit the sitemap index and request
+  home page indexing.
 * Privacy is unblocked and is the next phase. Follow the confirmed
   [privacy decisions](#privacy-page-decisions) and add
   `src/pages/privacy.astro`, a footer link in
@@ -535,7 +534,7 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 | D5 Metadata | Fernanda approved the title and description below on 2026-12-04. |
 | D6 Privacy | Retention, the privacy officer and receipt at `hello@studioferns.ca` are confirmed. Privacy is next. |
 | D7 Favicon | The ICO made from the existing artwork is live. |
-| The Big Win credit | Fernanda approved both credits. The wording is implemented locally. |
+| The Big Win credit | Fernanda approved both credits. The wording is verified on production. |
 
 **Title before:** “Web & Logo Designer in Vancouver | Studio Ferns”
 
@@ -590,9 +589,8 @@ for each phase's status.
   (`run_worker_first: true`) so that redirect can happen.
 - Test URL [ferns-studio.ferns-studio.workers.dev](https://ferns-studio.ferns-studio.workers.dev), still on.
   Pushes to `main` deploy automatically.
-- Workers Builds uses `npm run build:preview` with
-  `ALLOW_PLACEHOLDERS=1`. The [wordmark release](#interim-wordmark-release)
-  records the approval and verification needed before changing the build.
+* Workers Builds uses `npm run build`. The [wordmark release](#interim-wordmark-release)
+  records the first verified strict production build.
 - Deploy command `npx wrangler deploy` (reads [wrangler.jsonc](../wrangler.jsonc)).
 - Build variables `PUBLIC_FORM_ENDPOINT` (`/api/contact`) and
   `PUBLIC_TURNSTILE_SITE_KEY`. The runtime Secrets `CONTACT_SCRIPT_URL`,

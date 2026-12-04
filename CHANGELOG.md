@@ -6,15 +6,12 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-* **Interim wordmark release.** The strict build passed. Approve the push
-  and the switch from `npm run build:preview` to `npm run build`.
 * **Final studio logo.** Replace text wordmark with final studio logo.
-* **Search and local listings.** Verify Search Console ownership now. Import
-  into Bing Webmaster Tools after verification, subject to the sitemap hold.
-  Submit sitemaps and request Google home page indexing after the strict
-  production build passes and both wordmarks are verified live. Confirm
-  eligibility for Google Business Profile and keep the home address private
-  on Google and Bing. [Setup steps](docs/handoff.md#a4-google-search-console)
+* **Search and local listings.** Verify Search Console ownership, submit
+  the sitemap index and request Google home page indexing. Import into Bing
+  Webmaster Tools and submit the sitemap if missing. Confirm eligibility
+  for Google Business Profile and keep the home address private on Google
+  and Bing. [Setup steps](docs/handoff.md#a4-google-search-console)
 * **Privacy.** The inbox, retention and privacy officer are confirmed. The
   privacy page, footer link and form notice are next. [Privacy decisions](docs/handoff.md#privacy-page-decisions)
 * **Phase A follow up.** Confirm Workers test host use and create the
@@ -93,6 +90,26 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## December 4, 2026, Strict production release verified
+
+**Decision.** Release the approved Studio Ferns text wordmarks and The Big
+Win credits using the strict build. The verified release lifts the sitemap
+and indexing hold.
+
+**Why.** The interim wordmarks are intentional and can ship while the final
+studio logo is in progress.
+
+**What changed.** Fernanda set Workers Builds to `npm run build`. The
+approved push put `a819ab7` and `07cb81f` on `main`. The
+[handoff](docs/handoff.md#interim-wordmark-release) and
+[launch checklist](README.md#launch-checklist) record the live result.
+
+**How it was checked.** The Cloudflare build log shows `npm run build`
+and zero placeholders. GitHub reported a successful deployment. Chrome
+verified both wordmarks and both credits at 375, 768 and 1440 pixels.
+There were no uncaught page errors. All observed console errors came from
+the Cloudflare Turnstile frame. [Workers Builds result](https://github.com/fernandanauata/ferns-studio/runs/145371498840)
 
 ## December 4, 2026, Approved text wordmark
 

@@ -157,26 +157,24 @@ See the [Phase A handoff](docs/handoff.md#phase-a-checklist) for account steps, 
 * [x] Fernanda confirmed that Cloudflare Email Routing delivers mail for `hello@studioferns.ca` to her Gmail. The privacy page, footer link and form notice are unblocked and are the next phase. [Privacy decisions](docs/handoff.md#privacy-page-decisions)
 * [x] Updated the Design HQ hub card, Landing Page Brief, Release Gates, Master Tasks, Decision Log, build changelog and Project Library entries 04 and 05. [Design HQ update details](docs/handoff.md#design-hq-updates-for-fernanda)
 
-### Implemented, awaiting verification
+* [x] The strict production build passed with zero placeholders. Both text wordmarks and The Big Win card and dialog credits are verified live.
 
-* [ ] The local strict build passed. Verify the interim wordmark and The Big Win credits on production after the approved release.
+### Implemented, awaiting verification
 * [ ] Test iPhone Safari and Android. Check navigation, package buttons, form, FAQ, carousel swipe, project dialogs, gallery thumbnails, screen reader announcements and changing Reduce Motion during an animation.
 * [ ] Run mobile Lighthouse against production.
 * [ ] Verify the separate Sheet and shared secret if a staging form is set up.
 
 ### Requires my action
 
-* [ ] Approve the Workers Builds change and push for the locally verified release.
 * [ ] Replace text wordmark with final studio logo.
-* [ ] Verify the Search Console Domain property and import it into Bing Webmaster Tools after verification, subject to the sitemap hold.
+* [ ] Verify the Search Console Domain property, submit `https://studioferns.ca/sitemap-index.xml` to Google and request Google indexing for `https://studioferns.ca/`. Import into Bing Webmaster Tools and submit the sitemap there if missing.
 * [ ] Confirm eligibility and verify the Google Business Profile for Studio Ferns with the home address hidden.
 * [ ] Create the Cloudflare Account Analytics Read API token. Confirm Workers test host use and decide when to sync the six design system files.
 * [ ] Optionally archive unused Apps Script deployments after checking their IDs and callers. The production deployment is labelled.
 
 ### Blocked
 
-* [ ] After approval, switch Workers Builds from `npm run build:preview` to `npm run build` and verify the production release. The full `npm run check` waits for the design system sync.
-* [ ] After the strict production build passes and both wordmarks are verified live, submit `https://studioferns.ca/sitemap-index.xml` to Google, submit it to Bing if missing and request Google indexing for `https://studioferns.ca/`.
+* [ ] The full `npm run check` waits for the design system sync.
 * [ ] Set up Bing Places after Google Business Profile verification and once the home address can be kept hidden through publication.
 * [ ] Verify stored Analytics Engine counts once the token is ready.
 
