@@ -8,9 +8,27 @@ file points to them instead of repeating them.
 ## Phase A: launch hardening (started 2026-12-04)
 
 **Status: A1 audit complete. The A2 release, footer bird photo, and
-Workers test-host header are live. A3 uses direct Analytics Engine
-writes and is approved for release.** Fernanda completed the Sheet,
-Apps Script and dashboard changes.
+Workers test-host header are live. A3 direct Analytics Engine writes
+deployed and passed production checks on 2026-12-04.** Fernanda completed
+the Sheet, Apps Script and dashboard changes. Her TEST inquiry is pending.
+
+### A3 production verification (2026-12-04)
+
+* [Workers Builds](https://github.com/fernandanauata/ferns-studio/runs/145346609648)
+  deployed `ad87418`. The three live package links prefilled their expected
+  labels with IDs `logo-and-brand`, `website` and `website-and-brand`.
+* The live browser received the Cloudflare Web Analytics beacon and no
+  `agent:*` meta tags. No console errors appeared while using the three
+  package links. The contact form was left unsubmitted.
+* Bare and www HTTP reached bare HTTPS with path and query preserved.
+  The www rule takes two hops for the home page and favicon. One
+  `robots.txt` probe briefly ended at HTTPS www during the rollout.
+  Rechecks of that same URL, a fresh query and the plain robots URL
+  all reached bare HTTPS.
+* A production package-click probe returned `204` after the Worker called
+  `SITE_ANALYTICS.writeDataPoint()`, verifying the runtime binding.
+  This check generated a package-click event without an inquiry. Reading
+  the stored dataset requires the account's reporting token.
 
 ### A3 release attempt (2026-12-04)
 
@@ -27,8 +45,7 @@ Apps Script and dashboard changes.
 * All three package links prefilled their expected labels on the
   production version and Chrome reported no console errors in that
   run. The page still used the earlier markup, without
-  `data-package-id`. Repeat prefill and console checks on the A3 version
-  and inspect `SITE_ANALYTICS` in the deployed Worker Bindings.
+  `data-package-id`. The later successful deployment is recorded above.
 * Fernanda confirmed `Inquiries!H1` is **Package ID** and deployed the
   new Apps Script version at the same web app URL. Fernanda will send
   one TEST inquiry after the A3 Worker is live.
@@ -246,9 +263,8 @@ websites and brands. You'll work with me from the first call to launch.”
 
 ### Needs Fernanda's external account access
 
-* **Cloudflare:** A3 build log and deployed Worker binding verification.
-  Account analytics read token for reporting and DNS TXT access if
-  Search Console needs it.
+* **Cloudflare:** Account analytics read token for reporting and DNS TXT
+  access if Search Console needs it.
 * **Google:** Fernanda's TEST inquiry after A3 deploys. Search Console
   ownership and the Business Profile remain open. Sitemap submission
   and indexing wait for the final logo in both production slots.

@@ -8,13 +8,11 @@ decision, not per file or token.
 
 - **Phase A follow up.** Confirm whether you use the Workers test host
   for device testing and supply the final credit for The Big Win.
-- **Cloudflare.** Fernanda enabled Analytics Engine after A3's build
-  error `10089` and approved the release with direct Analytics Engine
-  writes. The Search for Agents, HTTPS and Web Analytics changes
-  are visible on the site. Create an Account Analytics Read token for
+- **Cloudflare.** A3 deployed and the Analytics Engine binding responded
+  in production. Create an Account Analytics Read token for
   [reporting](docs/contact-form-setup.md#a3-analytics-counts).
 - **Google and the contact form.** Fernanda updated the Sheet and Apps
-  Script. Send one TEST inquiry after the A3 Worker is live. Verify the
+  Script. The A3 Worker is live and ready for Fernanda's TEST inquiry. Verify the
   Search Console property and handle the Business Profile. Sitemap
   submission and indexing requests wait for both final logo slots.
 - **Privacy.** Confirm when `hello@studioferns.ca` receives mail and how
@@ -98,6 +96,15 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-12-04, A3 production verification
+
+Cloudflare Workers Builds deployed `ad87418`. The handoff records
+the browser checks for all three package prefills, the Web Analytics
+beacon, the absence of agent tags and console errors, and the final
+HTTP-to-HTTPS redirects. A package-click probe returned `204` through
+the live Analytics Engine binding. Fernanda's TEST inquiry is pending.
+The strict local build still stops at the two expected logo placeholders.
 
 ## 2026-12-04, Direct Analytics Engine writes for A3
 
