@@ -755,6 +755,10 @@ After launch (planned, not scheduled):
 
 ### Contact form backend plan
 
+**Implementation prepared 2026-12-03.** The Worker and Apps Script are
+ready for local review. Follow the [setup guide](contact-form-setup.md)
+to configure the private test Sheet and Cloudflare, then verify delivery.
+
 **Recommended flow.** The existing contact form posts to a small endpoint
 on the same site. The endpoint forwards the inquiry to Google Apps Script,
 which saves one row in a private Google Sheet and uses MailApp to notify

@@ -6,6 +6,10 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
+- **Contact form test setup.** Confirm the test Sheet is restricted, paste
+  the Apps Script and enter its properties and the Cloudflare secrets
+  using the [setup guide](docs/contact-form-setup.md). Deploy to the
+  test site and verify a Sheet row, email delivery and Reply-To before launch.
 - **Landing page artwork.** Add the studio logo at
   `public/brand/ferns-studio-logo.svg` and the bird photo at
   `public/images/jonny-jiraiya.jpg`. The preview uses placeholders for
@@ -90,6 +94,19 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-12-03, Contact inquiries saved before email
+
+- Prepared the same-site `/api/contact` Worker and the paste-ready Google
+  Apps Script in `contact-backend/`. A private Sheet keeps the inquiry if
+  sending email fails. The Worker limits submissions and keeps the script URL
+  and shared password in runtime secrets.
+- Added routing in `wrangler.jsonc` and a retry ID in
+  `src/components/ContactForm.tsx` for the same-site endpoint. Wrote
+  `docs/contact-form-setup.md` for the dashboard setup and delivery check.
+- Type checking and the preview build passed. Local mocks confirmed that
+  invalid submissions and an incorrect password are rejected, a retry saves
+  one row, and a mail failure leaves a saved row. Live delivery is pending.
 
 ## 2026-12-03, Public repository review before push
 

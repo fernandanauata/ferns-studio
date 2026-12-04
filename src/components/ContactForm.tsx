@@ -156,6 +156,7 @@ export default function ContactForm(props: ContactFormProps) {
   const [liveMessage, setLiveMessage] = React.useState("")
   const [copyNote, setCopyNote] = React.useState("")
   const honeypotRef = React.useRef<HTMLInputElement>(null)
+  const lastInquiryRef = React.useRef<{ payload: string; id: string } | null>(null)
   const resultHeadingRef = React.useRef<HTMLHeadingElement>(null)
   const readyAreaRef = React.useRef<HTMLTextAreaElement>(null)
   const resultRef = React.useRef<HTMLDivElement>(null)
@@ -276,16 +277,24 @@ export default function ContactForm(props: ContactFormProps) {
     setStatus("sending")
     setLiveMessage(form.sending)
     try {
+      const inquiry = {
+        name: values.name.trim(),
+        email: values.email.trim(),
+        message: values.message.trim(),
+        plan: values.plan,
+      }
+      let body = JSON.stringify({ ...inquiry, _subject: form.subject })
+      if (endpoint === "/api/contact") {
+        const payload = JSON.stringify(inquiry)
+        if (lastInquiryRef.current?.payload !== payload) {
+          lastInquiryRef.current = { payload, id: crypto.randomUUID() }
+        }
+        body = JSON.stringify({ ...inquiry, id: lastInquiryRef.current.id })
+      }
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: values.name.trim(),
-          email: values.email.trim(),
-          message: values.message.trim(),
-          plan: values.plan,
-          _subject: form.subject,
-        }),
+        body,
       })
       if (!response.ok) throw new Error(`Status ${response.status}`)
       setLiveMessage("")
