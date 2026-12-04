@@ -7,10 +7,216 @@ file points to them instead of repeating them.
 
 ## Phase A: launch hardening (started 2026-12-04)
 
-**Status: A1 audit complete. The A2 release, footer bird photo, and
-Workers test-host header are live. A3 is complete as of 2026-12-04.**
-Fernanda's production TEST inquiry saved the package ID in
-`Inquiries` column H.
+**Status as of December 4, 2026.** A1, A2 and A3 are complete. The A2
+and A3 releases are live. A4 records the account steps and launch status.
+Search Console ownership can be verified now. Sitemap submission and
+indexing requests are blocked until both final logos are verified on production.
+
+### Phase A checklist
+
+#### Completed and verified
+
+* A1 audited the live site, crawl rules, form, content and Git history.
+* A2 shipped the approved search and social copy, city level structured data,
+  poultry project titles and alt text, ICO favicon and footer bird photo.
+  The hero and footer illustrations, seven project galleries, About copy and
+  contact reply wording are already in place.
+* Cloudflare hosts the production domain and DNS. Both HTTP hostnames redirect
+  to bare HTTPS. The production canonical, robots file and sitemap are live.
+  The Workers test host serves `noindex`. Search for Agents is off. Local
+  Worker variable files are ignored by Git.
+* The contact form and Turnstile are live. The production TEST inquiry saved
+  the package ID in column H. The test site also verified a Sheet row and
+  email delivery. All three production package links prefill the form.
+* Cloudflare Web Analytics is live. A production probe verified the Analytics
+  Engine write binding. A4 instructions and checklist are documented below.
+
+#### Implemented, awaiting verification
+
+* Run a mobile Lighthouse audit on production and finish the real device
+  checks on iPhone Safari and Android. Check navigation, package buttons,
+  form, FAQ, carousel swipe, project dialogs, gallery thumbnails, screen
+  reader announcements and changing Reduce Motion during an animation.
+* Confirm that the production TEST inquiry also sent the alert email. Verify
+  the Sheet and shared secret isolation if a staging form is set up.
+
+#### Requires my action
+
+* Supply the final SVG at `public/brand/studio-ferns-logo.svg` for both logo
+  slots. Approve the release and check the header and footer on production.
+* Verify Search Console ownership. Import the verified site into Bing
+  Webmaster Tools once the import can respect the sitemap hold. Confirm
+  eligibility and verify the Google Business Profile with the address hidden.
+* Test that `hello@studioferns.ca` receives and can reply to mail. Confirm
+  retention in the Sheet and inbox. The proposal is 2 years for inquiries
+  that do not become clients and 6 years after the tax year for client records.
+* Supply the final wording for The Big Win credit. Confirm whether you use
+  the Workers test host for device testing. Decide when to sync the six
+  design system files listed in the changelog.
+* Create a Cloudflare Account Analytics Read API token for the SQL counts.
+  Keep the token private. [Cloudflare token setup](https://developers.cloudflare.com/analytics/analytics-engine/sql-api/), [Reporting query](contact-form-setup.md#a3-analytics-counts)
+* The production Apps Script deployment is labelled. Optional cleanup is to
+  match its deployment ID and archive any other deployments only after you
+  confirm they have no callers. Update the Design HQ records listed below.
+
+#### Blocked
+
+* The strict production build waits for the final logo in both slots. Once
+  both are verified on production, run `npm run build` and change the Worker
+  under **Settings → Build** from `npm run build:preview` to `npm run build`.
+  Clear `ALLOW_PLACEHOLDERS` if it is set separately in Builds. Confirm the
+  next approved build succeeds. The full `npm run check` also waits for the
+  six design system sync differences to be resolved. [Workers Builds settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
+* Google and Bing sitemap submissions and Google home page indexing wait
+  until both final logos are verified on production. Bing Places waits for
+  a verified Google Business Profile and confirmation that the address can
+  stay hidden through publication.
+* The privacy page, footer link and form notice wait for the working hello
+  inbox and approved retention. The Big Win credit update waits for wording.
+  Reading Analytics Engine counts waits for the reporting token.
+
+### A4 Google Search Console
+
+1. Sign in to [Search Console](https://search.google.com/search-console) with
+   the Google account you will use to manage the site. In the property
+   selector choose **Add property**, select **Domain**, enter `studioferns.ca`
+   and select **Continue**. [Google ownership guide](https://support.google.com/webmasters/answer/9008080)
+2. If the verification dialog offers Cloudflare, choose it and select
+   **Start verification**. Sign in to Cloudflare and authorize the DNS
+   change shown. This is simpler because the wizard adds the record for you.
+   The options shown for your domain determine whether you can use this path.
+   [Google automatic verification](https://support.google.com/webmasters/answer/9008080)
+3. For manual verification, choose **Any DNS provider** if there is a
+   provider menu, select **TXT** and copy the entire value Google gives you.
+   In Cloudflare select `studioferns.ca`, then **DNS → Records → Add record**.
+   Set **Type** to `TXT`, **Name** to `@`, **Content** to the copied value and
+   **TTL** to **Auto**. Save it as a new record. Return to Search Console and
+   select **Verify**. If Google cannot find it yet, check the root TXT records
+   in Google Admin Toolbox and retry after DNS has updated. Keep the record
+   after verification.
+   [Cloudflare DNS records](https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/), [Google TXT troubleshooting](https://support.google.com/webmasters/answer/9008080)
+4. Look for the ownership confirmation. Select the `studioferns.ca` Domain
+   property and open **Settings → Ownership verification**. Confirm your
+   account is shown as a verified owner. [Google ownership settings](https://support.google.com/webmasters/answer/9008080)
+
+**Blocked until both final logos are verified on production**
+
+1. In the Domain property open **Sitemaps**. Paste the full URL
+   `https://studioferns.ca/sitemap-index.xml` into **Add a new sitemap** and
+   select **Submit**. The index already lists `sitemap-0.xml`. Check that
+   the submitted index shows **Success**. Open its row for details if Google
+   reports a fetch or parsing error. [Google Sitemaps report](https://support.google.com/webmasters/answer/7451001)
+2. Enter `https://studioferns.ca/` in **URL Inspection**. Select
+   **Test live URL**, check that Google can fetch and index the page, then
+   select **Request indexing**. Check the URL later in **URL Inspection**
+   for its indexed status. Google decides whether and when it is indexed.
+   [Google URL Inspection](https://support.google.com/webmasters/answer/9012289)
+
+### A4 Bing Webmaster Tools
+
+1. After Search Console verifies the domain, sign in to
+   [Bing Webmaster Tools](https://www.bing.com/webmasters). Choose **Add a
+   site** and the option to import from Google Search Console. Sign in with
+   the verified Google account, grant access, select the Studio Ferns site
+   and choose **Import**. Bing verifies the imported site automatically.
+   Check that it appears in the site selector. Bing can import sitemaps during
+   setup and on later checks. If Search Console already shows a submitted
+   sitemap for this domain, wait for the logo check before importing.
+   [Microsoft site import guide](https://www.bing.com/webmasters/help/add-and-verify-site-12184f8b?action=learn&source=helpdocvnext&type=verificationtrouble)
+2. **Blocked until both final logos are verified on production.** Open
+   **Sitemaps** for Studio Ferns. If Bing imported or discovered the sitemap
+   index, check its processing status. If it is missing, select **Submit
+   sitemaps**, enter `https://studioferns.ca/sitemap-index.xml` and submit it.
+   Check the result in the same report. [Microsoft Sitemaps guide](https://www.bing.com/webmasters/help/sitemaps-3b5cf6ed)
+
+### A4 Google Business Profile
+
+1. Confirm that you visit or serve clients in person at their locations in
+   Vancouver. Google requires in person customer contact during stated hours
+   and defines a service area business as one that visits or delivers to
+   customers without receiving them at its own address. Remote work can be
+   part of the business. If you only meet at third party venues, check your
+   setup with Google support before creating the profile. Google lists ongoing
+   services or meetings at locations you lack authority to represent as
+   ineligible. [Google eligibility](https://support.google.com/business/answer/13763036), [Google service area rules](https://support.google.com/business/answer/9157481)
+2. Search Google Maps for Studio Ferns. Claim an existing profile if there
+   is one. Otherwise use [Add your business](https://business.google.com/add).
+   Use **Studio Ferns** as the entire business name, with no location, service
+   keywords or tagline. Enter `https://studioferns.ca/` as the website.
+   [Google setup guide](https://support.google.com/business/answer/2911778), [Google name rules](https://support.google.com/business/answer/3038177)
+3. Choose the option for a business that serves customers at their locations.
+   Answer **No** if asked whether customers can visit your business address.
+   Enter the real home address only if Google explicitly asks for it privately
+   for verification. Never publish it or use a made up address, mailbox or
+   virtual office. In **Edit profile → Location → Business location**, turn
+   off **Show business address to customers** and save if the control appears.
+   Pause setup if the profile would display your home address. Keep the
+   address out of public photos, description and directions.
+   [Google address controls](https://support.google.com/business/answer/2853879), [Google address rules](https://support.google.com/business/answer/3038177)
+4. In **Edit profile → Location → Service area**, add Vancouver and any other
+   places where you actually serve clients in person. Google allows up to 20
+   cities, postal codes or other supported areas. There is no radius setting.
+   Keep the overall area within about 2 hours of driving from your base.
+   Use the description to explain the remote option, for example, “Studio
+   Ferns designs websites and brands. I meet clients in person in Vancouver
+   and also work with clients remotely.” [Google service area rules](https://support.google.com/business/answer/9157481), [Google description rules](https://support.google.com/business/answer/3038177)
+5. In **Edit profile → Business category**, choose the most specific primary
+   category that describes your main work. Try **Website designer** if it is
+   offered in your account and web design is the main service. Use **Graphic
+   designer** as an additional category if it is offered and accurately
+   represents the branding work. Use only the few categories needed.
+   [Google category guide](https://support.google.com/business/answer/7249669)
+6. Set regular customer facing hours if you keep them. If you operate only
+   by appointment, leave regular hours unset. Use special hours for holiday
+   changes if you publish regular hours. [Google hours rules](https://support.google.com/business/answer/3038177), [Google profile settings](https://support.google.com/business/answer/3039617)
+7. Select **Get verified** and follow the options Google offers. Google
+   chooses the methods and may require more than one. If asked for a video,
+   open the profile on your phone and choose **Get verified → Business video**.
+   Record and upload one continuous, unedited take of at least 30 seconds.
+   Show a nearby street sign or landmark,
+   your work setup or materials, and proof you run Studio Ferns, such as a
+   business document that shows its name. Cover client details, tax or ID
+   numbers and other private information. Keep the video in the private
+   verification flow. After Google confirms verification, check the live
+   listing in Search and Maps while signed out. Confirm the service area is
+   right and the home address does not appear. [Google verification methods](https://support.google.com/business/answer/7107242), [Google video requirements](https://support.google.com/business/answer/14271705)
+
+### A4 Bing Places
+
+1. After Google verifies the profile, search Bing Maps for an existing
+   Studio Ferns listing. Microsoft supports **Import from your Google
+   Business Profile**, but the import can include the address and move the
+   listing into verification and publishing. Import only if you can confirm
+   the address will stay hidden before publication. Otherwise claim the
+   existing listing or select **Create a new business** to add it manually.
+   Set the address to hidden before starting verification, since verification
+   can trigger publication. Pause and contact Bing support if you cannot
+   confirm the address is hidden. Microsoft may need the real address
+   privately for verification. [Microsoft import and sync](https://www.bing.com/forbusiness/help/syncGoogleBusinessProfile), [Microsoft listing setup](https://www.bing.com/forbusiness/help/createYourListing), [Microsoft address privacy](https://www.bing.com/forbusiness/help/frequentlyAskedQuestions)
+2. If import meets that condition, sign in to Bing Places, choose **Import
+   from your Google Business Profile**, connect the verified Google account
+   and follow the prompts. Microsoft detects eligible listings automatically.
+   Check for duplicates, complete any verification Bing asks for, and check
+   the public Bing Maps listing while signed out. Confirm the website and
+   business name are right and the home address does not appear.
+   [Microsoft import and sync](https://www.bing.com/forbusiness/help/syncGoogleBusinessProfile)
+
+### Design HQ updates for Fernanda
+
+* **Studio Ferns hub card and Landing Page Brief.** Record the production
+  URL, A1 through A3 completion, the live inquiry and analytics setup, and
+  the remaining logo and privacy work.
+* **Release Gates and Master Tasks.** Use the four checklist statuses above.
+  Mark the domain, package attribution and live inquiry save complete.
+  Keep the production alert email check open if it is still unconfirmed.
+  Record the logo hold, strict build switch, both search services, both local
+  listings, the privacy dependencies and remaining device checks.
+* **Decision Log and build changelog.** Record the A4 account decisions, the
+  address privacy rule and the indexing hold. Record the retention proposal
+  as pending and add the confirmed period once approved. Record deployment
+  IDs or private references only in access controlled records as needed.
+* **Project Library entries 04 and 05.** Record the short poultry card
+  title and its full client name. Add the approved Big Win credit when ready.
 
 ### A3 production verification (2026-12-04)
 
@@ -40,9 +246,9 @@ The production Worker calls the exact web app `/exec` URL in its
 `CONTACT_SCRIPT_URL` runtime secret. Keep the existing deployment that
 processed the production TEST inquiry. Fernanda reported three active
 deployment descriptions, “Ferns Studio contac…”, “New script
-properties”, and “A3 package attribution”. These descriptions can change.
-The production ID-to-description mapping was not independently verified.
-Cloudflare does not display saved Worker secret values.
+properties”, and “A3 package attribution”. Fernanda reports that the
+production deployment is now labelled. Check the ID before archiving
+anything. Cloudflare does not display saved Worker secret values.
 
 Use the original configured URL from private setup records and match its
 deployment ID in **Deploy → Manage deployments**. If the URL was not
@@ -92,7 +298,7 @@ For future Apps Script changes:
   (`11e7fa0`). The live page title and description match the release copy
   below, including both Open Graph and Twitter fields.
 * The live JSON-LD is `ProfessionalService` with the name `Studio Ferns`
-  and Vancouver address. It has no `areaServed` or “small businesses”
+  and Vancouver, BC, Canada as its location. It has no `areaServed` or “small businesses”
   wording. Production continues to serve `index, follow`.
 * Both favicon URLs and all four footer photo derivatives return 200 and
   match the release files. Chrome verified that Escape closes the live
@@ -187,7 +393,7 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 
 ### A2, A3 and A4 plan
 
-**A2. Content and icons (implemented locally 2026-12-04)**
+**A2. Content and icons (live December 4, 2026)**
 
 * [projects.ts](../src/data/projects.ts) and [Sections.tsx](../src/components/sections/Sections.tsx):
   card “Fraser Valley Poultry” becomes “FV Specialty Poultry”. The dialog
@@ -262,8 +468,8 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 
 **Deferred privacy and indexing**
 
-* Search Console: wait for the final studio logo in both slots, then
-  verify production artwork and the strict build before submission.
+* Verify Search Console ownership now. Hold sitemap submission and
+  indexing requests until the final artwork is verified in both production slots.
 * Privacy awaits a working `hello@studioferns.ca` and the inquiry
   retention period, including how the email copy is handled. Then add
   `src/pages/privacy.astro`, a footer link in
@@ -282,7 +488,7 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 | D4 Analytics | Complete. Web Analytics and direct Worker event writes are live. Fernanda verified Sheet package attribution with a production TEST inquiry. See the [comparison](../CHANGELOG.md#analytics-comparison). |
 | D5 Metadata | Fernanda approved the title and description below on 2026-12-04. |
 | D6 Privacy | Confirm when `hello@studioferns.ca` works and how long inquiries are kept in the Sheet and inbox. |
-| D7 Favicon | Add the ICO from the existing icon. |
+| D7 Favicon | The ICO made from the existing artwork is live. |
 | The Big Win credit | Fernanda to supply final wording. |
 
 **Title before:** “Web & Logo Designer in Vancouver | Studio Ferns”
@@ -297,16 +503,8 @@ across Greater Vancouver and the Fraser Valley. Based in Vancouver, BC.”
 **Approved description:** “Studio Ferns is a Vancouver design studio for
 websites and brands. You'll work with me from the first call to launch.”
 
-### Needs Fernanda's external account access
-
-* **Cloudflare:** Account analytics read token for reporting and DNS TXT
-  access if Search Console needs it.
-* **Google:** Confirm the Apps Script deployment IDs and any callers
-  before archiving unused deployments. Search Console ownership and the
-  Business Profile remain open. Sitemap submission and indexing wait for
-  the final logo in both production slots.
-* **Release:** pushing to GitHub triggers Cloudflare deployment. Obtain
-  explicit approval before push, deployment or account changes.
+Pushing to GitHub triggers Cloudflare deployment. Obtain explicit approval
+before push, deployment or account changes.
 
 ## Read this first: Scope v2 approved (2026-11-09)
 
@@ -334,9 +532,7 @@ for each phase's status.
   [SYNC.md](../src/design-system/SYNC.md)); do not edit those files here.
   Until then run the other four on their own: `npm run typecheck`,
   `check:tokens`, `check:contrast` and `check:springs`. All four pass.
-- `npm run build` fails on purpose until the About copy is final: it is
-  flagged `draft`. That is the only placeholder left (2026-11-26).
-  `npm run build:preview` builds and only reports it.
+- Current placeholder status is in the [Phase A checklist](#phase-a-checklist).
 - Preview: `npm run dev`, port 4321.
 
 **Cloudflare Workers deploy (2026-12-01; own domain 2026-12-03)**
@@ -365,15 +561,8 @@ for each phase's status.
 
 **Next work session**
 
-1. Review the Recent work carousel and the seven projects (done
-   2026-11-26, see "Decisions of 2026-11-26" below), including the alt
-   text in [images.ts](../src/data/images.ts).
-2. Finish the About section, on the page since 2026-11-13. The portrait
-   is in. Finalize `about` in
-   [section-copy.ts](../src/data/section-copy.ts), within the length guide
-   written there, and set `draft` to `false`.
-3. Run `npm run check` and `npm run build` once About is final. See the
-   [copy editing guide](editing-copy.md).
+Follow the [Phase A checklist](#phase-a-checklist) for the final logos,
+account setup and remaining release checks.
 
 **Before launch**
 
@@ -381,11 +570,8 @@ The [contact form backend](#contact-form-backend-plan) is live at
 studioferns.ca. Fernanda confirmed that an inquiry saves a Sheet row and
 sends an email. Use a separate Sheet and shared secret for staging.
 The form privacy notice waits on D6.
-Follow the [launch checklist](../README.md#launch-checklist) for staging
-and the final domain, receiving a test form submission, and testing on
-iPhone Safari and Android. Include
-switching Reduce Motion during an animation. The checklist also covers
-Google Business Profile, Search Console and mobile Lighthouse.
+Follow the [launch checklist](../README.md#launch-checklist) for the
+remaining form and device checks, Lighthouse and account setup.
 
 **Earlier plan carryovers**
 

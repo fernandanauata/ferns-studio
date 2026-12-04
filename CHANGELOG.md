@@ -6,29 +6,27 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **Phase A follow up.** Confirm whether you use the Workers test host
-  for device testing and supply the final credit for The Big Win.
-- **Cloudflare.** A3 deployed and the Analytics Engine binding responded
-  in production. Create an Account Analytics Read token for
+* **Final logo and strict build.** Supply `public/brand/studio-ferns-logo.svg`
+  and verify both production slots. Confirm `npm run build` passes, then
+  switch Workers Builds from `npm run build:preview` to `npm run build`.
+* **Search and local listings.** Verify Search Console ownership now. Import
+  into Bing Webmaster Tools after verification, subject to the sitemap hold.
+  Submit sitemaps and request Google home page indexing only after both logos
+  are verified on production. Confirm eligibility for Google Business Profile
+  and keep the home address private on Google and Bing. [Setup steps](docs/handoff.md#a4-google-search-console)
+* **Privacy.** Confirm that `hello@studioferns.ca` works and approve retention
+  for the Sheet and inbox. The proposal is 2 years for inquiries that do not
+  become clients and 6 years after the tax year for client records. The
+  privacy page and form notice depend on both decisions.
+* **Phase A follow up.** Supply The Big Win credit wording, confirm Workers
+  test host use and create the Cloudflare Account Analytics Read token for
   [reporting](docs/contact-form-setup.md#a3-analytics-counts).
-- **Google and the contact form.** A3 is complete. Before archiving any
-  older Apps Script deployment, match the production deployment ID and
-  confirm the other deployments have no callers. Verify the Search
-  Console property and handle the Business Profile. Sitemap submission
-  and indexing requests wait for both final logo slots.
-- **Privacy.** Confirm when `hello@studioferns.ca` receives mail and how
-  long inquiries are retained in the Sheet and inbox.
-
-- **Landing page artwork.** Add the studio logo at
-  `public/brand/studio-ferns-logo.svg`. The footer bird photo is verified
-  in production. The header and footer logo slots are the two remaining
-  placeholders.
+* **Apps Script and Design HQ.** The production deployment is labelled.
+  Optionally archive unused deployments after confirming IDs and callers.
+  Apply the [Design HQ updates](docs/handoff.md#design-hq-updates-for-fernanda).
 - **Portfolio quote mark.** Approve any rollout to the portfolio's Home
   Testimonials separately. The new shared SVG is available in Portfolio-framer.
 
-- **Switch build command to `npm run build`.** Workers Builds currently
-  uses `npm run build:preview` with `ALLOW_PLACEHOLDERS=1`. Switch
-  production to the strict build once the final logo is live in both slots.
 - **Ferns Studio: the rest of the name.** The email
   (contact@fernandanauata.com), the portfolio link, the share image
   (`og-image.jpg`) and the favicon still carry your own name or no name.
@@ -97,6 +95,25 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## December 4, 2026, A4 account setup and launch status
+
+**Decision.** Verify domain ownership now. Wait until both final logos are
+verified on production before submitting sitemaps or requesting indexing.
+Keep the home address private in business listing setup and verification.
+
+**Why.** Ownership can be confirmed while the production artwork is pending.
+The listings describe the studio's in person service area and remote work.
+
+**What changed.** The [handoff](docs/handoff.md#phase-a-checklist) records the
+provider steps and Design HQ updates. The existing [launch checklist](README.md#launch-checklist)
+and Open items above reflect the current status.
+
+**How it was checked.** Reviewed current official Google, Microsoft and
+Cloudflare guidance and checked the live robots file, sitemap index and child
+sitemap. Types, tokens, contrast and springs passed. `npm run check` stopped
+at the six existing design system sync differences. The strict build flagged
+exactly the two studio logo slots.
 
 ## 2026-12-04, A3 package attribution complete
 

@@ -145,18 +145,37 @@ Nothing on the page or here promises search rankings.
 
 ## Launch checklist
 
-- [x] Replace illustration placeholders in the hero and footer using the export specs in [IMAGES.md](IMAGES.md).
-- [x] Recent work: seven real projects in the carousel with final images and alt text (2026-11-26).
-- [ ] Finish the About section: finalize the wording in `about` in [section-copy.ts](src/data/section-copy.ts) and set `draft` to `false`. The portrait is in.
-- [x] Set the contact reply time in [contact-copy.ts](src/data/contact-copy.ts) (2026-11-26).
-- [ ] Run `npm run check` and confirm `npm run build` passes with the final content.
-- [ ] Connect studioferns.ca (bought 2026-12-03, replacing fernandanauata.com/design-services) to the Cloudflare Worker: in `wrangler.jsonc` since 2026-12-03; add it to the Turnstile widget and set `SITE_URL=https://studioferns.ca` as a build variable. Set `SITE_URL` to the final canonical address for production and redirect other domains to it.
-- [x] Build and configure the [contact form backend](docs/handoff.md#contact-form-backend-plan) with spam protection, set `PUBLIC_FORM_ENDPOINT`, and verify that a test inquiry creates one Sheet row and sends one email (test site, 2026-12-03).
-- [ ] Contact form for launch: a separate Sheet and password, the final domain added to the Turnstile widget's hostnames, a short privacy notice on the form, and one test inquiry from the live address.
-- [ ] Test on iPhone Safari and Android. Check the hamburger menu, plan buttons, form, FAQ and the Recent work carousel (swipe, open a dialog from any card, the thumbnail gallery). Check Reduce Motion, including switching it during an animation.
-- [ ] Google Business Profile created or updated, with the page as its website.
-- [ ] Google Search Console set up for the domain, sitemap submitted.
-- [ ] Privacy friendly analytics added, if wanted (ask before adding a script). Only then does a UTM tagged QR link, such as `?utm_source=poster&utm_medium=qr`, count scans.
-- [ ] Lighthouse on mobile against the live URL.
+See the [Phase A handoff](docs/handoff.md#phase-a-checklist) for account steps, verification records and Design HQ updates.
+
+### Completed and verified
+
+* [x] A1 audit. A2 search and social metadata, city level structured data, poultry titles and alt text, favicon and footer bird photo are live.
+* [x] Hero and footer illustrations, seven real projects with galleries and alt text, final About copy and contact reply wording.
+* [x] Cloudflare domain and DNS, Turnstile hostnames, production canonical, HTTPS redirects, robots file and sitemap. The test host serves `noindex`, Search for Agents is off and Git ignores local Worker variables.
+* [x] Contact form and spam protection. Test site confirmed a Sheet row and email. Production confirmed all three package prefills and the TEST inquiry package ID in column H.
+* [x] Cloudflare Web Analytics is live and the Analytics Engine write binding passed a live probe. A4 account instructions are in the handoff.
+
+### Implemented, awaiting verification
+
+* [ ] Test iPhone Safari and Android. Check navigation, package buttons, form, FAQ, carousel swipe, project dialogs, gallery thumbnails, screen reader announcements and changing Reduce Motion during an animation.
+* [ ] Run mobile Lighthouse against production.
+* [ ] Confirm email delivery for the production TEST inquiry. Verify the separate Sheet and shared secret if a staging form is set up.
+
+### Requires my action
+
+* [ ] Supply the final studio logo SVG, approve its release and verify the header and footer artwork in production.
+* [ ] Verify the Search Console Domain property and import it into Bing Webmaster Tools after verification, subject to the sitemap hold.
+* [ ] Confirm eligibility and verify the Google Business Profile for Studio Ferns with the home address hidden.
+* [ ] Confirm that `hello@studioferns.ca` receives and can reply to mail. Approve retention for the Sheet and inbox. Proposed periods are 2 years for inquiries that do not become clients and 6 years after the tax year for client records.
+* [ ] Approve The Big Win credit wording. Create the Cloudflare Account Analytics Read API token. Confirm Workers test host use and decide when to sync the six design system files.
+* [ ] Optionally archive unused Apps Script deployments after checking their IDs and callers. The production deployment is labelled.
+* [ ] Update the Design HQ hub card, Landing Page Brief, Release Gates, Master Tasks, Decision Log, build changelog and Project Library entries 04 and 05. [Design HQ update details](docs/handoff.md#design-hq-updates-for-fernanda)
+
+### Blocked
+
+* [ ] After both production logos are verified, confirm `npm run build` passes and switch Workers Builds from `npm run build:preview` to `npm run build`. The full `npm run check` waits for the design system sync.
+* [ ] After both production logos are verified, submit `https://studioferns.ca/sitemap-index.xml` to Google, submit it to Bing if missing and request Google indexing for `https://studioferns.ca/`.
+* [ ] Set up Bing Places after Google Business Profile verification and once the home address can be kept hidden through publication.
+* [ ] Add the privacy page, footer link and form notice after the hello inbox works and retention is approved. Update The Big Win credit once wording is approved. Verify stored Analytics Engine counts once the token is ready.
 
 Astro collects anonymous usage data by default; run `npx astro telemetry disable` to turn it off on this machine.
