@@ -7,10 +7,25 @@ file points to them instead of repeating them.
 
 ## Phase A: launch hardening (started 2026-12-04)
 
-**Status: A1 audit complete. A2, the footer bird photo, and the A3 Worker
-header and ignore rules are verified locally.** Fernanda approved release
-on 2026-12-04. Production verification follows the Cloudflare deployment.
-Account changes and A4 remain pending.
+**Status: A1 audit complete. The A2 release, footer bird photo, and A3
+Worker header are live and verified as of 2026-12-04.** Account changes
+and A4 remain pending.
+
+### Production verification (2026-12-04)
+
+* Cloudflare Workers Builds deployed the approved GitHub release
+  (`11e7fa0`). The live page title and description match the release copy
+  below, including both Open Graph and Twitter fields.
+* The live JSON-LD is `ProfessionalService` with the name `Studio Ferns`
+  and Vancouver address. It has no `areaServed` or “small businesses”
+  wording. Production continues to serve `index, follow`.
+* Both favicon URLs and all four footer photo derivatives return 200 and
+  match the release files. Chrome verified that Escape closes the live
+  popover and leaves focus on its button.
+* The Workers test host returns `X-Robots-Tag: noindex` on the home
+  page, robots file and favicon. The production home has no such header.
+* The header and footer logo slots are the only remaining production
+  placeholders. Indexing requests and sitemap submission stay pending.
 
 ### A1 repository and live SEO audit (2026-12-04)
 
@@ -109,8 +124,8 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 * [site-copy.ts](../src/data/site-copy.ts): set the approved title and
   description below. [index.astro](../src/pages/index.astro) shares
   those values with the social tags.
-* Add `public/favicon.ico` from the existing PNG. Keep the existing
-  visual identity and verify the actual ICO and its response after release.
+* `public/favicon.ico` uses the existing PNG artwork. The production
+  response returns 200 and matches the release file.
 * Preview build, typecheck, token, contrast and spring checks passed.
   Chrome at 375px and 1440px verified the head tags, single line card
   title, dialog heading, gallery alt and the 32px ICO decode.
@@ -132,8 +147,7 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 * [worker.mjs](../contact-backend/worker.mjs) sets
   `X-Robots-Tag: noindex` on the exact Workers test hostname only. Local
   checks passed for static responses, contact errors and the www redirect.
-  Keep it crawlable so crawlers can read the header. Check that normal
-  production responses retain their current crawler access.
+  Both live hosts were checked. Crawlers can still read the header.
   [Google indexing guidance](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
 * Fernanda can enable Always Use HTTPS and switch off Search for Agents
   directly in Cloudflare. Verify both protocols and hosts, including
@@ -192,7 +206,7 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 | Decision | Direction |
 |---|---|
 | D1 Search for Agents | Fernanda will switch it off in Cloudflare. |
-| D2 Workers test host | Fernanda will confirm whether she uses it for device testing. It stays on with a host specific header ready for release. |
+| D2 Workers test host | Fernanda will confirm whether she uses it for device testing. The host is live with its `noindex` header. |
 | D3 Poultry title | Card “FV Specialty Poultry”. Full name in the dialog and descriptive alt. |
 | D4 Analytics | Web Analytics for pageviews, Worker counts for errors and package clicks, and Sheet rows for confirmed inquiries. See the [comparison](../CHANGELOG.md#analytics-comparison). |
 | D5 Metadata | Fernanda approved the title and description below on 2026-12-04. |
@@ -276,8 +290,7 @@ for each phase's status.
 - Spam protection (2026-12-03): Turnstile (managed) checked by the Worker,
   plus the honeypot field and a 3 second minimum checked there too, and a
   cap of 20 inquiries a day in Apps Script.
-- The test URL's host specific `X-Robots-Tag: noindex` passed local checks
-  and awaits release.
+- The test URL serves `X-Robots-Tag: noindex` as of 2026-12-04.
 
 **Next work session**
 

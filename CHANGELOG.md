@@ -6,10 +6,8 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **Phase A release.** The revised metadata, A2 card and icon, and Workers
-  test host header are verified locally.
-  Approve a release separately, confirm whether you use the Workers test
-  host for device testing, and supply the final credit for The Big Win.
+- **Phase A follow up.** Confirm whether you use the Workers test host
+  for device testing and supply the final credit for The Big Win.
 - **Cloudflare.** Turn off Search for Agents and enable Web Analytics for
   pageviews. Turn on Always Use HTTPS: bare HTTP currently returns 200.
 - **Google and the contact form.** The form is live per Fernanda. Provide
@@ -25,8 +23,8 @@ decision, not per file or token.
 
 - **Landing page artwork.** Add the studio logo at
   `public/brand/studio-ferns-logo.svg`. The footer bird photo is verified
-  locally and awaits release. The header and footer logo slots are the
-  two remaining placeholders.
+  in production. The header and footer logo slots are the two remaining
+  placeholders.
 - **Portfolio quote mark.** Approve any rollout to the portfolio's Home
   Testimonials separately. The new shared SVG is available in Portfolio-framer.
 
@@ -111,17 +109,21 @@ decision, not per file or token.
 - Checked that Notion accepted the PNG upload and its insertion at the
   hero section anchor.
 
-## 2026-12-04, Phase A release approval
+## 2026-12-04, Phase A production release
 
 **Decision and why.** Fernanda approved pushing and deploying the Phase A
 updates after verifying Escape and focus return on the footer photo.
 
-**What changed.** The [handoff](docs/handoff.md) records the approval and
-the keyboard check before deployment.
+**What changed.** GitHub release commit `11e7fa0` deployed through
+Cloudflare Workers Builds. The [handoff](docs/handoff.md) records the
+production results and remaining artwork requirement.
 
 **How it was checked.** Chrome confirmed Escape closes the popover,
 resets its expanded state, and leaves focus on the button after focus,
-Enter and mouse click activation.
+Enter and mouse click activation, both locally and in production. Live
+responses confirmed the title, descriptions, social tags, JSON-LD,
+favicons, four bird image derivatives and the Workers-only header. The
+two production logo placeholders remain.
 
 ## 2026-12-04, Footer bird photo
 
