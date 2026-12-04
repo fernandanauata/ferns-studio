@@ -231,6 +231,7 @@ Detailed questions do not belong on this form. After someone gets in touch, I wi
 * Make validation and error messages accessible.
 * Use appropriate input types and autocomplete attributes.
 * The form does not send yet. It shows "Your message is ready" with a copy button. Keep that behaviour until I pick a form service. Do not wire up a service or report sending as verified.
+  *(Note 2026-12-03: the form service was chosen and built: a same-site Cloudflare Worker, Google Apps Script and a private Sheet, with Turnstile spam protection. Fernanda verified sending on the test site. See [handoff.md](handoff.md#contact-form-backend-plan).)*
 * Provide clear success and failure feedback.
 * Do not expose private information or credentials in client-side code.
 

@@ -67,8 +67,11 @@ for each phase's status.
 
 **Before launch**
 
-Build and test the [contact form backend](#contact-form-backend-plan)
-using a private Google Sheet and email alerts within free quotas.
+The [contact form backend](#contact-form-backend-plan) is live on the
+test site since 2026-12-03, with spam protection: Fernanda's own test
+inquiry showed Message sent, saved a row and emailed her. At launch,
+point it at a separate Sheet and password, add the final domain to the
+Turnstile widget and add a short privacy notice on the form.
 Follow the [launch checklist](../README.md#launch-checklist) for staging
 and the final domain, receiving a test form submission, and testing on
 iPhone Safari and Android. Include
@@ -243,7 +246,7 @@ come from section 5.
 | 4 | Phase 4: all delivered art is in, alt text approved (2026-11-09); the favicon is the 32px PNG by Fernanda's choice. **The layout shift check is skipped for now and folds into V5 and V6** (Scope v2) | Part of V5 and V6 | No | Nothing |
 | 5 | Figma phase 8: services row frame, then add its link to section 1. The row is final since V2 (sage, cream, sky) | Not in the phase table | **Yes: Figma file moved out of Drafts** | Move the Figma file into a team project |
 | 6 | **V5 layout is in.** Recent work has three static cards. Before launch, add the real projects and their images | See V5 | Project copy and final artwork before launch | See Q9 and Q11 |
-| 7 | Deferred until launch (section 6): form service, hosting and staging, launch checklist, real device testing, optional springs move | Not in the phase table | **Yes: Google account, notification inbox, domain and host**. Device testing needs Fernanda's phones | See the contact form backend plan below |
+| 7 | Deferred until launch (section 6): form service (**built 2026-12-03**, live on the test site), hosting and staging, launch checklist, real device testing, optional springs move | Not in the phase table | **Yes: Google account, notification inbox, domain and host**. Device testing needs Fernanda's phones | See the contact form backend plan below |
 
 Fernanda kept this order on 2026-11-08. The current next steps above
 reflect the work completed since then.
@@ -279,7 +282,7 @@ means it is in the input list further down.
 | C15 | Build guard and the word "Placeholder" | The production build fails on `TODO(Fernanda)` text, the word "Placeholder", and empty image slots | Incomplete projects also block production | V5 checks for missing project titles, categories, outcomes and descriptive image alt text. V6 uses the existing empty image slot check |
 | C16 | Contact form options (section 3, "Sixth radio card") | Logo, Website, Logo and website, Print, App or product design, Not sure. Choosing one is not required | Website, Logo and branding, Website and branding, Print and marketing, Not sure yet. Required | Settled. "App or product design" leaves the form; product visitors keep the portfolio button. Each plan's `need` in `src/data/content.ts` must match the new names so "Request this plan" still preselects |
 | C17 | Budget question (added 2026-11-09 at Fernanda's request) | Optional group of six radio cards | Not required; optional or moved to a later conversation; short form | Needs you (Q7). Proposal: remove it and keep it for the questionnaire |
-| C18 | Form sending | Shows "Your message is ready" with a copy button; never claims a send | Same, until a form service is picked at launch | No conflict. Stays deferred (section 6) |
+| C18 | Form sending | Shows "Your message is ready" with a copy button; never claims a send | Same, until a form service is picked at launch | **Resolved 2026-12-03.** With `PUBLIC_FORM_ENDPOINT` set to `/api/contact` the form sends through the Worker and Apps Script, with Turnstile spam protection. Without it the copy fallback still applies |
 | C19 | Contact lede (approved, eighth round) | "A few lines is enough. I'll reply with ideas and next steps." | "Have a project in mind, or just an idea? Tell me a little about it and I'll get back to you." | Settled. The reply time fact is still open |
 | C20 | Under the plan cards | Three lines already: "These are starting prices. Your quote depends on what you need." above; "Flyers, brochures and extra pages are priced separately." and "Not sure which one fits?" below | Add "Every project starts with a clear scope and quote, so you know what to expect before we begin." | Settled. V1 proposes which line it replaces or joins, so the area does not grow to four lines |
 | C21 | Recurring costs | Questions says "Print production, photography, copywriting, hosting and domain costs are quoted separately." Nothing on who pays the yearly domain, hosting or platform fees | Explain only what is specified; flag the rest | Settled (Q8): facts given, a new answer goes into Questions in V1 |
@@ -518,7 +521,10 @@ question, so any of them can be reopened.
 - Image slots: the table in [IMAGES.md](../IMAGES.md), such as `hero-shop`,
   `icon-websites`, `project-1` to `project-3`, `product-browser`,
   `product-cursor`, and `product-shapes`.
-- Form endpoint: env var `PUBLIC_FORM_ENDPOINT` (unset, see Deferred).
+- Form endpoint: env var `PUBLIC_FORM_ENDPOINT`, `/api/contact` on the
+  test deploy (unset locally gives the copy fallback). Spam check site
+  key: `PUBLIC_TURNSTILE_SITE_KEY`. See
+  [contact-form-setup.md](contact-form-setup.md).
 
 ## 2. What already exists
 
@@ -663,7 +669,8 @@ Each one is in CHANGELOG.md with its reasons and checks.
   - No token overrides, no token value changes, no one off style rules.
     What cannot be fixed with the design system is listed for Fernanda.
   - The form keeps "Your message is ready"; the form service stays
-    deferred until launch.
+    deferred until launch. **Superseded 2026-12-03:** the form sends
+    through the same-site Worker (section 6, contact form backend plan).
   - The skipped phase 2 and phase 4 checks are exit checks of V2, V5 and
     V6.
 
@@ -745,7 +752,9 @@ Fill in the three meter columns at the end of each session.
 Pick these up once the final content is ready. Track verification in
 the [launch checklist](../README.md#launch-checklist).
 
-- Build and configure the [contact form backend](#contact-form-backend-plan)
+- ~~Build and configure the [contact form backend](#contact-form-backend-plan)~~
+  Done on the test site 2026-12-03. At launch: separate Sheet and
+  password, final domain on the Turnstile widget, privacy notice.
 - Hosting and staging
 - The launch checklist in [README.md](../README.md#launch-checklist)
 - Real device testing (iPhone Safari, Android, Reduce Motion)
@@ -762,17 +771,29 @@ After launch (planned, not scheduled):
 
 ### Contact form backend plan
 
-**Implementation prepared 2026-12-03.** The Worker and Apps Script are
-ready for local review. Follow the [setup guide](contact-form-setup.md)
-to configure the private test Sheet and Cloudflare, then verify delivery.
+**Live on the test site since 2026-12-03.** The Worker
+([worker.mjs](../contact-backend/worker.mjs)) and Apps Script
+([Code.gs](../contact-backend/Code.gs)) are deployed and a real inquiry
+was saved and emailed. The [setup guide](contact-form-setup.md) has every
+dashboard step, including spam protection.
+
+**Spam protection (2026-12-03).** Fernanda chose Cloudflare Turnstile in
+managed mode: a small box above Send message that passes most visitors
+without a click. Before calling Apps Script, the Worker checks the
+Turnstile token with Cloudflare, that the hidden `website` field is empty
+and that the form was open at least 3 seconds; a direct post without a
+valid token gets 400 or 403 and saves nothing. Apps Script saves and
+emails at most 20 inquiries a day (`DAILY_CAP`). The per-IP limit of 5 a
+minute stays. Links in messages are allowed on purpose. Details and
+checks: [CHANGELOG.md](../CHANGELOG.md), "Contact form: spam protection".
 
 **Recommended flow.** The existing contact form posts to a small endpoint
 on the same site. The endpoint forwards the inquiry to Google Apps Script,
 which saves one row in a private Google Sheet and uses MailApp to notify
 Fernanda. This can run with no paid form or automation subscription while
 within the free quotas. A personal Google account currently has a MailApp
-limit of 100 recipients per day. Cloudflare Pages Functions is one hosting
-option if we need a free server-side endpoint. The host is still open.
+limit of 100 recipients per day. The endpoint runs as a Cloudflare Worker
+on the test deploy (2026-12-01); the launch host is still open.
 See [Google quotas](https://developers.google.com/apps-script/guides/services/quotas)
 and [Cloudflare pricing](https://developers.cloudflare.com/pages/functions/pricing/).
 
@@ -785,7 +806,7 @@ and [Cloudflare pricing](https://developers.cloudflare.com/pages/functions/prici
    `PUBLIC_FORM_ENDPOINT` to the same-origin route, for example
    `/api/contact`. Add a submission ID that stays the same when the visitor
    retries the same inquiry. Validate fields and lengths server-side and add spam
-   controls. Keep the Apps Script URL and shared secret server-side.
+   controls (done: see "Spam protection" above). Keep the Apps Script URL and shared secret server-side.
    The proxy follows Google's response redirect, checks the JSON result,
    and returns success to the form only once the Sheet write is confirmed.
    See [Apps Script web apps](https://developers.google.com/apps-script/guides/web)

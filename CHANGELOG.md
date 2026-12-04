@@ -95,6 +95,28 @@ decision, not per file or token.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
 
+## 2026-12-03, Notes brought up to date with the live contact form
+
+- **Decision.** Record across the project notes that the contact form
+  sends for real on the test site, with spam protection, instead of
+  leaving older lines that say it is deferred or prepared only.
+- **Why.** Fernanda asked for every note, handoff and changelog to carry
+  this update; several still described the form as not sending.
+- **What changed.** [handoff.md](docs/handoff.md): "Before launch", the
+  earlier plan row 7, conflict C18, the form endpoint identifier, the
+  superseded V-phase note, section 6 and the backend plan (now "live",
+  with a "Spam protection" paragraph and the Worker as the endpoint
+  host). [README.md](README.md): `PUBLIC_TURNSTILE_SITE_KEY` in the
+  variables table, the backend checklist item ticked and a new launch
+  item for the form. [scope-v2.md](docs/scope-v2.md): a dated note under
+  the "form does not send yet" line, keeping Fernanda's brief as written.
+  The setup guide already had the steps. "Open items for Fernanda" is
+  unchanged: the launch reminder is there.
+- **How it was checked.** Searched every Markdown note for the form,
+  endpoint, spam and delivery wording and read each hit; the remaining
+  mentions of "Your message is ready" describe the fallback without an
+  endpoint, which still applies.
+
 ## 2026-12-03, Contact form: spam protection
 
 - **Decision.** Protect the form with Cloudflare Turnstile in managed mode
