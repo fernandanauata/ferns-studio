@@ -112,6 +112,14 @@ decision, not per file or token.
   the "form does not send yet" line, keeping Fernanda's brief as written.
   The setup guide already had the steps. "Open items for Fernanda" is
   unchanged: the launch reminder is there.
+  In Notion (Design HQ): the hub's Ferns Studio card, the Landing Page
+  Brief (current build, inquiry section, technical guardrail), Release
+  Gates, the Decision Log (a new approved entry; the open hosting item no
+  longer lists delivery), the Claude Code build changelog (a December 1
+  to 3 section, reviewed through `3e797b7`), and progress notes on the
+  "Connect and test inquiry flow" task and the "Verify backend contact
+  delivery" release check, now In Progress rather than Done until the
+  launch address is tested.
 - **How it was checked.** Searched every Markdown note for the form,
   endpoint, spam and delivery wording and read each hit; the remaining
   mentions of "Your message is ready" describe the fallback without an
