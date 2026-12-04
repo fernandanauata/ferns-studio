@@ -1,6 +1,12 @@
 const MAX_BODY_BYTES = 32 * 1024
 const ID_PATTERN = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+// No person fills in name, email and message this fast. The form sends how
+// long it was open; a bot posting straight here can fake that, which is why
+// the Turnstile check below is the real guard.
+const MIN_FILL_MS = 3000
+const MAX_TOKEN_LENGTH = 2048
+const SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
 
 function result(status) {
   return Response.json({ saved: status === 200 }, {
@@ -29,6 +35,21 @@ async function readInquiry(request) {
   return JSON.parse(text + decoder.decode())
 }
 
+// Asks Cloudflare whether the form's Turnstile token is genuine. A token
+// works once and expires after five minutes.
+async function passedTurnstile(token, ip, env) {
+  const body = new FormData()
+  body.append("secret", env.TURNSTILE_SECRET_KEY)
+  body.append("response", token)
+  if (ip) body.append("remoteip", ip)
+  try {
+    const response = await fetch(SITEVERIFY_URL, { method: "POST", body })
+    return response.ok && (await response.json()).success === true
+  } catch {
+    return false
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
@@ -36,10 +57,10 @@ export default {
     if (request.method !== "POST") return result(405)
     if (request.headers.get("Origin") !== url.origin) return result(403)
     if (request.headers.get("Content-Type")?.split(";")[0] !== "application/json") return result(415)
-    if (!env.CONTACT_SCRIPT_URL || !env.CONTACT_SHARED_SECRET) return result(503)
+    if (!env.CONTACT_SCRIPT_URL || !env.CONTACT_SHARED_SECRET || !env.TURNSTILE_SECRET_KEY) return result(503)
 
-    const ip = request.headers.get("CF-Connecting-IP") || "unknown"
-    const limit = await env.CONTACT_RATE_LIMIT.limit({ key: ip })
+    const ip = request.headers.get("CF-Connecting-IP")
+    const limit = await env.CONTACT_RATE_LIMIT.limit({ key: ip || "unknown" })
     if (!limit.success) return result(429)
 
     let inquiry
@@ -48,14 +69,19 @@ export default {
     } catch {
       return result(400)
     }
-    const { id, name, email, message, plan } = inquiry ?? {}
+    const { id, name, email, message, plan, website, elapsed, token } = inquiry ?? {}
     if (
       typeof id !== "string" || !ID_PATTERN.test(id) ||
       typeof name !== "string" || !name.trim() || name.length > 150 ||
       typeof email !== "string" || email.length > 254 || !EMAIL_PATTERN.test(email) ||
       typeof message !== "string" || !message.trim() || message.length > 5000 ||
-      typeof plan !== "string" || plan.length > 150
+      typeof plan !== "string" || plan.length > 150 ||
+      typeof token !== "string" || !token || token.length > MAX_TOKEN_LENGTH
     ) return result(400)
+    // The hidden "website" field is empty for people. The form never sends
+    // when it is filled, so a filled one here was posted by a bot.
+    if (website !== "" || typeof elapsed !== "number" || !(elapsed >= MIN_FILL_MS)) return result(400)
+    if (!(await passedTurnstile(token, ip, env))) return result(403)
 
     try {
       const script = new URL(env.CONTACT_SCRIPT_URL)

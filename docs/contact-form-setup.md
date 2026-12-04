@@ -47,3 +47,45 @@ submission preserves the typed message, that a retry creates one row,
 and that a failed notification leaves the row in the Sheet. To retry a
 failed email alert, reload the Sheet, select a cell on its row and choose
 **Ferns Studio → Retry selected email alert**.
+
+## Spam protection (added 2026-12-03)
+
+The Worker refuses an inquiry, before it reaches Apps Script, unless it
+carries a valid Cloudflare Turnstile token, the hidden `website` field is
+empty and the form was open for at least 3 seconds. Apps Script saves and
+emails at most 20 inquiries a day (`DAILY_CAP` in
+[Code.gs](../contact-backend/Code.gs)); more get the form's error message.
+The Worker refuses every inquiry until `TURNSTILE_SECRET_KEY` is set, so do
+steps 1 to 3 before the change that adds it is deployed.
+
+1. In the Cloudflare dashboard, open **Turnstile → Add widget**. Name it
+   `Ferns Studio contact`, add the hostname
+   `ferns-studio.ferns-studio.workers.dev` (and the final domain at
+   launch), choose **Widget mode → Managed** and leave pre-clearance off.
+   Create it and keep the page open: it shows a **Site Key** and a
+   **Secret Key**.
+2. Open **Workers & Pages → ferns-studio → Settings → Variables and
+   Secrets** (the runtime ones, not under Builds). Add a **Secret** named
+   `TURNSTILE_SECRET_KEY` and paste the Secret Key. It must be a Secret:
+   `npx wrangler deploy` deletes plain dashboard variables.
+3. Under **Settings → Builds → Variables and secrets**, add the **build**
+   variable `PUBLIC_TURNSTILE_SITE_KEY` with the Site Key. The site key is
+   public; it ends up in the page.
+4. In Apps Script, replace the code with the new
+   [Code.gs](../contact-backend/Code.gs) and save. Choose **Deploy →
+   Manage deployments**, edit the web app, set **Version → New version**
+   and **Deploy**. The `/exec` URL stays the same.
+
+To check: a pretend inquiry on the test site shows a small Cloudflare
+"Success" box above **Send message**, then **Message sent**, one row and one
+email. A direct request without a token gets `400` (no token) or `403`
+(a token Cloudflare rejects), and adds no row and sends no email.
+
+For a local test, Cloudflare publishes
+[test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/):
+site key `1x00000000000000000000AA` always passes, secret
+`1x0000000000000000000000000000000AA` always passes and
+`2x0000000000000000000000000000000AA` always fails. Put the secret in an
+env file outside the repo and run `npx wrangler dev --env-file <file>`
+after a build with `PUBLIC_FORM_ENDPOINT=/api/contact` and the test site
+key.

@@ -43,10 +43,14 @@ for each phase's status.
 - Build command `npm run build:preview` while the About copy awaits approval.
   Switch to `npm run build` before launch.
 - Deploy command `npx wrangler deploy` (reads [wrangler.jsonc](../wrangler.jsonc)).
-- Build variable `PUBLIC_FORM_ENDPOINT` is `/api/contact`. The runtime
-  Secrets `CONTACT_SCRIPT_URL` and `CONTACT_SHARED_SECRET` sit under the
+- Build variables `PUBLIC_FORM_ENDPOINT` (`/api/contact`) and
+  `PUBLIC_TURNSTILE_SITE_KEY`. The runtime Secrets `CONTACT_SCRIPT_URL`,
+  `CONTACT_SHARED_SECRET` and `TURNSTILE_SECRET_KEY` sit under the
   Worker's main Settings → Runtime variables and secrets, never under
   Builds (fixed 2026-12-03). See [contact-form-setup.md](contact-form-setup.md).
+- Spam protection (2026-12-03): Turnstile (managed) checked by the Worker,
+  plus the honeypot field and a 3 second minimum checked there too, and a
+  cap of 20 inquiries a day in Apps Script.
 - Decide on `robots.txt` for the test URL.
 
 **Next work session**

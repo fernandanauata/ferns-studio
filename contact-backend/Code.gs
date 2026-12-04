@@ -1,4 +1,7 @@
 const INQUIRY_TAB = "Inquiries"
+// At most this many new inquiries a day (in the script's time zone) are
+// saved and emailed, so a flood cannot use up the daily email quota.
+const DAILY_CAP = 20
 const HEADERS = ["Received at", "Submission ID", "Name", "Email", "Message", "Plan", "Notification"]
 
 function doPost(event) {
@@ -32,6 +35,7 @@ function doPost(event) {
     const existing = lastRow > 1 && sheet.getRange(2, 2, lastRow - 1)
       .createTextFinder(id).matchEntireCell(true).findNext()
     if (existing) return contactResult(true)
+    if (reachedDailyCap(sheet, lastRow)) return contactResult(false)
 
     // A leading apostrophe makes Sheets store visitor input as literal text.
     const fields = [name, email, message, plan].map((value) => value ? "'" + value : "")
@@ -44,6 +48,16 @@ function doPost(event) {
   } finally {
     lock.releaseLock()
   }
+}
+
+// Rows are added in time order, so the cap is reached when the row DAILY_CAP
+// places from the end was received today.
+function reachedDailyCap(sheet, lastRow) {
+  if (lastRow - 1 < DAILY_CAP) return false
+  const zone = Session.getScriptTimeZone()
+  const day = (date) => Utilities.formatDate(date, zone, "yyyy-MM-dd")
+  const received = sheet.getRange(lastRow - DAILY_CAP + 1, 1).getValue()
+  return received instanceof Date && day(received) === day(new Date())
 }
 
 function notifyContact(sheet, row, recipient) {

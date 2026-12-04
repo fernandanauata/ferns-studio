@@ -475,6 +475,9 @@ const faq = `
 
 const form = `
 .form-submit { display: grid; gap: var(--space-4); }
+/* Cloudflare's Turnstile box, filled by its script. Takes no row in the
+   form's grid until it renders. */
+.form-turnstile:empty { display: none; }
 /* The plan a visitor asked about: a quiet line with a remove button, not a field. */
 .form-plan {
   display: flex;

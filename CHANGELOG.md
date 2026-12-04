@@ -6,6 +6,14 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
+- **Contact form spam check: four dashboard steps, then the live test.**
+  Create the Turnstile widget, add the Secret `TURNSTILE_SECRET_KEY` and
+  the build variable `PUBLIC_TURNSTILE_SITE_KEY`, and redeploy the new
+  `Code.gs` as a new version, following
+  [Spam protection](docs/contact-form-setup.md#spam-protection-added-2026-12-03).
+  The change waits unpushed until they are in, because the new Worker
+  refuses every inquiry without the secret. Then send one pretend inquiry
+  and delete the test rows.
 - **Contact form: confirm the fix.** After the 2026-12-03 Worker fix
   deploys, send one more pretend inquiry on the test site and check for
   **Message sent**, one new row marked **Sent**, and the alert email.
@@ -51,7 +59,8 @@ decision, not per file or token.
   `docs/handoff.md`, `CHANGELOG.md` and `README.md` before any public use;
   `npm update` (patch updates for astro, its integrations, motion and
   lucide-react). Before the form backend goes live: a short privacy notice
-  on the form, plus validation and rate limiting on the server. Confirm
+  on the form (server validation, rate and daily limits and the spam
+  check are in since 2026-12-03). Confirm
   consent for testimonial first names and rights for the 5 projects
   without a recorded rights note.
 - **Design system copy is behind.** On 2026-12-03 `npm run check:sync`
@@ -95,6 +104,41 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-12-03, Contact form: spam protection
+
+- **Decision.** Protect the form with Cloudflare Turnstile in managed mode
+  (Fernanda chose it over invisible mode and skipping it), checked by the
+  Worker before anything reaches Apps Script. The Worker also checks the
+  hidden honeypot field and a 3 second minimum fill time, and Apps Script
+  saves and emails at most 20 inquiries a day. Links in messages stay
+  allowed: clients often paste their current site.
+- **Why.** The honeypot was checked only in the browser, so a bot posting
+  straight to `/api/contact` passed every check; the per-IP limit of 5 a
+  minute still let a flood through from many addresses and could use up
+  Google's 100 emails a day.
+- **What changed.** [worker.mjs](contact-backend/worker.mjs): refuses
+  with 503 until `TURNSTILE_SECRET_KEY` is set, 400 for a missing token, a
+  filled `website` field or under 3 seconds, and 403 when Cloudflare's
+  siteverify rejects the token. [Code.gs](contact-backend/Code.gs):
+  `DAILY_CAP`, checked after the duplicate check so a retry still succeeds.
+  [ContactForm.tsx](src/components/ContactForm.tsx): loads Turnstile only
+  with the same-site endpoint and a site key, renders the box above Send
+  message, and sends the token, the honeypot value and the time the form
+  was open; it asks for a fresh token after every send. Also
+  [index.astro](src/pages/index.astro), [env.d.ts](src/env.d.ts),
+  [.env.example](.env.example), one `site.ts` rule hiding the box until it
+  renders, the setup steps in
+  [contact-form-setup.md](docs/contact-form-setup.md) and the deploy
+  notes in [handoff.md](docs/handoff.md).
+- **How it was checked.** `npm run typecheck` and `check:tokens` pass.
+  A preview build with Cloudflare's test keys ran under `wrangler dev`.
+  With the always-fail secret, direct posts got 400 without a token, 400
+  with the honeypot filled, 400 at 800 ms and 403 with a token. With the
+  always-pass secret, a browser submission showed the "Success" box and
+  got past every check to the (fake) Apps Script URL, 502 as expected;
+  a retry got a fresh token and did the same. At 320px the box fits the
+  form width. The live test waits on the dashboard steps.
 
 ## 2026-12-03, Contact form: runtime secrets moved and Worker reply fixed
 

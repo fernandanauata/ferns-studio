@@ -31,11 +31,102 @@ import { bindButton, calmSpring, enter, exit, lift, markMotionReady, motionOK, s
 // "plan-selected" event (inline script in index.astro); the form shows that
 // plan as a removable line above the message and includes it in what is
 // sent, also when it hydrates after the click. It is not a field.
+//
+// Spam: with the same-site endpoint and PUBLIC_TURNSTILE_SITE_KEY set, a
+// Cloudflare Turnstile box (managed mode) sits above the send button. Its
+// token goes with the inquiry, with the hidden honeypot field's value and
+// how long the form was open. The Worker checks all three before saving
+// (contact-backend/worker.mjs).
+
+type TurnstileApi = {
+  render(container: HTMLElement, options: Record<string, unknown>): string
+  reset(widgetId: string): void
+  remove(widgetId: string): void
+}
 
 declare global {
   interface Window {
     __selectedPlan?: string
+    turnstile?: TurnstileApi
   }
+}
+
+const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+/** How long a send waits for Turnstile to finish checking the visitor. */
+const TOKEN_WAIT_MS = 15000
+
+let turnstileScript: Promise<TurnstileApi> | undefined
+
+function loadTurnstile(): Promise<TurnstileApi> {
+  turnstileScript ??= new Promise((resolve, reject) => {
+    const script = document.createElement("script")
+    script.src = TURNSTILE_SCRIPT
+    script.async = true
+    script.onload = () => (window.turnstile ? resolve(window.turnstile) : reject(new Error("Turnstile missing")))
+    script.onerror = () => {
+      turnstileScript = undefined
+      reject(new Error("Turnstile did not load"))
+    }
+    document.head.append(script)
+  })
+  return turnstileScript
+}
+
+/**
+ * Renders the Turnstile box into `ref` when a site key is given. `token()`
+ * resolves with the current token, waiting for one if the check is still
+ * running, or "" if none comes. `renew()` asks for a fresh one, because a
+ * token works only once.
+ */
+function useTurnstile(siteKey: string | undefined) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  const widgetRef = React.useRef<string>()
+  const tokenRef = React.useRef("")
+  const waitersRef = React.useRef<((token: string) => void)[]>([])
+
+  React.useEffect(() => {
+    if (!siteKey || !ref.current) return
+    let removed = false
+    const settle = (token: string) => {
+      tokenRef.current = token
+      if (token) waitersRef.current.splice(0).forEach((resolve) => resolve(token))
+    }
+    loadTurnstile()
+      .then((api) => {
+        if (removed || !ref.current) return
+        widgetRef.current = api.render(ref.current, {
+          sitekey: siteKey,
+          action: "contact",
+          theme: "light",
+          size: "flexible",
+          "response-field": false,
+          callback: settle,
+          "expired-callback": () => settle(""),
+          "error-callback": () => settle(""),
+        })
+      })
+      .catch(() => {})
+    return () => {
+      removed = true
+      if (widgetRef.current) window.turnstile?.remove(widgetRef.current)
+      widgetRef.current = undefined
+    }
+  }, [siteKey])
+
+  const token = () =>
+    tokenRef.current
+      ? Promise.resolve(tokenRef.current)
+      : new Promise<string>((resolve) => {
+          waitersRef.current.push(resolve)
+          window.setTimeout(() => resolve(tokenRef.current), TOKEN_WAIT_MS)
+        })
+
+  const renew = () => {
+    tokenRef.current = ""
+    if (widgetRef.current) window.turnstile?.reset(widgetRef.current)
+  }
+
+  return { ref, token, renew }
 }
 
 type Values = {
@@ -145,10 +236,15 @@ const panelStyle = (fill: string, color: string): React.CSSProperties => ({
 export interface ContactFormProps {
   /** PUBLIC_FORM_ENDPOINT. Empty or missing: the copy fallback. */
   endpoint?: string
+  /** PUBLIC_TURNSTILE_SITE_KEY. Used with the same-site endpoint only. */
+  turnstileSiteKey?: string
 }
 
 export default function ContactForm(props: ContactFormProps) {
   const endpoint = props.endpoint?.trim() || undefined
+  const sameSite = endpoint === "/api/contact"
+  const turnstile = useTurnstile(sameSite ? props.turnstileSiteKey?.trim() || undefined : undefined)
+  const openedAtRef = React.useRef(0)
   const [values, setValues] = React.useState<Values>({ name: "", email: "", message: "", plan: "" })
   const [errors, setErrors] = React.useState<Errors>({})
   const [submitted, setSubmitted] = React.useState(false)
@@ -167,6 +263,10 @@ export default function ContactForm(props: ContactFormProps) {
   valuesRef.current = values
   const shownErrors = React.useRef<Errors>({})
   const failed = usePresence<HTMLDivElement>(status === "failed")
+
+  React.useEffect(() => {
+    openedAtRef.current = performance.now()
+  }, [])
 
   // Note a plan chosen before or after hydration.
   React.useEffect(() => {
@@ -284,17 +384,25 @@ export default function ContactForm(props: ContactFormProps) {
         plan: values.plan,
       }
       let body = JSON.stringify({ ...inquiry, _subject: form.subject })
-      if (endpoint === "/api/contact") {
+      if (sameSite) {
         const payload = JSON.stringify(inquiry)
         if (lastInquiryRef.current?.payload !== payload) {
           lastInquiryRef.current = { payload, id: crypto.randomUUID() }
         }
-        body = JSON.stringify({ ...inquiry, id: lastInquiryRef.current.id })
+        body = JSON.stringify({
+          ...inquiry,
+          id: lastInquiryRef.current.id,
+          website: honeypotRef.current?.value ?? "",
+          elapsed: Math.round(performance.now() - openedAtRef.current),
+          token: await turnstile.token(),
+        })
       }
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body,
+      }).finally(() => {
+        if (sameSite) turnstile.renew()
       })
       if (!response.ok) throw new Error(`Status ${response.status}`)
       setLiveMessage("")
@@ -461,6 +569,7 @@ export default function ContactForm(props: ContactFormProps) {
           <label htmlFor="contact-website">{form.honeypot}</label>
           <input ref={honeypotRef} id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
         </div>
+        {sameSite && props.turnstileSiteKey ? <div ref={turnstile.ref} className="form-turnstile" /> : null}
         {/* The send failure sits right next to the button that failed and is
             tied to it, so focus on the button reads it again. */}
         <div className="form-submit">
