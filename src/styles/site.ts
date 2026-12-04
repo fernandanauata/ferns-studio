@@ -599,6 +599,11 @@ const dark = `
   overflow: hidden;
 }
 .site-footer__popover:popover-open { display: block; }
+/* The sparkle sits inside the card's top corner, on the light top of the
+   photo. Across the card's edge, as on the About photo, half of it would
+   fall on the dark footer, where brand.accent.default is 1.59:1. */
+.site-footer__popover .about__decorations { z-index: 1; }
+.site-footer__popover .about-deco--sparkle { top: var(--space-3); left: var(--space-3); }
 .site-footer__popover img {
   width: 100%;
   max-height: calc(100dvh - 2 * var(--layout-gutter-mobile));
@@ -891,7 +896,10 @@ dialog.work-preview::backdrop {
 // About: a photo beside a short intro, with two tags and a sparkle on the
 // photo. The decorations use transform and opacity only; one
 // IntersectionObserver in index.astro marks the figure once it is on
-// screen, and nothing moves with reduced motion. The slow drift has no
+// screen, and nothing moves with reduced motion. The footer's birds popover
+// reuses the sparkle: it plays the same arrival and drift each time the
+// popover opens (hover, keyboard focus or tap), because a closed popover
+// is display: none and the animation starts again on open. The slow drift has no
 // token of its own: it is a multiple of motion.duration.loop.
 const aboutSection = `
 .about { display: grid; gap: var(--space-8); align-items: center; }
@@ -943,7 +951,8 @@ const aboutSection = `
   /* Hidden until the figure is on screen, then each piece arrives once and
      keeps a slow drift. Without the script the pieces simply show. */
   [data-about-figure][data-waiting] .about-deco { opacity: 0; }
-  [data-about-figure][data-in] .about-deco {
+  [data-about-figure][data-in] .about-deco,
+  .site-footer__popover:popover-open .about-deco {
     animation:
       about-arrive var(--motion-duration-deliberate) var(--motion-easing-gentle) backwards,
       figure-drift calc(var(--motion-duration-loop) * 5) var(--motion-easing-ease-in-out) var(--motion-duration-deliberate) infinite alternate;
@@ -958,7 +967,8 @@ const aboutSection = `
   [data-drift-figure][data-in] .art-drift--early { animation-delay: calc(-1 * var(--motion-duration-loop) * 2); }
   [data-drift-figure][data-in] .art-drift--late { animation-delay: calc(-1 * var(--motion-duration-loop) * 4); }
   [data-about-figure][data-in] .about-deco--late { animation-delay: var(--motion-duration-normal), calc(var(--motion-duration-loop) * 2); }
-  [data-about-figure][data-in] .about-deco--sparkle { animation-delay: var(--motion-duration-slow), calc(var(--motion-duration-loop) * 3); }
+  [data-about-figure][data-in] .about-deco--sparkle,
+  .site-footer__popover:popover-open .about-deco--sparkle { animation-delay: var(--motion-duration-slow), calc(var(--motion-duration-loop) * 3); }
 }
 @media ${tablet} {
   .about { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: var(--space-12); }

@@ -510,6 +510,19 @@ export function RecentWork() {
   )
 }
 
+// The sparkle on a photo card: the About portrait and the footer's birds
+// photo. Decorative; its parent hides it from screen readers. It arrives and
+// drifts with the About decoration motion (site.ts) once its card is shown.
+function PhotoSparkle() {
+  return (
+    <span className="about-deco about-deco--sparkle">
+      <SystemIcon size="lg">
+        <Sparkle />
+      </SystemIcon>
+    </span>
+  )
+}
+
 // About: a photo beside a short intro, and a "More about me" dialog (the
 // same dialog as the project previews). The two tags and the sparkle on the
 // photo are decorative: hidden from screen readers and not clickable. They
@@ -525,11 +538,7 @@ export function About() {
           <div className="about__decorations" aria-hidden="true">
             <span className="about-deco about-deco--tag about-deco--top-end">{about.tags.top}</span>
             <span className="about-deco about-deco--tag about-deco--bottom-start about-deco--late">{about.tags.bottom}</span>
-            <span className="about-deco about-deco--sparkle">
-              <SystemIcon size="lg">
-                <Sparkle />
-              </SystemIcon>
-            </span>
+            <PhotoSparkle />
           </div>
         </div>
         <div className="about__copy">
@@ -865,6 +874,9 @@ export function SiteFooter({ logo, birdPhoto, logoHref }: { logo?: string; birdP
           </p>
         </div>
         <div id="birds-popover" className="site-footer__popover" {...{ popover: "auto" }} data-birds-popover>
+          <div className="about__decorations" aria-hidden="true">
+            <PhotoSparkle />
+          </div>
           {birdPhoto ? (
             <picture>
               {birdPhoto.avif && <source type="image/avif" srcSet={birdPhoto.avif} sizes={birdSizes} />}

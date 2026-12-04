@@ -98,6 +98,37 @@ decision, not per file or token.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
 
+## December 4, 2026, Sparkle on the birds popover
+
+**Decision.** When the footer's "two little birds" popover opens (hover,
+keyboard focus or tap), it plays the sparkle and motion of the About photo
+card: the same `about-arrive` entry and slow `figure-drift`, with the same
+token durations, easing and delays. With reduced motion the sparkle shows
+and does not move. No custom cursor.
+
+**Why.** Fernanda asked for the photo card's sparkle on the popover. The
+only sparkle with motion on the site is the one on the About photo card;
+the hero illustration drifts but has no sparkle. The sparkle sits inside
+the card's top left corner, on the light top of the photo, not across
+the card's edge as on the About card: half of it would fall on the dark
+footer, where `brand.accent.default` measures 1.59:1.
+
+**What changed.** A `PhotoSparkle` component in
+[Sections.tsx](src/components/sections/Sections.tsx), used by `About` and
+`SiteFooter` (hidden from screen readers, no pointer events). In
+[site.ts](src/styles/site.ts) the About motion rules also apply to
+`.site-footer__popover:popover-open`; a closed popover is `display: none`,
+so the animation restarts on every open. One rule places the sparkle in
+the corner.
+
+**How it was checked.** `typecheck`, `check:tokens`, `check:contrast` and
+the strict build pass. In the browser pane: a click, keyboard focus (Tab
+from the Privacy link) and a tap at 375 px open the popover, and both
+animations start from 0 on every open. The sparkle is `aria-hidden`.
+Headless Chrome with reduced motion shows a still sparkle. Screenshots:
+`screenshots/birds-sparkle-motion-1440.png` and
+`screenshots/birds-sparkle-reduced-1440.png` (not tracked).
+
 ## December 4, 2026, Phase B: privacy page, form notice and hello@studioferns.ca
 
 **Decision.** Build Phase B as planned: a `/privacy` page with the approved
