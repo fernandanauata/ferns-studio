@@ -89,6 +89,26 @@ decision, not per file or token.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
 
+## December 4, 2026, Turnstile sentence and softer sparkle verified on production
+
+**Decision.** Fernanda approved pushing `f5c44d3` (Turnstile sentence) and
+`20a3043` (softer sparkle entrance). Both are live.
+
+**Why.** Each changes the site, so each needed her approval to push and a
+check on production.
+
+**What changed.** Pushed `main` to `20a3043`; Cloudflare deployed in
+about 70 seconds. The [handoff](docs/handoff.md#phase-b-privacy-page-and-form-notice)
+records the result. No site code changed in this entry.
+
+**How it was checked.** `/privacy` returns 200 with no redirect. In the
+browser pane it shows the new Turnstile sentence and "Last updated:
+December 4, 2026" (the release date). Headless Chrome on
+`https://studioferns.ca`: the popover sparkle runs `sparkle-grow` and
+`sparkle-fade` (350ms delay, 600ms) then `figure-drift` on both pages and
+settles at full opacity; with reduced motion it has no animation; the
+About sparkle still runs `about-arrive`. No console errors on either page.
+
 ## December 4, 2026, Softer entrance for the birds popover sparkle
 
 **Decision.** The popover sparkle fades in from 0 and grows from 0.6 to 1

@@ -168,7 +168,13 @@ verification".
   Policy messages for the site's script files. The site sends no CSP
   header or meta tag (checked with curl), so the policy comes from the
   pane, not the site.
-* Open: Search Console URL inspection for `/privacy`.
+* Open: Search Console URL inspection for `/privacy` (in progress,
+  Fernanda).
+* Follow up release, verified 2026-12-04 (`f5c44d3`, `20a3043`): the
+  Turnstile sentence is on `/privacy` with "Last updated: December 4,
+  2026"; the popover sparkle plays the softer entrance (`sparkle-grow` and
+  `sparkle-fade`, 350ms delay, 600ms) on both pages and is still with
+  reduced motion; the About sparkle is unchanged; no console errors.
 
 **Fernanda's answers (2026-12-04).**
 
