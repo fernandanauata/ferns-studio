@@ -6,16 +6,9 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **Contact form daily cap: redeploy Code.gs.** Paste the new
-  [Code.gs](contact-backend/Code.gs) and deploy it as a new version (step
-  4 of [Spam protection](docs/contact-form-setup.md#spam-protection-added-2026-12-03));
-  the cap of 20 a day is off until then. Delete the test rows in the
-  Sheet. Turnstile is live and passed a real browser test on 2026-12-03.
-- **Contact form: confirm the fix.** After the 2026-12-03 Worker fix
-  deploys, send one more pretend inquiry on the test site and check for
-  **Message sent**, one new row marked **Sent**, and the alert email.
-  Delete the test rows afterwards. Before launch, use a separate Sheet and
-  password, as the [setup guide](docs/contact-form-setup.md) says.
+- **Contact form at launch.** Use a separate Sheet and password, as the
+  [setup guide](docs/contact-form-setup.md) says, and add the final domain
+  to the Turnstile widget's hostnames.
 - **Landing page artwork.** Add the studio logo at
   `public/brand/ferns-studio-logo.svg` and the bird photo at
   `public/images/jonny-jiraiya.jpg`. The preview uses placeholders for
@@ -143,6 +136,9 @@ decision, not per file or token.
   you. Fernanda then sent a pretend inquiry from her own browser: the box
   said "Success" with no click, the form showed **Message sent** and the
   alert email arrived.
+  Fernanda then deployed the new `Code.gs` as a new version, which turns
+  on the daily cap. The cap itself was not triggered: that would take 21
+  inquiries in a day.
 
 ## 2026-12-03, Contact form: runtime secrets moved and Worker reply fixed
 
