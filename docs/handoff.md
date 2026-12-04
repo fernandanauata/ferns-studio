@@ -13,6 +13,8 @@ The strict Workers build deployed the interim wordmark and The Big Win
 credits. Both are verified on production. Search Console and Bing
 Webmaster Tools ownership are verified. Google received the sitemap
 submission and home page indexing request.
+The approved package price layout is live and verified. The privacy page,
+footer link and form notice are the next phase.
 
 ### Phase A checklist
 
@@ -37,6 +39,11 @@ submission and home page indexing request.
 * Workers Builds deployed `07cb81f` using `npm run build` with zero
   placeholders. Chrome verified both wordmarks and The Big Win card and
   dialog credits on production. [Workers Builds result](https://github.com/fernandanauata/ferns-studio/runs/145371498840)
+* Workers Builds deployed the package price update in `5f46bce`. Chrome
+  verified regular Body S at 14 px, an 8 px title to price gap and a 16 px
+  gap below the price at 375, 768 and 1440 px. Cards and buttons aligned
+  within each shared row. No site console errors were observed.
+  [Workers Builds result](https://github.com/fernandanauata/ferns-studio/runs/145383921925)
 * Fernanda verified the Search Console Domain property through the domain
   name provider, submitted `https://studioferns.ca/sitemap-index.xml`, and
   requested home page indexing. She imported the site into Bing Webmaster
@@ -47,9 +54,6 @@ submission and home page indexing request.
 
 #### Implemented, awaiting verification
 
-* Fernanda approved the package cards with regular Body S prices, 8 px
-  between title and price and 16 px below. Local Chrome checks passed.
-  Verify these details and console output after the production release.
 * Check Google sitemap processing and home page indexing. Check whether
   Bing imported or discovered the sitemap index.
 * Run a mobile Lighthouse audit on production and finish the real device

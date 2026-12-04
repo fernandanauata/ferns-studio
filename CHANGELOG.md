@@ -90,6 +90,23 @@ decision, not per file or token.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
 
+## December 4, 2026, Package price layout verified on production
+
+**Decision.** Release the approved regular Body S prices with the 8 px
+title gap and the existing 16 px gap below each price.
+
+**Why.** The title and price read as one group without changing the gap
+to the package description.
+
+**What changed.** The approved card changes and search setup notes shipped
+in `5f46bce` alongside `a7bce95`. The [handoff](docs/handoff.md#phase-a-checklist)
+records the production checks.
+
+**How it was checked.** Workers Builds succeeded. Production Chrome
+verified 14 px regular Body S, both gaps, one line prices and matching
+card heights and button alignment in each shared row at 375, 768 and
+1440 px. No site console errors were observed. [Workers Builds result](https://github.com/fernandanauata/ferns-studio/runs/145383921925)
+
 ## December 4, 2026, Package title and price gap reduced to 8 px
 
 **Decision.** Fernanda approved the next smaller spacing token above
