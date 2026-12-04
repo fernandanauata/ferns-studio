@@ -119,8 +119,9 @@ decision, not per file or token.
   live Worker returned 502. A copy of the Worker run on this Mac with
   logging (`wrangler dev`, wrong password) showed the "Invalid redirect
   value" error before the fix. After it, the second request got 200 with
-  JSON. End-to-end on the live site is still to be confirmed after this
-  push deploys.
+  JSON. After the deploy, the same replay through the live Worker returned
+  200 `saved: true`, and the Sheet still had exactly one row. A fresh
+  inquiry typed in the browser is still to be confirmed by Fernanda.
 
 ## 2026-12-03, Contact inquiries saved before email
 
