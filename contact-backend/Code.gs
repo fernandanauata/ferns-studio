@@ -67,7 +67,7 @@ function notifyContact(sheet, row, recipient) {
     MailApp.sendEmail({
       to: recipient,
       replyTo: email,
-      subject: "New Ferns Studio inquiry",
+      subject: "New Studio Ferns inquiry",
       body: ["Name: " + name, "Email: " + email, "Plan: " + (plan || "None"), "", message].join("\n"),
     })
   } catch {
@@ -78,7 +78,7 @@ function notifyContact(sheet, row, recipient) {
 }
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu("Ferns Studio")
+  SpreadsheetApp.getUi().createMenu("Studio Ferns")
     .addItem("Retry selected email alert", "retrySelectedContactEmail").addToUi()
 }
 

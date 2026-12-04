@@ -81,7 +81,7 @@ export const about = {
   draftBadge: "Draft copy",
   heading: "About me",
   intro:
-    "I'm Fernanda, and Ferns Studio is my design studio. I lead every project myself, so you always know who's working on yours.",
+    "I'm Fernanda, and Studio Ferns is my design studio. I lead every project myself, so you always know who's working on yours.",
   more: "More about me",
   close: "Close",
   dialogTitle: "Hi, I'm Fernanda.",

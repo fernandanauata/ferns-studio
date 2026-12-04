@@ -6,11 +6,18 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
+- **Studio Ferns domain.** Buy one (`studioferns.com` and
+  `fernsstudio.com` are taken; `studioferns.ca`, `.co`, `.net` and
+  `.design` had no DNS on 2026-12-03) and tell Claude the name, to connect
+  it to the Worker, add it to the Turnstile widget and set `SITE_URL`.
+- **Optional: redeploy Code.gs for the new name.** The alert email
+  subject and the Sheet menu still say Ferns Studio until the renamed
+  [Code.gs](contact-backend/Code.gs) is deployed as a new version.
 - **Contact form at launch.** Use a separate Sheet and password, as the
   [setup guide](docs/contact-form-setup.md) says, and add the final domain
   to the Turnstile widget's hostnames.
 - **Landing page artwork.** Add the studio logo at
-  `public/brand/ferns-studio-logo.svg` and the bird photo at
+  `public/brand/studio-ferns-logo.svg` and the bird photo at
   `public/images/jonny-jiraiya.jpg`. The preview uses placeholders for
   both.
 - **Portfolio quote mark.** Approve any rollout to the portfolio's Home
@@ -94,6 +101,32 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-12-03, Business renamed to Studio Ferns
+
+- **Decision.** Fernanda renamed the business from Ferns Studio to
+  **Studio Ferns** and will give it its own domain instead of a path on
+  fernandanauata.com.
+- **Why.** An own domain leaves her current domain, email and portfolio
+  untouched. `ferns.studio` costs about USD 40 a year; Studio Ferns avoids
+  the double s of `fernsstudio` in a cheaper domain.
+- **What changed.** Visible name: `site.name` and the title in
+  [site-copy.ts](src/data/site-copy.ts), the About line in
+  [section-copy.ts](src/data/section-copy.ts) (still draft), the alert
+  subject and Sheet menu in [Code.gs](contact-backend/Code.gs). The logo
+  file to add is now `public/brand/studio-ferns-logo.svg`
+  ([index.astro](src/pages/index.astro), [Sections.tsx](src/components/sections/Sections.tsx)).
+  [README.md](README.md), [handoff.md](docs/handoff.md) and
+  [contact-form-setup.md](docs/contact-form-setup.md) use the new name.
+  Internal names stay `ferns-studio` (package, repository, Worker and its
+  test address), because renaming the Worker would change that address
+  and drop its secrets. Earlier changelog entries keep the old name as
+  history. Notion: the brief, hub card and Decision Log updated.
+- **How it was checked.** `npm run typecheck`, `check:tokens` and the
+  preview build pass. The built page has 11 "Studio Ferns" and no
+  "Ferns Studio"; the browser title and structured data name read Studio
+  Ferns. `studioferns.com` is registered but shows only a Wix "connect
+  your domain" error page, so no business appears to use it.
 
 ## 2026-12-03, Notes brought up to date with the live contact form
 

@@ -60,7 +60,7 @@ function NavList() {
 
 function StudioLogo({ src }: { src?: string }) {
   return (
-    <a className="studio-logo" href="#top" aria-label={site.name} data-empty-slot={src ? undefined : "ferns-studio-logo"}>
+    <a className="studio-logo" href="#top" aria-label={site.name} data-empty-slot={src ? undefined : "studio-ferns-logo"}>
       {src ? <img src={src} alt="" /> : <span aria-hidden="true">{site.name}</span>}
     </a>
   )

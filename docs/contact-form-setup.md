@@ -1,4 +1,4 @@
-# Connect the Ferns Studio contact form
+# Connect the Studio Ferns contact form
 
 Start with a private test spreadsheet. Keep **Share → General access**
 set to **Restricted**. Use a separate spreadsheet and secret for launch.
@@ -46,7 +46,7 @@ visitor's address in **Reply-To**. Before launch, also verify that a failed
 submission preserves the typed message, that a retry creates one row,
 and that a failed notification leaves the row in the Sheet. To retry a
 failed email alert, reload the Sheet, select a cell on its row and choose
-**Ferns Studio → Retry selected email alert**.
+**Studio Ferns → Retry selected email alert** (the menu says Ferns Studio until the renamed Code.gs is deployed as a new version).
 
 ## Spam protection (added 2026-12-03)
 

@@ -1,6 +1,6 @@
-# Ferns Studio
+# Studio Ferns
 
-One page for Ferns Studio, Fernanda Nauata's freelance web and logo design, for small
+One page for Studio Ferns (named Ferns Studio until 2026-12-03), Fernanda Nauata's freelance web and logo design, for small
 businesses across Greater Vancouver and the Fraser Valley. People arrive
 from a QR code on a poster, mostly on phones.
 

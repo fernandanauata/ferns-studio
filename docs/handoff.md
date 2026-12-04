@@ -487,7 +487,7 @@ question, so any of them can be reopened.
 
 ## 1. Identifiers
 
-- Project name: Ferns Studio (2026-11-27; package `ferns-studio`).
+- Project name: Studio Ferns (renamed from Ferns Studio on 2026-12-03, first chosen 2026-11-27). Internal names keep `ferns-studio`: the package, the repository, the Worker and its test address `ferns-studio.ferns-studio.workers.dev`, because renaming the Worker would change that address and drop its secrets. Own domain to come; `fernsstudio.com` and `studioferns.com` are taken.
 - [Repository root](../), branch `main`. Astro with static output, React only
   for the design system atoms.
 - Commands: `npm run dev`, `npm run build` (fails on placeholders),
