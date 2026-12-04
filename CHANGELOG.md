@@ -6,10 +6,11 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **Contact form test setup.** Confirm the test Sheet is restricted, paste
-  the Apps Script and enter its properties and the Cloudflare secrets
-  using the [setup guide](docs/contact-form-setup.md). Deploy to the
-  test site and verify a Sheet row, email delivery and Reply-To before launch.
+- **Contact form: confirm the fix.** After the 2026-12-03 Worker fix
+  deploys, send one more pretend inquiry on the test site and check for
+  **Message sent**, one new row marked **Sent**, and the alert email.
+  Delete the test rows afterwards. Before launch, use a separate Sheet and
+  password, as the [setup guide](docs/contact-form-setup.md) says.
 - **Landing page artwork.** Add the studio logo at
   `public/brand/ferns-studio-logo.svg` and the bird photo at
   `public/images/jonny-jiraiya.jpg`. The preview uses placeholders for
@@ -94,6 +95,32 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-12-03, Contact form: runtime secrets moved and Worker reply fixed
+
+- **Decision.** Keep `CONTACT_SCRIPT_URL` and `CONTACT_SHARED_SECRET` only
+  as runtime Secrets on the Worker, and have the Worker read Google's reply
+  with `redirect: "manual"`.
+- **Why.** The live form returned 503 because both values were under
+  Builds → Variables and secrets, which the running Worker cannot read.
+  After they moved, an inquiry was saved and emailed, but the visitor saw
+  "Your message did not send": the Worker returned 502 because Workers
+  rejects `redirect: "error"` without a compatibility flag.
+- **What changed.** In Cloudflare (by Fernanda): both values added as
+  Secrets under Runtime variables and secrets and removed from Builds;
+  `PUBLIC_FORM_ENDPOINT` stays a build variable. In the repo:
+  [worker.mjs](contact-backend/worker.mjs) now reads Google's reply with
+  `redirect: "manual"`. Any further redirect still fails the `ok` check, so
+  the Worker still never follows a second redirect.
+  [handoff.md](docs/handoff.md) now lists the current deploy settings.
+- **How it was checked.** With an empty inquiry, the live Worker went from
+  503 to 400, so it found both settings. The Sheet had one row marked
+  Sent and the alert email arrived. A replay of that inquiry through the
+  live Worker returned 502. A copy of the Worker run on this Mac with
+  logging (`wrangler dev`, wrong password) showed the "Invalid redirect
+  value" error before the fix. After it, the second request got 200 with
+  JSON. End-to-end on the live site is still to be confirmed after this
+  push deploys.
 
 ## 2026-12-03, Contact inquiries saved before email
 

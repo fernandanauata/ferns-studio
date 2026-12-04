@@ -73,7 +73,9 @@ export default {
         if (!location) return result(502)
         const redirect = new URL(location)
         if (redirect.origin !== "https://script.googleusercontent.com") return result(502)
-        response = await fetch(redirect, { redirect: "error" })
+        // "manual" rather than "error": "error" needs a compatibility flag in
+        // Workers. A further redirect is not ok, so it is still refused below.
+        response = await fetch(redirect, { redirect: "manual" })
       }
       return result(response.ok && (await response.json()).saved === true ? 200 : 502)
     } catch {
