@@ -57,7 +57,10 @@ Left for Fernanda: a Search Console URL inspection for `/privacy`.
 #### Implemented, awaiting verification
 
 * Check Google sitemap processing and home page indexing. Check whether
-  Bing imported or discovered the sitemap index.
+  Bing imported or discovered the sitemap index. Fernanda checks the
+  sitemap status on 2026-12-05; search listings are otherwise done for now.
+* Search Console URL inspection for `/privacy`: in progress (Fernanda,
+  2026-12-04).
 * Run a mobile Lighthouse audit on production and finish the real device
   checks on iPhone Safari and Android. Check navigation, package buttons,
   form, FAQ, carousel swipe, project dialogs, gallery thumbnails, screen
@@ -69,8 +72,10 @@ Left for Fernanda: a Search Console URL inspection for `/privacy`.
 * Replace text wordmark with final studio logo. This is future artwork work.
 * Submit the sitemap in Bing Webmaster Tools if it is missing. Confirm
   eligibility and verify the Google Business Profile with the address hidden.
-* Confirm whether you use the Workers test host for device testing.
-  Decide when to sync the six
+  Done for now (Fernanda, 2026-12-04).
+* Decided 2026-12-04: keep the Workers test host as it is; it already
+  serves `noindex`.
+* Decide when to sync the six
   design system files listed in the changelog.
 * Create a Cloudflare Account Analytics Read API token for the SQL counts.
   Keep the token private. [Cloudflare token setup](https://developers.cloudflare.com/analytics/analytics-engine/sql-api/), [Reporting query](contact-form-setup.md#a3-analytics-counts)
@@ -928,8 +933,8 @@ Add its link to [section 1](#1-identifiers) when ready.
   Notion pricing explorations are not adopted.
 - **Reply time:** "I'll reply as soon as I can." No timeframe.
 - **Address:** the page will live at fernandanauata.com/design-services. **Superseded 2026-12-03:** Studio Ferns has its own domain, studioferns.ca.
-- **Domain renewal:** the custom domain was reported to expire on
-  2026-12-16. Fernanda handles the renewal in early December.
+- **Domain renewal:** renewed (Fernanda, 2026-12-04). Cloudflare shows
+  the next renewal on 2027-11-03.
 - **After launch:** the V2 continuous line neighbourhood footer (full
   width, separate from the portfolio footer), more projects in the
   carousel from the Notion candidates, and the 3D carousel effect.
@@ -1555,7 +1560,8 @@ the [launch checklist](../README.md#launch-checklist).
 - The launch checklist in [README.md](../README.md#launch-checklist)
 - Real device testing (iPhone Safari, Android, Reduce Motion)
 - Optional: moving the springs into Portfolio-framer motion tokens
-- Renew the custom domain before 2026-12-16 (Fernanda, early December)
+- Done 2026-12-04: the custom domain is renewed; Cloudflare shows the next
+  renewal on 2027-11-03.
 
 After launch (planned, not scheduled):
 
@@ -1707,6 +1713,8 @@ full migration needs separate approval.
 
 **Reported dates to verify in SiteGround billing before any related
 decision:** domain expires 2026-12-16, hosting renews 2027-03-08.
+**Update 2026-12-04:** the domain is renewed; Cloudflare shows the next
+renewal on 2027-11-03.
 
 **Related.** The temporary `docs/FREELANCE_LANDING_HANDOFF.md` was
 audited, decided and removed from the repo on 2026-11-13. Its outcomes are in the

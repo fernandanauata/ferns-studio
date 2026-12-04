@@ -7,19 +7,14 @@ decision, not per file or token.
 ## Open items for Fernanda
 
 * **Final studio logo.** Replace text wordmark with final studio logo.
-* **Search and local listings.** Check Google sitemap processing and home
-  page indexing. Submit the sitemap index in Bing Webmaster Tools if it is
-  missing. Confirm eligibility for Google Business Profile and keep the home
-  address private on Google and Bing. [Setup steps](docs/handoff.md#a4-google-search-console)
-* **Privacy, Phase B.** Live and verified on production. Request a Search
-  Console URL inspection for `https://studioferns.ca/privacy`. The lawyer
+* **Search and local listings.** Done for now. Check the sitemap status on
+  December 5, 2026. [Setup steps](docs/handoff.md#a4-google-search-console)
+* **Privacy, Phase B.** Live and verified on production. The Search
+  Console URL inspection for `/privacy` is in progress. The lawyer
   questions in the [Phase B plan](docs/handoff.md#phase-b-privacy-page-and-form-notice)
-  stay open. The Cloudflare fact check passed; decide whether to add one
-  sentence on what Turnstile reads (wording in the entry "Cloudflare fact
-  check of the privacy page"). Reduce Motion, a
-  screen reader and a real phone are still to check on the popover
-  sparkle.
-* **Phase A follow up.** Confirm Workers test host use and create the
+  stay open and do not block anything. Reduce Motion, a screen reader and
+  a real phone are still to check on the popover sparkle.
+* **Phase A follow up.** Create the
   Cloudflare Account Analytics Read token for
   [reporting](docs/contact-form-setup.md#a3-analytics-counts).
 * **Apps Script.** The production deployment is labelled.
@@ -44,8 +39,6 @@ decision, not per file or token.
   real-phone and Reduce Motion checks.
 - **Project preview dialog and testimonial carousel: checks left for
   you.** A real phone and a screen reader.
-- **Domain renewal.** The custom domain was reported to expire on
-  2026-12-16; you plan to renew it in early December.
 - **GitHub settings to turn on.** In
   [the repo's settings](https://github.com/fernandanauata/ferns-studio/settings):
   Dependabot alerts (free). Secret scanning, push protection and branch
@@ -95,6 +88,23 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## December 4, 2026, Domain renewed and open items updated
+
+**Decision.** Record Fernanda's updates: the domain is renewed, the
+Workers test host stays as it is, search listings are done for now, and
+the lawyer questions stay open without blocking anything.
+
+**Why.** The open items list and the handoff still asked for these.
+
+**What changed.** Docs only. The [handoff](docs/handoff.md) notes that the
+domain is renewed (Cloudflare shows the next renewal on November 3,
+2027), the test host decision, the sitemap check on December 5, 2026 and
+the Search Console inspection for `/privacy` in progress. "Open items for
+Fernanda" drops the domain renewal and the test host question.
+
+**How it was checked.** `git grep` for the old renewal date finds it only
+in older records, each now followed by the renewal.
 
 ## December 4, 2026, Cloudflare fact check of the privacy page
 
