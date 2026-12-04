@@ -134,9 +134,19 @@ of the page. The shared component now treats the text as intentional.
 
 ### Phase B: privacy page and form notice (plan, awaiting approval)
 
-Planned 2026-12-04. Nothing is built until Fernanda approves. Proposed
-copy below is a starting outline in her first person voice; the final
-words go to her for approval at build time, with no dashes of any kind.
+Planned 2026-12-04. Nothing is built until Fernanda approves. The full
+page text is drafted in [privacy-copy-draft.md](privacy-copy-draft.md)
+and awaits her review. The outline below is what the draft follows.
+
+**Fernanda's answers (2026-12-04).**
+
+* Switch the site to `hello@studioferns.ca` everywhere. Added to the build
+  list in B4.
+* 2 step verification is on for the Google account that holds the Sheet.
+  The page names it as the safeguard.
+* "Last updated" is the date the page goes live.
+* The lawyer items stay open (below) and do not block the build.
+* The form notice wording is still to pick from the two options in B2.
 
 #### B1. Privacy page outline (`/privacy`)
 
@@ -182,7 +192,7 @@ short paragraphs, no tables.
 10. **Changes to this page.** I'll update the date at the top when
     something changes.
 
-**For a lawyer to check, not to guess:**
+**For a lawyer to check, not to guess (open, does not block the build):**
 
 * Whether implied consent from sending the form is enough under PIPA, or a
   checkbox is needed. The plan assumes a notice and no checkbox.
@@ -196,27 +206,22 @@ short paragraphs, no tables.
 * That the Turnstile and Web Analytics descriptions match Cloudflare's
   current documentation (a fact check before publishing, not legal advice).
 
-**For Fernanda to confirm before the build:**
-
-* 2 step verification is on for the Google account that holds the Sheet.
-  The page should only mention safeguards that are true.
-* Which address to show. The privacy page uses `hello@studioferns.ca`,
-  but `site.email` (`src/data/site-copy.ts`) is still
-  `contact@fernandanauata.com`, shown in the contact intro, footer and
-  form error messages. Options: keep both, or switch `site.email` to
-  `hello@studioferns.ca` everywhere (a separate change, also updating the
-  JSON-LD email).
-* The "Last updated" date to print.
+**Confirmed by Fernanda (2026-12-04):** 2 step verification is on; the
+site switches to `hello@studioferns.ca`; "Last updated" is the go live date.
 
 #### B2. Form notice
 
 One line under the send button, inside `.form-submit` in
 `src/components/ContactForm.tsx`, shown in the editable state only (not
-the sent or ready panels). Proposed: "I only use your details to reply to
-you. <link>How I handle your details</link>." The email helper already
-says "I only use it to reply to you.", so option B keeps the notice
-shorter: "<link>Read my privacy page</link> to see how I store and delete
-your details." Fernanda picks one. Copy lives in `form.privacyNotice` in
+the sent or ready panels). Fernanda picks one:
+
+* **Option A.** "I only use your details to reply to you.
+  <link>How I handle your details</link>"
+* **Option B.** "<link>Read my privacy page</link> to see how I store and
+  delete your details."
+
+The email field helper already says "I only use it to reply to you.", so
+option A repeats it and option B does not. Copy lives in `form.privacyNotice` in
 `src/data/contact-copy.ts`.
 
 Use the `HelperText` atom style for size and colour and the design system
@@ -266,6 +271,13 @@ a visitor can come back. Check the notice colour on the surface passes
 * `src/styles/site.ts`: a small `.privacy` block (reading width and
   spacing) using existing tokens only.
 * `astro.config.mjs`: build format and trailing slash.
+* `src/data/site-copy.ts`: change `site.email` to `hello@studioferns.ca`.
+  That one value updates the contact intro, footer, form failure, ready
+  and copied messages, the mailto fallback and the JSON-LD email
+  (`git grep` found no other copies in `src`). Confirm in `dist` that the
+  old address no longer appears.
+* Delete `docs/privacy-copy-draft.md` once its text is in
+  `src/data/privacy-copy.ts`.
 * `CHANGELOG.md`, this file, `docs/editing-copy.md` (where the privacy
   copy lives).
 
@@ -285,6 +297,8 @@ not work on another page, and no sticky bar.
    robots tags, the sitemap entry, and that `dist/index.html` is unchanged
    apart from the footer link and form notice.
 3. Search the new copy for every dash character (hyphen, en and em dash).
+   Search `dist` for `contact@fernandanauata.com`; expect none. Open the
+   Google, Cloudflare and OIPC links and confirm they resolve.
 4. Browser pane at 375, 768 and 1440 px: footer link on both pages, form
    notice under the button, keyboard focus and visible focus rings,
    accessible link names, no console errors.

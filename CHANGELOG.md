@@ -11,11 +11,10 @@ decision, not per file or token.
   page indexing. Submit the sitemap index in Bing Webmaster Tools if it is
   missing. Confirm eligibility for Google Business Profile and keep the home
   address private on Google and Bing. [Setup steps](docs/handoff.md#a4-google-search-console)
-* **Privacy.** Approve the [Phase B plan](docs/handoff.md#phase-b-privacy-page-and-form-notice-plan-awaiting-approval)
-  for the privacy page, form notice and footer link. Before the build,
-  confirm 2 step verification on the Google account, pick the form notice
-  wording, and decide whether `site.email` switches to `hello@studioferns.ca`.
-  Have a lawyer check the flagged PIPA and PIPEDA questions.
+* **Privacy.** Review the [privacy page draft](docs/privacy-copy-draft.md)
+  and pick form notice option A or B in the
+  [Phase B plan](docs/handoff.md#phase-b-privacy-page-and-form-notice-plan-awaiting-approval).
+  The lawyer questions listed there stay open and do not block the build.
 * **Phase A follow up.** Confirm Workers test host use and create the
   Cloudflare Account Analytics Read token for
   [reporting](docs/contact-form-setup.md#a3-analytics-counts).
@@ -24,8 +23,8 @@ decision, not per file or token.
 - **Portfolio quote mark.** Approve any rollout to the portfolio's Home
   Testimonials separately. The new shared SVG is available in Portfolio-framer.
 
-- **Ferns Studio: the rest of the name.** The email
-  (contact@fernandanauata.com), the portfolio link, the share image
+- **Ferns Studio: the rest of the name.** The email switches to
+  hello@studioferns.ca in the Phase B build. The portfolio link, the share image
   (`og-image.jpg`) and the favicon still carry your own name or no name.
   Say if any should change, for example a fernsstudio domain. The folder on your Mac is
   still `neighborhood-landing`; renaming it is safe but needs a new chat
@@ -92,6 +91,29 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## December 4, 2026, Privacy page text drafted and email switch decided
+
+**Decision.** Switch the site's email to `hello@studioferns.ca` everywhere
+as part of the Phase B build. Print the go live date as "Last updated".
+Keep the lawyer questions open without blocking the build. Draft the full
+privacy page text for review.
+
+**Why.** One address for inquiries and privacy requests, matching the
+studio domain. Fernanda confirmed two step verification on the Google
+account that holds the Sheet, so the page can name it.
+
+**What changed.** New [docs/privacy-copy-draft.md](docs/privacy-copy-draft.md)
+with the full page text and review notes. The
+[handoff](docs/handoff.md#phase-b-privacy-page-and-form-notice-plan-awaiting-approval)
+records the answers, both form notice options and the email switch in the
+build list. No site code changed.
+
+**How it was checked.** The draft copy was searched for hyphens, en dashes
+and em dashes: none outside link addresses. About 520 words. Each statement
+was checked against the confirmed facts; no country is named for storage
+outside Canada and no reply deadline is promised. `git grep` showed
+`site.email` is the only source of the old address in `src`.
 
 ## December 4, 2026, Privacy page and form notice planned
 
