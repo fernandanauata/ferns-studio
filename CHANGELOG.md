@@ -6,14 +6,13 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **Contact form spam check: four dashboard steps, then the live test.**
-  Create the Turnstile widget, add the Secret `TURNSTILE_SECRET_KEY` and
-  the build variable `PUBLIC_TURNSTILE_SITE_KEY`, and redeploy the new
-  `Code.gs` as a new version, following
-  [Spam protection](docs/contact-form-setup.md#spam-protection-added-2026-12-03).
-  The change waits unpushed until they are in, because the new Worker
-  refuses every inquiry without the secret. Then send one pretend inquiry
-  and delete the test rows.
+- **Contact form spam check: two things left.** Redeploy the new
+  `Code.gs` as a new version (step 4 of
+  [Spam protection](docs/contact-form-setup.md#spam-protection-added-2026-12-03));
+  the daily cap is off until then. Then send one pretend inquiry from your
+  own browser on the test site and check for **Message sent**, one row and
+  one email; delete the test rows afterwards. The Turnstile keys are in
+  and the live Worker refuses direct posts (checked 2026-12-03).
 - **Contact form: confirm the fix.** After the 2026-12-03 Worker fix
   deploys, send one more pretend inquiry on the test site and check for
   **Message sent**, one new row marked **Sent**, and the alert email.
@@ -138,7 +137,12 @@ decision, not per file or token.
   always-pass secret, a browser submission showed the "Success" box and
   got past every check to the (fake) Apps Script URL, 502 as expected;
   a retry got a fresh token and did the same. At 320px the box fits the
-  form width. The live test waits on the dashboard steps.
+  form width. Live, after Fernanda added both keys and the push deployed:
+  the page carries the site key, and direct posts to `/api/contact` got
+  400 without a token and 403 with a fake one, so the Worker reads the
+  secret. In the automated browser the box showed "Verify you are human"
+  and the check was left unanswered, as bot checks are not completed for
+  you; a real browser submission is Fernanda's to make.
 
 ## 2026-12-03, Contact form: runtime secrets moved and Worker reply fixed
 
