@@ -109,6 +109,9 @@ the Dec 4 to 10 row marked done and the technical guardrail. In the repo:
 one line in the [handoff](docs/handoff.md#phase-b-privacy-page-and-form-notice)
 explaining the naming. No site code changed.
 
+Follow up: the birds popover sparkle line now says the softer entrance
+is live (verified Dec 4, 2026), matching the production check below.
+
 **How it was checked.** The Notion update applied every replacement with
 no warnings. Facts were taken from the handoff.
 
