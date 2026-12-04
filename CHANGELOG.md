@@ -11,8 +11,11 @@ decision, not per file or token.
   page indexing. Submit the sitemap index in Bing Webmaster Tools if it is
   missing. Confirm eligibility for Google Business Profile and keep the home
   address private on Google and Bing. [Setup steps](docs/handoff.md#a4-google-search-console)
-* **Privacy.** The inbox, retention and privacy officer are confirmed. The
-  privacy page, footer link and form notice are next. [Privacy decisions](docs/handoff.md#privacy-page-decisions)
+* **Privacy.** Approve the [Phase B plan](docs/handoff.md#phase-b-privacy-page-and-form-notice-plan-awaiting-approval)
+  for the privacy page, form notice and footer link. Before the build,
+  confirm 2 step verification on the Google account, pick the form notice
+  wording, and decide whether `site.email` switches to `hello@studioferns.ca`.
+  Have a lawyer check the flagged PIPA and PIPEDA questions.
 * **Phase A follow up.** Confirm Workers test host use and create the
   Cloudflare Account Analytics Read token for
   [reporting](docs/contact-form-setup.md#a3-analytics-counts).
@@ -89,6 +92,25 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## December 4, 2026, Privacy page and form notice planned
+
+**Decision.** Plan Phase B: a plain language `/privacy` page in Fernanda's
+voice, a one line notice under the form's send button, a footer link, and
+its own title, description, canonical and sitemap entry. No code yet.
+
+**Why.** PIPA applies to Studio Ferns as a BC business, and the form sends
+details to Google and Cloudflare, which may store them outside Canada.
+
+**What changed.** [docs/handoff.md](docs/handoff.md#phase-b-privacy-page-and-form-notice-plan-awaiting-approval)
+records the confirmed facts, the page outline, questions for a lawyer, the
+files to touch, components and tokens to reuse, and the checks.
+
+**How it was checked.** The outline was compared with what the code stores:
+the Sheet columns in `contact-backend/Code.gs`, the IP use in
+`contact-backend/worker.mjs` and the Analytics Engine fields in
+`contact-backend/analytics.mjs`. The `contact@fernandanauata.com` and
+`hello@studioferns.ca` mismatch is listed for Fernanda.
 
 ## December 4, 2026, Package price layout verified on production
 

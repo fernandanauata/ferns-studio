@@ -14,7 +14,8 @@ credits. Both are verified on production. Search Console and Bing
 Webmaster Tools ownership are verified. Google received the sitemap
 submission and home page indexing request.
 The approved package price layout is live and verified. The privacy page,
-footer link and form notice are the next phase.
+footer link and form notice are the next phase. Its plan is written and
+awaits Fernanda's approval: [Phase B](#phase-b-privacy-page-and-form-notice-plan-awaiting-approval).
 
 ### Phase A checklist
 
@@ -117,6 +118,179 @@ of the page. The shared component now treats the text as intentional.
   through Cloudflare Email Routing to Gmail.
 * The next phase will add the privacy page, footer link and form notice using
   the verified inbox and confirmed retention rules.
+* Studio Ferns is a BC business, so BC PIPA applies.
+* The form collects name, email, message, the selected plan and the package
+  ID. The Sheet also records when it arrived, a submission ID and whether
+  the alert email went out (`contact-backend/Code.gs`). The Sheet sits in
+  Fernanda's personal Google account and Gmail sends her an alert.
+  Cloudflare Turnstile runs on the form. The Worker reads the visitor's IP
+  address to rate limit sends and passes it to Turnstile; it does not store
+  it (`contact-backend/worker.mjs`).
+* Analytics: Cloudflare Web Analytics (no cookies) and Workers Analytics
+  Engine counts with no personal data (`contact-backend/analytics.mjs`
+  writes the event name, plan, path and source only).
+* No marketing emails. No selling or sharing of data. Processors: Google
+  (Sheets, Gmail) and Cloudflare (hosting, Turnstile, Email Routing).
+
+### Phase B: privacy page and form notice (plan, awaiting approval)
+
+Planned 2026-12-04. Nothing is built until Fernanda approves. Proposed
+copy below is a starting outline in her first person voice; the final
+words go to her for approval at build time, with no dashes of any kind.
+
+#### B1. Privacy page outline (`/privacy`)
+
+Aim for about 500 words, a two minute read. One H1, short H2 sections,
+short paragraphs, no tables.
+
+1. **Privacy at Studio Ferns** (H1), then "Last updated" with the date.
+   Opening: "I'm Fernanda Nauata. I run Studio Ferns in Vancouver, BC, and
+   I'm the person responsible for your privacy here. This page explains
+   what I collect, why, where it's kept and how you can reach me about it."
+2. **What I collect.** Through the contact form: your name, email, message,
+   and the plan or package you picked, if any. I also note when it arrived.
+   If you email me, I get whatever you include. To keep out spam, Cloudflare
+   Turnstile checks your browser, and your IP address is used briefly to
+   limit repeated sends. I don't keep it.
+3. **Why I collect it.** To reply to you and talk about your project. If
+   you become a client, to do the work and keep business and tax records.
+   That's it. I don't send marketing emails, and I never sell or share your
+   details.
+4. **Your consent.** Sending the form means you agree to this use. You can
+   withdraw that at any time by emailing me (see the limits under "How
+   long I keep it").
+5. **Where it's stored.** Form messages go to a Google Sheet in my Google
+   account, and I get an email alert in Gmail. The site runs on Cloudflare,
+   which also handles the spam check and forwards email sent to
+   hello@studioferns.ca. Google and Cloudflare may store or process your
+   details outside Canada, including in the United States, where different
+   laws apply. Link each company's privacy policy.
+6. **Site analytics.** Cloudflare Web Analytics counts visits without
+   cookies. I also count how often the form is sent and which plan was
+   picked, with no names or contact details.
+7. **How long I keep it.** If we don't work together, I delete your message
+   and details from the Sheet and my inbox after 2 years. If you become a
+   client, I keep your records for 6 years from the end of the tax year
+   they relate to.
+8. **Seeing, correcting or deleting your details.** Email me and I'll tell
+   you what I hold, fix anything that's wrong, or delete it, except records
+   I must keep by law. Say how soon you'll reply only after the lawyer check
+   below.
+9. **Questions or concerns.** Email hello@studioferns.ca. If I can't
+   resolve it, you can contact the Office of the Information and Privacy
+   Commissioner for British Columbia (link to oipc.bc.ca).
+10. **Changes to this page.** I'll update the date at the top when
+    something changes.
+
+**For a lawyer to check, not to guess:**
+
+* Whether implied consent from sending the form is enough under PIPA, or a
+  checkbox is needed. The plan assumes a notice and no checkbox.
+* Whether federal PIPEDA also applies because details cross borders to
+  Google and Cloudflare, and whether the cross border wording is enough.
+* The reply deadline and any fee for access requests, and what to say if a
+  client asks for deletion during the 6 year period.
+* Whether the 6 year rule covers all client records or only financial
+  ones, and whether contracts need a different period.
+* Whether the page needs to name breach handling or safeguards, and how.
+* That the Turnstile and Web Analytics descriptions match Cloudflare's
+  current documentation (a fact check before publishing, not legal advice).
+
+**For Fernanda to confirm before the build:**
+
+* 2 step verification is on for the Google account that holds the Sheet.
+  The page should only mention safeguards that are true.
+* Which address to show. The privacy page uses `hello@studioferns.ca`,
+  but `site.email` (`src/data/site-copy.ts`) is still
+  `contact@fernandanauata.com`, shown in the contact intro, footer and
+  form error messages. Options: keep both, or switch `site.email` to
+  `hello@studioferns.ca` everywhere (a separate change, also updating the
+  JSON-LD email).
+* The "Last updated" date to print.
+
+#### B2. Form notice
+
+One line under the send button, inside `.form-submit` in
+`src/components/ContactForm.tsx`, shown in the editable state only (not
+the sent or ready panels). Proposed: "I only use your details to reply to
+you. <link>How I handle your details</link>." The email helper already
+says "I only use it to reply to you.", so option B keeps the notice
+shorter: "<link>Read my privacy page</link> to see how I store and delete
+your details." Fernanda picks one. Copy lives in `form.privacyNotice` in
+`src/data/contact-copy.ts`.
+
+Use the `HelperText` atom style for size and colour and the design system
+`Link` atom (the form sits on a light `Surface`, so not `DarkLink`). The
+link opens in the same tab; the form already saves the package choice, so
+a visitor can come back. Check the notice colour on the surface passes
+`check:contrast`; add the pair to the script if it is new.
+
+#### B3. Footer, sitemap and head
+
+* **Footer.** Add a "Privacy" `DarkLink` to `site-footer__row` in
+  `SiteFooter` (`src/components/sections/Sections.tsx`), with the label in
+  `footer.privacy` in `src/data/site-copy.ts`. It shows on both pages.
+* **Title.** "Privacy | Studio Ferns".
+* **Description.** "How Studio Ferns collects, uses and stores the details
+  you send through the contact form, and how to see, correct or delete
+  them." (Fernanda to approve.)
+* **Canonical.** `https://studioferns.ca/privacy`, built from `Astro.site`
+  like the home page. Set `build.format: "file"` and `trailingSlash:
+  "never"` in `astro.config.mjs` so the build writes `dist/privacy.html`,
+  Cloudflare serves `/privacy` with no redirect, and the canonical and
+  sitemap URL match. Confirm the home page canonical stays `/`.
+* **Sitemap.** `@astrojs/sitemap` already lists every page when
+  `SITE_URL` is set, so `/privacy` is added with no config. `robots.txt`
+  needs no change. Keep `index, follow`.
+* **Open Graph.** Reuse the site image; `og:title` and `og:url` for this
+  page. No JSON-LD on this page.
+
+#### B4. Files, reuse and checks
+
+**Files to touch.**
+
+* New `src/layouts/BaseLayout.astro`: the shared `<head>` moved out of
+  `src/pages/index.astro` (fonts, token CSS and `siteCSS`, favicon, theme
+  colour, robots, canonical and Open Graph from props). The home page then
+  uses it with no change to its output; diff `dist/index.html` before and
+  after.
+* New `src/pages/privacy.astro`: the layout, a simple header, the page
+  content and `SiteFooter`, plus the footer year script.
+* New `src/data/privacy-copy.ts`: all page copy, like the other copy files.
+* New `PrivacyPage` (or `PrivacyContent`) component in `Sections.tsx`,
+  using the `Text` atom for H1, H2 and body roles.
+* `src/components/sections/Sections.tsx`: give `StudioLogo` an `href`
+  prop (default `#top`, `/` on the privacy page); footer link.
+* `src/components/ContactForm.tsx` and `src/data/contact-copy.ts`: notice.
+* `src/data/site-copy.ts`: footer label, privacy title and description.
+* `src/styles/site.ts`: a small `.privacy` block (reading width and
+  spacing) using existing tokens only.
+* `astro.config.mjs`: build format and trailing slash.
+* `CHANGELOG.md`, this file, `docs/editing-copy.md` (where the privacy
+  copy lives).
+
+**Reuse.** `Text`, `Link`, `HelperText`, `Surface` atoms; `DarkLink`;
+`SiteFooter`; `StudioLogo`; `.container` and `.section`; spacing, type and
+colour tokens. The privacy header shows only the logo (linking home) and a
+"Back to Studio Ferns" link, not the landing nav, whose `#` links would
+not work on another page, and no sticky bar.
+
+**Checks.**
+
+1. `npm run typecheck`, `check:tokens`, `check:contrast`, `check:springs`
+   and `check:placeholders` (`check:sync` is still blocked by the six
+   design system files).
+2. Strict build with `SITE_URL=https://studioferns.ca`. Confirm
+   `dist/privacy.html` exists, its title, description, canonical and
+   robots tags, the sitemap entry, and that `dist/index.html` is unchanged
+   apart from the footer link and form notice.
+3. Search the new copy for every dash character (hyphen, en and em dash).
+4. Browser pane at 375, 768 and 1440 px: footer link on both pages, form
+   notice under the button, keyboard focus and visible focus rings,
+   accessible link names, no console errors.
+5. After Fernanda approves the push: production checks that `/privacy`
+   returns 200 with no redirect, the canonical, the sitemap entry, and a
+   Search Console URL inspection request.
 
 ### The Big Win approved credits
 
