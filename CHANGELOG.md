@@ -11,10 +11,11 @@ decision, not per file or token.
 - **Cloudflare.** A3 deployed and the Analytics Engine binding responded
   in production. Create an Account Analytics Read token for
   [reporting](docs/contact-form-setup.md#a3-analytics-counts).
-- **Google and the contact form.** Fernanda updated the Sheet and Apps
-  Script. The A3 Worker is live and ready for Fernanda's TEST inquiry. Verify the
-  Search Console property and handle the Business Profile. Sitemap
-  submission and indexing requests wait for both final logo slots.
+- **Google and the contact form.** A3 is complete. Before archiving any
+  older Apps Script deployment, match the production deployment ID and
+  confirm the other deployments have no callers. Verify the Search
+  Console property and handle the Business Profile. Sitemap submission
+  and indexing requests wait for both final logo slots.
 - **Privacy.** Confirm when `hello@studioferns.ca` receives mail and how
   long inquiries are retained in the Sheet and inbox.
 
@@ -96,6 +97,16 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-12-04, A3 package attribution complete
+
+Fernanda verified that the production TEST inquiry saved the package ID
+in `Inquiries` column H. The production Apps Script web app had still
+been on Version 1. Deploying a new version on that same deployment kept
+its URL and fixed attribution. The handoff records how to match the
+production deployment, check the other deployments before archiving,
+and release future Apps Script versions at the existing URL. Checked
+against the Worker code and Google's deployment documentation.
 
 ## 2026-12-04, A3 production verification
 

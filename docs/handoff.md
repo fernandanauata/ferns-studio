@@ -8,9 +8,9 @@ file points to them instead of repeating them.
 ## Phase A: launch hardening (started 2026-12-04)
 
 **Status: A1 audit complete. The A2 release, footer bird photo, and
-Workers test-host header are live. A3 direct Analytics Engine writes
-deployed and passed production checks on 2026-12-04.** Fernanda completed
-the Sheet, Apps Script and dashboard changes. Her TEST inquiry is pending.
+Workers test-host header are live. A3 is complete as of 2026-12-04.**
+Fernanda's production TEST inquiry saved the package ID in
+`Inquiries` column H.
 
 ### A3 production verification (2026-12-04)
 
@@ -29,6 +29,45 @@ the Sheet, Apps Script and dashboard changes. Her TEST inquiry is pending.
   `SITE_ANALYTICS.writeDataPoint()`, verifying the runtime binding.
   This check generated a package-click event without an inquiry. Reading
   the stored dataset requires the account's reporting token.
+* Fernanda confirmed that the existing Apps Script web app was still
+  running Version 1 when attribution failed. She deployed a new version
+  of that same deployment at its unchanged `/exec` URL. Her production
+  TEST inquiry then saved the package ID in column H.
+
+### Apps Script deployment and future updates
+
+The production Worker calls the exact web app `/exec` URL in its
+`CONTACT_SCRIPT_URL` runtime secret. Keep the existing deployment that
+processed the production TEST inquiry. Fernanda reported three active
+deployment descriptions, “Ferns Studio contac…”, “New script
+properties”, and “A3 package attribution”. These descriptions can change.
+The production ID-to-description mapping was not independently verified.
+Cloudflare does not display saved Worker secret values.
+
+Use the original configured URL from private setup records and match its
+deployment ID in **Deploy → Manage deployments**. If the URL was not
+recorded, check each deployment's Apps Script dashboard metrics around
+the TEST inquiry timestamp or match its deployment ID from existing
+execution logs if available. Keep the other two active until both are
+confirmed to have different IDs from production and no staging or other
+callers. Archiving either unused deployment takes its URL out of service.
+[Apps Script dashboard](https://developers.google.com/apps-script/guides/dashboard)
+
+For future Apps Script changes:
+
+1. Save the updated [Code.gs](../contact-backend/Code.gs) and verify it
+   in a separate test deployment when needed.
+2. Choose **Deploy → Manage deployments**, select the existing
+   production deployment by ID, and click **Edit**.
+3. Under **Version**, choose **New version**, enter a short description,
+   and click **Deploy**. Confirm the deployment ID and `/exec` URL match
+   the existing production values. The Worker secret stays in place
+   when the URL stays the same.
+4. Fernanda can send a marked TEST inquiry when production verification
+   is approved. Check that the Sheet has one row and column H contains
+   the expected package ID.
+
+[Google's deployment guide](https://developers.google.com/apps-script/concepts/deployments)
 
 ### A3 release attempt (2026-12-04)
 
@@ -46,9 +85,6 @@ the Sheet, Apps Script and dashboard changes. Her TEST inquiry is pending.
   production version and Chrome reported no console errors in that
   run. The page still used the earlier markup, without
   `data-package-id`. The later successful deployment is recorded above.
-* Fernanda confirmed `Inquiries!H1` is **Package ID** and deployed the
-  new Apps Script version at the same web app URL. Fernanda will send
-  one TEST inquiry after the A3 Worker is live.
 
 ### Production verification (2026-12-04)
 
@@ -243,7 +279,7 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 | D1 Search for Agents | Fernanda switched it off. The production page has no agent tags. |
 | D2 Workers test host | Fernanda will confirm whether she uses it for device testing. The host is live with its `noindex` header. |
 | D3 Poultry title | Card “FV Specialty Poultry”. Full name in the dialog and descriptive alt. |
-| D4 Analytics | Web Analytics is active. The A3 Worker counts and Sheet package attribution await a successful build. See the [comparison](../CHANGELOG.md#analytics-comparison). |
+| D4 Analytics | Complete. Web Analytics and direct Worker event writes are live. Fernanda verified Sheet package attribution with a production TEST inquiry. See the [comparison](../CHANGELOG.md#analytics-comparison). |
 | D5 Metadata | Fernanda approved the title and description below on 2026-12-04. |
 | D6 Privacy | Confirm when `hello@studioferns.ca` works and how long inquiries are kept in the Sheet and inbox. |
 | D7 Favicon | Add the ICO from the existing icon. |
@@ -265,9 +301,10 @@ websites and brands. You'll work with me from the first call to launch.”
 
 * **Cloudflare:** Account analytics read token for reporting and DNS TXT
   access if Search Console needs it.
-* **Google:** Fernanda's TEST inquiry after A3 deploys. Search Console
-  ownership and the Business Profile remain open. Sitemap submission
-  and indexing wait for the final logo in both production slots.
+* **Google:** Confirm the Apps Script deployment IDs and any callers
+  before archiving unused deployments. Search Console ownership and the
+  Business Profile remain open. Sitemap submission and indexing wait for
+  the final logo in both production slots.
 * **Release:** pushing to GitHub triggers Cloudflare deployment. Obtain
   explicit approval before push, deployment or account changes.
 
