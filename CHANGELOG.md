@@ -11,16 +11,13 @@ decision, not per file or token.
   page indexing. Submit the sitemap index in Bing Webmaster Tools if it is
   missing. Confirm eligibility for Google Business Profile and keep the home
   address private on Google and Bing. [Setup steps](docs/handoff.md#a4-google-search-console)
-* **Privacy, Phase B.** Built and committed locally, not pushed. Approve
-  the push. Approve the search description ("How Studio Ferns collects,
-  uses and stores the details you send through the contact form, and how
-  to see, correct or delete them."). "Last updated" says December 4,
-  2026; if the push goes out on another day, change `lastUpdated` in
-  `src/data/privacy-copy.ts` first. After the push: production checks and
-  a Search Console URL inspection for `/privacy`. The lawyer questions in
-  the [Phase B plan](docs/handoff.md#phase-b-privacy-page-and-form-notice)
+* **Privacy, Phase B.** Live and verified on production. Request a Search
+  Console URL inspection for `https://studioferns.ca/privacy`. The lawyer
+  questions in the [Phase B plan](docs/handoff.md#phase-b-privacy-page-and-form-notice)
   stay open, including the fact check of the Turnstile and Web Analytics
-  sentences against Cloudflare's current documentation.
+  sentences against Cloudflare's current documentation. Reduce Motion, a
+  screen reader and a real phone are still to check on the popover
+  sparkle.
 * **Phase A follow up.** Confirm Workers test host use and create the
   Cloudflare Account Analytics Read token for
   [reporting](docs/contact-form-setup.md#a3-analytics-counts).
@@ -97,6 +94,34 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## December 4, 2026, Phase B production verification
+
+**Decision.** Fernanda approved the `/privacy` search description and the
+push. Phase B and the popover sparkle are live.
+
+**Why.** The privacy page, form notice and new email needed to be on the
+production domain, and the plan's B4 step 5 checks needed to pass there.
+
+**What changed.** Pushed `main` to `c680dab`. The push also sent four
+earlier docs only commits that had not been pushed (`c6c76bd`, `73b7e1b`,
+`83522da`, `223b597`). Cloudflare deployed in about 75 seconds. The
+[handoff](docs/handoff.md#phase-b-privacy-page-and-form-notice) records
+the results. No site code changed in this entry.
+
+**How it was checked.** curl: `/privacy` 200 with no redirect, with the
+approved title, description, canonical, `og:url` and robots tags;
+`/privacy/` and `/privacy.html` 307 to `/privacy`; the sitemap lists `/`
+and `/privacy`; the home page has no `contact@fernandanauata.com` and its
+JSON-LD email is `hello@studioferns.ca`; neither page sends a CSP header
+or meta tag. Browser pane on `https://studioferns.ca`: at 1440 the form
+notice, footer Privacy link and contact email on the home page, and on
+`/privacy` the H1, nine H2s and "Last updated: December 4, 2026"; the
+birds popover opens with the sparkle on both pages (both animations run
+on the home page), and a tap opens it at 375 on `/privacy`. No console
+errors. Info level, report only CSP messages for the site's scripts come
+from the browser pane's own policy. Not checked on production: Reduce
+Motion, a screen reader, a real phone and the Search Console inspection.
 
 ## December 4, 2026, Fixed name for the Phase B heading
 

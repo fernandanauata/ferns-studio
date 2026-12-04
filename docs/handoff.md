@@ -14,8 +14,9 @@ credits. Both are verified on production. Search Console and Bing
 Webmaster Tools ownership are verified. Google received the sitemap
 submission and home page indexing request.
 The approved package price layout is live and verified. The privacy page,
-footer link and form notice are built and committed locally; the push
-awaits Fernanda's approval: [Phase B](#phase-b-privacy-page-and-form-notice).
+footer link and form notice are live and verified on production
+(2026-12-04), with the birds popover sparkle: [Phase B](#phase-b-privacy-page-and-form-notice).
+Left for Fernanda: a Search Console URL inspection for `/privacy`.
 
 ### Phase A checklist
 
@@ -134,14 +135,35 @@ of the page. The shared component now treats the text as intentional.
 
 ### Phase B: privacy page and form notice
 
-**Status: built, awaiting push.**
+**Status: live and verified on production (2026-12-04).**
 
-Planned and built 2026-12-04, committed on `main` and not pushed. The page
-copy lives in [privacy-copy.ts](../src/data/privacy-copy.ts) (the draft
-file was deleted). Left: Fernanda approves the push and the search
-description, then the production checks in B4 step 5. If the push is not
-on December 4, 2026, update `lastUpdated` first. Build record: the
-CHANGELOG entry "Phase B: privacy page, form notice and hello@studioferns.ca".
+Planned, built and pushed 2026-12-04 (`29c94b3`, with the sparkle in
+`d2967a2`). Fernanda approved the search description. The page copy lives
+in [privacy-copy.ts](../src/data/privacy-copy.ts) (the draft file was
+deleted); "Last updated" is December 4, 2026, the go live date. Left: a
+Search Console URL inspection for `/privacy` (Fernanda's account) and the
+lawyer items below. Records: the CHANGELOG entries "Phase B: privacy
+page, form notice and hello@studioferns.ca" and "Phase B production
+verification".
+
+**Production verification (2026-12-04).**
+
+* Passed: `/privacy` returns 200 with no redirect, with the approved
+  title, description, canonical, `og:url`, `index, follow` and "Last
+  updated: December 4, 2026". `/privacy/` and `/privacy.html` redirect
+  (307) to `/privacy`; HTTP and `www` redirect (301). The sitemap lists
+  `/` and `/privacy`. The home page has the form notice under the send
+  button and the footer Privacy link. `hello@studioferns.ca` is in the
+  contact section, the footer and the JSON-LD; the old address is gone.
+  The birds popover opens with the sparkle on both pages (click at 1440,
+  tap at 375). No console errors at 1440 or 375.
+* Not checked on production: Reduce Motion (checked on the local build
+  with headless Chrome), a screen reader and a real phone.
+* Note: the browser pane logged info level, report only Content Security
+  Policy messages for the site's script files. The site sends no CSP
+  header or meta tag (checked with curl), so the policy comes from the
+  pane, not the site.
+* Open: Search Console URL inspection for `/privacy`.
 
 **Fernanda's answers (2026-12-04).**
 
@@ -311,9 +333,10 @@ not work on another page, and no sticky bar.
 4. Browser pane at 375, 768 and 1440 px: footer link on both pages, form
    notice under the button, keyboard focus and visible focus rings,
    accessible link names, no console errors.
-5. After Fernanda approves the push: production checks that `/privacy`
-   returns 200 with no redirect, the canonical, the sitemap entry, and a
-   Search Console URL inspection request.
+5. Done 2026-12-04 apart from the Search Console URL inspection request:
+   production checks that `/privacy` returns 200 with no redirect, the
+   canonical and the sitemap entry. Results under "Production
+   verification" above.
 
 ### The Big Win approved credits
 
