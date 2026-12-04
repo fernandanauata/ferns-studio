@@ -140,7 +140,7 @@ Add its link to [section 1](#1-identifiers) when ready.
 - **Pricing:** prices, button wording and structure stay as they are. The
   Notion pricing explorations are not adopted.
 - **Reply time:** "I'll reply as soon as I can." No timeframe.
-- **Address:** the page will live at fernandanauata.com/design-services.
+- **Address:** the page will live at fernandanauata.com/design-services. **Superseded 2026-12-03:** Studio Ferns gets its own domain, still to be bought.
 - **Domain renewal:** the custom domain was reported to expire on
   2026-12-16. Fernanda handles the renewal in early December.
 - **After launch:** the V2 continuous line neighbourhood footer (full
@@ -868,6 +868,8 @@ The full record, with the findings, the open technical questions and the
 possible sequence, is in `~/Developer/Portfolio-framer/docs/portability.md`,
 "Possible move to Astro (future exploration)". That section covers the
 portfolio. This one covers only what concerns this page.
+
+**Update 2026-12-03.** Studio Ferns now runs on a Cloudflare Worker and will get its own domain, so this page no longer needs a `/design-services` path on SiteGround. The notes below stay for the portfolio's own possible move.
 
 **The idea.** The portfolio may one day move from Framer to a static Astro
 site on the SiteGround hosting that already serves the domain. This page is

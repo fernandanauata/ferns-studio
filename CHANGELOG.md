@@ -80,10 +80,8 @@ decision, not per file or token.
   carousel and the `4.5em` minimum width of its "1 of 7" counter
   ([site.ts](src/styles/site.ts)) have no design system token. Keep them,
   or ask for a page token or a Portfolio-framer token.
-- **Launch prep.** Set up staging and the final address,
-  fernandanauata.com/design-services, and connect the form using the
-  [contact form backend plan](docs/handoff.md#contact-form-backend-plan)
-  and test delivery. No booking link: the page is email only. The
+- **Launch prep.** Connect the Studio Ferns domain to the Worker (see
+  the domain item above); the form already works on the test site. No booking link: the page is email only. The
   [launch checklist](README.md#launch-checklist) tracks these and the
   remaining device and motion checks.
 - **After launch (planned).** The V2 continuous line neighbourhood footer,
