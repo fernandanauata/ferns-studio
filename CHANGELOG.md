@@ -7,11 +7,10 @@ decision, not per file or token.
 ## Open items for Fernanda
 
 * **Final studio logo.** Replace text wordmark with final studio logo.
-* **Search and local listings.** Verify Search Console ownership, submit
-  the sitemap index and request Google home page indexing. Import into Bing
-  Webmaster Tools and submit the sitemap if missing. Confirm eligibility
-  for Google Business Profile and keep the home address private on Google
-  and Bing. [Setup steps](docs/handoff.md#a4-google-search-console)
+* **Search and local listings.** Check Google sitemap processing and home
+  page indexing. Submit the sitemap index in Bing Webmaster Tools if it is
+  missing. Confirm eligibility for Google Business Profile and keep the home
+  address private on Google and Bing. [Setup steps](docs/handoff.md#a4-google-search-console)
 * **Privacy.** The inbox, retention and privacy officer are confirmed. The
   privacy page, footer link and form notice are next. [Privacy decisions](docs/handoff.md#privacy-page-decisions)
 * **Phase A follow up.** Confirm Workers test host use and create the
@@ -90,6 +89,55 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## December 4, 2026, Package title and price gap reduced to 8 px
+
+**Decision.** Fernanda approved the next smaller spacing token above
+regular Body S for release.
+
+**Why.** The 8 px gap groups the title and price more closely.
+
+**What changed.** [site.ts](src/styles/site.ts) sets the heading group to
+`space-2`. The existing 16 px gap below the price stays in place. The
+[handoff](docs/handoff.md#phase-a-checklist) records the approved layout.
+
+**How it was checked.** The strict local build passed. Chrome measured
+both gaps, regular Body S, one line prices and matching heights within
+each shared row at 375, 768 and 1440 px. Contrast ranged from 13.79:1 to
+14.95:1. The typography tokens define Body S at weight 400 only.
+
+## December 4, 2026, Package price preview with a tighter title gap
+
+**Decision.** Set the entire price line to Body S. Use the next smaller
+spacing token between the package title and price. This first preview used
+12 px. The revision above uses 8 px.
+
+**Why.** The title and price should read as one group with a quieter price.
+
+**What changed.** [Sections.tsx](src/components/sections/Sections.tsx) groups
+the title and price. [site.ts](src/styles/site.ts) uses `space-3` for the
+12 px gap inside the group. The 16 px gap below the price stays in place.
+
+**How it was checked.** The strict local build passed. Chrome measured the
+two gaps, one line prices and contrast from 13.79:1 to 14.95:1 at 375, 768
+and 1440 px. Cards and buttons aligned within each shared row. The full
+repository check stopped at six existing design system sync differences.
+
+## December 4, 2026, Search Console and Bing ownership confirmed
+
+**Decision.** Record completion of the search ownership setup and schedule
+the remaining sitemap and indexing checks.
+
+**Why.** Ownership, submission and indexing are separate steps with separate
+statuses.
+
+**What changed.** The [handoff](docs/handoff.md#a4-google-search-console) and
+[launch checklist](README.md#launch-checklist) record verification, the
+Google sitemap submission and the home page indexing request.
+
+**How it was checked.** Fernanda confirmed Google verification through the
+domain name provider, sitemap submission, the indexing request and verified
+Bing import from Search Console.
 
 ## December 4, 2026, Strict production release verified
 

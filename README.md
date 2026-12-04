@@ -158,8 +158,11 @@ See the [Phase A handoff](docs/handoff.md#phase-a-checklist) for account steps, 
 * [x] Updated the Design HQ hub card, Landing Page Brief, Release Gates, Master Tasks, Decision Log, build changelog and Project Library entries 04 and 05. [Design HQ update details](docs/handoff.md#design-hq-updates-for-fernanda)
 
 * [x] The strict production build passed with zero placeholders. Both text wordmarks and The Big Win card and dialog credits are verified live.
+* [x] Fernanda verified Search Console through the domain name provider, submitted the sitemap index, requested home page indexing, and verified Bing Webmaster Tools through Search Console import.
 
 ### Implemented, awaiting verification
+
+* [ ] Check Google sitemap processing, home page indexing and the Bing sitemap report.
 * [ ] Test iPhone Safari and Android. Check navigation, package buttons, form, FAQ, carousel swipe, project dialogs, gallery thumbnails, screen reader announcements and changing Reduce Motion during an animation.
 * [ ] Run mobile Lighthouse against production.
 * [ ] Verify the separate Sheet and shared secret if a staging form is set up.
@@ -167,7 +170,7 @@ See the [Phase A handoff](docs/handoff.md#phase-a-checklist) for account steps, 
 ### Requires my action
 
 * [ ] Replace text wordmark with final studio logo.
-* [ ] Verify the Search Console Domain property, submit `https://studioferns.ca/sitemap-index.xml` to Google and request Google indexing for `https://studioferns.ca/`. Import into Bing Webmaster Tools and submit the sitemap there if missing.
+* [ ] Submit the sitemap index in Bing Webmaster Tools if it is missing.
 * [ ] Confirm eligibility and verify the Google Business Profile for Studio Ferns with the home address hidden.
 * [ ] Create the Cloudflare Account Analytics Read API token. Confirm Workers test host use and decide when to sync the six design system files.
 * [ ] Optionally archive unused Apps Script deployments after checking their IDs and callers. The production deployment is labelled.

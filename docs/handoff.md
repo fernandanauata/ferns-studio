@@ -10,8 +10,9 @@ file points to them instead of repeating them.
 **Status as of December 4, 2026.** A1, A2 and A3 are complete. The A2
 and A3 releases are live. A4 records the account steps and launch status.
 The strict Workers build deployed the interim wordmark and The Big Win
-credits. Both are verified on production. Search Console ownership can
-be verified now, and the sitemap and indexing hold is lifted.
+credits. Both are verified on production. Search Console and Bing
+Webmaster Tools ownership are verified. Google received the sitemap
+submission and home page indexing request.
 
 ### Phase A checklist
 
@@ -36,12 +37,21 @@ be verified now, and the sitemap and indexing hold is lifted.
 * Workers Builds deployed `07cb81f` using `npm run build` with zero
   placeholders. Chrome verified both wordmarks and The Big Win card and
   dialog credits on production. [Workers Builds result](https://github.com/fernandanauata/ferns-studio/runs/145371498840)
+* Fernanda verified the Search Console Domain property through the domain
+  name provider, submitted `https://studioferns.ca/sitemap-index.xml`, and
+  requested home page indexing. She imported the site into Bing Webmaster
+  Tools from Search Console and confirmed it is verified.
 * Fernanda tested `hello@studioferns.ca` and confirmed that it routes to
   her Gmail through Cloudflare Email Routing. The privacy page, footer
   link and form notice are unblocked and are the next phase.
 
 #### Implemented, awaiting verification
 
+* Fernanda approved the package cards with regular Body S prices, 8 px
+  between title and price and 16 px below. Local Chrome checks passed.
+  Verify these details and console output after the production release.
+* Check Google sitemap processing and home page indexing. Check whether
+  Bing imported or discovered the sitemap index.
 * Run a mobile Lighthouse audit on production and finish the real device
   checks on iPhone Safari and Android. Check navigation, package buttons,
   form, FAQ, carousel swipe, project dialogs, gallery thumbnails, screen
@@ -51,10 +61,8 @@ be verified now, and the sitemap and indexing hold is lifted.
 #### Requires my action
 
 * Replace text wordmark with final studio logo. This is future artwork work.
-* Verify Search Console ownership, submit the sitemap index and request
-  home page indexing. Import the verified site into Bing Webmaster Tools
-  and submit the sitemap there if missing. Confirm eligibility and verify
-  the Google Business Profile with the address hidden.
+* Submit the sitemap in Bing Webmaster Tools if it is missing. Confirm
+  eligibility and verify the Google Business Profile with the address hidden.
 * Confirm whether you use the Workers test host for device testing.
   Decide when to sync the six
   design system files listed in the changelog.
@@ -124,6 +132,11 @@ Both approved credits are verified on production.
 
 ### A4 Google Search Console
 
+**December 4, 2026 status.** Fernanda verified ownership through the domain
+name provider, submitted `https://studioferns.ca/sitemap-index.xml`, and
+requested indexing for `https://studioferns.ca/`. Sitemap processing and
+the indexed status still need confirmation. The setup steps follow for reference.
+
 1. Sign in to [Search Console](https://search.google.com/search-console) with
    the Google account you will use to manage the site. In the property
    selector choose **Add property**, select **Domain**, enter `studioferns.ca`
@@ -160,6 +173,10 @@ Both approved credits are verified on production.
    [Google URL Inspection](https://support.google.com/webmasters/answer/9012289)
 
 ### A4 Bing Webmaster Tools
+
+**December 4, 2026 status.** Fernanda imported the site from Search Console
+and confirmed that Bing shows it as verified. Check **Sitemaps** next and
+submit the sitemap index if it is missing.
 
 1. After Search Console verifies the domain, sign in to
    [Bing Webmaster Tools](https://www.bing.com/webmasters). Choose **Add a
@@ -482,9 +499,9 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 * [.gitignore](../.gitignore) ignores `.dev.vars` and its environment
   variants. Document staging credentials in [form setup](contact-form-setup.md)
   when staging is configured.
-* Fernanda can verify the Search Console domain property and handle the
-  Business Profile item in the launch checklist. The production build and
-  wordmark checks passed, so sitemap submission and indexing can proceed.
+* Fernanda verified Search Console and Bing Webmaster Tools, submitted the
+  Google sitemap index, and requested home page indexing. The Business
+  Profile item remains in the launch checklist.
 
 **Session A3. Package attribution and analytics (D4)**
 
@@ -513,8 +530,8 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 
 **Privacy and indexing next steps**
 
-* Verify Search Console ownership, submit the sitemap index and request
-  home page indexing.
+* Check sitemap processing and home page indexing in Search Console.
+  Check the Bing sitemap and submit the index if missing.
 * Privacy is unblocked and is the next phase. Follow the confirmed
   [privacy decisions](#privacy-page-decisions) and add
   `src/pages/privacy.astro`, a footer link in

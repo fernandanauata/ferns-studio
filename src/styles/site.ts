@@ -370,13 +370,13 @@ const cards = `
   .step__line line { stroke: var(--color-border-strong); stroke-width: var(--border-width-hairline); vector-effect: non-scaling-stroke; }
 }
 
-.plan { display: grid; gap: var(--semantic-spacing-stack-default); height: 100%; grid-template-rows: auto auto auto auto 1fr auto auto; }
+.plan { display: grid; gap: var(--semantic-spacing-stack-default); height: 100%; grid-template-rows: auto auto auto 1fr auto auto; }
 .plan__badges { display: flex; flex-wrap: wrap; gap: var(--semantic-spacing-inline-sm); }
 .plan__badges:empty { display: none; }
+.plan__heading { display: grid; gap: var(--space-2); }
 /* Surface sets its own border inline, so the stronger edge is an outline
    drawn exactly over it. */
 .plan-card--recommended > .ds-surface { outline: var(--border-width-hairline) solid var(--color-border-strong); outline-offset: calc(-1 * var(--border-width-hairline)); }
-.plan__price { font-family: var(--fonts-display); font-size: var(--typography-h3-size); font-weight: var(--typography-h3-weight); line-height: var(--typography-h3-line); color: var(--color-text-secondary); }
 .feature-list { display: grid; gap: var(--space-2); list-style: none; align-content: start; }
 .feature-list li { display: flex; gap: var(--space-2); align-items: flex-start; }
 .feature-list .ds-icon { margin-top: var(--space-1); color: var(--color-brand-primary-700); }

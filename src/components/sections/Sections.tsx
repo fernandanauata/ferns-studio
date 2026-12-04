@@ -670,10 +670,12 @@ export function Plans() {
                   <div className="plan__badges">
                     {bestValue ? <Badge size="md">{plans.bestValueBadge}</Badge> : null}
                   </div>
-                  <Text variant="h3" color="secondary">
-                    {plan.name}
-                  </Text>
-                  <p className="plan__price">from {formatPrice(plan.startingPrice)}</p>
+                  <div className="plan__heading">
+                    <Text variant="h3" color="secondary">
+                      {plan.name}
+                    </Text>
+                    <Text variant="bodyS" color="secondary">from {formatPrice(plan.startingPrice)}</Text>
+                  </div>
                   <p className="plan__best-for">{plan.bestFor}</p>
                   <ul className="feature-list">
                     {plan.included.map((feature) => (
