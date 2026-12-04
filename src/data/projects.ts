@@ -29,6 +29,8 @@ export interface Project {
   id: string
   /** A short display title, not the full project name. */
   title: string
+  /** Full title for the dialog when the card title is shortened. */
+  dialogTitle?: string
   /** The categories shown as badges, the main one first: Websites,
    *  Branding, Print. One to three (Fernanda, 2026-11-26). */
   services: string[]
@@ -132,7 +134,8 @@ export const projects: Project[] = [
   },
   {
     id: "fraser-valley",
-    title: "Fraser Valley Poultry",
+    title: "FV Specialty Poultry",
+    dialogTitle: "Fraser Valley Specialty Poultry",
     services: ["Websites", "Branding", "Print"],
     outcome:
       "A Chinese language website and adapted brand helping a local food producer reach new audiences.",

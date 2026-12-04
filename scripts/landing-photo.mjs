@@ -1,43 +1,50 @@
+// Run from the repo root: node scripts/landing-photo.mjs
+// Publish only the optimized variants, as with the project gallery.
 import { existsSync } from "node:fs"
-import { writeFile } from "node:fs/promises"
 import { join } from "node:path"
+import { fileURLToPath } from "node:url"
 import sharp from "sharp"
 
-export const birdPhotoPath = "/images/jonny-jiraiya.jpg"
+const stem = "/images/jonny-jiraiya"
+// 1x and 2x of the popover's spacing[64] maximum.
+const widths = [256, 512]
 
-// 1x and 2x of the popover's spacing[64] maximum. Never enlarge the source.
+function variant(width, format) {
+  return `${stem}-${width}.${format}`
+}
+
 export async function readBirdPhoto(root) {
-  const source = join(root, "public", birdPhotoPath)
-  if (!existsSync(source)) return null
-  const { autoOrient } = await sharp(source).metadata()
-  const { width, height } = autoOrient
-  const widths = [...new Set([Math.min(256, width), Math.min(512, width)])]
-  const heightAt = (target) => Math.max(1, Math.round(target * height / width))
-  const srcset = (format) => widths.map((target) => `/images/jonny-jiraiya-${target}.${format} ${target}w`).join(", ")
+  const publicDir = join(root, "public")
+  const formats = ["webp", "avif"].filter((format) =>
+    widths.every((width) => existsSync(join(publicDir, variant(width, format)))),
+  )
+  if (!formats.includes("webp")) return null
+
+  const src = variant(widths[0], "webp")
+  const { width, height } = await sharp(join(publicDir, src)).metadata()
+  const srcset = (format) => widths.map((size) => `${variant(size, format)} ${size}w`).join(", ")
 
   return {
-    source,
-    src: birdPhotoPath,
-    widths,
-    width: widths[0],
-    height: heightAt(widths[0]),
+    src,
+    width,
+    height,
     webp: srcset("webp"),
-    avif: srcset("avif"),
+    avif: formats.includes("avif") ? srcset("avif") : undefined,
   }
 }
 
-export async function exportBirdPhoto(root, output) {
-  const photo = await readBirdPhoto(root)
-  if (!photo) return
-  for (const width of photo.widths) {
-    const resized = () => sharp(photo.source).autoOrient().resize({ width, withoutEnlargement: true })
-    const target = join(output, "images", `jonny-jiraiya-${width}`)
+async function exportBirdPhoto() {
+  const source = "image-sources/jonny-n-jiraiya.png"
+  const { autoOrient } = await sharp(source).metadata()
+  if (autoOrient.width < widths[1]) throw new Error("The bird photo must be at least 512px wide.")
+
+  for (const width of widths) {
+    const resized = sharp(source).autoOrient().resize({ width, withoutEnlargement: true })
     await Promise.all([
-      resized().webp({ quality: 80 }).toFile(`${target}.webp`),
-      resized().avif({ quality: 55 }).toFile(`${target}.avif`),
+      resized.clone().webp({ quality: 80 }).toFile(join("public", variant(width, "webp"))),
+      resized.clone().avif({ quality: 55 }).toFile(join("public", variant(width, "avif"))),
     ])
-    if (width === photo.width) {
-      await writeFile(join(output, birdPhotoPath), await resized().jpeg({ quality: 82 }).toBuffer())
-    }
   }
 }
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) await exportBirdPhoto()

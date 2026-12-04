@@ -58,59 +58,73 @@ export default {
       url.hostname = url.hostname.slice(4)
       return Response.redirect(url.toString(), 301)
     }
-    if (url.pathname !== "/api/contact") return env.ASSETS.fetch(request)
-    if (request.method !== "POST") return result(405)
-    if (request.headers.get("Origin") !== url.origin) return result(403)
-    if (request.headers.get("Content-Type")?.split(";")[0] !== "application/json") return result(415)
-    if (!env.CONTACT_SCRIPT_URL || !env.CONTACT_SHARED_SECRET || !env.TURNSTILE_SECRET_KEY) return result(503)
+    const response = url.pathname === "/api/contact"
+      ? await handleContact(request, env, url)
+      : await env.ASSETS.fetch(request)
+    if (url.hostname !== "ferns-studio.ferns-studio.workers.dev") return response
 
-    const ip = request.headers.get("CF-Connecting-IP")
-    const limit = await env.CONTACT_RATE_LIMIT.limit({ key: ip || "unknown" })
-    if (!limit.success) return result(429)
-
-    let inquiry
-    try {
-      inquiry = await readInquiry(request)
-    } catch {
-      return result(400)
-    }
-    const { id, name, email, message, plan, website, elapsed, token } = inquiry ?? {}
-    if (
-      typeof id !== "string" || !ID_PATTERN.test(id) ||
-      typeof name !== "string" || !name.trim() || name.length > 150 ||
-      typeof email !== "string" || email.length > 254 || !EMAIL_PATTERN.test(email) ||
-      typeof message !== "string" || !message.trim() || message.length > 5000 ||
-      typeof plan !== "string" || plan.length > 150 ||
-      typeof token !== "string" || !token || token.length > MAX_TOKEN_LENGTH
-    ) return result(400)
-    // The hidden "website" field is empty for people. The form never sends
-    // when it is filled, so a filled one here was posted by a bot.
-    if (website !== "" || typeof elapsed !== "number" || !(elapsed >= MIN_FILL_MS)) return result(400)
-    if (!(await passedTurnstile(token, ip, env))) return result(403)
-
-    try {
-      const script = new URL(env.CONTACT_SCRIPT_URL)
-      if (script.origin !== "https://script.google.com" || !/^\/macros\/s\/[\w-]+\/exec$/.test(script.pathname)) return result(503)
-      let response = await fetch(script, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, name, email, message, plan, secret: env.CONTACT_SHARED_SECRET }),
-        redirect: "manual",
-      })
-      // Apps Script serves JSON through a one-time Google URL. Follow it with
-      // a GET so the original request body and secret are never forwarded.
-      if (response.status === 302 || response.status === 303) {
-        const location = response.headers.get("Location")
-        if (!location) return result(502)
-        const redirect = new URL(location)
-        if (redirect.origin !== "https://script.googleusercontent.com") return result(502)
-        // "manual" rather than "error": "error" needs a compatibility flag in
-        // Workers. A further redirect is not ok, so it is still refused below.
-        response = await fetch(redirect, { redirect: "manual" })
-      }
-      return result(response.ok && (await response.json()).saved === true ? 200 : 502)
-    } catch {
-      return result(502)
-    }
+    const headers = new Headers(response.headers)
+    headers.set("X-Robots-Tag", "noindex")
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    })
   },
+}
+
+async function handleContact(request, env, url) {
+  if (request.method !== "POST") return result(405)
+  if (request.headers.get("Origin") !== url.origin) return result(403)
+  if (request.headers.get("Content-Type")?.split(";")[0] !== "application/json") return result(415)
+  if (!env.CONTACT_SCRIPT_URL || !env.CONTACT_SHARED_SECRET || !env.TURNSTILE_SECRET_KEY) return result(503)
+
+  const ip = request.headers.get("CF-Connecting-IP")
+  const limit = await env.CONTACT_RATE_LIMIT.limit({ key: ip || "unknown" })
+  if (!limit.success) return result(429)
+
+  let inquiry
+  try {
+    inquiry = await readInquiry(request)
+  } catch {
+    return result(400)
+  }
+  const { id, name, email, message, plan, website, elapsed, token } = inquiry ?? {}
+  if (
+    typeof id !== "string" || !ID_PATTERN.test(id) ||
+    typeof name !== "string" || !name.trim() || name.length > 150 ||
+    typeof email !== "string" || email.length > 254 || !EMAIL_PATTERN.test(email) ||
+    typeof message !== "string" || !message.trim() || message.length > 5000 ||
+    typeof plan !== "string" || plan.length > 150 ||
+    typeof token !== "string" || !token || token.length > MAX_TOKEN_LENGTH
+  ) return result(400)
+  // The hidden "website" field is empty for people. The form never sends
+  // when it is filled, so a filled one here was posted by a bot.
+  if (website !== "" || typeof elapsed !== "number" || !(elapsed >= MIN_FILL_MS)) return result(400)
+  if (!(await passedTurnstile(token, ip, env))) return result(403)
+
+  try {
+    const script = new URL(env.CONTACT_SCRIPT_URL)
+    if (script.origin !== "https://script.google.com" || !/^\/macros\/s\/[\w-]+\/exec$/.test(script.pathname)) return result(503)
+    let response = await fetch(script, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, name, email, message, plan, secret: env.CONTACT_SHARED_SECRET }),
+      redirect: "manual",
+    })
+    // Apps Script serves JSON through a one-time Google URL. Follow it with
+    // a GET so the original request body and secret are never forwarded.
+    if (response.status === 302 || response.status === 303) {
+      const location = response.headers.get("Location")
+      if (!location) return result(502)
+      const redirect = new URL(location)
+      if (redirect.origin !== "https://script.googleusercontent.com") return result(502)
+      // "manual" rather than "error": "error" needs a compatibility flag in
+      // Workers. A further redirect is not ok, so it is still refused below.
+      response = await fetch(redirect, { redirect: "manual" })
+    }
+    return result(response.ok && (await response.json()).saved === true ? 200 : 502)
+  } catch {
+    return result(502)
+  }
 }

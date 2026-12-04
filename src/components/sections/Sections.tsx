@@ -410,7 +410,7 @@ function ProjectPreview({ project }: { project: Project }) {
         </div>
         <div className="work-preview__copy">
           <Text variant="h3" as="h2" color="secondary" id={titleId}>
-            {view.title}
+            {project.dialogTitle?.trim() || view.title}
           </Text>
           <div className="work-preview__tags work-preview__tags--title">
             <ProjectTags services={view.services} />

@@ -10,9 +10,8 @@ export const site = {
   email: "contact@fernandanauata.com",
   portfolioUrl: "https://fernandanauata.com/",
   locality: "Vancouver, BC",
-  serviceAreas,
-  title: "Web & Logo Designer in Vancouver | Studio Ferns",
-  description: `Websites, branding and print for small businesses across ${serviceRegion}. Based in Vancouver, BC.`,
+  title: "Studio Ferns | Websites and Brands in Vancouver",
+  description: "Studio Ferns is a Vancouver design studio for websites and brands. You'll work with me from the first call to launch.",
 }
 
 export const nav = [

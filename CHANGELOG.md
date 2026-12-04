@@ -6,33 +6,32 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **Phase A decisions D1 to D7** (2026-12-04): Search for Agents,
-  workers.dev indexing, the FVSP card title, analytics, the meta
-  description, privacy page facts, `/favicon.ico`. Listed with
-  recommendations in [handoff.md](docs/handoff.md#open-decisions-for-fernanda-a1).
-- **Turn on Always Use HTTPS** in Cloudflare: `http://studioferns.ca`
-  serves the page without redirecting (checked 2026-12-04).
-- **studioferns.ca: test once it loads.** The new domain can take hours
-  to resolve after registration. When it loads, send one pretend inquiry
-  from studioferns.ca and check that www.studioferns.ca goes to it. The
-  Turnstile hostnames and `SITE_URL` are set (2026-12-03).
+- **Phase A release.** The revised metadata, A2 card and icon, and Workers
+  test host header are verified locally.
+  Approve a release separately, confirm whether you use the Workers test
+  host for device testing, and supply the final credit for The Big Win.
+- **Cloudflare.** Turn off Search for Agents and enable Web Analytics for
+  pageviews. Turn on Always Use HTTPS: bare HTTP currently returns 200.
+- **Google and the contact form.** The form is live per Fernanda. Provide
+  a separate staging Sheet, Apps Script deployment and test inbox for A4.
+  Verify the Search Console property and handle the Business Profile
+  item in the launch checklist. Wait to submit `sitemap-index.xml` or
+  request indexing until the final images are verified on production.
+- **Privacy.** Confirm when `hello@studioferns.ca` receives mail and how
+  long inquiries are retained in the Sheet and inbox.
 - **Optional: redeploy Code.gs for the new name.** The alert email
-  subject and the Sheet menu still say Ferns Studio until the renamed
+  subject and Sheet menu update when the renamed
   [Code.gs](contact-backend/Code.gs) is deployed as a new version.
-- **Contact form at launch.** Use a separate Sheet and password, as the
-  [setup guide](docs/contact-form-setup.md) says, and add the final domain
-  to the Turnstile widget's hostnames.
+
 - **Landing page artwork.** Add the studio logo at
-  `public/brand/studio-ferns-logo.svg` and the bird photo at
-  `public/images/jonny-jiraiya.jpg`. The preview uses placeholders for
-  both.
+  `public/brand/studio-ferns-logo.svg`. The footer bird photo is verified
+  locally and awaits release. The header and footer logo slots are the
+  two remaining placeholders.
 - **Portfolio quote mark.** Approve any rollout to the portfolio's Home
   Testimonials separately. The new shared SVG is available in Portfolio-framer.
 
 - **Switch build command to `npm run build`.** Update the Cloudflare Workers
   build command before launch.
-- **Decide `robots.txt` for the test URL.** Choose the crawler policy for the
-  Cloudflare Workers test deployment.
 - **Ferns Studio: the rest of the name.** The email
   (contact@fernandanauata.com), the portfolio link, the share image
   (`og-image.jpg`) and the favicon still carry your own name or no name.
@@ -61,9 +60,7 @@ decision, not per file or token.
   is public. Also set aside: moving internal notes out of
   `docs/handoff.md`, `CHANGELOG.md` and `README.md` before any public use;
   `npm update` (patch updates for astro, its integrations, motion and
-  lucide-react). Before the form backend goes live: a short privacy notice
-  on the form (server validation, rate and daily limits and the spam
-  check are in since 2026-12-03). Confirm
+  lucide-react). Confirm
   consent for testimonial first names and rights for the 5 projects
   without a recorded rights note.
 - **Design system copy is behind.** On 2026-12-03 `npm run check:sync`
@@ -86,10 +83,8 @@ decision, not per file or token.
   carousel and the `4.5em` minimum width of its "1 of 7" counter
   ([site.ts](src/styles/site.ts)) have no design system token. Keep them,
   or ask for a page token or a Portfolio-framer token.
-- **Launch prep.** Connect the Studio Ferns domain to the Worker (see
-  the domain item above); the form already works on the test site. No booking link: the page is email only. The
-  [launch checklist](README.md#launch-checklist) tracks these and the
-  remaining device and motion checks.
+- **Launch prep.** The [launch checklist](README.md#launch-checklist)
+  tracks real device and motion checks and the remaining account steps.
 - **After launch (planned).** The V2 continuous line neighbourhood footer,
   more projects in the carousel, and the 3D side card effect. Listed in the
   [handoff](docs/handoff.md#6-deferred-until-launch).
@@ -106,7 +101,166 @@ decision, not per file or token.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
 
+## 2026-12-04, Earlier hero concept filed in the visual walkthrough
+
+- Preserve the December 3 storefront, laptop, bird and mountains
+  composition as a historical reference for the hero's visual development.
+- Added the Desktop screenshot to **Hero & navigation** in the Notion
+  [V2 Visual Walkthrough & Section Specs](https://app.notion.com/p/4250259e16b48144b9ebe502b849ab36).
+  This changelog entry is the only repository change for this decision.
+- Checked that Notion accepted the PNG upload and its insertion at the
+  hero section anchor.
+
+## 2026-12-04, Phase A release approval
+
+**Decision and why.** Fernanda approved pushing and deploying the Phase A
+updates after verifying Escape and focus return on the footer photo.
+
+**What changed.** The [handoff](docs/handoff.md) records the approval and
+the keyboard check before deployment.
+
+**How it was checked.** Chrome confirmed Escape closes the popover,
+resets its expanded state, and leaves focus on the button after focus,
+Enter and mouse click activation.
+
+## 2026-12-04, Footer bird photo
+
+**Decision and why.** Replace the `jonny-jiraiya` placeholder with
+Fernanda's photo. Keep the existing hover, focus and tap interactions.
+The button says “two little birds”, and the photo alt names Jonny and
+Jiraiya.
+
+**What changed.** [landing-photo.mjs](scripts/landing-photo.mjs) exports
+WebP and AVIF at 256 and 512 pixels wide from the local PNG. The four
+optimized files in `public/images/` are the deployable assets. The
+original stays in the ignored `image-sources/` directory.
+[index.astro](src/pages/index.astro) reads the optimized assets in dev and
+builds, and [build.mjs](scripts/build.mjs) uses Astro's static asset copy.
+
+**How it was checked.** The 800 × 800 PNG is 807,496 bytes and completely
+opaque. At 256 pixels, WebP is 9,784 bytes and AVIF is 6,464 bytes. At
+512 pixels, WebP is 26,842 bytes and AVIF is 18,102 bytes. Chrome checked
+hover, keyboard focus, tap and dismissal at 375, 768 and 1440 pixels.
+The reveal is instant. Typecheck and preview build passed. The built
+output contains the four derivatives, and the standalone placeholder
+check flags only the two studio logo slots.
+
+## 2026-12-04, Release title and structured data
+
+**Decision and why.** Use Fernanda's revised title and keep Vancouver as
+the studio base in structured data without expressing a restricted area.
+
+**What changed.** [site-copy.ts](src/data/site-copy.ts) changes “Web Design
+and Branding in Vancouver | Studio Ferns” to “Studio Ferns | Websites and
+Brands in Vancouver” for the page and both social previews. The approved
+description stays in use. [index.astro](src/pages/index.astro) omits
+`areaServed` from the studio JSON-LD.
+
+**How it was checked.** Preview build and Chrome verified the title,
+descriptions and parsed JSON-LD. At 768px the About experience label and
+FV Specialty Poultry title each fit on one line. The card opened the full
+name dialog and the footer rendered “two little birds.” with the period
+attached. No layout change was needed for those checks.
+
+## 2026-12-04, Workers preview indexing and local variables
+
+**Decision and why.** Keep the Workers test host available for device
+testing and prevent search indexing there. Ignore local Wrangler variables
+before staging work.
+
+**What changed.** [worker.mjs](contact-backend/worker.mjs) sets
+`X-Robots-Tag: noindex` on the exact test host. [.gitignore](.gitignore)
+ignores `.dev.vars` and environment variants.
+
+**How it was checked.** Local fixtures verified the test and production
+headers, status and body preservation, and the www redirect. Git verified
+both ignore patterns. Types, tokens, contrast and springs passed. The full
+check stopped at the existing six file design system sync gap. Production
+verification awaits release approval.
+
+## 2026-12-04, A2 studio metadata, project name and favicon
+
+**Decision and why.** Use Fernanda's approved metadata to describe
+Studio Ferns as a Vancouver design studio. Use the short poultry name on
+the card and the full name in the dialog and descriptive alt. Add a
+fallback ICO from the existing favicon artwork.
+
+**What changed.** [site-copy.ts](src/data/site-copy.ts) sets the approved
+title and description. [projects.ts](src/data/projects.ts) and
+[Sections.tsx](src/components/sections/Sections.tsx) give the dialog its
+own title when needed. [gallery.ts](src/data/gallery.ts) spells out the
+client name in the banner and Valentine image alts.
+[favicon.ico](public/favicon.ico) wraps the existing 32px PNG.
+The [handoff](docs/handoff.md) records the old and new copy.
+
+**How it was checked.** Preview build, typecheck, token, contrast and
+spring checks passed. Headless Chrome at 375px and 1440px verified title
+and description in the head and social tags, the single line card title,
+the dialog heading, both gallery image alts, and a 32px favicon decode.
+The six design system files reviewed for drift were outside A2. A2 is
+local pending an approved release.
+
+## 2026-12-04, A4 indexing waits for final imagery
+
+**Decision and why.** Follow Fernanda's direction to wait for finished
+production imagery before requesting indexing or submitting the sitemap.
+
+**What changed.** The [A4 plan](docs/handoff.md#a2-a3-and-a4-plan) and
+the open items above record the production image check as a prerequisite.
+
+**How it was checked.** The preview build still reports the two logo
+slots and one bird photo slot. Search Console actions remain pending.
+
+## 2026-12-04, Phase A1 decisions and verification
+
+**Decision and why.** Record Fernanda's D1 to D7 directions and hold A2
+to A4 for approval. Use Web Analytics for pageviews, Workers Analytics
+Engine for errors and package clicks, and Sheet rows for confirmed
+inquiries. Apps Script recognizes retries for a previously saved row.
+Counting HTTP success again could inflate the conversion total.
+
+**What changed.** [docs/handoff.md](docs/handoff.md) records the verified
+audit, the phase plan by file, two title and description options each, and
+the current hero wording. This entry updates the analytics recommendation
+and the open items. Site implementation did not start.
+
+### Analytics comparison
+
+| Option | Cookies and consent | Events and conversion reporting | Setup, performance and maintenance | Cost |
+|---|---|---|---|---|
+| [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/) | Privacy focused pageview beacon without analytics cookies or fingerprinting. | Pageviews and performance metrics. Custom events and conversion reports are outside its published metrics. | Dashboard setup on the existing zone, one browser beacon, little upkeep. | Free. |
+| [Cloudflare Zaraz](https://developers.cloudflare.com/zaraz/web-api/track/) | Depends on enabled tools and data flows. Its consent manager can control when tools run. | `zaraz.track` records custom events. Monitoring shows events and triggers. Forward to GA4 for key event reporting if needed. | Cloudflare loader plus dashboard triggers and actions. Server delivery can use the HTTP Events API, which adds endpoint configuration and a request. Maintain tool and consent settings. | One million events per account per month included, then $5 per additional million on Zaraz Paid. |
+| [Google Analytics 4](https://support.google.com/analytics/answer/9322688) | The web tag normally uses first party cookies. Configure consent behavior as applicable. Google Consent Mode takes consent signals from a separate consent interface. | Custom events, key events and funnel reports. Accurate success tracking needs the app to wait for a confirmed save. | Set up the Google property, tag, events and consent controls. The direct integration adds browser JavaScript and requests. Maintain both tracking and privacy settings. | Standard GA4 is free. |
+| [Workers Analytics Engine](https://developers.cloudflare.com/analytics/analytics-engine/sql-api/) with Cloudflare Web Analytics | Worker counters use no analytics cookies. Forwarding elsewhere would require reviewing that destination. | Count handled failures and package clicks using SQL. Analytics Engine can sample at higher volume and retains data for three months. Successful unique inquiries come from the Sheet. | Reuse the existing Worker with a dataset binding and a click beacon. Maintain event validation and the read query. | Cloudflare documents no current billing, with 100,000 daily writes and 10,000 daily reads included on Workers Free once billing applies. |
+
+Sources for implementation and limits.
+[Web Analytics metrics](https://developers.cloudflare.com/web-analytics/data-metrics/),
+[Web Analytics privacy](https://www.cloudflare.com/web-analytics/),
+[Zaraz monitoring](https://developers.cloudflare.com/zaraz/monitoring/),
+[Zaraz consent](https://developers.cloudflare.com/zaraz/consent-management/),
+[Zaraz HTTP Events API](https://developers.cloudflare.com/zaraz/http-events-api/),
+[Zaraz pricing](https://developers.cloudflare.com/zaraz/pricing-info/),
+[GA4 cookies](https://support.google.com/analytics/answer/11397207),
+[Google Consent Mode](https://developers.google.com/tag-platform/security/concepts/consent-mode),
+[GA4 standard pricing](https://marketingplatform.google.com/about/analytics/),
+[Analytics Engine pricing](https://developers.cloudflare.com/analytics/analytics-engine/pricing/),
+[retention](https://developers.cloudflare.com/analytics/analytics-engine/limits/),
+and [sampling](https://developers.cloudflare.com/analytics/analytics-engine/sampling/).
+
+**How it was checked.** Read the home HTML on both hosts, tested HTTP and
+HTTPS redirects, checked robots, sitemap, icon, share image and privacy
+URLs, compared the rebuilt HTML with production, inspected campaign and
+client artwork, traced the form, scanned 151 reachable commits, checked
+the published GitHub branch tip, and reviewed official provider docs.
+Preview build, types, tokens, contrast and springs passed. The design
+system sync check reported six preexisting differences. The strict
+placeholder check flagged two logo slots and one bird photo slot. No form
+submission was sent during the audit.
+
 ## 2026-12-04, Phase A1: launch audit and plan
+
+The decision and verification entry above supersedes this initial
+recommendation and the open decision status below.
 
 **Decision.** None taken yet. A1 audited the live site and the repo and
 wrote the A2 to A4 plan and decisions D1 to D7 into

@@ -63,13 +63,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() || un
 const logoPath = "/brand/studio-ferns-logo.svg"
 const logo = existsSync(join(process.cwd(), "public", logoPath)) ? logoPath : undefined
 const hasHeroArtwork = existsSync(join(process.cwd(), "public/images/hero-studio-v2-384.webp"))
-const optimizedBirdPhoto = await readBirdPhoto(process.cwd())
-const birdPhoto = optimizedBirdPhoto && {
-  ...optimizedBirdPhoto,
-  // Dev serves the supplied JPG. The build creates the optimized variants.
-  webp: import.meta.env.DEV ? undefined : optimizedBirdPhoto.webp,
-  avif: import.meta.env.DEV ? undefined : optimizedBirdPhoto.avif,
-}
+const birdPhoto = await readBirdPhoto(process.cwd())
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -86,7 +80,6 @@ const jsonLd = {
     addressRegion: "BC",
     addressCountry: "CA",
   },
-  areaServed: site.serviceAreas,
   knowsAbout: services.items.map((s) => s.title),
   makesOffer: services.items.map((s) => ({
     "@type": "Offer",

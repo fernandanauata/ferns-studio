@@ -6,7 +6,6 @@
 import { spawnSync } from "node:child_process"
 import { existsSync, renameSync, rmSync } from "node:fs"
 import { join } from "node:path"
-import { exportBirdPhoto } from "./landing-photo.mjs"
 
 const root = new URL("..", import.meta.url).pathname
 const dist = join(root, "dist")
@@ -35,13 +34,6 @@ if (built !== 0) fail("astro build failed. dist/ was not written.", built)
 // the output before the preview or production build can be published.
 for (const file of ["images/README.md", "images/.gitkeep", "images/hero-studio-source.png", "images/hero-studio-source-v2.png"]) {
   remove(join(tmp, file))
-}
-
-try {
-  await exportBirdPhoto(root, tmp)
-} catch (error) {
-  console.error(error)
-  fail("could not optimize the bird photo. dist/ was not written.", 1)
 }
 
 const checked = run(process.execPath, [join(root, "scripts/check-placeholders.mjs"), tmp])

@@ -149,12 +149,12 @@ export const galleries: Record<string, GalleryEntry[]> = {
     {
       source: "Fraser Valley Specialty Poultry/03 — Retractable Banner.png",
       title: "Retractable banner",
-      alt: "Retractable banner with the Fraser Valley logo, the web address, hands holding a packaged chicken, and “Family Farmed, Inspected and Safe” in English and Chinese.",
+      alt: "Retractable banner with the Fraser Valley Specialty Poultry logo, the web address, hands holding a packaged chicken, and “Family Farmed, Inspected and Safe” in English and Chinese.",
     },
     {
       source: "Fraser Valley Specialty Poultry/04 — Valentine's Day Campaign.png",
       title: "Valentine's Day campaign",
-      alt: "Valentine's Day post: roast chicken legs on a plate of vegetables, with steam rising in a heart shape above the Fraser Valley logo.",
+      alt: "Valentine's Day post: roast chicken legs on a plate of vegetables, with steam rising in a heart shape above the Fraser Valley Specialty Poultry logo.",
     },
   ],
   inthink: [
