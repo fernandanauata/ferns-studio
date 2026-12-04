@@ -35,6 +35,9 @@ export const form = {
   plan: { label: "Asking about", remove: "Remove" },
   honeypot: "Leave this field empty",
   submit: "Send message",
+  // Under the send button, while the form can still be edited. The link
+  // text and the rest of the line, in the order they read.
+  privacyNotice: { link: "Read my privacy page", rest: " to see how I store and delete your details." },
   sending: "Sending message",
   sentHeading: "Message sent",
   sentBody: (name: string, email: string) =>

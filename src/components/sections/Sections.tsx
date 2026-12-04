@@ -38,6 +38,7 @@ import {
 import { testimonials } from "../../data/testimonials.ts"
 import { images } from "../../data/images.ts"
 import { projects, projectLimits, type Project } from "../../data/projects.ts"
+import { privacy, type PrivacyPiece } from "../../data/privacy-copy.ts"
 
 // Page sections. Every one renders to static HTML at build time; none of
 // them ship JavaScript. Only the contact form is an island.
@@ -58,9 +59,10 @@ function NavList() {
   )
 }
 
-function StudioLogo({ src }: { src?: string }) {
+// href: "#top" on the home page, "/" on other pages, so it always leads home.
+function StudioLogo({ src, href = "#top" }: { src?: string; href?: string }) {
   return (
-    <a className="studio-logo" href="#top" aria-label={site.name}>
+    <a className="studio-logo" href={href} aria-label={site.name}>
       {src ? <img src={src} alt="" /> : <span aria-hidden="true">{site.name}</span>}
     </a>
   )
@@ -838,7 +840,7 @@ type BirdPhoto = {
   avif?: string
 }
 
-export function SiteFooter({ logo, birdPhoto }: { logo?: string; birdPhoto: BirdPhoto | null }) {
+export function SiteFooter({ logo, birdPhoto, logoHref }: { logo?: string; birdPhoto: BirdPhoto | null; logoHref?: string }) {
   const year = new Date().getFullYear()
   const birdsAlt = "My birds Jonny and Jiraiya."
   const birdSizes = `(max-width: ${parseInt(theme.spacing[64]) + 2 * parseInt(gutter.mobile)}px) calc(100vw - 2 * ${gutter.mobile}), ${theme.spacing[64]}`
@@ -847,10 +849,11 @@ export function SiteFooter({ logo, birdPhoto }: { logo?: string; birdPhoto: Bird
     <footer className="site-footer">
       <div className="container site-footer__inner">
         <div className="site-footer__row">
-          <StudioLogo src={logo} />
+          <StudioLogo src={logo} href={logoHref} />
           <p className="site-footer__location">{site.locality}</p>
           <DarkLink href={`mailto:${site.email}`}>{site.email}</DarkLink>
           <DarkLink href={site.portfolioUrl}>{footer.portfolio}</DarkLink>
+          <DarkLink href={privacy.path}>{footer.privacy}</DarkLink>
         </div>
         <div className="site-footer__credit">
           <p>{footer.copyrightMark} <span data-footer-year>{year}</span> {site.name}</p>
@@ -876,5 +879,74 @@ export function SiteFooter({ logo, birdPhoto }: { logo?: string; birdPhoto: Bird
         </div>
       </div>
     </footer>
+  )
+}
+
+// The privacy page (/privacy). Its header has only the logo and a link
+// home: the landing nav's # links would not work on another page, and
+// there is no sticky bar.
+export function PrivacyHeader({ logo }: { logo?: string }) {
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        {header.skipLink}
+      </a>
+      <header className="site-header">
+        <div className="container site-header__inner">
+          <StudioLogo src={logo} href="/" />
+          <span className="site-header__back">
+            <Link href="/">{privacy.back}</Link>
+          </span>
+        </div>
+      </header>
+    </>
+  )
+}
+
+function PrivacyParagraph({ pieces }: { pieces: PrivacyPiece[] }) {
+  return (
+    <Text variant="sub" color="primary">
+      {pieces.map((piece, i) =>
+        typeof piece === "string" ? (
+          <React.Fragment key={i}>{piece}</React.Fragment>
+        ) : (
+          <Link key={i} href={piece.href}>
+            {piece.text}
+          </Link>
+        ),
+      )}
+    </Text>
+  )
+}
+
+// "December 4, 2026" from "2026-12-04", read as a calendar day (UTC), so
+// the build machine's time zone never moves it.
+const privacyDate = new Intl.DateTimeFormat("en-CA", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${privacy.lastUpdated}T00:00:00Z`))
+
+export function PrivacyContent() {
+  return (
+    <article className="container section privacy" aria-labelledby="privacy-heading">
+      <div className="privacy__intro">
+        <Text variant="h1" color="secondary" id="privacy-heading">
+          {privacy.heading}
+        </Text>
+        <p className="small privacy__updated">
+          {privacy.lastUpdatedLabel} <time dateTime={privacy.lastUpdated}>{privacyDate}</time>
+        </p>
+        {privacy.intro.map((pieces, i) => (
+          <PrivacyParagraph key={i} pieces={pieces} />
+        ))}
+      </div>
+      {privacy.sections.map((section) => (
+        <section key={section.heading} className="privacy__section">
+          <Text variant="h3" as="h2" color="secondary">
+            {section.heading}
+          </Text>
+          {section.paragraphs.map((pieces, i) => (
+            <PrivacyParagraph key={i} pieces={pieces} />
+          ))}
+        </section>
+      ))}
+    </article>
   )
 }

@@ -13,6 +13,7 @@ the current wording or the name in the middle column.
 | The About section and its "More about me" dialog | `about` | [section-copy.ts](../src/data/section-copy.ts) |
 | The three Recent work cards | `projects` | [projects.ts](../src/data/projects.ts) |
 | Client names, project types and original quotes | `testimonials` | [testimonials.ts](../src/data/testimonials.ts) |
+| The privacy page: title, search description, "Last updated" date and every section | `privacy` | [privacy-copy.ts](../src/data/privacy-copy.ts) |
 | Image filenames and alt text | Find the slot ID, such as `project-1` | [images.ts](../src/data/images.ts) |
 
 ## Common edits

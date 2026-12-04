@@ -7,7 +7,7 @@ export const serviceRegion = `${greaterVancouver} and the ${fraserValley}`
 export const site = {
   name: "Studio Ferns",
   owner: "Fernanda Nauata",
-  email: "contact@fernandanauata.com",
+  email: "hello@studioferns.ca",
   portfolioUrl: "https://fernandanauata.com/",
   locality: "Vancouver, BC",
   title: "Studio Ferns | Websites and Brands in Vancouver",
@@ -77,9 +77,13 @@ export const ctaLines = {
   afterQuestions: { lead: "Still unsure?", link: formCta },
 }
 
+// The privacy page's address. The footer and the form notice link here.
+export const PRIVACY_HREF = "/privacy"
+
 export const footer = {
   portfolio: "My portfolio",
   copyrightMark: "©",
   creditIntro: "Designed and built by me, with help from",
   birds: "two little birds",
+  privacy: "Privacy",
 }

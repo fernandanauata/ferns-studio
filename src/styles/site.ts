@@ -607,7 +607,7 @@ const dark = `
 .site-footer__birds-placeholder { aspect-ratio: 4 / 3; }
 @media ${tablet} {
   .site-footer__row {
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
     column-gap: var(--space-8);
   }
 }
@@ -1044,3 +1044,19 @@ const motion = `
 `
 
 export const siteCSS = base + header + hero + imageSlot + cards + faq + form + sticky + dark + preview + aboutSection + systemIconCSS + motion
+
+// The privacy page only (/privacy). Passed to BaseLayout by privacy.astro,
+// so the home page does not carry it. A reading width column, one H1, and
+// short sections stacked with the token spacing.
+export const privacyCSS = `
+.site-header__back .ds-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-target);
+}
+.privacy { display: grid; gap: var(--semantic-spacing-stack-loose); }
+.privacy > * { max-width: var(--layout-max-width-text); }
+.privacy h1 { text-wrap: balance; }
+.privacy__intro, .privacy__section { display: grid; gap: var(--semantic-spacing-stack-default); }
+.privacy__updated { color: var(--color-text-muted); }
+`

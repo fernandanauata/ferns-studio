@@ -5,13 +5,14 @@ import * as React from "react"
 import { ArrowUpRight, Check, X } from "lucide-react"
 import { FormField } from "../design-system/Components/Molecules/FormField.tsx"
 import { Button } from "../design-system/Components/Atoms/Button.tsx"
+import { HelperText } from "../design-system/Components/Atoms/HelperText.tsx"
 import { Link } from "../design-system/Components/Atoms/Link.tsx"
 import { Surface } from "../design-system/Components/Atoms/Surface.tsx"
 import { SystemIcon } from "../design-system/Components/Atoms/SystemIcon.tsx"
 import { Text } from "../design-system/Components/Atoms/Text.tsx"
 import { theme } from "../design-system/DesignSystem/Tokens.tsx"
 import { TextareaField } from "./Textarea.tsx"
-import { contact, form, plans, site } from "../data/content.ts"
+import { contact, form, plans, PRIVACY_HREF, site } from "../data/content.ts"
 import { bindButton, calmSpring, enter, exit, lift, markMotionReady, motionOK, seconds, softSpring } from "../scripts/motionKit.ts"
 
 // The contact form: the only island on the page (client:visible).
@@ -584,6 +585,10 @@ export default function ContactForm(props: ContactFormProps) {
           >
             {form.submit}
           </Button>
+          <HelperText>
+            <Link href={PRIVACY_HREF}>{form.privacyNotice.link}</Link>
+            {form.privacyNotice.rest}
+          </HelperText>
           {failed.mounted ? (
             <div
               ref={failed.ref}

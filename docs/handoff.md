@@ -14,8 +14,8 @@ credits. Both are verified on production. Search Console and Bing
 Webmaster Tools ownership are verified. Google received the sitemap
 submission and home page indexing request.
 The approved package price layout is live and verified. The privacy page,
-footer link and form notice are the next phase. Its plan is written and
-awaits Fernanda's approval: [Phase B](#phase-b-privacy-page-and-form-notice-plan-awaiting-approval).
+footer link and form notice are built and committed locally; the push
+awaits Fernanda's approval: [Phase B](#phase-b-privacy-page-and-form-notice-built-awaiting-push).
 
 ### Phase A checklist
 
@@ -132,11 +132,14 @@ of the page. The shared component now treats the text as intentional.
 * No marketing emails. No selling or sharing of data. Processors: Google
   (Sheets, Gmail) and Cloudflare (hosting, Turnstile, Email Routing).
 
-### Phase B: privacy page and form notice (plan, awaiting approval)
+### Phase B: privacy page and form notice (built, awaiting push)
 
-Planned 2026-12-04. Nothing is built until Fernanda approves. The full
-page text is drafted in [privacy-copy-draft.md](privacy-copy-draft.md)
-and awaits her review. The outline below is what the draft follows.
+Planned and built 2026-12-04, committed on `main` and not pushed. The page
+copy lives in [privacy-copy.ts](../src/data/privacy-copy.ts) (the draft
+file was deleted). Left: Fernanda approves the push and the search
+description, then the production checks in B4 step 5. If the push is not
+on December 4, 2026, update `lastUpdated` first. Build record: the
+CHANGELOG entry "Phase B: privacy page, form notice and hello@studioferns.ca".
 
 **Fernanda's answers (2026-12-04).**
 
@@ -280,7 +283,7 @@ a visitor can come back. Check the notice colour on the surface passes
   and copied messages, the mailto fallback and the JSON-LD email
   (`git grep` found no other copies in `src`). Confirm in `dist` that the
   old address no longer appears.
-* Delete `docs/privacy-copy-draft.md` once its text is in
+* Done: deleted `docs/privacy-copy-draft.md` once its text was in
   `src/data/privacy-copy.ts`.
 * `CHANGELOG.md`, this file, `docs/editing-copy.md` (where the privacy
   copy lives).

@@ -11,10 +11,16 @@ decision, not per file or token.
   page indexing. Submit the sitemap index in Bing Webmaster Tools if it is
   missing. Confirm eligibility for Google Business Profile and keep the home
   address private on Google and Bing. [Setup steps](docs/handoff.md#a4-google-search-console)
-* **Privacy.** Review the [privacy page draft](docs/privacy-copy-draft.md)
-  before the Phase B build. The lawyer questions in the
-  [Phase B plan](docs/handoff.md#phase-b-privacy-page-and-form-notice-plan-awaiting-approval)
-  stay open and do not block the build.
+* **Privacy, Phase B.** Built and committed locally, not pushed. Approve
+  the push. Approve the search description ("How Studio Ferns collects,
+  uses and stores the details you send through the contact form, and how
+  to see, correct or delete them."). "Last updated" says December 4,
+  2026; if the push goes out on another day, change `lastUpdated` in
+  `src/data/privacy-copy.ts` first. After the push: production checks and
+  a Search Console URL inspection for `/privacy`. The lawyer questions in
+  the [Phase B plan](docs/handoff.md#phase-b-privacy-page-and-form-notice-built-awaiting-push)
+  stay open, including the fact check of the Turnstile and Web Analytics
+  sentences against Cloudflare's current documentation.
 * **Phase A follow up.** Confirm Workers test host use and create the
   Cloudflare Account Analytics Read token for
   [reporting](docs/contact-form-setup.md#a3-analytics-counts).
@@ -91,6 +97,60 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## December 4, 2026, Phase B: privacy page, form notice and hello@studioferns.ca
+
+**Decision.** Build Phase B as planned: a `/privacy` page with the approved
+text, form notice option B under the send button, a "Privacy" link in the
+footer on both pages, and `hello@studioferns.ca` as the site email. Pages
+share one layout for the `<head>`.
+
+**Why.** Studio Ferns is a BC business under PIPA and the form collects
+personal details, so visitors need to know what is kept, where, for how
+long and how to reach the privacy officer. The shared layout keeps the
+two pages' head tags identical.
+
+**What changed.**
+* New [BaseLayout.astro](src/layouts/BaseLayout.astro): the `<head>` moved
+  out of [index.astro](src/pages/index.astro), with title, description,
+  path, JSON-LD and page CSS as props.
+* New [privacy.astro](src/pages/privacy.astro) and
+  [privacy-copy.ts](src/data/privacy-copy.ts) (all page copy, "Last
+  updated" December 4, 2026). `PrivacyHeader` and `PrivacyContent` in
+  [Sections.tsx](src/components/sections/Sections.tsx); `StudioLogo` and
+  `SiteFooter` take a logo `href` (`/` on the privacy page).
+  `privacyCSS` in [site.ts](src/styles/site.ts) is sent only with that page.
+* Form notice in [ContactForm.tsx](src/components/ContactForm.tsx) with the
+  `HelperText` and `Link` atoms; copy in `form.privacyNotice` in
+  [contact-copy.ts](src/data/contact-copy.ts).
+* Footer "Privacy" `DarkLink`; the footer row gains a fifth column from
+  768px. `site.email`, `footer.privacy` and `PRIVACY_HREF` in
+  [site-copy.ts](src/data/site-copy.ts).
+* The birds popover moved to [birdsPopover.ts](src/scripts/birdsPopover.ts)
+  so both pages use it. Side effect: the home page's interaction script
+  is now a small separate file instead of inline.
+* [astro.config.mjs](astro.config.mjs): `build.format: "file"` and
+  `trailingSlash: "never"`, so the build writes `dist/privacy.html`.
+* `docs/privacy-copy-draft.md` deleted; its text is in `privacy-copy.ts`.
+  [editing-copy.md](docs/editing-copy.md) lists the new file.
+
+**How it was checked.** `npm run typecheck`, `check:tokens`,
+`check:contrast` (the notice reuses the existing helper text and inline
+link pairs on `background.default`), `check:springs` and
+`check:placeholders` pass. `check:sync` still fails on the same files as
+before this change. The strict build with `SITE_URL=https://studioferns.ca`
+writes `dist/privacy.html` with title "Privacy | Studio Ferns", the
+description, canonical `https://studioferns.ca/privacy`, `og:url`,
+`index, follow` and no JSON-LD. The sitemap lists `/` and `/privacy`, and
+the home canonical is still `/`. A diff of `dist/index.html` against the
+build before the change shows only the email (three places), the footer
+link, the form notice, the footer grid column and the script file. No
+`contact@fernandanauata.com` remains in `src` or `dist`. The privacy page
+text has no dashes (530 words). The Google, Cloudflare and OIPC links
+return 200 with no redirect. In the browser pane the privacy page has one
+H1 and nine H2s, the birds popover opens there, and there are no console
+errors. Screenshots of `/privacy` and the form at 375 and 1440 px are in
+`screenshots/` (not tracked).
 
 ## December 4, 2026, Form notice option B and a 30 day reply
 

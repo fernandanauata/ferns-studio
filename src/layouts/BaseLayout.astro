@@ -1,0 +1,102 @@
+---
+// The shared page shell: <html>, the whole <head> and <body id="top">.
+// Every page uses it, so fonts, token CSS, favicon, theme colour, robots,
+// canonical and Open Graph tags stay the same everywhere. The page's own
+// content goes in the default slot.
+
+// Must stay the first import: token fixes apply before Tokens.tsx loads.
+import "../data/tokenOverrides.ts"
+import { existsSync } from "node:fs"
+import { join } from "node:path"
+import "@fontsource/inter/latin-300.css"
+import "@fontsource/inter/latin-400.css"
+import "@fontsource/inter/latin-500.css"
+import "@fontsource/inter/latin-600.css"
+import inter300 from "@fontsource/inter/files/inter-latin-300-normal.woff2?url"
+import inter400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url"
+import inter500 from "@fontsource/inter/files/inter-latin-500-normal.woff2?url"
+import inter600 from "@fontsource/inter/files/inter-latin-600-normal.woff2?url"
+
+import { theme } from "../design-system/DesignSystem/Tokens.tsx"
+import { rootCSS } from "../styles/tokenVars.ts"
+import { siteCSS } from "../styles/site.ts"
+import { site } from "../data/content.ts"
+import { images } from "../data/images.ts"
+
+interface Props {
+  /** The <title>, og:title and twitter:title. */
+  title: string
+  /** The search and share description. */
+  description: string
+  /** The page's path, such as "/" or "/privacy". Builds the canonical and og:url. */
+  path: string
+  /** Structured data for this page, if any. */
+  jsonLd?: Record<string, unknown>
+  /** CSS only this page needs, added after the shared stylesheet. */
+  pageCSS?: string
+}
+
+const { title, description, path, jsonLd, pageCSS = "" } = Astro.props
+
+// The token font stack names "Inter Display" first. It is the same Inter
+// files under a second family name, so the stack resolves to Inter.
+const displayFaces = [
+  [300, inter300],
+  [400, inter400],
+  [500, inter500],
+  [600, inter600],
+]
+  .map(
+    ([weight, url]) =>
+      `@font-face{font-family:"Inter Display";font-style:normal;font-display:swap;font-weight:${weight};src:url(${url}) format("woff2");}`,
+  )
+  .join("")
+
+const canonical = Astro.site ? new URL(path, Astro.site).href : undefined
+const og = images["og-image"]
+const ogImage = og.src && Astro.site ? new URL(og.src, Astro.site).href : undefined
+const favicon = images["favicon"]
+// The 32px PNG favicon for browsers that do not use the SVG one. Linked only
+// once public/favicon-32.png exists, so the page never asks for a missing
+// file. Checked at build time; the build runs from the project root.
+const favicon32 = existsSync(join(process.cwd(), "public/favicon-32.png")) ? "/favicon-32.png" : undefined
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content={theme.colors.background.default} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {favicon32 && <link rel="icon" type="image/png" sizes="32x32" href={favicon32} />}
+    {favicon.src ? favicon.src !== favicon32 && <link rel="icon" href={favicon.src} /> : <link rel="icon" href="data:," />}
+    {!favicon.src && <meta name="empty-image-slot" content="favicon" />}
+    {!og.src && <meta name="empty-image-slot" content="og-image" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content={String(og.width)} />}
+    {ogImage && <meta property="og:image:height" content={String(og.height)} />}
+    {ogImage && <meta property="og:image:alt" content={og.alt} />}
+    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    <link rel="preload" href={inter300} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={inter400} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={displayFaces + rootCSS + siteCSS + pageCSS}></style>
+    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)}></script>}
+  </head>
+  <body id="top">
+    <slot />
+  </body>
+</html>

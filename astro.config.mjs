@@ -11,5 +11,10 @@ const site = process.env.SITE_URL || undefined
 export default defineConfig({
   site,
   output: "static",
+  // Pages build to name.html (dist/privacy.html), and links and the sitemap
+  // use /privacy with no trailing slash, so Cloudflare serves it with no
+  // redirect and the canonical, sitemap and served address all match.
+  build: { format: "file" },
+  trailingSlash: "never",
   integrations: [react(), ...(site ? [sitemap()] : [])],
 })

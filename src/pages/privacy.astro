@@ -1,0 +1,30 @@
+---
+// The privacy page (/privacy). Copy: src/data/privacy-copy.ts.
+// Must stay the first import: token fixes apply before Tokens.tsx loads.
+import "../data/tokenOverrides.ts"
+import { existsSync } from "node:fs"
+import { join } from "node:path"
+import { readBirdPhoto } from "../../scripts/landing-photo.mjs"
+import BaseLayout from "../layouts/BaseLayout.astro"
+import { privacy } from "../data/privacy-copy.ts"
+import { privacyCSS } from "../styles/site.ts"
+import { PrivacyContent, PrivacyHeader, SiteFooter } from "../components/sections/Sections.tsx"
+
+const logoPath = "/brand/studio-ferns-logo.svg"
+const logo = existsSync(join(process.cwd(), "public", logoPath)) ? logoPath : undefined
+const birdPhoto = await readBirdPhoto(process.cwd())
+---
+<BaseLayout title={privacy.title} description={privacy.description} path={privacy.path} pageCSS={privacyCSS}>
+  <PrivacyHeader logo={logo} />
+  <main id="main" tabindex="-1">
+    <PrivacyContent />
+  </main>
+  <SiteFooter logo={logo} birdPhoto={birdPhoto} logoHref="/" />
+  <script>
+    import "../scripts/birdsPopover.ts"
+  </script>
+  <script is:inline>
+    var footerYear = document.querySelector("[data-footer-year]")
+    if (footerYear) footerYear.textContent = String(new Date().getFullYear())
+  </script>
+</BaseLayout>
