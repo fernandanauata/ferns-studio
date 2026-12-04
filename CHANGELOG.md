@@ -17,6 +17,8 @@ decision, not per file or token.
 * **Phase A follow up.** Create the
   Cloudflare Account Analytics Read token for
   [reporting](docs/contact-form-setup.md#a3-analytics-counts).
+* **Reply as hello@.** Set up sending as `hello@studioferns.ca` from
+  Gmail. Mail already arrives through Cloudflare Email Routing.
 * **Apps Script.** The production deployment is labelled.
   Optionally archive unused deployments after confirming IDs and callers.
 - **Portfolio quote mark.** Approve any rollout to the portfolio's Home
@@ -88,6 +90,27 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## December 4, 2026, Notion brief brought up to date
+
+**Decision.** The Notion page "Studio Ferns - Landing Page Brief" now
+matches the live site. The repo's Phase B (privacy page) is called
+"Privacy page" in Notion, since the brief's Phase B is legal and
+business setup.
+
+**Why.** The brief still described a test site, local work and blocked
+steps that are now live and verified.
+
+**What changed.** In Notion: top callouts (contact email, live build,
+domain renewal November 3, 2027, live carousel), the architecture table,
+confirmed preferences, the inquiry section, the four Phase A buckets,
+Phase B ticks plus a new "Send as hello@studioferns.ca from Gmail" item,
+the Dec 4 to 10 row marked done and the technical guardrail. In the repo:
+one line in the [handoff](docs/handoff.md#phase-b-privacy-page-and-form-notice)
+explaining the naming. No site code changed.
+
+**How it was checked.** The Notion update applied every replacement with
+no warnings. Facts were taken from the handoff.
 
 ## December 4, 2026, Turnstile sentence and softer sparkle verified on production
 

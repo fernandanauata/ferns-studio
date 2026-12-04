@@ -142,6 +142,9 @@ of the page. The shared component now treats the text as intentional.
 
 **Status: live and verified on production (2026-12-04).**
 
+In the Notion brief this phase is called "Privacy page", because the
+brief's own Phase B means legal and business setup.
+
 Planned, built and pushed 2026-12-04 (`29c94b3`, with the sparkle in
 `d2967a2`). Fernanda approved the search description. The page copy lives
 in [privacy-copy.ts](../src/data/privacy-copy.ts) (the draft file was
