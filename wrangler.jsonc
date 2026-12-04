@@ -20,14 +20,6 @@
   "analytics_engine_datasets": [
     { "binding": "SITE_ANALYTICS", "dataset": "ferns_studio_events" }
   ],
-  "durable_objects": {
-    "bindings": [
-      { "name": "ANALYTICS_DEDUP", "class_name": "AnalyticsDedup" }
-    ]
-  },
-  "migrations": [
-    { "tag": "analytics-v1", "new_sqlite_classes": ["AnalyticsDedup"] }
-  ],
   "ratelimits": [
     {
       "name": "CONTACT_RATE_LIMIT",

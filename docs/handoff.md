@@ -8,9 +8,30 @@ file points to them instead of repeating them.
 ## Phase A: launch hardening (started 2026-12-04)
 
 **Status: A1 audit complete. The A2 release, footer bird photo, and
-Workers test-host header are live. Session A3 analytics is implemented
-locally as of 2026-12-04.** The Sheet and Apps Script update, Cloudflare
-settings and approval to release remain pending.
+Workers test-host header are live. A3 uses direct Analytics Engine
+writes and is approved for release.** Fernanda completed the Sheet,
+Apps Script and dashboard changes.
+
+### A3 release attempt (2026-12-04)
+
+* [Workers Builds check](https://github.com/fernandanauata/ferns-studio/runs/145336976201)
+  failed for `363d348` with Cloudflare code `10089` because Analytics
+  Engine was disabled on the account. Fernanda enabled it. Local
+  Wrangler bundling passed and listed both analytics bindings.
+* Fernanda approved direct writes and removal of `AnalyticsDedup`.
+  The failed deployment did not provision the namespace, so the creation
+  migration was removed without a deletion migration.
+* The public home page had no `agent:*` meta tags and included the
+  Web Analytics beacon. Browser navigation from HTTP on the bare and
+  www hosts ended at bare HTTPS with `/robots.txt?a3=release` preserved.
+* All three package links prefilled their expected labels on the
+  production version and Chrome reported no console errors in that
+  run. The page still used the earlier markup, without
+  `data-package-id`. Repeat prefill and console checks on the A3 version
+  and inspect `SITE_ANALYTICS` in the deployed Worker Bindings.
+* Fernanda confirmed `Inquiries!H1` is **Package ID** and deployed the
+  new Apps Script version at the same web app URL. Fernanda will send
+  one TEST inquiry after the A3 Worker is live.
 
 ### Production verification (2026-12-04)
 
@@ -150,11 +171,9 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
   checks passed for static responses, contact errors and the www redirect.
   Both live hosts were checked. Crawlers can still read the header.
   [Google indexing guidance](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
-* Fernanda can enable Always Use HTTPS and switch off Search for Agents
-  directly in Cloudflare. A3 checked public behavior on 2026-12-04:
-  bare HTTP still returned 200 and HTTP www redirected to bare HTTP.
-  HTTPS www redirected to bare HTTPS. Both www redirects kept the path
-  and query. Production still served the four `agent:*` tags.
+* Fernanda enabled Always Use HTTPS and disabled Search for Agents on
+  2026-12-04. Both HTTP entry points reached bare HTTPS with the path and
+  query intact. The live home page had no `agent:*` meta tags.
   [Always Use HTTPS](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/)
 * [.gitignore](../.gitignore) ignores `.dev.vars` and its environment
   variants. Document staging credentials in [form setup](contact-form-setup.md)
@@ -165,31 +184,23 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 
 **Session A3. Package attribution and analytics (D4)**
 
-* Live home HTML had no Web Analytics beacon on 2026-12-04. The proxied
-  custom domain supports dashboard-managed automatic injection. Fernanda
-  enables automatic setup and checks the served HTML. The public checks
-  did not read or change account settings.
+* Fernanda enabled Web Analytics with automatic injection on 2026-12-04.
+  The production page included the Cloudflare beacon.
   [Cloudflare Web Analytics setup](https://developers.cloudflare.com/web-analytics/get-started/)
 * The package cards prefill the form with a stable ID while the form
   displays the readable label. The Worker validates the ID and forwards
-  it with the inquiry. Fernanda adds **Package ID** in H1 and deploys the
-  updated [Code.gs](../contact-backend/Code.gs) as a new version of the
-  existing web app. The [setup guide](contact-form-setup.md#a3-package-attribution)
-  covers the exact steps, including existing rows and prior clients.
-* [wrangler.jsonc](../wrangler.jsonc) declares `SITE_ANALYTICS`
-  (`ferns_studio_events`) and the SQLite `ANALYTICS_DEDUP` binding
-  and migration. The Worker records `form_submit_error` for rejected
-  contact POSTs and `package_inquiry_click` for the same-origin package
-  beacon. Only package ID, page path, CTA placement and form ID accompany
-  each event name. Same-ID retries deduplicate for 24 hours. Requests
-  without a usable ID count individually. Sheet rows count successful
-  inquiries, including saves with failed email alerts.
-* Local Chrome and Wrangler with Turnstile test keys and a mocked Apps
-  Script endpoint captured one write per event after double clicks and
-  retries. Both carried `website`, `/`, `packages` and `contact-form`.
-  The successful inquiry carried the Plan label and package ID to the
-  mock and produced one row on retry. A separate Code.gs mock verified
-  column H, older requests and a saved row when email failed.
+  it with the inquiry. Fernanda completed the H1 and
+  [Code.gs](../contact-backend/Code.gs) steps before the push.
+  The [setup guide](contact-form-setup.md#a3-package-attribution) records
+  the migration.
+* [wrangler.jsonc](../wrangler.jsonc) declares `SITE_ANALYTICS` for
+  `ferns_studio_events`. The Worker writes `form_submit_error` for each
+  rejected contact POST and `package_inquiry_click` for each accepted
+  same-origin beacon. Only package ID, page path, CTA placement and form
+  ID accompany the event name. Browser guards suppress rapid double
+  clicks and concurrent form sends. Requests that reach the Worker
+  again count again. The Sheet's Submission ID check still keeps one
+  success row per inquiry, including saves with failed email alerts.
 * The reporting shell uses `CLOUDFLARE_ACCOUNT_ID` and
   `CLOUDFLARE_API_TOKEN` with Account Analytics Read. The Worker needs no
   reporting token. See the [SQL query](contact-form-setup.md#a3-analytics-counts).
@@ -212,10 +223,10 @@ two studio logo slots. The preview build used the canonical `SITE_URL`.
 
 | Decision | Direction |
 |---|---|
-| D1 Search for Agents | Fernanda will switch it off in Cloudflare. |
+| D1 Search for Agents | Fernanda switched it off. The production page has no agent tags. |
 | D2 Workers test host | Fernanda will confirm whether she uses it for device testing. The host is live with its `noindex` header. |
 | D3 Poultry title | Card “FV Specialty Poultry”. Full name in the dialog and descriptive alt. |
-| D4 Analytics | Approved and implemented locally in Session A3. Web Analytics for pageviews, Worker counts for errors and package clicks, and Sheet rows for confirmed inquiries. See the [comparison](../CHANGELOG.md#analytics-comparison). |
+| D4 Analytics | Web Analytics is active. The A3 Worker counts and Sheet package attribution await a successful build. See the [comparison](../CHANGELOG.md#analytics-comparison). |
 | D5 Metadata | Fernanda approved the title and description below on 2026-12-04. |
 | D6 Privacy | Confirm when `hello@studioferns.ca` works and how long inquiries are kept in the Sheet and inbox. |
 | D7 Favicon | Add the ICO from the existing icon. |
@@ -235,14 +246,12 @@ websites and brands. You'll work with me from the first call to launch.”
 
 ### Needs Fernanda's external account access
 
-* **Cloudflare:** Search for Agents, Always Use HTTPS, Web Analytics,
-  account analytics read token for reporting, and DNS TXT access if
+* **Cloudflare:** A3 build log and deployed Worker binding verification.
+  Account analytics read token for reporting and DNS TXT access if
   Search Console needs it.
-* **Google:** Add the Package ID column and apply the new Apps Script
-  version in the existing deployment. Use a separate Sheet, deployment
-  and inbox for staging. Search Console ownership and the Business
-  Profile remain open. Sitemap submission and indexing wait for the
-  final logo in both production slots.
+* **Google:** Fernanda's TEST inquiry after A3 deploys. Search Console
+  ownership and the Business Profile remain open. Sitemap submission
+  and indexing wait for the final logo in both production slots.
 * **Release:** pushing to GitHub triggers Cloudflare deployment. Obtain
   explicit approval before push, deployment or account changes.
 
@@ -286,8 +295,10 @@ for each phase's status.
   (`run_worker_first: true`) so that redirect can happen.
 - Test URL [ferns-studio.ferns-studio.workers.dev](https://ferns-studio.ferns-studio.workers.dev), still on.
   Pushes to `main` deploy automatically.
-- Build command `npm run build:preview` while the About copy awaits approval.
-  Switch to `npm run build` before launch.
+- Workers Builds uses `npm run build:preview` with
+  `ALLOW_PLACEHOLDERS=1`. Once the final logo is live in both production
+  slots, confirm the strict `npm run build` passes and switch the
+  production build command to `npm run build`.
 - Deploy command `npx wrangler deploy` (reads [wrangler.jsonc](../wrangler.jsonc)).
 - Build variables `PUBLIC_FORM_ENDPOINT` (`/api/contact`) and
   `PUBLIC_TURNSTILE_SITE_KEY`. The runtime Secrets `CONTACT_SCRIPT_URL`,

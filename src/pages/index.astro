@@ -200,7 +200,7 @@ const jsonLd = {
         if (now - (recentPackageClicks.get(packageId) ?? -Infinity) < 1000) return
         recentPackageClicks.set(packageId, now)
         try {
-          var body = new Blob([JSON.stringify({ id: crypto.randomUUID(), packageId: packageId })], {
+          var body = new Blob([JSON.stringify({ packageId: packageId })], {
             type: "application/json",
           })
           if (!navigator.sendBeacon?.("/api/package-inquiry", body)) {

@@ -131,11 +131,12 @@ placement are empty. The dataset includes traffic to the same Worker
 on the custom domain and Workers test hostname. The event properties
 do not distinguish the two hosts.
 
-The `ANALYTICS_DEDUP` SQLite Durable Object binding and migration are
-in the same Wrangler config. Double clicks on the same card within one
-second send one beacon. The Worker deduplicates same-ID beacons and
-failed form retries for 24 hours. The IDs are used for deduplication
-only. Rejected POSTs without a usable ID are counted per request.
+Double clicks on the same card within one second send one beacon.
+The form allows one in-flight submission and reuses its Submission ID
+when the visitor retries the same inquiry. The Sheet saves one row per
+Submission ID. Analytics counts each failed POST and accepted beacon
+the Worker receives, including retries. The beacon sends only a package
+ID. The contact Submission ID stays in the inquiry flow.
 Failures before a request reaches the Worker are outside this metric.
 Use the Sheet rows (excluding the header) for confirmed inquiries,
 including rows where the email alert failed.

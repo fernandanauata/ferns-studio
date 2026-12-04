@@ -1,8 +1,8 @@
 import { isPackageId } from "../src/data/package-ids.mjs"
-import { ID_PATTERN, recordEvent } from "./analytics.mjs"
-export { AnalyticsDedup } from "./analytics.mjs"
+import { recordEvent } from "./analytics.mjs"
 
 const MAX_BODY_BYTES = 32 * 1024
+const ID_PATTERN = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // No person fills in name, email and message this fast. The form sends how
 // long it was open; a bot posting straight here can fake that, which is why
@@ -54,7 +54,7 @@ async function passedTurnstile(token, ip, env) {
 }
 
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, env) {
     const url = new URL(request.url)
     // One address per site: www goes to the bare domain, path and query kept.
     if (url.hostname.startsWith("www.")) {
@@ -62,9 +62,9 @@ export default {
       return Response.redirect(url.toString(), 301)
     }
     const response = url.pathname === "/api/contact"
-      ? await handleContact(request, env, url, ctx)
+      ? await handleContact(request, env, url)
       : url.pathname === "/api/package-inquiry"
-        ? await handlePackageClick(request, env, url, ctx)
+        ? await handlePackageClick(request, env, url)
         : await env.ASSETS.fetch(request)
     if (url.hostname !== "ferns-studio.ferns-studio.workers.dev") return response
 
@@ -84,19 +84,17 @@ function jsonStatus(request, url) {
   return 200
 }
 
-async function handlePackageClick(request, env, url, ctx) {
+async function handlePackageClick(request, env, url) {
   if (request.method !== "POST") return result(405)
   const status = jsonStatus(request, url)
   if (status !== 200) return result(status)
   const click = await readJson(request, 256).catch(() => null)
-  if (!click || Object.keys(click).length !== 2 ||
-    typeof click.id !== "string" || !ID_PATTERN.test(click.id) || !isPackageId(click.packageId)
-  ) return result(400)
-  recordEvent(ctx, env, "package_inquiry_click", click.id, click.packageId)
+  if (!click || Object.keys(click).length !== 1 || !isPackageId(click.packageId)) return result(400)
+  if (!recordEvent(env.SITE_ANALYTICS, "package_inquiry_click", click.packageId)) return result(503)
   return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } })
 }
 
-async function handleContact(request, env, url, ctx) {
+async function handleContact(request, env, url) {
   if (request.method !== "POST") return result(405)
   const status = jsonStatus(request, url)
   const ip = request.headers.get("CF-Connecting-IP")
@@ -113,7 +111,7 @@ async function handleContact(request, env, url, ctx) {
       ? await saveContact(inquiry, ip, env)
       : result(limitStatus)
   }
-  if (!response.ok) recordEvent(ctx, env, "form_submit_error", inquiry?.id, inquiry?.packageId)
+  if (!response.ok) recordEvent(env.SITE_ANALYTICS, "form_submit_error", inquiry?.packageId)
   return response
 }
 

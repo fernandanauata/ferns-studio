@@ -8,17 +8,15 @@ decision, not per file or token.
 
 - **Phase A follow up.** Confirm whether you use the Workers test host
   for device testing and supply the final credit for The Big Win.
-- **Cloudflare.** Public checks on 2026-12-04 still showed Search for
-  Agents tags, bare HTTP returning 200 and no Web Analytics beacon.
-  Turn off Search for Agents, turn on Always Use HTTPS and enable
-  automatic Web Analytics injection. Create an Account Analytics Read
-  token for [reporting](docs/contact-form-setup.md#a3-analytics-counts).
-- **Google and the contact form.** Add Package ID in H1 and deploy the
-  updated Apps Script before approving the Worker release. A separate
-  Sheet, deployment and inbox are needed for any Google-side staging
-  check. Verify the Search Console property and handle the Business
-  Profile. Sitemap submission and indexing requests wait for both final
-  logo slots on production.
+- **Cloudflare.** Fernanda enabled Analytics Engine after A3's build
+  error `10089` and approved the release with direct Analytics Engine
+  writes. The Search for Agents, HTTPS and Web Analytics changes
+  are visible on the site. Create an Account Analytics Read token for
+  [reporting](docs/contact-form-setup.md#a3-analytics-counts).
+- **Google and the contact form.** Fernanda updated the Sheet and Apps
+  Script. Send one TEST inquiry after the A3 Worker is live. Verify the
+  Search Console property and handle the Business Profile. Sitemap
+  submission and indexing requests wait for both final logo slots.
 - **Privacy.** Confirm when `hello@studioferns.ca` receives mail and how
   long inquiries are retained in the Sheet and inbox.
 
@@ -29,8 +27,9 @@ decision, not per file or token.
 - **Portfolio quote mark.** Approve any rollout to the portfolio's Home
   Testimonials separately. The new shared SVG is available in Portfolio-framer.
 
-- **Switch build command to `npm run build`.** Update the Cloudflare Workers
-  build command before launch.
+- **Switch build command to `npm run build`.** Workers Builds currently
+  uses `npm run build:preview` with `ALLOW_PLACEHOLDERS=1`. Switch
+  production to the strict build once the final logo is live in both slots.
 - **Ferns Studio: the rest of the name.** The email
   (contact@fernandanauata.com), the portfolio link, the share image
   (`og-image.jpg`) and the favicon still carry your own name or no name.
@@ -99,6 +98,52 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-12-04, Direct Analytics Engine writes for A3
+
+Fernanda approved direct writes for click and form error counts. This
+keeps the browser's double-click guards and the Sheet's Submission ID
+check. If a retry reaches the Worker, it can count again in analytics.
+`analytics.mjs`, `worker.mjs` and `wrangler.jsonc` remove the Durable
+Object and its unapplied creation migration. The inline script in
+`index.astro` drops the beacon ID. The handoff and contact form setup
+document the counting behavior.
+
+**Checked.** Local Chrome and Wrangler with Turnstile test keys and the
+mock Apps Script captured one beacon from a double click. A replay and
+a failed inquiry retry each counted again, using only the approved
+event properties. A successful retry produced one mock row. The mocked
+Apps Script checks, preview build, types, tokens, contrast, springs and
+diff review passed. The aggregate check stopped at six known design
+system sync differences. The dry run listed `SITE_ANALYTICS`, the
+existing rate limiter and assets.
+
+## 2026-12-04, A3 retry and production build settings
+
+Fernanda enabled Analytics Engine after Cloudflare error `10089`. The
+handoff records that retrying the pushed commit would provision a Durable
+Object, pending Fernanda's decision. The simpler option keeps the browser
+guards and Sheet Submission IDs and counts each event received by the
+Worker. The handoff also records the preview-build setting and strict
+build switch after both production logo slots are filled. Checked against
+`wrangler.jsonc`, `package.json` and Cloudflare's SQLite migration docs.
+
+## 2026-12-04, A3 production release attempt
+
+**Decision.** Push the approved A3 release after the Google and Cloudflare
+account changes. Use the live site to verify those changes and leave the
+TEST inquiry to Fernanda.
+
+**Changed.** Pushed `363d348` to `main`. Updated `docs/handoff.md`
+with the release result and the checks to repeat after deployment.
+
+**Checked.** Cloudflare Workers Builds marked the commit failed. The public
+check supplies no diagnostic. The local Wrangler dry run bundled the
+Worker and listed both analytics bindings. Production had no agent tags and showed the
+Web Analytics beacon. Both HTTP hosts reached bare HTTPS with the robots
+path and query preserved. In Chrome the prior version still prefilled all
+three labels, with no console errors in that run. The stable package ID
+markup and live analytics binding still await deployment.
 
 ## 2026-12-04, A3 inquiry analytics and package attribution
 
