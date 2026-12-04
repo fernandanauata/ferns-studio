@@ -1,5 +1,5 @@
 // Edit plan names, starting prices, timing and included services here.
-
+import { packageIds } from "./package-ids.mjs"
 
 // Starting prices in CAD, Fernanda's own (2026-11-09). Each price is set
 // once, as a number in plans.items (startingPrice), and every place on the
@@ -23,6 +23,7 @@ export const plans: {
   extras: string
   note: { lead: string; link: string }
   items: {
+    id: string
     name: string
     /** Starting price in CAD. The only place it is set. */
     startingPrice: number
@@ -46,6 +47,7 @@ export const plans: {
   note: { lead: "Not sure which one fits?", link: "Tell me about your business. I'll suggest one." },
   items: [
     {
+      id: packageIds.logoAndBrand,
       name: "Logo and brand",
       startingPrice: 950,
       bestFor: "A logo, colours and fonts you can use on everything.",
@@ -61,6 +63,7 @@ export const plans: {
       tone: "cream",
     },
     {
+      id: packageIds.website,
       name: "Website",
       startingPrice: 2400,
       bestFor: "A site that works on phones and tells customers what you do and how to reach you.",
@@ -77,6 +80,7 @@ export const plans: {
       tone: "sage",
     },
     {
+      id: packageIds.websiteAndBrand,
       name: "Website and brand",
       startingPrice: 3100,
       bestFor: "Your logo, brand and website, designed together.",

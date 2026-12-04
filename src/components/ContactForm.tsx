@@ -27,10 +27,8 @@ import { bindButton, calmSpring, enter, exit, lift, markMotionReady, motionOK, s
 // Three fields: name, email and message, all required. Nothing else is
 // asked at first contact (docs/handoff.md, "Client onboarding: two stages").
 //
-// "Request this plan" buttons set window.__selectedPlan and fire a
-// "plan-selected" event (inline script in index.astro); the form shows that
-// plan as a removable line above the message and includes it in what is
-// sent, also when it hydrates after the click. It is not a field.
+// Package buttons prefill the package ID even before hydration. The
+// form shows the corresponding label as a removable line.
 //
 // Spam: with the same-site endpoint and PUBLIC_TURNSTILE_SITE_KEY set, a
 // Cloudflare Turnstile box (managed mode) sits above the send button. Its
@@ -46,7 +44,7 @@ type TurnstileApi = {
 
 declare global {
   interface Window {
-    __selectedPlan?: string
+    __selectedPackageId?: string
     turnstile?: TurnstileApi
   }
 }
@@ -133,8 +131,7 @@ type Values = {
   name: string
   email: string
   message: string
-  /** Set by a "Request this plan" button, never typed. */
-  plan: string
+  packageId: string
 }
 type FieldKey = "name" | "email" | "message"
 const FIELD_KEYS = ["name", "email", "message"] as const
@@ -150,10 +147,8 @@ const FIELD_IDS: Record<FieldKey | "failed", string> = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-const PLAN_TOPICS = plans.items.map((plan) => plan.need)
-
-function isPlan(value: unknown): value is string {
-  return typeof value === "string" && PLAN_TOPICS.includes(value)
+function packageLabel(packageId: string) {
+  return plans.items.find((plan) => plan.id === packageId)?.need ?? ""
 }
 
 function validate(values: Values): Errors {
@@ -167,12 +162,13 @@ function validate(values: Values): Errors {
 }
 
 function compose(values: Values): string {
+  const plan = packageLabel(values.packageId)
   const lines = [
     "Hello Fernanda,",
     "",
     `${form.name.label}: ${values.name.trim()}`,
     `${form.email.label}: ${values.email.trim()}`,
-    ...(values.plan ? [`${form.plan.label}: ${values.plan}`] : []),
+    ...(plan ? [`${form.plan.label}: ${plan}`] : []),
     "",
     values.message.trim(),
   ]
@@ -245,7 +241,8 @@ export default function ContactForm(props: ContactFormProps) {
   const sameSite = endpoint === "/api/contact"
   const turnstile = useTurnstile(sameSite ? props.turnstileSiteKey?.trim() || undefined : undefined)
   const openedAtRef = React.useRef(0)
-  const [values, setValues] = React.useState<Values>({ name: "", email: "", message: "", plan: "" })
+  const [values, setValues] = React.useState<Values>({ name: "", email: "", message: "", packageId: "" })
+  const plan = packageLabel(values.packageId)
   const [errors, setErrors] = React.useState<Errors>({})
   const [submitted, setSubmitted] = React.useState(false)
   const [status, setStatus] = React.useState<Status>("idle")
@@ -253,6 +250,7 @@ export default function ContactForm(props: ContactFormProps) {
   const [copyNote, setCopyNote] = React.useState("")
   const honeypotRef = React.useRef<HTMLInputElement>(null)
   const lastInquiryRef = React.useRef<{ payload: string; id: string } | null>(null)
+  const sendingRef = React.useRef(false)
   const resultHeadingRef = React.useRef<HTMLHeadingElement>(null)
   const readyAreaRef = React.useRef<HTMLTextAreaElement>(null)
   const resultRef = React.useRef<HTMLDivElement>(null)
@@ -270,13 +268,13 @@ export default function ContactForm(props: ContactFormProps) {
 
   // Note a plan chosen before or after hydration.
   React.useEffect(() => {
-    const apply = (value: unknown) => {
-      if (isPlan(value)) setValues((v) => ({ ...v, plan: value }))
+    const apply = (id: string | undefined) => {
+      if (id && packageLabel(id)) setValues((v) => ({ ...v, packageId: id }))
     }
-    apply(window.__selectedPlan)
+    apply(window.__selectedPackageId)
     const onSelect = (event: Event) => apply((event as CustomEvent<string>).detail)
-    window.addEventListener("plan-selected", onSelect)
-    return () => window.removeEventListener("plan-selected", onSelect)
+    window.addEventListener("package-selected", onSelect)
+    return () => window.removeEventListener("package-selected", onSelect)
   }, [])
 
   React.useEffect(() => {
@@ -357,7 +355,7 @@ export default function ContactForm(props: ContactFormProps) {
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (status === "sending") return
+    if (sendingRef.current) return
     setSubmitted(true)
     if (honeypotRef.current?.value) return
 
@@ -374,6 +372,7 @@ export default function ContactForm(props: ContactFormProps) {
       return
     }
 
+    sendingRef.current = true
     setStatus("sending")
     setLiveMessage(form.sending)
     try {
@@ -381,16 +380,17 @@ export default function ContactForm(props: ContactFormProps) {
         name: values.name.trim(),
         email: values.email.trim(),
         message: values.message.trim(),
-        plan: values.plan,
+        plan,
       }
       let body = JSON.stringify({ ...inquiry, _subject: form.subject })
       if (sameSite) {
-        const payload = JSON.stringify(inquiry)
+        const details = { ...inquiry, packageId: values.packageId }
+        const payload = JSON.stringify(details)
         if (lastInquiryRef.current?.payload !== payload) {
           lastInquiryRef.current = { payload, id: crypto.randomUUID() }
         }
         body = JSON.stringify({
-          ...inquiry,
+          ...details,
           id: lastInquiryRef.current.id,
           website: honeypotRef.current?.value ?? "",
           elapsed: Math.round(performance.now() - openedAtRef.current),
@@ -410,6 +410,8 @@ export default function ContactForm(props: ContactFormProps) {
     } catch {
       setLiveMessage("")
       setStatus("failed")
+    } finally {
+      sendingRef.current = false
     }
   }
 
@@ -532,18 +534,18 @@ export default function ContactForm(props: ContactFormProps) {
           error={errors.email}
           announceError={submitted && Boolean(errors.email) && !errors.name}
         />
-        {values.plan ? (
+        {plan ? (
           <p className="form-plan">
             <span>
-              {form.plan.label}: <strong>{values.plan}</strong>
+              {form.plan.label}: <strong>{plan}</strong>
             </span>
             <button
               type="button"
               className="form-plan__remove"
-              aria-label={`${form.plan.remove}: ${values.plan}`}
+              aria-label={`${form.plan.remove}: ${plan}`}
               onClick={() => {
-                window.__selectedPlan = undefined
-                setValues((v) => ({ ...v, plan: "" }))
+                window.__selectedPackageId = undefined
+                setValues((v) => ({ ...v, packageId: "" }))
                 document.getElementById(FIELD_IDS.message)?.focus()
               }}
             >

@@ -660,7 +660,7 @@ export function Plans() {
           {plans.items.map((plan) => {
             const bestValue = plan.name === plans.bestValue
             return (
-            <li key={plan.name} className={bestValue ? "plan-card plan-card--recommended" : "plan-card"}>
+            <li key={plan.id} className={bestValue ? "plan-card plan-card--recommended" : "plan-card"}>
               <Surface tone={plan.tone} as="article">
                 <div className="plan">
                   <div className="plan__badges">
@@ -685,7 +685,7 @@ export function Plans() {
                   <Button
                     href={FORM_HREF}
                     fullWidth="always"
-                    data-plan={plan.need}
+                    data-package-id={plan.id}
                     aria-label={`${plans.cta}: ${plan.name}`}
                   >
                     {plans.cta}

@@ -40,8 +40,8 @@ set to **Restricted**. Use a separate spreadsheet and secret for launch.
    command predates this configuration. The Worker and updated form must
    be deployed together.
 
-Send one pretend inquiry on the test site. Look for an **Inquiries** tab,
-one row with **Sent** in the last column and an email with the fake
+Send one pretend inquiry in a separate test environment. Look for an **Inquiries** tab,
+one row with **Sent** in column G and an email with the fake
 visitor's address in **Reply-To**. Before launch, also verify that a failed
 submission preserves the typed message, that a retry creates one row,
 and that a failed notification leaves the row in the Sheet. To retry a
@@ -89,3 +89,71 @@ site key `1x00000000000000000000AA` always passes, secret
 env file outside the repo and run `npx wrangler dev --env-file <file>`
 after a build with `PUBLIC_FORM_ENDPOINT=/api/contact` and the test site
 key.
+
+## A3 package attribution
+
+Apply this in Google Sheets and Apps Script before the approved Worker release.
+Use the existing `Inquiries` tab.
+
+1. Add **Package ID** in cell **H1**, immediately after **Notification**
+   in G1. If H is occupied, insert a column after G first. Leave
+   previous rows blank in H and keep their existing Plan values in F.
+2. Replace the deployed web app's script source with
+   [Code.gs](../contact-backend/Code.gs) and save. The exact code change
+   adds `"Package ID"` to `HEADERS`, reads and validates the optional
+   `packageId`, and appends it immediately after `"Pending"` in the saved
+   row. Keep the existing Script Properties. The script accepts older
+   form submissions without a package ID and writes an empty H cell.
+3. In Apps Script, choose **Deploy → Manage deployments**. Edit the
+   existing web app, select **New version**, then **Deploy**. The existing
+   `/exec` URL stays in use. Apply the same steps to a separate test
+   workbook and deployment for a Google-side staging check.
+
+New inquiries from a package card keep the readable Plan label in F and
+store one of `logo-and-brand`, `website` or `website-and-brand` in H.
+Removal clears both values. Notification status remains in G. Existing
+submission IDs and the locked write keep retries to one row.
+
+## A3 analytics counts
+
+Use Cloudflare Web Analytics automatic setup for `studioferns.ca`
+pageviews. The domain is proxied, so Cloudflare can inject its beacon
+when enabled. Confirm the served HTML includes the beacon after enabling
+it. [Cloudflare Web Analytics setup](https://developers.cloudflare.com/web-analytics/get-started/)
+
+The Worker writes two event types to the `SITE_ANALYTICS` binding in
+[wrangler.jsonc](../wrangler.jsonc). The dataset is `ferns_studio_events`.
+`blob1` is the event name, `blob2` is the allowlisted package ID,
+`blob3` is the page path `/`, `blob4` is the CTA placement
+`packages` when a package is selected, and `blob5` is the form ID
+`contact-form`. When there is no usable package ID, the package and
+placement are empty. The dataset includes traffic to the same Worker
+on the custom domain and Workers test hostname. The event properties
+do not distinguish the two hosts.
+
+The `ANALYTICS_DEDUP` SQLite Durable Object binding and migration are
+in the same Wrangler config. Double clicks on the same card within one
+second send one beacon. The Worker deduplicates same-ID beacons and
+failed form retries for 24 hours. The IDs are used for deduplication
+only. Rejected POSTs without a usable ID are counted per request.
+Failures before a request reaches the Worker are outside this metric.
+Use the Sheet rows (excluding the header) for confirmed inquiries,
+including rows where the email alert failed.
+
+Create a Cloudflare API token scoped to the Studio Ferns account with
+**Account → Analytics → Read** (called **Account Analytics Read** in the
+API docs). Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in your
+local shell. The Worker writes through the binding and needs no query
+token. For the last seven days, run the following after events have
+reached the deployed dataset. `SUM(_sample_interval)` accounts for sampling.
+[Workers Analytics Engine SQL API](https://developers.cloudflare.com/analytics/analytics-engine/sql-api/)
+
+```sh
+curl --fail-with-body -sS \
+  "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/analytics_engine/sql" \
+  -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+  --data "SELECT blob1 AS event, blob2 AS package_id, SUM(_sample_interval) AS total
+          FROM ferns_studio_events
+          WHERE timestamp > NOW() - INTERVAL '7' DAY
+          GROUP BY blob1, blob2 ORDER BY blob1, blob2 FORMAT JSON"
+```

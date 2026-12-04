@@ -2,7 +2,8 @@ const INQUIRY_TAB = "Inquiries"
 // At most this many new inquiries a day (in the script's time zone) are
 // saved and emailed, so a flood cannot use up the daily email quota.
 const DAILY_CAP = 20
-const HEADERS = ["Received at", "Submission ID", "Name", "Email", "Message", "Plan", "Notification"]
+const HEADERS = ["Received at", "Submission ID", "Name", "Email", "Message", "Plan", "Notification", "Package ID"]
+const PACKAGE_IDS = ["logo-and-brand", "website", "website-and-brand"]
 
 function doPost(event) {
   let request
@@ -16,13 +17,14 @@ function doPost(event) {
   const secret = settings.getProperty("CONTACT_SHARED_SECRET")
   if (!secret || request?.secret !== secret) return contactResult(false)
 
-  const { id, name, email, message, plan } = request
+  const { id, name, email, message, plan, packageId = "" } = request
   if (
     typeof id !== "string" || !/^[a-f0-9-]{36}$/.test(id) ||
     typeof name !== "string" || !name.trim() || name.length > 150 ||
     typeof email !== "string" || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
     typeof message !== "string" || !message.trim() || message.length > 5000 ||
-    typeof plan !== "string" || plan.length > 150
+    typeof plan !== "string" || plan.length > 150 ||
+    (packageId !== "" && !PACKAGE_IDS.includes(packageId))
   ) return contactResult(false)
 
   const lock = LockService.getScriptLock()
@@ -41,7 +43,7 @@ function doPost(event) {
     const fields = [name, email, message, plan].map((value) => value ? "'" + value : "")
     const row = lastRow + 1
     sheet.getRange(row, 1, 1, HEADERS.length)
-      .setValues([[new Date(), id, ...fields, "Pending"]])
+      .setValues([[new Date(), id, ...fields, "Pending", packageId]])
     SpreadsheetApp.flush()
     notifyContact(sheet, row, settings.getProperty("CONTACT_NOTIFY_EMAIL"))
     return contactResult(true)

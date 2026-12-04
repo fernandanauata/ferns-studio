@@ -187,14 +187,28 @@ const jsonLd = {
           if (event.target instanceof Node && !headerMenu.contains(event.target)) closeMenu(false)
         })
       }
-      // "Request this plan": remember the plan so the contact form can
-      // preselect it, whether or not the form island has loaded yet.
+      // Remember the package before or after the form island hydrates.
+      var recentPackageClicks = new Map()
       document.addEventListener("click", function (event) {
-        var target = event.target instanceof Element ? event.target.closest("[data-plan]") : null
+        var target = event.target instanceof Element ? event.target.closest("[data-package-id]") : null
         if (!target) return
-        var plan = target.getAttribute("data-plan")
-        window.__selectedPlan = plan
-        window.dispatchEvent(new CustomEvent("plan-selected", { detail: plan }))
+        var packageId = target.getAttribute("data-package-id")
+        window.__selectedPackageId = packageId
+        window.dispatchEvent(new CustomEvent("package-selected", { detail: packageId }))
+
+        var now = performance.now()
+        if (now - (recentPackageClicks.get(packageId) ?? -Infinity) < 1000) return
+        recentPackageClicks.set(packageId, now)
+        try {
+          var body = new Blob([JSON.stringify({ id: crypto.randomUUID(), packageId: packageId })], {
+            type: "application/json",
+          })
+          if (!navigator.sendBeacon?.("/api/package-inquiry", body)) {
+            fetch("/api/package-inquiry", { method: "POST", body: body, keepalive: true }).catch(function () {})
+          }
+        } catch {
+          // The inquiry link and prefill work even when analytics is unavailable.
+        }
       })
       // Testimonials: previous and next buttons and the counter for the
       // scroll snap track. Without this script the reviews still scroll and

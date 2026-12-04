@@ -8,18 +8,19 @@ decision, not per file or token.
 
 - **Phase A follow up.** Confirm whether you use the Workers test host
   for device testing and supply the final credit for The Big Win.
-- **Cloudflare.** Turn off Search for Agents and enable Web Analytics for
-  pageviews. Turn on Always Use HTTPS: bare HTTP currently returns 200.
-- **Google and the contact form.** The form is live per Fernanda. Provide
-  a separate staging Sheet, Apps Script deployment and test inbox for A4.
-  Verify the Search Console property and handle the Business Profile
-  item in the launch checklist. Wait to submit `sitemap-index.xml` or
-  request indexing until the final images are verified on production.
+- **Cloudflare.** Public checks on 2026-12-04 still showed Search for
+  Agents tags, bare HTTP returning 200 and no Web Analytics beacon.
+  Turn off Search for Agents, turn on Always Use HTTPS and enable
+  automatic Web Analytics injection. Create an Account Analytics Read
+  token for [reporting](docs/contact-form-setup.md#a3-analytics-counts).
+- **Google and the contact form.** Add Package ID in H1 and deploy the
+  updated Apps Script before approving the Worker release. A separate
+  Sheet, deployment and inbox are needed for any Google-side staging
+  check. Verify the Search Console property and handle the Business
+  Profile. Sitemap submission and indexing requests wait for both final
+  logo slots on production.
 - **Privacy.** Confirm when `hello@studioferns.ca` receives mail and how
   long inquiries are retained in the Sheet and inbox.
-- **Optional: redeploy Code.gs for the new name.** The alert email
-  subject and Sheet menu update when the renamed
-  [Code.gs](contact-backend/Code.gs) is deployed as a new version.
 
 - **Landing page artwork.** Add the studio logo at
   `public/brand/studio-ferns-logo.svg`. The footer bird photo is verified
@@ -98,6 +99,32 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-12-04, A3 inquiry analytics and package attribution
+
+**Decision.** Use automatic Cloudflare Web Analytics injection for
+pageviews, Analytics Engine for package interest and Worker form errors,
+and saved Sheet rows for confirmed inquiries.
+
+**Why.** Track which packages prompt inquiries and when delivery fails
+while keeping inquiry details in the contact flow.
+
+**Changed.** Stable IDs in `package-ids.mjs` and `plans.ts` drive the
+package buttons in `Sections.tsx`, prefill and beacon in `index.astro`,
+and submission in `ContactForm.tsx`. `worker.mjs`, `analytics.mjs`
+and `wrangler.jsonc` allowlist event properties and deduplicate retries
+with a SQLite Durable Object. `Code.gs` puts the ID in column H.
+`docs/handoff.md` and `docs/contact-form-setup.md` capture the public
+setting checks, manual migration, and SQL reporting.
+
+**Checked.** Preview build, types, tokens, contrast, springs and diff
+review passed. The aggregate check stopped at the six known design-system
+sync differences. The preview reported the two existing logo placeholders.
+Chrome through local Wrangler with Turnstile test keys and mocked Apps
+Script captured one event of each type, one row after a successful retry,
+and zero unexpected console errors. Mocked Google services verified the
+script's column positions, deduplication, earlier request format and
+successful save with failed notification.
 
 ## 2026-12-04, Earlier hero concept filed in the visual walkthrough
 
