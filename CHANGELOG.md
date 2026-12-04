@@ -6,13 +6,11 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
-- **Contact form spam check: two things left.** Redeploy the new
-  `Code.gs` as a new version (step 4 of
-  [Spam protection](docs/contact-form-setup.md#spam-protection-added-2026-12-03));
-  the daily cap is off until then. Then send one pretend inquiry from your
-  own browser on the test site and check for **Message sent**, one row and
-  one email; delete the test rows afterwards. The Turnstile keys are in
-  and the live Worker refuses direct posts (checked 2026-12-03).
+- **Contact form daily cap: redeploy Code.gs.** Paste the new
+  [Code.gs](contact-backend/Code.gs) and deploy it as a new version (step
+  4 of [Spam protection](docs/contact-form-setup.md#spam-protection-added-2026-12-03));
+  the cap of 20 a day is off until then. Delete the test rows in the
+  Sheet. Turnstile is live and passed a real browser test on 2026-12-03.
 - **Contact form: confirm the fix.** After the 2026-12-03 Worker fix
   deploys, send one more pretend inquiry on the test site and check for
   **Message sent**, one new row marked **Sent**, and the alert email.
@@ -142,7 +140,9 @@ decision, not per file or token.
   400 without a token and 403 with a fake one, so the Worker reads the
   secret. In the automated browser the box showed "Verify you are human"
   and the check was left unanswered, as bot checks are not completed for
-  you; a real browser submission is Fernanda's to make.
+  you. Fernanda then sent a pretend inquiry from her own browser: the box
+  said "Success" with no click, the form showed **Message sent** and the
+  alert email arrived.
 
 ## 2026-12-03, Contact form: runtime secrets moved and Worker reply fixed
 
