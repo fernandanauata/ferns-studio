@@ -5,6 +5,187 @@ done, what was decided, the rules, and the work left in phases. Design
 decisions and their checks live in [CHANGELOG.md](../CHANGELOG.md); this
 file points to them instead of repeating them.
 
+## Phase A: launch hardening (started 2026-12-04)
+
+**Status: A1 (audit and plan) done 2026-12-04. A2 to A4 wait for
+Fernanda's approval of the decisions below.** No site code changed in A1.
+
+### A1 audit findings (2026-12-04)
+
+**Stack.** Astro 7 static output, React for the design system atoms, one
+Cloudflare Worker ([worker.mjs](../contact-backend/worker.mjs)) that serves
+`dist/` as static assets and handles `/api/contact`
+([wrangler.jsonc](../wrangler.jsonc), `run_worker_first: true`). Custom
+domains `studioferns.ca` and `www.studioferns.ca`; `workers_dev` on. Pushes
+to `main` deploy through Workers Builds. No Pages project, no
+`wrangler.toml`, no account ID in the repo. Launch checklist:
+[README.md](../README.md#launch-checklist).
+
+**Commands.** `npm run dev` (port 4321), `npm run build` (fails on
+placeholders), `npm run build:preview`, `npm run preview`,
+`npm run typecheck`, `check:tokens`, `check:contrast`, `check:sync`,
+`check:springs`, `check:placeholders`, `npm run check` (all). No lint
+script, no test runner. Local Worker: `npx wrangler dev` (not scripted).
+
+**SEO (live, checked 2026-12-04 against the repo).**
+
+| Item | Live | Source |
+|---|---|---|
+| Title, description, OG, Twitter | Match the brief | `site` in [site-copy.ts](../src/data/site-copy.ts), tags in [index.astro](../src/pages/index.astro) |
+| Canonical, `og:url` | `https://studioferns.ca/` | From `SITE_URL` (build variable) |
+| Share image | `/images/og-image.jpg`, 1200 × 630, with alt | [images.ts](../src/data/images.ts) |
+| Favicon | `/favicon-32.png` linked; `/favicon.ico` returns 404 | `public/` |
+| Structured data | **Present**: one `ProfessionalService` JSON-LD block (the brief said none) | [index.astro](../src/pages/index.astro) |
+| `meta robots` | `index, follow` | [index.astro](../src/pages/index.astro) |
+| robots.txt | Allows all, points to `sitemap-index.xml` | [robots.txt.ts](../src/pages/robots.txt.ts) |
+| Sitemap | `sitemap-index.xml` lists `sitemap-0.xml`, which lists `/`. `/sitemap.xml` is 404, which is expected | `@astrojs/sitemap` |
+| Noindex blocks | None on studioferns.ca | |
+| Test URL | `ferns-studio.ferns-studio.workers.dev` serves the same page, indexable, canonical points to studioferns.ca | `workers_dev: true` |
+| Project card images | `alt=""` on purpose: the title button names the card, the dialog image carries the alt text, gallery thumbnails are buttons with `aria-label` | [Sections.tsx](../src/components/sections/Sections.tsx) |
+
+**Redirects.** `https://www.studioferns.ca/*` → `https://studioferns.ca/*`
+(301, path and query kept). **`http://studioferns.ca/` returns 200, no
+redirect to https.** `http://www.studioferns.ca/` goes to
+`http://studioferns.ca/` (still http).
+
+**meta agent tags.** `agent:instructions`, `agent:endpoint`
+(`/.well-known/search`), `agent:method`, `agent:documentation` appear only
+on studioferns.ca. They are not in the repo, not in `dist/index.html`, and
+not on the workers.dev host, so Cloudflare injects them at the zone. They
+match Cloudflare's "Search for Agents" (AI Search, beta), switched on per
+domain under Overview, Quick Actions; it creates an AI Search instance
+named `search-for-agents-<zone id>` that indexes the site and exposes a
+search endpoint returning page content as Markdown
+([docs](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/)).
+It exposes only public page content, but it is a bot-facing endpoint and a
+billed product. The endpoint was not called. Whether it was turned on on
+purpose: unknown, Fernanda to confirm. Turning it off is a dashboard
+action.
+
+**Form.** [ContactForm.tsx](../src/components/ContactForm.tsx) `onSubmit`
+posts JSON (name, email, message, plan, id, honeypot, elapsed, Turnstile
+token) to `PUBLIC_FORM_ENDPOINT`. Success = HTTP 200, set only when the
+Worker got `saved: true` from Apps Script
+([Code.gs](../contact-backend/Code.gs)), which writes the row (Sheet from
+the script property `CONTACT_SHEET_ID`) and emails. Failure = any non 200
+or network error → status `failed`. The Worker returns 400, 403, 405, 415,
+429, 502 or 503 for each refusal. Testing without the production Sheet:
+`npx wrangler dev` with a gitignored `.dev.vars` holding a staging Apps
+Script URL and secret, plus Cloudflare's Turnstile test keys
+([docs](https://developers.cloudflare.com/turnstile/troubleshooting/testing/)).
+`.dev.vars` is not in `.gitignore` yet; add it before anyone creates one.
+Error paths can be tested with no Sheet at all (missing secret gives 503).
+
+**Privacy.** No privacy policy page and no notice on the form. The form
+collects name, email and message, stored in a Google Sheet and sent by
+Gmail; Cloudflare processes the IP for Turnstile and the rate limit.
+
+**Secrets.** Scanned all 150 commits: no Apps Script URL, shared secret,
+Turnstile secret, Sheet ID, API token or account ID. Only `.env.example`
+(empty values) was ever committed. Known and set aside on 2026-11-27: 129
+commits carry Fernanda's personal email as author in a public repo.
+
+**Content sources.**
+
+- **The Big Win is not a copy of the Fraser Valley text.** Its "needed"
+  and "delivered" text is word for word the Notion Project Library entry
+  "05 · The Big Win". The Big Win was a Lunar New Year giveaway campaign
+  *for* Fraser Valley Specialty Poultry, by In Suits Marketing: source
+  folder `image-sources/DONE/FVSP — The Big Win`, file
+  `ISM-Poster-FVSP-BigWin.jpg`, whose artwork shows the FVSP logo. So
+  naming FVSP in it is correct. Notion still says "confirm individual
+  responsibilities" for the agency credit, and lists Websites and Print &
+  marketing as categories (the site shows Websites only, by Fernanda's
+  choice of 2026-11-26).
+- **Poultry name.** The client is **Fraser Valley Specialty Poultry**: its
+  logo reads "FRASER VALLEY / SPECIALTY POULTRY", the Notion entry is
+  "04 · Fraser Valley Specialty Poultry", file prefix `FVSP`. "Fraser
+  Valley Poultry" appears only as the card title in
+  [projects.ts](../src/data/projects.ts) (`title` is limited to 22
+  characters; the full name is 31). Other uses: `needed` text in both
+  projects, alt text in [images.ts](../src/data/images.ts) and
+  [gallery.ts](../src/data/gallery.ts) (one banner alt says "the Fraser
+  Valley logo").
+
+**Stale note.** The "Hero headline" bullet under "Decisions of 2026-11-26"
+records a "right in your neighbourhood" headline. The live page no longer
+uses it (changed 2026-12-01); the copy rules now forbid that promise.
+
+### A2, A3, A4 task lists (proposed, not started)
+
+**A2. Content and small SEO fixes**
+
+- Card title for FVSP per decision D3: [projects.ts](../src/data/projects.ts).
+- Banner alt text "the Fraser Valley logo" → full name, if approved:
+  [gallery.ts](../src/data/gallery.ts).
+- Meta description wording per D5: `site` in
+  [site-copy.ts](../src/data/site-copy.ts) (feeds description, OG,
+  Twitter and is mirrored in README).
+- Optional `/favicon.ico`: `public/` (copy of the existing 32px icon).
+- Checks: `npm run typecheck`, `check:tokens`, `check:contrast`,
+  `check:springs`, `build:preview`; head tags read from `dist/index.html`.
+
+**A3. Hosting and indexing**
+
+- http to https: Fernanda turns on "Always Use HTTPS" (SSL/TLS, Edge
+  Certificates). Fallback in code: a protocol check at the top of
+  [worker.mjs](../contact-backend/worker.mjs).
+- workers.dev per D2: `X-Robots-Tag: noindex` for that host in
+  [worker.mjs](../contact-backend/worker.mjs), or `workers_dev: false` in
+  [wrangler.jsonc](../wrangler.jsonc).
+- Add `.dev.vars` to [.gitignore](../.gitignore); document a staging test
+  in [contact-form-setup.md](contact-form-setup.md).
+- Search for Agents per D1: dashboard only.
+- Search Console, sitemap submission, Google Business Profile: Fernanda.
+- Checks: `curl` for status codes and headers on all four host and scheme
+  combinations after deploy.
+
+**A4. Privacy and analytics**
+
+- Privacy page `/privacy` (new `src/pages/privacy.astro` reusing the
+  header, footer and `Text` atoms) and a one line notice under the form
+  ([contact-copy.ts](../src/data/contact-copy.ts),
+  [ContactForm.tsx](../src/components/ContactForm.tsx)). Needs Fernanda's
+  facts (D6). Footer link in
+  [Sections.tsx](../src/components/sections/Sections.tsx).
+- Analytics per D4 (recommended setup): an `analytics_engine_datasets`
+  binding in [wrangler.jsonc](../wrangler.jsonc);
+  [worker.mjs](../contact-backend/worker.mjs) writes `form_submit_success`
+  only after `saved: true`, `form_submit_error` on every refusal, and
+  accepts a small `/api/event` beacon for `package_inquiry_click` (allowed
+  properties only, everything else dropped);
+  [index.astro](../src/pages/index.astro) sends the beacon from the
+  existing `[data-plan]` click handler; [ContactForm.tsx](../src/components/ContactForm.tsx)
+  beacons `form_submit_error` only when the request never reached the
+  Worker. A query script under `scripts/`. Pageviews: Fernanda turns on
+  Cloudflare Web Analytics in the dashboard.
+- New environment variables (not committed): `CLOUDFLARE_ACCOUNT_ID` and
+  a read only `CLOUDFLARE_API_TOKEN` (Account Analytics Read) for the
+  query script, in a local `.env`.
+- Checks: `wrangler dev` with test keys, each event seen in a test query,
+  no personal data in any data point.
+
+### Open decisions for Fernanda (A1)
+
+| # | Decision | Recommendation |
+|---|---|---|
+| D1 | Search for Agents: keep or turn off | Turn it off unless you switched it on on purpose. It is beta, billed under AI Search, and the site has one page |
+| D2 | workers.dev test URL | Keep it for testing and send `noindex` from the Worker, so it never competes with studioferns.ca |
+| D3 | Card title "Fraser Valley Poultry" | Keep it as a short title (the full name is in the dialog text and alt text), or use "FVSP". Evidence for the full name is clear |
+| D4 | Analytics setup | See the comparison in the CHANGELOG entry of 2026-12-04: Web Analytics for pageviews plus Worker side counts in Analytics Engine. No cookies, no banner |
+| D5 | Meta description says "for small businesses" | Rewrite in A2 under the copy rules; options shown before anything lands |
+| D6 | Privacy page facts | Fernanda supplies: how long inquiries are kept, the contact for privacy requests, and whether the Sheet account is personal or business |
+| D7 | `/favicon.ico` | Add it (tiny file, stops a 404 on every crawler visit) |
+
+### Needs Fernanda's external account access
+
+- Cloudflare: Always Use HTTPS; Search for Agents off (D1); Web Analytics
+  on; Analytics Engine API token (D4); Turnstile hostnames already set.
+- Google: Search Console (domain property via a Cloudflare DNS TXT
+  record), sitemap submission, Business Profile; a staging Apps Script and
+  Sheet for form tests.
+- GitHub: none for A2 to A4.
+
 ## Read this first: Scope v2 approved (2026-11-09)
 
 Fernanda approved [Scope v2](scope-v2.md) on 2026-11-09. The V1 to V6

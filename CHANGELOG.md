@@ -6,6 +6,12 @@ decision, not per file or token.
 
 ## Open items for Fernanda
 
+- **Phase A decisions D1 to D7** (2026-12-04): Search for Agents,
+  workers.dev indexing, the FVSP card title, analytics, the meta
+  description, privacy page facts, `/favicon.ico`. Listed with
+  recommendations in [handoff.md](docs/handoff.md#open-decisions-for-fernanda-a1).
+- **Turn on Always Use HTTPS** in Cloudflare: `http://studioferns.ca`
+  serves the page without redirecting (checked 2026-12-04).
 - **studioferns.ca: test once it loads.** The new domain can take hours
   to resolve after registration. When it loads, send one pretend inquiry
   from studioferns.ca and check that www.studioferns.ca goes to it. The
@@ -99,6 +105,65 @@ decision, not per file or token.
   `src/data/tokenOverrides.ts` is empty and the sage palette is unchanged.
   The file stays as the place for a future fix: only add one when the first
   group of `npm run check:contrast` fails.
+
+## 2026-12-04, Phase A1: launch audit and plan
+
+**Decision.** None taken yet. A1 audited the live site and the repo and
+wrote the A2 to A4 plan and decisions D1 to D7 into
+[handoff.md](docs/handoff.md#phase-a-launch-hardening-started-2026-12-04).
+No site code changed.
+
+**Why.** Fernanda asked for an audit before any SEO, privacy or analytics
+work.
+
+**Main findings.** `http://studioferns.ca` does not redirect to https.
+The JSON-LD block is live (the brief assumed none). The agent meta tags
+come from Cloudflare's Search for Agents, not the repo. The Big Win text
+is genuine (it was an FVSP campaign); the client's name is Fraser Valley
+Specialty Poultry. No secrets in git history. No privacy page.
+
+**Analytics comparison (recommendation only).**
+
+| | Cloudflare Web Analytics | Zaraz (`zaraz.track`, optional GA4) | Google Analytics 4 | Worker side counts (Analytics Engine) |
+|---|---|---|---|---|
+| Cookies and consent | Cookieless beacon, no personal data; no banner | Zaraz itself is server side; GA4 through it still needs consent; Zaraz has a built in consent tool | Sets first party cookies; consent banner and Consent Mode expected | None: counts happen in the Worker |
+| Custom events | No | Yes, `zaraz.track(name, props)` | Yes | Yes, any event the Worker sees, plus a same site beacon for clicks |
+| Conversion reporting | No | Only if forwarded to GA4 (key events) | Yes, key events | Counts by SQL query; no built in funnel UI |
+| Setup effort | One dashboard toggle | Dashboard tools and triggers, a few lines of JS | Script, consent banner, key events | One binding, about 30 lines in the Worker, a query script |
+| Performance cost | Small beacon | Small Zaraz loader; GA4 runs off the page | gtag.js on the page | None on the page beyond a `sendBeacon` on click |
+| Fit with current setup | Same zone | Same zone | Third party | Uses the existing Worker that already knows the true form outcome |
+| Maintenance | None | Tool and consent settings | Banner, property, consent | Small; queries need an API token |
+| Cost | Free | 1M events a month free, then $5 per million | Free | Free tier: 100,000 writes a day |
+
+**Recommendation.** Web Analytics for pageviews, plus Worker side counts
+in Analytics Engine for `form_submit_success` (written only after Apps
+Script confirms the row), `form_submit_error`, and `package_inquiry_click`
+(same site beacon). No cookies, no banner, no third party, and the
+success count cannot be inflated by a client that never reached the Sheet.
+Trade off: no ready made dashboard; a short query script gives the counts.
+If a dashboard with conversion reports matters more than no banner, the
+alternative is Zaraz forwarding to GA4 with Zaraz consent.
+
+Sources: [Web Analytics](https://developers.cloudflare.com/web-analytics/about/),
+[setup](https://developers.cloudflare.com/web-analytics/get-started/),
+[zaraz.track](https://developers.cloudflare.com/zaraz/web-api/track/),
+[Zaraz pricing](https://developers.cloudflare.com/zaraz/pricing-info/),
+[Zaraz consent](https://developers.cloudflare.com/zaraz/consent-management/),
+[Zaraz HTTP Events API](https://developers.cloudflare.com/zaraz/http-events-api/),
+[Analytics Engine](https://developers.cloudflare.com/analytics/analytics-engine/),
+[its pricing](https://developers.cloudflare.com/analytics/analytics-engine/pricing/),
+[GA4 recommended events](https://support.google.com/analytics/answer/9267735),
+[Consent Mode](https://developers.google.com/tag-platform/security/guides/consent).
+
+**What changed.** [docs/handoff.md](docs/handoff.md): new "Phase A"
+section. This entry. "Open items for Fernanda" updated.
+
+**How it was checked.** `curl` of the live page, headers, robots.txt,
+both sitemaps and all host and scheme combinations; repo, `dist/` and
+the workers.dev host searched for the agent tags; full `git log -p`
+scanned for secret patterns; Notion Project Library entries 04 and 05
+and the source artwork read; Cloudflare and Google docs read on
+2026-12-04.
 
 ## 2026-12-03, studioferns.ca connected
 
